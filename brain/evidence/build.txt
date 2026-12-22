@@ -1,0 +1,132 @@
+release-audit
+-- The CXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /Library/Developer/CommandLineTools/usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found JNI: /Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home/include  found components: AWT JVM
+-- Found Python3: /opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14 (found version "3.14.2") found components: Interpreter
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: <temp>
+[ 13%] Building CXX object CMakeFiles/mingju_core.dir/src/policy.cpp.o
+[ 13%] Building CXX object CMakeFiles/mingju_core.dir/src/shape.cpp.o
+[ 26%] Building CXX object CMakeFiles/mingju_core.dir/src/mcr.cpp.o
+[ 26%] Building CXX object CMakeFiles/mingju_core.dir/src/view.cpp.o
+[ 33%] Building CXX object CMakeFiles/mingju_core.dir/vendor/mahjong/fan_calculator.cpp.o
+[ 40%] Building CXX object CMakeFiles/mingju_core.dir/vendor/mahjong/shanten.cpp.o
+[ 46%] Linking CXX static library libmingju_core.a
+[ 46%] Built target mingju_core
+[ 73%] Building CXX object CMakeFiles/mingju_match.dir/src/match.cpp.o
+[ 73%] Building CXX object CMakeFiles/mingju_audit.dir/tests/mcr_test.cpp.o
+[ 73%] Building CXX object CMakeFiles/mingju_check.dir/src/main.cpp.o
+[ 73%] Building CXX object CMakeFiles/mingju.dir/src/jni.cpp.o
+[ 80%] Linking CXX shared library libmingju.dylib
+[ 80%] Built target mingju
+[ 86%] Linking CXX executable mingju_check
+[ 86%] Built target mingju_check
+[ 93%] Linking CXX executable mingju_match
+[ 93%] Built target mingju_match
+[100%] Linking CXX executable mingju_audit
+[100%] Built target mingju_audit
+
+android/build
+-- The CXX compiler identification is Clang 18.0.4
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: <repo>/build/android/android-ndk-r27d/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (3.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: <repo>/build/brain/android
+[ 22%] Building CXX object CMakeFiles/mingju_core.dir/src/mcr.cpp.o
+[ 22%] Building CXX object CMakeFiles/mingju_core.dir/src/policy.cpp.o
+[ 44%] Building CXX object CMakeFiles/mingju_core.dir/src/view.cpp.o
+[ 44%] Building CXX object CMakeFiles/mingju_core.dir/src/shape.cpp.o
+[ 55%] Building CXX object CMakeFiles/mingju_core.dir/vendor/mahjong/fan_calculator.cpp.o
+[ 66%] Building CXX object CMakeFiles/mingju_core.dir/vendor/mahjong/shanten.cpp.o
+[ 77%] Linking CXX static library libmingju_core.a
+[ 77%] Built target mingju_core
+[ 88%] Building CXX object CMakeFiles/mingju.dir/src/jni.cpp.o
+[100%] Linking CXX shared library libmingju.so
+[100%] Built target mingju
+<repo>/build/brain/android/libmingju.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=82a5d2692094e7f0bd06014fab84610ce8655fdc, with debug_info, not stripped
+126 calls, including 80 draw and 12 discard oracle comparisons, passed
+android/final
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: <repo>/build/brain/android
+[ 11%] Building CXX object CMakeFiles/mingju_core.dir/src/view.cpp.o
+[ 33%] Building CXX object CMakeFiles/mingju_core.dir/src/mcr.cpp.o
+[ 33%] Building CXX object CMakeFiles/mingju_core.dir/src/policy.cpp.o
+[ 44%] Linking CXX static library libmingju_core.a
+[ 77%] Built target mingju_core
+[ 88%] Linking CXX shared library libmingju.so
+[100%] Built target mingju
+<repo>/build/brain/android/libmingju.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=9ebaa9e77ae286ac25fdda3b51d6e0bc05c7c6c7, with debug_info, not stripped
+126 calls, including 80 draw and 12 discard oracle comparisons, passed
+126 parity cases, cancel, new game and close passed
+Android/sdk_phone64_arm64/emulator64_arm64:12/SE1A.220621.001/8752307:userdebug/test-keys
+arm64-v8a
+126 parity cases, cancel, new game and close passed
+ctest-final
+Internal ctest changing into directory: <repo>/build/brain
+UpdateCTestConfiguration  from :<repo>/build/brain/DartConfiguration.tcl
+Parse Config file:<repo>/build/brain/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build/brain/DartConfiguration.tcl
+Parse Config file:<repo>/build/brain/DartConfiguration.tcl
+Test project <repo>/build/brain
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: snapshots
+
+1: Test command: /opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14 "<repo>/brain/tests/test_views.py" "<repo>/build/brain/mingju_check"
+1: Working Directory: <repo>/build/brain
+1: Test timeout computed to be: 1500
+1: 126 calls, including 80 draw and 12 discard oracle comparisons, passed
+1/5 Test #1: snapshots ........................   Passed    1.20 sec
+test 2
+    Start 2: corpus
+
+2: Test command: /opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14 "<repo>/brain/tests/check_corpus.py"
+2: Working Directory: <repo>/build/brain
+2: Test timeout computed to be: 1500
+2: {'rules': 0, 'efficiency': 1, 'discard': 0, 'claims': 0, 'high_value': 0, 'defense': 0, 'push_fold': 0, 'endgame': 0, 'observation': 0}
+2: 5 split-leak checks passed
+2/5 Test #2: corpus ...........................   Passed    0.02 sec
+test 3
+    Start 3: mcr
+
+3: Test command: <repo>/build/brain/mingju_audit
+3: Working Directory: <repo>/build/brain
+3: Test timeout computed to be: 1500
+3: isolation=320 policies=3 games=40 wins=29 draws=11
+3/5 Test #3: mcr ..............................   Passed    0.35 sec
+test 4
+    Start 4: matches
+
+4: Test command: /opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14 "<repo>/brain/tests/test_matches.py" "<repo>/build/brain/mingju_match"
+4: Working Directory: <repo>/build/brain
+4: Test timeout computed to be: 1500
+4: 8 deterministic wall/action replays, policy reruns and payment ledgers passed
+4/5 Test #4: matches ..........................   Passed    0.15 sec
+test 5
+    Start 5: arena
+
+5: Test command: /opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14 "<repo>/brain/tests/test_arena.py" "<repo>/build/brain/mingju_match"
+5: Working Directory: <repo>/build/brain
+5: Test timeout computed to be: 1500
+5: 8 games = 1 wall, delta=0.75; 48-game self comparison=0; swapped 0.5 -0.5
+5: resume, branch, missing seats, errors, timeout, contamination, hidden, random and budget checks passed
+5/5 Test #5: arena ............................   Passed    3.96 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   5.69 sec

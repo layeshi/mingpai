@@ -1,0 +1,127 @@
+1	best E shanten=0 unseen=8 b3=4 b6=4	OK
+2	best E shanten=0 unseen=8 b3=4 b6=4	OK
+3	error conflicting-id	OK
+4	error fifth-copy	OK
+5	error action	OK
+6	error rule	OK
+7	confirm wind	OK
+8	mcr-v1 minimum=8	OK
+9	mcr-v1 minimum=8	OK
+10	best E shanten=0 unseen=8 b3=4 b6=4	OK
+11	best E shanten=0 unseen=6 b3=2 b6=4	OK
+12	best E shanten=0 unseen=8 b3=4 b6=4	OK
+13	confirm hand	OK
+14	error tile	OK
+15	confirm public	OK
+16	error order	OK
+17	unsupported sc-v1	OK
+18	confirm missing-suit	OK
+19	error tile	OK
+20	error claim	OK
+21	draw shanten=0 unseen=8 b3=4 b6=4	OK
+22	win	OK
+23	draw shanten=4 unseen=70 w1=4 w2=4 w3=3 w4=4 w5=4 w6=4 w7=4 w8=3 w9=4 p3=4 p7=4 p8=4 p9=3 b4=4 b7=4 b8=4 b9=3 S=3 N=3	OK
+24	draw shanten=0 unseen=5 b3=1 b6=4	OK
+25	draw shanten=0 unseen=4 b3=0 b6=4	OK
+26	error claim	OK
+27	error claim	OK
+28	draw shanten=0 unseen=8 b3=4 b6=4	OK
+29	draw shanten=0 unseen=8 b3=4 b6=4	OK
+30	draw shanten=0 unseen=4 b3=0 b6=4	OK
+31	draw shanten=8 unseen=87 w1=3 w2=4 w3=4 w7=4 w8=4 w9=3 p1=3 p2=4 p3=4 p7=4 p8=4 p9=3 b1=3 b2=4 b3=4 b7=4 b8=4 b9=3 E=3 S=3 W=3 N=3 R=3 G=3 H=3	OK
+32	best E shanten=7 unseen=83 w1=3 w2=4 w3=4 w7=4 w8=4 w9=3 p1=3 p2=4 p3=4 p7=4 p8=4 p9=3 b1=3 b2=4 b3=4 b7=4 b8=4 b9=3 S=3 W=3 N=3 R=3 G=3 H=2	OK
+33	best E shanten=3 unseen=12 S=2 W=2 N=2 R=2 G=2 H=2	OK
+34	best E shanten=0 unseen=8 b3=4 b6=4	OK
+35	draw shanten=3 unseen=67 w3=4 w4=4 w5=3 w6=4 w7=4 p4=4 p5=4 p6=3 p7=4 p8=4 b1=4 b4=3 b5=4 b6=3 b7=2 b8=4 b9=4 N=2 R=3	OK
+36	draw shanten=3 unseen=42 w1=3 w6=4 w9=4 p1=4 p2=3 p4=4 p5=3 b1=4 b4=4 b5=4 b8=2 N=3	OK
+37	draw shanten=3 unseen=26 w1=4 w4=4 w6=4 w9=4 b1=2 b2=4 b9=2 S=2	OK
+38	draw shanten=2 unseen=20 w5=4 p2=4 p5=4 p9=2 b8=4 W=2	OK
+39	draw shanten=4 unseen=75 w1=3 w2=4 w3=4 w4=4 w5=4 w6=3 w7=4 w8=4 p1=4 p2=3 p3=4 p4=4 p5=2 p7=4 b1=4 b2=3 b3=4 b4=4 b6=4 b9=2 R=3	OK
+40	draw shanten=5 unseen=77 w1=4 w2=4 w3=2 w4=3 w5=4 w6=4 w7=3 w8=4 w9=4 p5=2 p7=4 b1=3 b2=4 b3=4 b4=4 b5=4 b6=3 b7=4 b8=4 S=3 R=3 H=3	OK
+41	draw shanten=4 unseen=56 p3=4 p6=4 p7=4 p8=4 p9=3 b1=2 b3=4 b4=4 b5=3 b6=4 b7=4 b8=3 b9=4 E=3 W=3 G=3	OK
+42	draw shanten=5 unseen=77 w3=2 w6=4 w7=4 w8=3 w9=4 p3=4 p5=4 p6=4 p7=3 p8=4 p9=4 b1=2 b3=4 b4=4 b5=3 b6=4 b7=4 b8=4 b9=3 S=3 W=3 H=3	OK
+43	draw shanten=4 unseen=59 w1=4 w2=4 w3=3 w4=4 w5=4 w6=3 w7=4 w8=4 w9=3 p4=4 p5=1 p6=3 p7=4 p8=4 b3=4 S=3 G=3	OK
+44	draw shanten=3 unseen=61 w1=3 w2=3 w3=3 w4=3 w5=4 w6=4 p1=4 p2=3 p3=4 p4=4 p6=4 p7=4 p8=2 p9=3 b3=4 b6=4 b9=2 R=3	OK
+45	draw shanten=2 unseen=15 w1=2 p5=3 p8=2 b4=4 b7=4	OK
+46	draw shanten=4 unseen=45 w1=3 w2=4 w4=4 w5=3 w6=4 w8=3 w9=4 p6=4 b3=4 b7=3 W=3 R=3 G=3	OK
+47	draw shanten=5 unseen=59 w4=4 w5=4 w6=3 w7=4 w8=4 w9=3 p1=4 p2=3 p3=4 p4=4 p7=4 b4=4 b6=2 S=3 R=3 G=3 H=3	OK
+48	draw shanten=2 unseen=47 w3=4 w4=4 w5=4 w6=3 w7=4 w8=4 w9=2 b2=4 b3=4 b4=3 b5=4 b6=4 W=3	OK
+49	draw shanten=4 unseen=71 w1=4 w4=4 w6=4 p1=4 p2=4 p3=3 p4=4 p5=4 b1=4 b2=4 b3=3 b4=3 b5=3 b6=3 b7=4 b8=4 E=3 R=3 G=3 H=3	OK
+50	draw shanten=2 unseen=12 w3=4 w7=4 b7=4	OK
+51	draw shanten=4 unseen=64 w3=4 w4=4 w5=3 w6=4 w7=3 w8=3 w9=4 p1=3 p2=4 p3=4 p6=4 p7=4 p8=3 p9=4 b3=4 S=3 W=3 H=3	OK
+52	draw shanten=3 unseen=20 w6=4 p3=4 p7=4 b4=4 b7=4	OK
+53	draw shanten=4 unseen=70 w1=4 w2=4 w3=3 w4=4 w5=4 w6=4 w7=4 w8=3 w9=4 p3=4 p7=4 p8=4 p9=3 b4=4 b7=4 b8=4 b9=3 S=3 N=3	OK
+54	draw shanten=4 unseen=57 w1=3 w2=4 w3=1 p1=4 p2=4 p3=3 p4=4 p5=4 b1=4 b2=3 b3=4 b4=4 b6=4 S=2 N=3 R=3 H=3	OK
+55	draw shanten=3 unseen=39 w4=4 w8=4 b1=4 b2=3 b3=3 b4=2 b5=4 b6=4 E=3 S=2 W=3 R=3	OK
+56	draw shanten=2 unseen=27 w2=4 w5=4 p3=4 p4=2 p6=3 p9=4 b3=4 b8=2	OK
+57	draw shanten=4 unseen=65 w1=4 w2=4 w3=3 w4=4 w5=2 w6=4 w7=2 p5=4 b1=4 b2=3 b3=4 b4=3 b5=4 b6=3 b7=4 b8=4 b9=3 W=3 R=3	OK
+58	draw shanten=3 unseen=52 w2=4 p1=3 p2=4 p3=4 b1=3 b2=3 b3=2 b4=4 b5=4 b6=4 b7=4 b8=3 b9=4 S=3 G=3	OK
+59	draw shanten=4 unseen=62 w2=4 w3=4 w4=3 w5=4 w6=4 w7=2 p1=2 p3=4 p4=4 p5=3 p6=4 p7=4 b1=3 b2=4 b3=4 S=3 W=3 H=3	OK
+60	draw shanten=4 unseen=61 w2=4 w5=4 w6=2 p1=4 p2=3 p3=4 p4=4 p7=4 b1=3 b2=4 b3=4 b4=4 b5=3 b6=4 b7=4 S=3 W=3	OK
+61	draw shanten=3 unseen=12 w2=2 w7=4 p3=2 p6=2 b3=2	OK
+62	draw shanten=4 unseen=91 w1=4 w2=3 w3=1 w4=3 w5=3 w6=4 w7=4 p1=4 p2=4 p3=3 p4=4 p5=4 p6=4 p7=3 p8=4 p9=4 b1=4 b2=4 b3=3 b4=4 b5=4 b6=3 b7=3 b8=4 b9=3 H=3	OK
+63	draw shanten=4 unseen=61 w1=2 w2=3 w3=4 w4=3 w5=3 w6=4 w7=4 p1=3 p2=4 p3=4 p4=4 p5=3 p6=4 p7=4 b2=4 b4=2 N=3 G=3	OK
+64	draw shanten=4 unseen=87 w1=4 w2=3 w3=3 w4=4 w5=3 w6=4 w7=4 w8=4 w9=3 p2=4 p3=4 p4=3 p5=3 p6=3 p7=3 p8=4 p9=4 b1=2 b4=4 b5=4 b6=3 b7=4 b8=4 S=3 W=3	OK
+65	draw shanten=3 unseen=33 w1=4 w2=3 w3=4 w4=4 p3=1 p7=4 b8=4 E=3 N=3 G=3	OK
+66	draw shanten=2 unseen=16 w3=4 w6=4 p3=4 b8=4	OK
+67	draw shanten=5 unseen=99 w1=3 w2=4 w3=3 w4=4 w5=3 w6=4 w7=3 w8=3 w9=4 p1=4 p2=4 p3=3 p4=4 p5=4 p7=4 p8=4 p9=3 b1=3 b2=4 b3=4 b4=4 b5=3 b6=4 b7=4 b8=3 b9=4 E=2 S=3	OK
+68	draw shanten=3 unseen=63 w1=4 w2=3 w3=3 w4=2 w5=4 w6=4 w7=4 w8=3 w9=4 p5=4 p6=4 p7=3 p8=4 p9=4 b3=4 b7=4 S=2 W=3	OK
+69	draw shanten=3 unseen=65 w4=4 w5=4 w6=3 w7=4 w8=4 p4=4 p5=4 p6=3 p7=4 p8=4 b1=2 b3=4 b4=4 b5=3 b6=4 b7=4 N=3 H=3	OK
+70	draw shanten=4 unseen=67 w2=3 w3=4 w4=3 p2=4 p3=3 p4=3 p5=4 p6=3 p7=3 p8=4 p9=3 b3=3 b4=4 b5=3 b6=4 b7=3 b8=3 b9=4 R=3 H=3	OK
+71	draw shanten=6 unseen=91 w1=3 w2=4 w3=4 w4=4 w5=3 w6=4 w7=4 w8=3 w9=4 p1=4 p2=4 p3=3 p4=4 p5=4 b1=4 b2=3 b3=4 b4=4 b5=3 b6=4 b7=4 b8=2 S=3 W=3 N=2 H=3	OK
+72	draw shanten=3 unseen=31 w3=2 p1=3 p4=4 p7=4 b1=4 b4=4 b7=4 S=3 W=3	OK
+73	draw shanten=3 unseen=20 w6=2 w7=4 p6=4 b4=4 b7=4 E=2	OK
+74	draw shanten=4 unseen=81 w3=4 w4=4 w5=3 w6=3 w7=4 w8=3 w9=4 p1=4 p2=3 p3=4 p4=4 p7=4 p8=4 p9=3 b1=4 b2=4 b3=3 b4=4 b5=3 b8=4 E=2 W=3 N=3	OK
+75	draw shanten=5 unseen=79 w1=3 w2=4 w3=3 w4=3 w5=4 w6=4 p1=4 p2=3 p3=4 p4=4 p5=4 p6=3 p7=4 p8=4 p9=3 b1=3 b2=4 b3=4 b5=4 b8=4 S=3 W=3	OK
+76	draw shanten=4 unseen=73 w1=3 w2=4 w3=2 w4=4 w5=3 w6=3 w7=4 w8=4 p1=3 p2=4 p3=4 p4=4 p5=3 p6=4 p7=4 p8=2 b1=3 b2=4 b3=4 b6=4 N=3	OK
+77	draw shanten=4 unseen=73 w1=4 w4=4 w6=2 w7=4 w8=4 w9=3 p2=2 p5=4 p6=4 p7=3 p8=4 p9=4 b1=4 b2=3 b3=4 b4=4 b5=3 b6=2 b7=4 b8=4 R=3	OK
+78	draw shanten=4 unseen=38 w5=3 w6=4 w8=4 w9=3 p3=4 p6=3 b2=4 b7=4 S=3 G=3 H=3	OK
+79	draw shanten=2 unseen=16 w3=4 p3=4 p6=4 b3=4	OK
+80	draw shanten=3 unseen=24 w2=4 w5=4 w8=4 p3=4 p6=4 b3=4	OK
+81	draw shanten=3 unseen=20 w2=4 w5=4 w8=4 w9=2 p8=4 b5=2	OK
+82	draw shanten=4 unseen=53 w1=4 w2=3 w3=4 w4=4 w6=4 w9=4 p5=4 p8=4 b1=2 b2=3 b3=4 b4=4 E=3 W=3 G=3	OK
+83	draw shanten=4 unseen=53 w1=4 w2=3 w3=4 w4=4 w5=3 w6=4 w7=4 w8=3 w9=2 p8=4 b2=4 b5=4 b7=4 R=3 H=3	OK
+84	draw shanten=4 unseen=73 w1=3 w2=4 w3=4 w7=4 w8=4 w9=3 p1=2 p2=3 p3=4 p4=4 p5=4 p6=3 p7=4 p8=4 b3=4 b5=4 b6=3 b7=2 b8=3 b9=4 G=3	OK
+85	draw shanten=4 unseen=65 w1=3 w2=4 w3=4 w6=4 w7=4 w8=3 w9=4 p3=4 b1=4 b2=2 b3=3 b4=4 b5=4 b7=4 b8=4 b9=3 E=3 S=2 N=2	OK
+86	draw shanten=4 unseen=68 w1=4 w2=3 w4=4 w5=2 w6=3 w7=4 w8=4 p1=4 p4=4 p5=4 p8=4 b2=4 b3=4 b4=3 b5=4 b6=4 E=3 W=3 R=3	OK
+87	draw shanten=4 unseen=69 w2=4 w3=4 w4=3 w5=4 w6=4 w7=4 w8=3 w9=2 p6=4 p7=4 p8=2 p9=3 b1=4 b2=3 b3=4 b4=4 b6=4 b9=4 W=3 N=2	OK
+88	draw shanten=4 unseen=71 w1=2 w6=4 w7=4 w8=3 w9=4 p2=4 p4=4 p5=4 p6=3 p7=3 p8=4 p9=3 b1=4 b4=4 b6=4 b7=4 b8=3 b9=4 W=3 G=3	OK
+89	draw shanten=4 unseen=61 w3=4 w7=4 w8=4 w9=3 p1=4 p2=3 p3=4 p4=4 p7=4 b1=4 b2=3 b3=4 b4=4 b7=4 E=3 S=2 G=3	OK
+90	draw shanten=4 unseen=47 w7=4 p1=3 p2=4 p3=4 p4=3 p5=4 p6=4 p8=2 b1=4 b4=4 b6=2 S=3 W=3 R=3	OK
+91	draw shanten=3 unseen=55 w2=2 w3=4 w6=4 w7=3 w8=2 w9=3 p1=4 p2=3 p3=4 p4=4 p5=3 p6=4 p7=4 b6=4 b9=4 S=3	OK
+92	draw shanten=5 unseen=70 w1=3 w2=4 w3=4 w4=4 w5=3 w6=4 w7=4 w8=3 w9=4 p1=3 p2=4 p3=4 p4=4 p5=3 p6=4 p7=4 E=3 N=3 G=3 H=2	OK
+93	draw shanten=4 unseen=53 w1=3 w2=4 w3=4 w6=4 w7=4 p6=4 p7=4 p8=3 p9=4 b2=4 b5=4 E=3 W=2 R=3 G=3	OK
+94	draw shanten=4 unseen=79 w1=4 w4=4 w7=4 w8=4 w9=3 p2=4 p3=4 p4=3 p5=4 p6=4 p7=4 b1=4 b2=3 b3=4 b4=4 b5=4 b6=3 b7=3 b8=3 b9=3 N=3 G=3	OK
+95	draw shanten=0 unseen=7 w1=3 w4=4	OK
+96	draw shanten=1 unseen=22 w1=1 w2=3 w3=2 w4=4 w5=1 w7=4 w8=4 w9=3	OK
+97	draw shanten=0 unseen=11 w3=2 w6=3 w7=3 w9=3	OK
+98	draw shanten=0 unseen=4 w3=2 w4=2	OK
+99	draw shanten=1 unseen=21 w1=4 w2=2 w3=1 w4=3 w6=3 w7=2 w8=4 w9=2	OK
+100	draw shanten=0 unseen=16 w1=4 w3=1 w4=2 w5=2 w6=3 w9=4	OK
+101	draw shanten=0 unseen=4 w1=2 w2=2	OK
+102	draw shanten=1 unseen=23 w1=3 w2=2 w3=3 w4=2 w5=4 w6=3 w7=3 w8=2 w9=1	OK
+103	draw shanten=0 unseen=3 w3=3	OK
+104	draw shanten=2 unseen=23 w1=4 w2=2 w3=2 w4=3 w5=2 w6=2 w7=4 w8=2 w9=2	OK
+105	draw shanten=1 unseen=21 w1=2 w2=4 w3=2 w4=3 w6=1 w7=3 w8=2 w9=4	OK
+106	draw shanten=0 unseen=11 w1=1 w2=2 w3=2 w4=3 w7=3	OK
+107	draw shanten=1 unseen=6 S=2 W=2 N=2	OK
+108	draw shanten=1 unseen=8 N=3 G=3 H=2	OK
+109	draw shanten=1 unseen=8 N=2 R=3 G=3	OK
+110	draw shanten=2 unseen=13 E=2 S=3 N=2 R=3 G=3	OK
+111	draw shanten=1 unseen=8 W=3 G=3 H=2	OK
+112	draw shanten=1 unseen=6 S=2 N=2 R=2	OK
+113	draw shanten=2 unseen=13 E=3 W=3 N=3 R=2 G=2	OK
+114	draw shanten=3 unseen=14 E=3 S=2 N=3 R=3 H=3	OK
+115	best R shanten=3 unseen=71 w1=3 w2=4 w3=4 w4=4 w5=3 w6=4 w7=4 p4=4 p5=4 p6=3 p7=4 p8=4 b1=4 b4=3 b5=4 b6=3 b7=2 b8=4 b9=4 N=2	OK
+116	best w1 shanten=3 unseen=42 w6=4 w9=4 p1=4 p2=3 p4=4 p5=3 b1=4 b4=4 b5=4 b8=2 N=3 H=3	OK
+117	best p1 shanten=3 unseen=26 w1=4 w4=4 w6=4 w9=4 b1=2 b2=4 b9=2 S=2	OK
+118	best w2 shanten=2 unseen=20 w5=4 p2=4 p5=4 p9=2 b8=4 W=2	OK
+119	best W shanten=4 unseen=75 w1=3 w2=4 w3=4 w4=4 w5=4 w6=3 w7=4 w8=4 p1=4 p2=3 p3=4 p4=4 p5=2 p7=4 b1=4 b2=3 b3=4 b4=4 b6=4 b9=2 R=3	OK
+120	best S shanten=4 unseen=67 w1=4 w2=4 w3=2 w4=3 w5=4 w6=4 w7=3 w8=4 w9=4 p5=2 p7=4 b2=4 b4=4 b5=4 b6=3 b7=4 b8=4 R=3 H=3	OK
+121	best p1 shanten=0 unseen=7 w1=3 w4=4	OK
+122	best w9 shanten=0 unseen=9 w1=1 w2=2 w3=2 w4=4	OK
+123	win	OK
+124	best p7 shanten=1 unseen=6 S=2 N=2 R=2	OK
+125	best E shanten=2 unseen=25 b1=4 b2=3 b3=4 b4=4 W=3 N=3 R=2 G=2	OK
+126	best G shanten=3 unseen=33 p2=4 p3=4 p4=3 p5=4 p6=4 E=3 S=2 N=3 R=3 H=3	OK
+126 parity cases, cancel, new game and close passed

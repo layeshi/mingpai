@@ -13,6 +13,7 @@ CONCEPT = (ROOT / 'fixtures/concept.view').read_text()
 SICHUAN = (ROOT / 'fixtures/sichuan.view').read_text()
 TILES = [s + str(n) for s in 'wpb' for n in range(1, 10)] + list('ESWNRGH')
 CALLS = 0
+PARITY = []
 
 
 def run(view, prefix=None):
@@ -23,6 +24,7 @@ def run(view, prefix=None):
     assert out and p.returncode == int(out.startswith('error ')), (view, out, p.stderr)
     if prefix is not None:
         assert out.startswith(prefix), (view, prefix, out)
+    PARITY.append((view, out))
     return out
 
 
@@ -48,7 +50,16 @@ def cases():
     run(CONCEPT + '21 1 out E', 'error fifth-copy')
     run(CONCEPT + '21 0 wall b3', 'error action')
     run(CONCEPT.replace('basic-v1', 'basic-v2'), 'error rule')
-    run(CONCEPT.replace('basic-v1', 'mcr-v1'), 'unsupported mcr-v1')
+    mcr = CONCEPT.replace('basic-v1', 'mcr-v1')
+    run(mcr, 'confirm wind')
+    mcr = mcr.replace('discard -', 'discard - 0')
+    win = run(mcr, 'mcr-v1 minimum=8')
+    assert 'E b3 unseen=4 ron=5 self=7 legal=NN' in win
+    assert 'E b6 unseen=4 ron=13 self=15 legal=YY' in win
+    assert 'E b6' not in run(mcr+''.join(f'{i+21} 1 out b6\n' for i in range(4)))
+    assert run(CONCEPT + (lines[-1]+'\n')*10) == original
+    assert run(CONCEPT + '21 1 out b3\n22 1 out b3\n').startswith('best E shanten=0 unseen=6 b3=2')
+    assert run(CONCEPT) == original
     run(CONCEPT.replace('w1', '?', 1), 'confirm hand')
     run(CONCEPT.replace('w1', 'w0', 1), 'error tile')
     run(CONCEPT + '21 1 out ?', 'confirm public')
@@ -157,4 +168,8 @@ def oracle():
 if __name__ == '__main__':
     cases()
     oracle()
+    if len(sys.argv)>2:
+        import base64
+        encode = lambda s: base64.b64encode(s.encode()).decode()
+        Path(sys.argv[2]).write_text(''.join(encode(v)+'\t'+encode(o)+'\n' for v,o in PARITY))
     print(f'{CALLS} calls, including 80 draw and 12 discard oracle comparisons, passed')

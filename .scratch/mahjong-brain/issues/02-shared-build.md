@@ -23,3 +23,5 @@ P0 · 共享核心与工程基础 · [设计依据](../../../docs/mahjong-brain/
 ## Comments
 
 - P0/P1 首次本地核查。Mac C++17 干净构建和 CTest 通过，已写入[Android ARM64 构建入口](../../../brain/README.md)。未找到本地 NDK，安卓产物未验证。
+
+- 2026-12-22 · 开发验收通过。Mac 干净构建、NDK r27d API 31 ARM64 原生库构建通过。[复现命令与证据](../../../brain/evidence/README.md)

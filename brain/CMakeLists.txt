@@ -1,7 +1,9 @@
 cmake_minimum_required(VERSION 3.18)
 project(mingju LANGUAGES CXX)
-add_library(mingju_core STATIC src/shape.cpp src/view.cpp)
-target_include_directories(mingju_core PUBLIC include)
+add_library(mingju_core STATIC
+    src/shape.cpp src/view.cpp src/mcr.cpp src/policy.cpp
+    vendor/mahjong/fan_calculator.cpp vendor/mahjong/shanten.cpp)
+target_include_directories(mingju_core PUBLIC include PRIVATE vendor/mahjong)
 target_compile_features(mingju_core PUBLIC cxx_std_17)
 set_target_properties(mingju_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
@@ -20,13 +22,22 @@ endif()
 
 if(NOT ANDROID)
     add_executable(mingju_check src/main.cpp)
-    target_link_libraries(mingju_check PRIVATE mingju_core)
+    add_executable(mingju_match src/match.cpp)
+    add_executable(mingju_audit tests/mcr_test.cpp)
+    foreach(target mingju_check mingju_match mingju_audit)
+        target_link_libraries(${target} PRIVATE mingju_core)
+    endforeach()
     include(CTest)
     if(BUILD_TESTING)
         find_package(Python3 COMPONENTS Interpreter REQUIRED)
+        set(tests ${CMAKE_CURRENT_SOURCE_DIR}/tests)
         add_test(NAME snapshots COMMAND ${Python3_EXECUTABLE}
-            ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_views.py $<TARGET_FILE:mingju_check>)
-        add_test(NAME corpus COMMAND ${Python3_EXECUTABLE}
-            ${CMAKE_CURRENT_SOURCE_DIR}/tests/check_corpus.py)
+            ${tests}/test_views.py $<TARGET_FILE:mingju_check>)
+        add_test(NAME corpus COMMAND ${Python3_EXECUTABLE} ${tests}/check_corpus.py)
+        add_test(NAME mcr COMMAND mingju_audit)
+        add_test(NAME matches COMMAND ${Python3_EXECUTABLE}
+            ${tests}/test_matches.py $<TARGET_FILE:mingju_match>)
+        add_test(NAME arena COMMAND ${Python3_EXECUTABLE}
+            ${tests}/test_arena.py $<TARGET_FILE:mingju_match>)
     endif()
 endif()

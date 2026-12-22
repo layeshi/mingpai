@@ -1,0 +1,27 @@
+{
+  "games": 12288,
+  "turns": 1127736,
+  "passed": 12288,
+  "failed": 0,
+  "tags": {
+    "ron": 8436,
+    "bugang": 1204,
+    "zimo": 3652,
+    "multi_claim": 1622,
+    "fan8_boundary": 1778,
+    "minggang": 939,
+    "gb_discrepancy": 20,
+    "multi_hu": 140,
+    "gb_fan_diff": 98,
+    "big_fan": 20,
+    "draw": 200,
+    "fan_gangshangkaihua": 46,
+    "angang": 519,
+    "fan_qiangganghu": 28,
+    "qianggang": 28,
+    "fan_last_tile_ron": 4,
+    "fan_last_tile_zimo": 9
+  },
+  "sha256": "5b2496bbe8674c35f9d7a1ff2d4dd390be6eab862a66048654ecf04919d49f5f",
+  "first_difference": {}
+}

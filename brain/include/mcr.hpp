@@ -1,0 +1,72 @@
+#pragma once
+#include <array>
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace mingju::mcr {
+using std::array;
+using std::string;
+using std::vector;
+using Counts = array<int, 34>;
+using Seats = array<int, 4>;
+using Replies = array<string, 4>;
+int parse(const string &code);
+string code(int tile);
+string local(int tile);
+struct Pack {
+    int type, tile, offer; // 1 chow, 2 pung, 3 kong. offer 0 = concealed
+};
+struct Fan {
+    int total = -4;
+    string details;
+};
+struct View {
+    int seat, wind, actor;
+    string phase, request;
+    int tile; // -1 if hidden
+    Counts hand, visible;
+    vector<Pack> packs;
+    Seats left;
+    Fan fan;
+    vector<string> legal;
+};
+struct Decision {
+    string action, reason;
+};
+Decision decide(const View &, int policy, uint32_t random);
+Fan evaluate(Counts standing, const vector<Pack> &, int win, int seat, int wind, bool self, bool fourth,
+             bool kong, bool last);
+struct Result {
+    Seats scores{};
+    int winner = -1, payer = -1;
+    bool robbed = false;
+    Fan fan{0, ""};
+};
+class Table {
+    array<vector<int>, 4> walls_;
+    array<Counts, 4> hands_{};
+    array<vector<Pack>, 4> packs_;
+    Counts visible_{}, rivers_{};
+    Replies deal_;
+    int wind_, actor_ = 0, tile_ = -1, middle_ = -1;
+    bool replacement_ = false, hidden_ = false;
+    string phase_ = "INIT";
+    Result result_;
+    void draw(int seat, bool replacement);
+    void settle(int seat, const Fan &);
+    void apply(int seat, const string &);
+    void invariant() const;
+
+  public:
+    Table(const vector<int> &wall, int wind);
+    View view(int seat) const;
+    void advance(const Replies &);
+    const Result &result() const { return result_; }
+    bool done() const { return phase_ == "HU" || phase_ == "HUANG"; }
+    const string &phase() const { return phase_; }
+    int actor() const { return actor_; }
+    int tile() const { return tile_; }
+    Seats remaining() const;
+};
+} // namespace mingju::mcr

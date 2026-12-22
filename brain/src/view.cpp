@@ -1,5 +1,6 @@
 #include "mingju.hpp"
 #include "shape.hpp"
+#include "mcr.hpp"
 #include <algorithm>
 #include <charconv>
 #include <map>
@@ -45,7 +46,7 @@ std::string analyze(std::string_view snapshot) {
     std::string line;
     std::getline(in, line);
     auto header = split(line);
-    if (header.size() != 7) return "error header";
+    if (header.size() != 7 && !(header.size()==8 && header[0]=="mcr-v1")) return "error header";
     const auto& rule = header[0];
     const bool local = rule == "cs-v1" || rule == "sc-v1";
     if (!local && rule != "basic-v1" && rule != "mcr-v1") return "error rule";
@@ -121,6 +122,30 @@ std::string analyze(std::string_view snapshot) {
             } else if (group.front() != group.back()) return "error claim";
         } else return "error action";
         events.emplace(id, e);
+    }
+    if (rule == "mcr-v1") {
+        if (header.size()==7) return "confirm wind";
+        const int wind=number(header[7]);
+        if (wind<0 || wind>3) return "error wind";
+        // A confirmed mid-round closed hand. Compare immediate wins only.
+        std::ostringstream out;
+        out<<"mcr-v1 minimum=8";
+        for(int d=discard?0:-1;d<(discard?34:0);d++) {
+            auto after=hand;
+            if(d>=0 && !after[d]) continue;
+            if(d>=0) --after[d];
+            for(int t=0;t<34;t++) {
+                if(after[t]==4 || known[t]==4) continue;
+                bool fourth=known[t]-after[t]==3;
+                auto ron=mcr::evaluate(after,{},t,me,wind,false,fourth,false,false);
+                auto draw=mcr::evaluate(after,{},t,me,wind,true,fourth,false,false);
+                if(ron.total<0 && draw.total<0) continue;
+                out<<"\n"<<(d<0?"draw":label(d))<<" "<<label(t)<<" unseen="<<4-known[t]
+                   <<" ron="<<ron.total<<" self="<<draw.total
+                   <<" legal="<<(ron.total>=8?"Y":"N")<<(draw.total>=8?"Y":"N");
+            }
+        }
+        return out.str();
     }
     if (rule != "basic-v1") return "unsupported " + rule;
     return Shape{}.report(hand, known, discard);

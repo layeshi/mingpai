@@ -23,3 +23,5 @@ P0 · 共享核心与工程基础 · [设计依据](../../../docs/mahjong-brain/
 ## Comments
 
 - P0/P1 首次本地核查。已登记[复用候选及限制](../../../docs/mahjong-brain/08-open-source.md)。当前基础核心不含第三方模型、游戏数据或开源算番库，实际引入前仍需逐文件核对。
+
+- 2026-12-22 · 开发验收通过。已逐文件核对 PyMahjongGB 内层 MIT 源码、外层许可、摘要及竞赛数据用途，未引入模型或训练集。[复现命令与证据](../../../brain/evidence/README.md)

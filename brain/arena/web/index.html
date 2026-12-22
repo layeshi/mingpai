@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明局 · 算法竞技场</title><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script></head>
+<body>
+<header><a class="brand" href="/"><i>明</i>明局 <span>算法竞技场</span></a>
+<label class="history">实验记录 <select id="history" aria-label="实验记录"><option value="">新建实验</option></select></label></header>
+<div id="message" role="alert" hidden></div>
+<main>
+<aside>
+<form id="config">
+<div class="eyebrow">01 &nbsp; / &nbsp; MATCH SETUP</div>
+<h2>配置对战</h2>
+<p class="rule">复式国标 · 8 番起和 · 单盘净得分</p>
+<label>候选策略 <b class="dot">甲</b><select id="candidate"></select></label>
+<label>对照策略 <b class="dot alt">乙</b><select id="reference"></select></label>
+<fieldset><legend>三名固定对手</legend><div class="line"><select id="o1" aria-label="对手一"></select><select id="o2" aria-label="对手二"></select><select id="o3" aria-label="对手三"></select></div></fieldset>
+<div class="line"><label>独立牌墙数<input id="count" type="number" min="1" max="100" required value="2"></label>
+<label>座次安排<select id="mode"><option value="4">四座轮换</option><option value="24">全排列</option></select></label></div>
+<details><summary>随机种子与计算预算</summary>
+<div class="line"><label>种子<input id="seed" required type="number" min="0" max="2147483647" value="42"></label>
+<label>每次决策 ms<input id="limit" required type="number" min="1" max="500" value="500"></label></div></details>
+<div id="preview"></div>
+<button class="primary" id="start">发起对战 &nbsp; →</button>
+<p class="hint">每副牌墙重复轮座，独立样本数按牌墙计算。每盘重置策略，结果仅供研发对比。</p>
+</form>
+</aside>
+<section id="workspace">
+<article id="intro">
+<div class="eyebrow">明局研究台 &nbsp; / &nbsp; 复式国标</div>
+<h1>同一副牌，<br>两种打法。</h1>
+<p>选定两个策略版本，轮流坐上同一席位。<br>比较净得分，回到第一次出牌分歧。</p>
+<div class="pattern" aria-hidden="true"><div class="tabletop"><span>西</span><span>北</span><span>东</span><span>南</span><strong>局</strong></div></div>
+</article>
+<section id="guide"><h2>第一次使用</h2>
+<ol><li><strong>保留默认设置，发起 16 盘对战</strong><p>甲方 B2 比较向听数与进张，乙方 B1 看对子和搭子，双方各打 8 盘。</p></li>
+<li><strong>查看每副牌墙的净分差</strong><p>正值表示候选得分更高。小样本用来检查流程，无法证明真实牌力。</p></li>
+<li><strong>选择退步盘，打开回放</strong><p>先看玩家当时知道什么，再进入裁判视图复核。可另试一次合法动作。</p></li></ol></section>
+</section>
+</main>
+<dialog id="replay" aria-labelledby="gameTitle"><div id="replayBody"></div></dialog>
+</body></html>

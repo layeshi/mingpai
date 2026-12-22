@@ -1,0 +1,578 @@
+{
+  "mean": 5.48,
+  "ci": [
+    2.7,
+    8.2475
+  ],
+  "verdict": "候选得分较高",
+  "walls": [
+    {
+      "group": 0,
+      "delta": -2.25
+    },
+    {
+      "group": 1,
+      "delta": -3.5
+    },
+    {
+      "group": 2,
+      "delta": -11.0
+    },
+    {
+      "group": 3,
+      "delta": 10.0
+    },
+    {
+      "group": 4,
+      "delta": 8.0
+    },
+    {
+      "group": 5,
+      "delta": -1.75
+    },
+    {
+      "group": 6,
+      "delta": 27.5
+    },
+    {
+      "group": 7,
+      "delta": 15.0
+    },
+    {
+      "group": 8,
+      "delta": -17.75
+    },
+    {
+      "group": 9,
+      "delta": 12.25
+    },
+    {
+      "group": 10,
+      "delta": 46.25
+    },
+    {
+      "group": 11,
+      "delta": 10.75
+    },
+    {
+      "group": 12,
+      "delta": -11.5
+    },
+    {
+      "group": 13,
+      "delta": 25.5
+    },
+    {
+      "group": 14,
+      "delta": 4.0
+    },
+    {
+      "group": 15,
+      "delta": 9.5
+    },
+    {
+      "group": 16,
+      "delta": 35.75
+    },
+    {
+      "group": 17,
+      "delta": -3.25
+    },
+    {
+      "group": 18,
+      "delta": 21.0
+    },
+    {
+      "group": 19,
+      "delta": 24.75
+    },
+    {
+      "group": 20,
+      "delta": -11.0
+    },
+    {
+      "group": 21,
+      "delta": 3.5
+    },
+    {
+      "group": 22,
+      "delta": -0.5
+    },
+    {
+      "group": 23,
+      "delta": -24.5
+    },
+    {
+      "group": 24,
+      "delta": 12.25
+    },
+    {
+      "group": 25,
+      "delta": -27.25
+    },
+    {
+      "group": 26,
+      "delta": -16.75
+    },
+    {
+      "group": 27,
+      "delta": -4.75
+    },
+    {
+      "group": 28,
+      "delta": 10.25
+    },
+    {
+      "group": 29,
+      "delta": 4.0
+    },
+    {
+      "group": 30,
+      "delta": -0.5
+    },
+    {
+      "group": 31,
+      "delta": 6.25
+    },
+    {
+      "group": 32,
+      "delta": 36.25
+    },
+    {
+      "group": 33,
+      "delta": -9.75
+    },
+    {
+      "group": 34,
+      "delta": 33.25
+    },
+    {
+      "group": 35,
+      "delta": 4.5
+    },
+    {
+      "group": 36,
+      "delta": 17.75
+    },
+    {
+      "group": 37,
+      "delta": -14.0
+    },
+    {
+      "group": 38,
+      "delta": 16.0
+    },
+    {
+      "group": 39,
+      "delta": 4.25
+    },
+    {
+      "group": 40,
+      "delta": 20.25
+    },
+    {
+      "group": 41,
+      "delta": 16.25
+    },
+    {
+      "group": 42,
+      "delta": 10.0
+    },
+    {
+      "group": 43,
+      "delta": 42.25
+    },
+    {
+      "group": 44,
+      "delta": 16.0
+    },
+    {
+      "group": 45,
+      "delta": 6.0
+    },
+    {
+      "group": 46,
+      "delta": 0.25
+    },
+    {
+      "group": 47,
+      "delta": -18.0
+    },
+    {
+      "group": 48,
+      "delta": 10.25
+    },
+    {
+      "group": 49,
+      "delta": 21.0
+    },
+    {
+      "group": 50,
+      "delta": -24.75
+    },
+    {
+      "group": 51,
+      "delta": 1.75
+    },
+    {
+      "group": 52,
+      "delta": 27.75
+    },
+    {
+      "group": 53,
+      "delta": 15.5
+    },
+    {
+      "group": 54,
+      "delta": -2.75
+    },
+    {
+      "group": 55,
+      "delta": 11.0
+    },
+    {
+      "group": 56,
+      "delta": -2.5
+    },
+    {
+      "group": 57,
+      "delta": 7.0
+    },
+    {
+      "group": 58,
+      "delta": 24.5
+    },
+    {
+      "group": 59,
+      "delta": 3.5
+    },
+    {
+      "group": 60,
+      "delta": 12.25
+    },
+    {
+      "group": 61,
+      "delta": 2.0
+    },
+    {
+      "group": 62,
+      "delta": -6.25
+    },
+    {
+      "group": 63,
+      "delta": -8.75
+    },
+    {
+      "group": 64,
+      "delta": 4.5
+    },
+    {
+      "group": 65,
+      "delta": 20.0
+    },
+    {
+      "group": 66,
+      "delta": 21.5
+    },
+    {
+      "group": 67,
+      "delta": 4.75
+    },
+    {
+      "group": 68,
+      "delta": 1.75
+    },
+    {
+      "group": 69,
+      "delta": 24.0
+    },
+    {
+      "group": 70,
+      "delta": -6.25
+    },
+    {
+      "group": 71,
+      "delta": -3.25
+    },
+    {
+      "group": 72,
+      "delta": 1.5
+    },
+    {
+      "group": 73,
+      "delta": -7.5
+    },
+    {
+      "group": 74,
+      "delta": 4.25
+    },
+    {
+      "group": 75,
+      "delta": 9.0
+    },
+    {
+      "group": 76,
+      "delta": 17.75
+    },
+    {
+      "group": 77,
+      "delta": 20.0
+    },
+    {
+      "group": 78,
+      "delta": 5.25
+    },
+    {
+      "group": 79,
+      "delta": 9.25
+    },
+    {
+      "group": 80,
+      "delta": 7.5
+    },
+    {
+      "group": 81,
+      "delta": 13.0
+    },
+    {
+      "group": 82,
+      "delta": 8.5
+    },
+    {
+      "group": 83,
+      "delta": -8.5
+    },
+    {
+      "group": 84,
+      "delta": 0.0
+    },
+    {
+      "group": 85,
+      "delta": 7.5
+    },
+    {
+      "group": 86,
+      "delta": 2.25
+    },
+    {
+      "group": 87,
+      "delta": -18.25
+    },
+    {
+      "group": 88,
+      "delta": 26.0
+    },
+    {
+      "group": 89,
+      "delta": -18.5
+    },
+    {
+      "group": 90,
+      "delta": -2.0
+    },
+    {
+      "group": 91,
+      "delta": -15.0
+    },
+    {
+      "group": 92,
+      "delta": -4.25
+    },
+    {
+      "group": 93,
+      "delta": -6.0
+    },
+    {
+      "group": 94,
+      "delta": -19.25
+    },
+    {
+      "group": 95,
+      "delta": 2.75
+    },
+    {
+      "group": 96,
+      "delta": -6.75
+    },
+    {
+      "group": 97,
+      "delta": 14.25
+    },
+    {
+      "group": 98,
+      "delta": -5.0
+    },
+    {
+      "group": 99,
+      "delta": 20.25
+    }
+  ],
+  "complete": 100,
+  "pending": 0,
+  "partial": 0,
+  "failed": 0,
+  "done": 800,
+  "sides": [
+    {
+      "n": 400,
+      "net": 6.93,
+      "rank": 2.2275,
+      "win": 0.3075,
+      "loss": 0.095,
+      "opponents": [
+        {
+          "version": "B0",
+          "margin": 16.515
+        },
+        {
+          "version": "B1",
+          "margin": 8.8875
+        },
+        {
+          "version": "B2",
+          "margin": 2.3175
+        }
+      ],
+      "seats": [
+        {
+          "n": 100,
+          "net": 7.92,
+          "rank": 2.165,
+          "win": 0.31,
+          "loss": 0.06
+        },
+        {
+          "n": 100,
+          "net": 5.24,
+          "rank": 2.32,
+          "win": 0.28,
+          "loss": 0.14
+        },
+        {
+          "n": 100,
+          "net": 4.39,
+          "rank": 2.35,
+          "win": 0.25,
+          "loss": 0.11
+        },
+        {
+          "n": 100,
+          "net": 10.17,
+          "rank": 2.075,
+          "win": 0.39,
+          "loss": 0.07
+        }
+      ],
+      "seconds": 5.081341626122594,
+      "timeouts": 0,
+      "failures": 0
+    },
+    {
+      "n": 400,
+      "net": 1.45,
+      "rank": 2.46625,
+      "win": 0.195,
+      "loss": 0.14,
+      "opponents": [
+        {
+          "version": "B0",
+          "margin": 10.095
+        },
+        {
+          "version": "B1",
+          "margin": 2.595
+        },
+        {
+          "version": "B2",
+          "margin": -6.89
+        }
+      ],
+      "seats": [
+        {
+          "n": 100,
+          "net": 4.61,
+          "rank": 2.4,
+          "win": 0.26,
+          "loss": 0.16
+        },
+        {
+          "n": 100,
+          "net": -0.58,
+          "rank": 2.525,
+          "win": 0.15,
+          "loss": 0.14
+        },
+        {
+          "n": 100,
+          "net": -0.33,
+          "rank": 2.5,
+          "win": 0.16,
+          "loss": 0.13
+        },
+        {
+          "n": 100,
+          "net": 2.1,
+          "rank": 2.44,
+          "win": 0.21,
+          "loss": 0.13
+        }
+      ],
+      "seconds": 3.6207129133399576,
+      "timeouts": 0,
+      "failures": 0
+    }
+  ],
+  "counts": {
+    "ok": 800
+  },
+  "id": "befab5a02bfe",
+  "config": {
+    "rule": "mcr-v1",
+    "candidate": "B2",
+    "reference": "B1",
+    "opponents": [
+      "B0",
+      "B1",
+      "B2"
+    ],
+    "count": 100,
+    "mode": 4,
+    "seed": 20261222,
+    "limit": 500,
+    "versions": {
+      "B0": "random-1",
+      "B1": "links-1",
+      "B2": "shape-live-1"
+    },
+    "binary": "334aecc5bcc430bd850fc9eb9b1fba68a34c1ad0500ec5e34db718780c2e5462",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.15.2",
+    "metric": "paired_net_per_deal",
+    "ci": "wall-bootstrap-2000-seed-17",
+    "adaptation": "none",
+    "stop": "fixed_walls",
+    "games": 800,
+    "threads": 1,
+    "game_timeout": 10,
+    "split": "development",
+    "training_walls": [],
+    "tuned_opponents": [],
+    "held_out": [],
+    "corpus": "62fc555a25e6797d8c76a52daf48449e5e85863e327101abee53f3939fa2bb17",
+    "audit_binary": "49461bf3885b2fb34b0d67b2e6b6b336f74705f551be1810ae209b43ed4c56db"
+  },
+  "state": "complete",
+  "parent": null,
+  "error": null,
+  "audit": {
+    "experiment": "befab5a02bfe",
+    "passed": true,
+    "errors": [],
+    "proof": {
+      "hidden": true,
+      "probe": "isolation=320 policies=3 games=40 wins=29 draws=11",
+      "splits": true,
+      "corpus": "62fc555a25e6797d8c76a52daf48449e5e85863e327101abee53f3939fa2bb17"
+    }
+  }
+}
