@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+.DS_Store
+build/
+.cxx/
+.gradle/
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+
+# 本地原型资料、成片与外部模型
+/outputs/
+/明局-AI智能眼镜-产品概念片.mp4
+/明局-封面.jpg
+*.npz
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.tflite

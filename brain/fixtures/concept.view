@@ -1,0 +1,22 @@
+basic-v1 1 1 1 0 discard -
+hand w1 w2 w3 w4 w5 w6 p5 p5 p7 p8 p9 b4 b5 E
+1 0 out N
+2 1 out R
+3 2 out b7
+4 3 out W
+5 0 out p1
+6 1 out w8
+7 2 out E
+8 3 out p2
+9 0 out E
+10 1 out b9
+11 2 out S
+12 3 out w7
+13 0 out b2
+14 1 out E
+15 2 out w9
+16 3 out G
+17 0 out w9
+18 1 out p3
+19 2 out p4
+20 3 out b8

@@ -1,0 +1,24 @@
+{
+  "categories": {
+    "rules": 10000, "efficiency": 10000, "discard": 10000,
+    "claims": 5000, "high_value": 5000, "defense": 10000,
+    "push_fold": 5000, "endgame": 5000, "observation": 5000
+  },
+  "samples": [
+    {
+      "id": "film-01",
+      "category": "efficiency",
+      "rule": "basic-v1",
+      "source": "src/tabledata.py",
+      "usage": "local-regression",
+      "game": "concept",
+      "wall": null,
+      "family": "concept",
+      "parent": null,
+      "split": "development",
+      "file": "concept.view",
+      "reference": "basic four groups and a pair, verified by independent enumeration",
+      "expected": "best E shanten=0 unseen=8 b3=4 b6=4"
+    }
+  ]
+}
