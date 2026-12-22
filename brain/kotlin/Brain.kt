@@ -6,6 +6,7 @@ import java.util.concurrent.Executors
 object Brain {
     init { System.loadLibrary("mingju") }
     external fun analyze(snapshot: String): String
+    external fun practice(request: String, path: String, millis: Int): String
 }
 
 // All public methods and deliveries run on the same serial UI executor.

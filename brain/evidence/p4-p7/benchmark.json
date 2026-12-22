@@ -1,0 +1,164 @@
+{
+  "scope": "JNI replay only",
+  "duration_ms": 522.024,
+  "peak_sampled_rss_kib": 168772,
+  "battery_levels": [
+    100,
+    100
+  ],
+  "count": 236,
+  "groups": {
+    "mcr-v1-DRAW": {
+      "requests": 68,
+      "status": {
+        "ok": 68
+      },
+      "p95_us": 1050,
+      "max_us": 2375
+    },
+    "mcr-v1-PLAY": {
+      "requests": 16,
+      "status": {
+        "ok": 16
+      },
+      "p95_us": 1078,
+      "max_us": 1078
+    },
+    "mcr-v1-PENG": {
+      "requests": 3,
+      "status": {
+        "ok": 3
+      },
+      "p95_us": 562,
+      "max_us": 562
+    },
+    "mcr-v1-END": {
+      "requests": 4,
+      "status": {
+        "ok": 4
+      },
+      "p95_us": 842,
+      "max_us": 842
+    },
+    "cs-v1-DRAW": {
+      "requests": 26,
+      "status": {
+        "ok": 26
+      },
+      "p95_us": 848,
+      "max_us": 1257
+    },
+    "cs-v1-PLAY": {
+      "requests": 12,
+      "status": {
+        "ok": 12
+      },
+      "p95_us": 550,
+      "max_us": 550
+    },
+    "cs-v1-END": {
+      "requests": 4,
+      "status": {
+        "ok": 4
+      },
+      "p95_us": 1197,
+      "max_us": 1197
+    },
+    "sc-v1-SWAP": {
+      "requests": 4,
+      "status": {
+        "ok": 4
+      },
+      "p95_us": 11,
+      "max_us": 11
+    },
+    "sc-v1-LACK": {
+      "requests": 4,
+      "status": {
+        "ok": 4
+      },
+      "p95_us": 86,
+      "max_us": 86
+    },
+    "sc-v1-DRAW": {
+      "requests": 55,
+      "status": {
+        "ok": 55
+      },
+      "p95_us": 754,
+      "max_us": 1228
+    },
+    "sc-v1-PLAY": {
+      "requests": 7,
+      "status": {
+        "ok": 7
+      },
+      "p95_us": 1023,
+      "max_us": 1023
+    },
+    "sc-v1-DISCARD": {
+      "requests": 6,
+      "status": {
+        "ok": 6
+      },
+      "p95_us": 428,
+      "max_us": 428
+    },
+    "sc-v1-END": {
+      "requests": 4,
+      "status": {
+        "ok": 4
+      },
+      "p95_us": 445,
+      "max_us": 445
+    },
+    "basic": {
+      "requests": 4,
+      "status": {
+        "ok": 4
+      },
+      "p95_us": 1792,
+      "max_us": 1792
+    },
+    "B2": {
+      "requests": 4,
+      "status": {
+        "ok": 4
+      },
+      "p95_us": 712,
+      "max_us": 712
+    },
+    "B4": {
+      "requests": 4,
+      "status": {
+        "ok": 4
+      },
+      "p95_us": 81836,
+      "max_us": 81836
+    },
+    "B5": {
+      "requests": 4,
+      "status": {
+        "ok": 4
+      },
+      "p95_us": 37988,
+      "max_us": 37988
+    },
+    "cs-v1-DISCARD": {
+      "requests": 4,
+      "status": {
+        "ok": 4
+      },
+      "p95_us": 1146,
+      "max_us": 1146
+    },
+    "mcr-v1-CHI": {
+      "requests": 3,
+      "status": {
+        "ok": 3
+      },
+      "p95_us": 1669,
+      "max_us": 1669
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "s0-16.bin": {
+    "source": "kdens_s0_fp16.npz",
+    "bytes": 28684213,
+    "sha256": "3086271dc3383021cf8e5b0382b3fd0c393acb207a05c57da3b97a52975d5914"
+  },
+  "s1-16.bin": {
+    "source": "kdens_s1_fp16.npz",
+    "bytes": 28684213,
+    "sha256": "652d858c227806a5e67cfbb5e72ca3abbc7e7b02b97af0bcb02321d3bce39a15"
+  },
+  "s2-16.bin": {
+    "source": "kdens_s2_fp16.npz",
+    "bytes": 28684213,
+    "sha256": "ff4a9f7b63849e718c46274953976b32a62ed93c8f9ee02f6a7ea6c4b7f4c0f2"
+  },
+  "s2-8.bin": {
+    "source": "kdens_s2_fp16.npz",
+    "bytes": 14408801,
+    "sha256": "44f4b094a70cae917f9552a91fff83d8e0e97015a865312085b03b708997e6db"
+  }
+}

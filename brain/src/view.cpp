@@ -1,5 +1,6 @@
 #include "mingju.hpp"
 #include "shape.hpp"
+#include "regional.hpp"
 #include "mcr.hpp"
 #include <algorithm>
 #include <charconv>
@@ -127,6 +128,13 @@ std::string analyze(std::string_view snapshot) {
         if (header.size()==7) return "confirm wind";
         const int wind=number(header[7]);
         if (wind<0 || wind>3) return "error wind";
+        // For a closed draw snapshot the last entered tile is the draw.
+        if(discard){
+            int win=tile(cards.back(),false);
+            auto standing=hand; --standing[win];
+            auto fan=mcr::evaluate(standing,{},win,me,wind,true,known[win]-hand[win]==3,false,false);
+            if(fan.total>=8)return "win mcr-v1 "+std::to_string(fan.total);
+        }
         // A confirmed mid-round closed hand. Compare immediate wins only.
         std::ostringstream out;
         out<<"mcr-v1 minimum=8";
@@ -147,7 +155,23 @@ std::string analyze(std::string_view snapshot) {
         }
         return out.str();
     }
-    if (rule != "basic-v1") return "unsupported " + rule;
+    if (local) {
+        int missing=rule=="sc-v1"?int(suits.find(header[6])):-1;
+        if(discard&&regional::points(hand,{},missing))return "win "+rule;
+        bool forced=false;
+        for(int t=0;t<27;t++)forced|=hand[t]&&t/9==missing;
+        std::ostringstream out;out<<rule;
+        for(int d=discard?0:-1;d<(discard?27:0);d++){
+            auto h=hand;
+            if(d>=0&&(!h[d]||(forced&&d/9!=missing)))continue;
+            if(d>=0)--h[d];
+            out<<"\n"<<(d<0?"draw":label(d));
+            for(int t=0;t<27;t++)if(known[t]<4){
+                ++h[t];if(regional::points(h,{},missing))out<<" "<<label(t)<<"="<<4-known[t];--h[t];
+            }
+        }
+        return out.str();
+    }
     return Shape{}.report(hand, known, discard);
 }
 }

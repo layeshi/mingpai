@@ -1,4 +1,4 @@
-#include "mcr.hpp"
+#include "network.hpp"
 #include <algorithm>
 #include <iostream>
 #include <numeric>
@@ -13,6 +13,7 @@ using namespace std;
         if (!(test)) throw runtime_error(#test);                                                       \
     } while (false)
 static void same(const View &a, const View &b) {
+    CHECK(features(a)==features(b));
     CHECK(a.request == b.request && a.hand == b.hand && a.visible == b.visible && a.legal == b.legal &&
           a.left == b.left && a.fan.total == b.fan.total && a.fan.details == b.fan.details &&
           a.actor == b.actor && a.tile == b.tile && a.wind == b.wind && a.seat == b.seat &&

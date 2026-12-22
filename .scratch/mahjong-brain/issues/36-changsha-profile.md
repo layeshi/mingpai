@@ -1,4 +1,4 @@
-Status: needs-info
+Status: needs-triage
 
 # 36　确定长沙首个规则版本
 
@@ -23,3 +23,5 @@ P7 · 长沙与四川 · [设计依据](../../../docs/mahjong-brain/02-rules.md)
 ## Comments
 
 - Q42 已确定首版玩法。待补信息限于地方选项及判例，不再重新选择玩法。
+
+- 2026-12-22 · 用户确认清一色、七对、碰碰胡免二五八将，扎两鸟。其余练习约定见桌规。[开发记录与待验项](../../../brain/evidence/p4-p7/README.md)

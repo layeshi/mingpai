@@ -119,6 +119,11 @@ View Table::view(int s) const {
     bool secret = !mine && (draw || (phase_ == "GANG" && hidden_));
     View v{s,         wind_,    actor_,    phase_,      "", secret ? -1 : tile_,
            hands_[s], visible_, packs_[s], remaining(), {}, {"PASS"}};
+    v.discarded=discarded_;
+    for(int i=0;i<4;i++)
+        for(auto p:packs_[i]) if(p.offer || i==s)
+            for(int j=0;j<(p.type==3?4:3);j++)
+                ++v.exposed[i][p.tile+(p.type==1?j-1:0)];
     if (phase_ == "INIT") {
         v.request = "0 " + to_string(s) + " " + to_string(wind_);
         v.hand = {};
@@ -221,6 +226,7 @@ void Table::apply(int s, const string &action) {
         }
         tile_ = parse(op == "CHI" ? y : x);
         --h[tile_];
+        ++discarded_[s][tile_];
     }
     actor_ = s;
     phase_ = op;

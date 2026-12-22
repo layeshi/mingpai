@@ -1,0 +1,24 @@
+{
+  "schema": [
+    "mcr-v1",
+    "counts34-v1",
+    "discard34-v1"
+  ],
+  "torch": "2.16.0",
+  "seed": 741,
+  "rows": 48,
+  "steps": 6,
+  "split": "synthetic",
+  "artifacts": {
+    "teacher": {
+      "sha256": "8537677d4ddaecd57d2f2fbc82fcfd44b31e3c36ba152abf1b2ab0c050611554",
+      "loss": 0.7867543697357178,
+      "width": 64
+    },
+    "student": {
+      "sha256": "73b1c2b8732a87a1a964d0c6356ed732c98daa68f62f3e2a16384a7e038b4fa1",
+      "loss": 2.239731550216675,
+      "width": 12
+    }
+  }
+}

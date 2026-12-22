@@ -1,7 +1,7 @@
 'use strict'
 const $ = id => document.getElementById(id)
 const seats = ['东','南','西','北']
-const names = ['随机合法','基础牌理','向听与进张']
+const names = ['随机合法','基础牌理','向听与进张','两步进攻','攻守兼顾']
 const states = {running:'对战中',paused:'已暂停',checking:'核验记录中',complete:'已完成',invalid:'未通过检查'}
 const intro = $('workspace').innerHTML
 const esc = val => String(val).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')

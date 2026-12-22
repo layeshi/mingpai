@@ -1,4 +1,4 @@
-Status: needs-info
+Status: needs-triage
 
 # 39　确定四川血战到底首个规则版本
 
@@ -23,3 +23,5 @@ P7 · 长沙与四川 · [设计依据](../../../docs/mahjong-brain/02-rules.md)
 ## Comments
 
 - Q42 已确定四川四人血战到底及换三张等能力。待补信息限于地方选项及判例。
+
+- 2026-12-22 · 用户确认顺时针换三张、同时公开定缺、过和至再摸、三番封顶。[开发记录与待验项](../../../brain/evidence/p4-p7/README.md)

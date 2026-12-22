@@ -27,7 +27,7 @@ fun main(args: Array<String>) {
         session.submit(inputs[1]) { results += it }
         stale.run()
         deliver()
-        check(results == listOf("unsupported sc-v1"))
+        check(results == listOf("win sc-v1"))
         session.submit(example) { error("closed session") }
         val late = checkNotNull(queue.poll(5, TimeUnit.SECONDS))
         session.close()

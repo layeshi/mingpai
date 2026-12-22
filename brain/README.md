@@ -1,6 +1,6 @@
-# 明局 · P0–P3 规则核心与算法竞技场
+# 明局 · 规则核心、算法竞技场与安卓练习
 
-[验收记录与复现](evidence/README.md) · [总体设计](../docs/mahjong-brain/README.md) · [第三方文件清单](vendor/README.md)
+[P4–P7 练习与复现](evidence/p4-p7/README.md) · [P0–P3 验收记录](evidence/README.md) · [总体设计](../docs/mahjong-brain/README.md) · [第三方文件清单](vendor/README.md)
 
 `basic-v1` 计算门清常规形牌效，`mcr-v1` 支持无花复式国标。共享核心由 C++17 实现，研究台用 Python 标准库和本地网页，不需要网络服务或模型。
 
@@ -32,12 +32,12 @@ ctest --test-dir "$out" --output-on-failure
 输入以换行分隔，字段以空格分隔。手牌已经是当前值，历史公开事件只用于可见牌计数。来源为调用方已确认的本地快照，手牌仅本人可见，后续事件为公开。输入 `?` 表示未确认的牌面或定缺，返回 `confirm`。撤销和纠错时由调用方恢复先前数据，递增局面版本并重送。调用方须在换盘及状态变化时取消旧请求。当前阶段不检查整盘行动顺序或副露是否满足完整地方规则。
 
 - `error` 表示输入非法，命令行退出码为 1。第五张同牌、非法引用、重复取用和未知动作均属于错误。
-- `unsupported` 表示当前基础引擎未支持该玩法。`cs-v1`、[`sc-v1`](fixtures/sichuan.view) 只做有限输入校验，不能据此声明规则兼容。
+- `unsupported` 表示当前基础引擎未支持该玩法。`cs-v1`、[`sc-v1`](fixtures/sichuan.view) 已支持门清练习与按合法弃牌列出的未见听口，见[桌规](../docs/mahjong-brain/11-practice.md)。
 - `confirm` 及 `unsupported` 均无具体弃牌建议。客户端应检查结果类型，不能把退出码 0 一律视为有可用策略。
 
 ## 国标普通中盘试弃
 
-国标快照在首行最后加圈风编号 0–3（东南西北）。缺少时返回 `confirm wind`。限本人门清且无杠后、抢杠、海底等附加状态。输出普通中盘当下可形成和牌形状且仍有未见牌的结果，分别给出点和、自摸番数和是否满 8 番。完整事件裁判见下文。
+14 张快照末张视为本次摸牌。国标快照在首行最后加圈风编号 0–3（东南西北）。缺少时返回 `confirm wind`。限本人门清且无杠后、抢杠、海底等附加状态。输出普通中盘当下可形成和牌形状且仍有未见牌的结果，分别给出点和、自摸番数和是否满 8 番。完整事件裁判见下文。
 
 ```sh
 sed '1s/basic-v1/mcr-v1/;1s/$/ 0/' brain/fixtures/concept.view | "$out/mingju_check"
@@ -54,7 +54,7 @@ cmake --build "$out" --parallel 3
 sh brain/tests/check_jni.sh "$out"
 ```
 
-Android NDK 准备好后，用下列命令生成 ARM64 原生库。`ANDROID_NDK_HOME` 指向 NDK 根目录。Kotlin 调用方见 [Brain.kt](kotlin/Brain.kt)，传入同一串行界面执行器。取消会阻止旧结果显示，当前同步原生计算尚不支持中途抢占。
+Android NDK 准备好后，用下列命令生成 ARM64 原生库。`ANDROID_NDK_HOME` 指向 NDK 根目录。Kotlin 调用方见 [Brain.kt](kotlin/Brain.kt)，传入同一串行界面执行器。旧版快照接口只取消交付。训练应用使用 [Runtime](mobile/Runtime.kt) 管理时限和失效，深度计算在搜索循环或网络层间检查截止。
 
 ```sh
 cmake -S brain -B "$out/android" -DCMAKE_BUILD_TYPE=Release \
@@ -63,7 +63,7 @@ cmake -S brain -B "$out/android" -DCMAKE_BUILD_TYPE=Release \
 cmake --build "$out/android" --target mingju --parallel 3
 ```
 
-目标产物为 `$out/android/libmingju.so`。这是原生库构建入口，尚无安卓应用安装包。
+目标产物为 `$out/android/libmingju.so`。完整应用使用 [mobile/build.sh](mobile/build.sh) 另行构建。
 
 [安卓对照脚本](tests/android.sh)需要上述开启 JNI 的桌面构建、`ANDROID_NDK_HOME`、`KOTLIN_LIB`、`D8`（Android Build Tools 中 d8 的路径）及 PATH 内的 adb。通过 `ANDROID_SERIAL` 选择 API 31 及以上 ARM64 安卓设备或模拟器。
 

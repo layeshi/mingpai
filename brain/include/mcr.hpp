@@ -30,6 +30,7 @@ struct View {
     Seats left;
     Fan fan;
     vector<string> legal;
+    array<Counts,4> discarded{}, exposed{};
 };
 struct Decision {
     string action, reason;
@@ -49,6 +50,7 @@ class Table {
     array<vector<Pack>, 4> packs_;
     Counts visible_{}, rivers_{};
     Replies deal_;
+    array<Counts,4> discarded_{};
     int wind_, actor_ = 0, tile_ = -1, middle_ = -1;
     bool replacement_ = false, hidden_ = false;
     string phase_ = "INIT";

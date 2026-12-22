@@ -1,0 +1,43 @@
+#pragma once
+#include "mcr.hpp"
+namespace mingju::regional {
+using namespace mcr;
+int points(const Counts &, const vector<Pack> &, int missing);
+int ready(Counts, const vector<Pack> &, int missing);
+Decision choose(const View &, int missing, bool shared = false);
+struct Transfer {
+    int from, to, amount;
+    string reason;
+};
+class Table {
+    bool sc;
+    vector<int> wall;
+    array<Counts, 4> hands{}, shown{};
+    array<vector<Pack>, 4> packs;
+    array<bool, 4> out{}, locked{}, passed{};
+    Seats missing{{-1, -1, -1, -1}}, score{};
+    Counts visible{};
+    string phase, pending;
+    int actor = 0, tile = -1;
+    vector<Transfer> ledger;
+    vector<string> history;
+    void pay(int, int, int, const string &);
+    void draw(int, bool = false);
+    void remove(int, int);
+    void kong(int, int, int, bool);
+    void win(int, bool);
+    void next();
+    int left() const { return int(wall.size()) - (sc ? 0 : 2); }
+
+  public:
+    Table(bool sichuan, const vector<int> &);
+    View view(int) const;
+    void advance(const Replies &);
+    bool done() const { return phase == "END"; }
+    int lack(int s) const { return missing.at(s); }
+    bool retired(int s) const { return out.at(s); }
+    const Seats &scores() const { return score; }
+    const auto &transfers() const { return ledger; }
+    const auto &events() const { return history; }
+};
+} // namespace mingju::regional

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TILES = [s + str(i + 1) for s, n in zip("WBTFJ", (9, 9, 9, 4, 3)) for i in range(n)]
-VERSIONS = {"B0": "random-1", "B1": "links-1", "B2": "shape-live-1"}
+VERSIONS = {"B0": "random-1", "B1": "links-1", "B2": "shape-live-1", "B3":"lookahead-1","B4":"defense-1"}
 RULE = "mcr-v1"
 
 
@@ -51,7 +51,7 @@ def freeze(
         or len(opponents) != 3
         or any(v not in VERSIONS for v in [candidate, reference, *opponents])
     ):
-        raise ValueError("仅支持复式国标及 B0、B1、B2 三个固定版本")
+        raise ValueError("仅支持复式国标及 B0–B4 固定版本")
     if (
         type(count) != int
         or not 1 <= count <= 100

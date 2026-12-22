@@ -17,3 +17,19 @@ Java_mingju_Brain_analyze(JNIEnv* env, jobject, jstring text) {
         return nullptr;
     }
 }
+
+#include "practice.hpp"
+extern "C" JNIEXPORT jstring JNICALL
+Java_mingju_Brain_practice(JNIEnv* env,jobject,jstring request,jstring path,jint millis){
+    if(!request||!path||env->GetStringUTFLength(request)>16384)return env->NewStringUTF("ERROR");
+    const char* text=env->GetStringUTFChars(request,nullptr);
+    if(!text)return nullptr;
+    const char* file=env->GetStringUTFChars(path,nullptr);
+    if(!file){env->ReleaseStringUTFChars(request,text);return nullptr;}
+    std::string answer;
+    try{answer=mingju::practice(text,file,millis);}
+    catch(...){answer="ERROR";}
+    env->ReleaseStringUTFChars(request,text);
+    env->ReleaseStringUTFChars(path,file);
+    return env->NewStringUTF(answer.c_str());
+}

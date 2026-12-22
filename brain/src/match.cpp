@@ -1,5 +1,6 @@
-#include "mcr.hpp"
+#include "network.hpp"
 #include <chrono>
+#include <cstdlib>
 #include <iostream>
 #include <random>
 #include <sstream>
@@ -42,6 +43,21 @@ void play(istream &in, ostream &out) {
         wall.push_back(parse(tile));
     }
     Table table(wall, wind);
+    vector<Network> single, ensemble, quant;
+    for (int p : policy)
+        if (p == 5 || p == 8 || p == 9) {
+            auto &nets = p == 8 ? ensemble : p == 9 ? quant : single;
+            if (!nets.empty()) continue;
+            const char *path = getenv("MINGJU_MODELS");
+            if (!path) continue;
+            try {
+                for (int i = p == 8 ? 0 : 2; i < 3; i++)
+                    nets.emplace_back(string(path) + "/s" + to_string(i) +
+                                      (p == 9 ? "-8.bin" : "-16.bin"));
+            } catch (const exception &) {
+                nets.clear();
+            }
+        }
     int steps = 0;
     for (; !table.done(); steps++) {
         require(steps < 300);
@@ -59,7 +75,21 @@ void play(istream &in, ostream &out) {
                 replies[s] = a;
             } else {
                 auto start = chrono::steady_clock::now();
-                auto d = decide(v, policy[s], rng[s]());
+                Decision d;
+                int p = policy[s];
+                auto random = rng[s]();
+                if (p == 5 || p == 8 || p == 9) {
+                    if (v.legal.size() == 1)
+                        d = {v.legal.front(), "only"};
+                    else
+                        try {
+                            d = predict(v, p == 8 ? ensemble : p == 9 ? quant : single);
+                        } catch (const exception &e) {
+                            d = decide(v, 2, random);
+                            d.reason = "fallback " + string(e.what());
+                        }
+                } else
+                    d = decide(v, p, random);
                 auto us =
                     chrono::duration_cast<chrono::microseconds>(chrono::steady_clock::now() - start)
                         .count();
