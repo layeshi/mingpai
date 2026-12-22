@@ -2,7 +2,7 @@
 # Run after mobile/build.sh and building the desktop JNI target.
 set -eu
 cd "$(dirname "$0")/../.."
-out="$PWD/build/practice"
+out="${MINGJU_OUTPUT:-$PWD/build/practice}"
 std=$(find "$KOTLIN_LIB" -name 'kotlin-stdlib-[0-9]*.jar' | head -1)
 duration=${1:-0}
 model="${MINGJU_MODELS:-build/models}/s2-16.bin"
@@ -18,7 +18,7 @@ remote=$(adb shell mktemp -d /data/local/tmp/mingju.XXXXXX | tr -d '\r')
 case "$remote" in /data/local/tmp/mingju.??????) ;; *) exit 1;; esac
 trap 'adb shell "rm -rf $remote"' EXIT
 adb push "$out/test/classes.dex" "$out/native/libmingju.so" "$model" "$remote/"
-java -Djava.library.path=build/p7 -cp "$out/test/run.jar:$std" mingju.MobileKt "$model" 0 > "$out/host.txt" 2>"$out/host.csv"
+java -Djava.library.path="${MINGJU_JNI:-build/p7}" -cp "$out/test/run.jar:$std" mingju.MobileKt "$model" 0 > "$out/host.txt" 2>"$out/host.csv"
 adb shell "cd $remote && chmod 444 classes.dex && CLASSPATH=$remote/classes.dex app_process -Djava.library.path=$remote /system/bin mingju.MobileKt $remote/s2-16.bin $duration 2>times.csv" > "$out/device-replay.txt"
 adb pull "$remote/times.csv" "$out/device.csv"
 adb shell dumpsys battery >> "$out/device.txt"

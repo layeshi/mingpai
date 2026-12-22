@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 cd "$(dirname "$0")/../.."
-out="$PWD/build/practice"
+out="${MINGJU_OUTPUT:-$PWD/build/practice}"
 bt=$(dirname "${D8:?Android build-tools d8}")
 jar="${ANDROID_JAR:-$ANDROID_HOME/platforms/android-35/android.jar}"
 lib="${KOTLIN_LIB:?Kotlin compiler directory}"

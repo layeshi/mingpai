@@ -558,7 +558,8 @@ class Main : Activity() {
         val offset = if (replay) index else moves.size
         val actual = runtime.tier.policy(rule, policy)
         val versionName =
-            if (profile == 0) "B$actual"
+            if (actual == 10) "增强试验版"
+            else if (profile == 0) "B$actual"
             else (if (profile == 1) "CS" else "SC") + (if (actual == 1) " 独立 v1" else " 共享 B2")
         label(
             if (replay) "复盘   ${index+1} / ${moves.size}" else "东家   ·   第 ${offset+1} 次选择",
@@ -576,8 +577,13 @@ class Main : Activity() {
                         3 to "B3 两步进攻",
                         4 to "B4 攻守",
                         7 to "概率抽样",
+                        10 to "增强试验版 · 番型与听口",
                     ) + (if (model.path.isNotEmpty()) listOf(5 to "B5 单模型 · 研究") else emptyList())
-                else listOf(1 to "本地独立 v1", 2 to "共享牌形 B2")
+                else listOf(
+                    1 to "本地独立 v1",
+                    2 to "共享牌形 B2",
+                    10 to if (profile == 1) "增强试验版 · 保将与吃碰" else "增强试验版 · 换牌与杠分",
+                )
             AlertDialog.Builder(this)
                 .setItems(list.map { it.second }.toTypedArray()) { _, which ->
                     policy = list[which].first

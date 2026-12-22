@@ -19,6 +19,7 @@ enum class Tier(val label: String) {
     fun policy(rule: String, selected: Int): Int =
         when {
             this == BASIC -> 1
+            this >= LIGHT && selected == 10 -> if (rule == "mcr-v1") 2 else 1
             rule != "mcr-v1" -> selected
             this >= LIGHT && selected == 5 -> 2
             this >= NO_SEARCH && selected in 3..4 -> 2

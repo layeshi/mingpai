@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.18)
 project(mingju LANGUAGES CXX)
 add_library(mingju_core STATIC
-    src/shape.cpp src/view.cpp src/mcr.cpp src/policy.cpp src/network.cpp src/regional.cpp src/practice.cpp
+    src/shape.cpp src/view.cpp src/mcr.cpp src/attack.cpp src/policy.cpp src/network.cpp src/regional.cpp src/practice.cpp
     vendor/mahjong/fan_calculator.cpp vendor/mahjong/shanten.cpp)
 target_include_directories(mingju_core PUBLIC include PRIVATE vendor/mahjong)
 target_compile_features(mingju_core PUBLIC cxx_std_17)
@@ -22,6 +22,8 @@ endif()
 
 if(NOT ANDROID)
     add_executable(mingju_check src/main.cpp)
+    add_executable(paired lab/paired.cpp)
+    target_link_libraries(paired PRIVATE mingju_core)
     add_executable(mingju_match src/match.cpp)
     add_executable(mingju_audit tests/mcr_test.cpp)
     foreach(target mingju_check mingju_match mingju_audit)
@@ -31,7 +33,7 @@ if(NOT ANDROID)
     if(BUILD_TESTING)
         find_package(Python3 COMPONENTS Interpreter REQUIRED)
         set(tests ${CMAKE_CURRENT_SOURCE_DIR}/tests)
-        foreach(target regional_test calibration network_test)
+        foreach(target regional_test calibration network_test attack_test)
             add_executable(${target} tests/${target}.cpp)
             target_link_libraries(${target} PRIVATE mingju_core)
             add_test(NAME ${target} COMMAND ${target})

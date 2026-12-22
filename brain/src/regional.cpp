@@ -304,6 +304,12 @@ void Table::advance(const Replies &r) {
         }
     }
     if (won) {
+        // A robbed upgrade leaves the pung intact. The offered tile has
+        // left the hand exactly once, even when several players claim it.
+        if (phase == "ROB") {
+            remove(actor, tile);
+            ++visible[tile];
+        }
         if (sc)
             next();
         else

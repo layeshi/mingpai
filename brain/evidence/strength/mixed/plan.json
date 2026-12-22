@@ -1,0 +1,11 @@
+{
+  "starts": {
+    "mcr": 760000
+  },
+  "count": 256,
+  "workers": 6,
+  "seconds_limit": 600,
+  "binary": "ef55ba6b8a9444b7f81d8fccc310bdb308cb685ee093f310227fdfb709cd733e",
+  "source": "6b3a665f2ada5296296bb5978eed8e2126757ebe67c22de61ecbcadeca71ae7b",
+  "model": "ff4a9f7b63849e718c46274953976b32a62ed93c8f9ee02f6a7ea6c4b7f4c0f2"
+}

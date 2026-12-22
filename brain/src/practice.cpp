@@ -1,3 +1,4 @@
+#include "attack.hpp"
 #include "practice.hpp"
 #include "regional.hpp"
 #include <algorithm>
@@ -26,6 +27,7 @@ namespace {
 thread_local string loaded;
 thread_local vector<Network> nets;
 Decision advise(const View &v, int policy, const string &path, Clock::time_point end) {
+    if (policy == 10) return attack(v, true, -1);
     if (policy == 5) {
         try {
             if (path.empty()) throw std::runtime_error("missing");
@@ -73,6 +75,8 @@ string play(T table, std::istream &input, int policy, const string &model, Clock
                 Decision d;
                 if constexpr (standard)
                     d = advise(v, policy, model, end);
+                else if (policy == 10)
+                    d = attack(v, false, table.lack(0));
                 else
                     d = regional::choose(v, table.lack(0), policy == 2);
                 out << "|" << d.action << "|" << d.reason << "|";
@@ -135,9 +139,9 @@ string practice(const string &request, const string &model, int millis) {
         nets.clear();
         loaded.clear();
     }
-    if (rule == "mcr-v1" && ((policy >= 1 && policy <= 5) || policy == 7))
+    if (rule == "mcr-v1" && ((policy >= 1 && policy <= 5) || policy == 7 || policy == 10))
         return play(mcr::Table(shuffleWall(136, seed), 0), in, policy, model, until);
-    if ((rule == "cs-v1" || rule == "sc-v1") && (policy == 1 || policy == 2))
+    if ((rule == "cs-v1" || rule == "sc-v1") && (policy == 1 || policy == 2 || policy == 10))
         return play(regional::Table(rule == "sc-v1", shuffleWall(108, seed)), in, policy, model, until);
     throw std::invalid_argument("profile");
 }

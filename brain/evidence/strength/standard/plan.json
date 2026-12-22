@@ -1,0 +1,12 @@
+{
+  "starts": {
+    "mcr": 710000,
+    "cs": 720000,
+    "sc": 740000
+  },
+  "count": 1024,
+  "workers": 6,
+  "seconds_limit": 600,
+  "binary": "ef55ba6b8a9444b7f81d8fccc310bdb308cb685ee093f310227fdfb709cd733e",
+  "source": "6b3a665f2ada5296296bb5978eed8e2126757ebe67c22de61ecbcadeca71ae7b"
+}
