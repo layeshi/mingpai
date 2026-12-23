@@ -59,10 +59,10 @@ class RegionalExam(unittest.TestCase):
             validate_sources([game, {**game, "wall": wall(5)}])
 
     def test_hidden(self):
-        for rule in ("cs", "sc"):
+        for rule, policy in (("cs", "B11"), ("sc", "B11"), ("cs", "B12"), ("sc", "B12")):
 
-            def observe(tiles, rule=rule):
-                with judge(BINARY, rule, tiles, "B11", 0) as advance:
+            def observe(tiles, rule=rule, policy=policy):
+                with judge(BINARY, rule, tiles, policy, 0) as advance:
                     step = advance()
                     if rule == "cs":
                         step = advance(["PASS"] * 4)
@@ -131,6 +131,8 @@ class RegionalExam(unittest.TestCase):
         for rule in ("cs", "sc"):
             a = paired(BINARY, rule, wall(8), "B11", "B11")
             self.assertEqual([x["delta"] for x in a], [0] * 4)
+            frozen = paired(BINARY, rule, wall(8), "B12", "B12")
+            self.assertEqual([x["delta"] for x in frozen], [0] * 4)
             b = paired(BINARY, rule, wall(9), "B11", "B10")
             c = paired(BINARY, rule, wall(9), "B10", "B11")
             self.assertEqual([x["delta"] for x in b], [-x["delta"] for x in c])

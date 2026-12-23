@@ -28,9 +28,10 @@ for rule in ["cs", "sc"]:
 
 def exercise(folder, rule, human, rotate=True, model=False):
     svc = Tables(folder, binary)
+    assert "B12" in svc.request({"op": "list"})["policies"]
     config = {
         "rule": rule,
-        "players": ["B11", "B10", "base", "ONNX" if model else "B11"],
+        "players": ["B11", "B10", "base", "ONNX" if model else "B12"],
         "rotate": rotate,
         "count": 2,
         "seed": 42,

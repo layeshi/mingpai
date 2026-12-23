@@ -6,6 +6,7 @@ const versions = {
   base: "基础策略",
   B10: "B10 · 进攻",
   B11: "B11 · 攻守",
+  B12: "B12 · 净得分",
   ONNX: "四川 ONNX",
   human: "我",
 };
@@ -81,6 +82,7 @@ function reason(r) {
   return map[r] || r;
 }
 const defaults = ["B11", "B10", "base", "B11"];
+let localPolicies = ["B11", "B10", "base"];
 let bots = [...defaults],
   human = false,
   modelError = "",
@@ -165,7 +167,7 @@ function setup() {
       input.add(opt("human", "我 · 本人操作"));
       input.disabled = true;
     } else {
-      for (const k of ["B11", "B10", "base", ...(sc ? ["ONNX"] : [])]) {
+      for (const k of [...localPolicies, ...(sc ? ["ONNX"] : [])]) {
         const o = opt(k, versions[k]);
         o.disabled = k === "ONNX" && !!modelError;
         input.add(o);
@@ -187,7 +189,7 @@ function setup() {
     ? "请先构建 region_exam 并重启本机竞技场。"
     : human
       ? "自己打牌时可随时请求提示，结算后可看四家手牌。"
-      : "基础、B10、B11 均为本地策略。四家独立决策，可随时暂停。";
+      : "可为四家分别选择策略。各家独立决策，可随时暂停。";
   viewer = me();
   render();
   if (!previews[$("rule").value] && available) preview($("rule").value);
@@ -952,6 +954,7 @@ document.addEventListener("keydown", (e) => {
 async function init() {
   const data = await api("list");
   available = data.available;
+  if (data.policies?.includes("B12")) localPolicies.unshift("B12");
   modelError = data.modelError;
   const recent = sessionStorage.getItem("table");
   if (recent) await perform("load", JSON.parse(recent));

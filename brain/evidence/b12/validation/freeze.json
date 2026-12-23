@@ -1,0 +1,108 @@
+{
+  "workers": 8,
+  "seconds": 3600,
+  "binary": "cefae7c430359dac1c31a4230ba078c6ece632948acd9d7721b20f7949ba583a",
+  "columns": [
+    "seed",
+    "seat",
+    "net",
+    "win",
+    "deal_in",
+    "cost",
+    "high",
+    "kong",
+    "check",
+    "show",
+    "birds",
+    "multi",
+    "peak_us",
+    "opponent_us"
+  ],
+  "features": [
+    "flush",
+    "pairs",
+    "pungs",
+    "outs",
+    "risk",
+    "claim",
+    "keepPair",
+    "keepTriplet",
+    "shortSuit",
+    "openingPair",
+    "openingTriplet",
+    "openingLink",
+    "gift"
+  ],
+  "sources": {
+    "src/attack.cpp": "2e76936ffd1ed387b61406726084a822a74b2478a754380e6c2494520b657e2f",
+    "src/regional.cpp": "059641b0371c750ae690a0f7253380427207346f17688f4d4fa57eb88ecd9676",
+    "src/learnt.cpp": "a5cac51807dc28214836467444520f8b0576041415445b5287d4618e1b82084b",
+    "src/practice.cpp": "d97c1afdcae313d84f1f6ba45d89a41a2ec8919d1b444cd6d6ea87e247867390",
+    "lab/regional_score.cpp": "51acae254e31a0def38988dde2685c396dc5880524bf08969bdd3dc4439ccb9f",
+    "lab/train_regional.py": "c3ab281f807a73a26d0e42bb2cd9dae33905d0eaf10e16b9f92a14fa561ad899",
+    "include/learnt.hpp": "b7348dc67d2f9f0092e3463984daf7ecc162a540f437d5f8c43d9f3f6fd128de"
+  },
+  "weights": {
+    "cs": [
+      160,
+      75,
+      307,
+      10,
+      30,
+      -27,
+      16,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sc": [
+      345,
+      74,
+      154,
+      14,
+      40,
+      109,
+      39,
+      226,
+      26,
+      28,
+      147,
+      11,
+      19
+    ]
+  },
+  "groups": [
+    [
+      "cs",
+      "base",
+      51000000,
+      10000
+    ],
+    [
+      "sc",
+      "base",
+      52000000,
+      10000
+    ],
+    [
+      "cs",
+      "mixed",
+      53000000,
+      2048
+    ],
+    [
+      "sc",
+      "mixed",
+      54000000,
+      2048
+    ]
+  ],
+  "bootstrap": 5000,
+  "statistic": "lower 2.5 percentile of B12 - 1.10 * B11 > 0 for each base group",
+  "mixed": "one B11 in following seat and two regional::choose",
+  "verifier": "302378d67097f9ab3e3d9a96bbc8ba3de24648f33d051ad8d10a0e3ec12c426b",
+  "numpy": "2.5.5"
+}

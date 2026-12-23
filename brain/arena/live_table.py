@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "lab"))
 from external.exam import CODES, own_view, require, wall
 
-POLICIES = ("base", "B10", "B11", "ONNX", "human")
+POLICIES = ("base", "B10", "B11", "B12", "ONNX", "human")
 
 
 def judge(binary, rule, tiles, moves, choices=None, hint=False):
@@ -211,6 +211,14 @@ def summary(game):
 class Tables:
     def __init__(self, folder, binary, upstream=None):
         self.binary = Path(binary)
+        self.local_policies = ["base", "B10", "B11"]
+        if self.binary.is_file():
+            # A pre-B12 judge may still be in the configured build directory.
+            probe = subprocess.run(
+                [self.binary, "--policies"], input="", text=True, capture_output=True, timeout=5, check=False
+            )
+            if probe.returncode == 0 and "B12" in probe.stdout.split():
+                self.local_policies.append("B12")
         self.path = Path(folder) / "tables.sqlite"
         self.lock = threading.Lock()
         self.agents = {}
@@ -305,9 +313,12 @@ class Tables:
                 "items": items,
                 "modelError": self.problem,
                 "available": self.binary.is_file(),
+                "policies": self.local_policies,
             }
         if op == "new":
             cfg = validate(body.get("config"))
+            if "B12" in cfg["players"]:
+                require("B12" in self.local_policies, "请重新构建 region_exam 并重启竞技场以使用 B12")
             if "ONNX" in cfg["players"]:
                 require(self.model is not None, self.problem)
             key = uuid4().hex
