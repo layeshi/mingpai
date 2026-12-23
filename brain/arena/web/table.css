@@ -308,6 +308,7 @@ aside {
   z-index: -1;
 }
 .side {
+  --wall-edge: calc(var(--radius) - 142px);
   position: absolute;
   top: 50%;
   left: 50%;
@@ -346,7 +347,7 @@ aside {
   --tile: 27px;
 }
 .wall {
-  top: calc(var(--radius) - 142px);
+  top: var(--wall-edge);
   gap: 1px;
   --tile: 24px;
 }
@@ -359,17 +360,21 @@ aside {
     0 14px 5px #021c16a3;
 }
 .river {
-  top: 100px;
-  width: 174px;
-  --tile: 27px;
-  gap: 5px 2px;
-  justify-content: start;
-  flex-wrap: wrap;
-  align-content: start;
+  /* Anchor the first discard beside the centre, leaving the opposite
+     end of each row free to extend past the neighbouring river. */
+  --start: 104px;
+  --end: var(--wall-edge);
+  --space: calc(var(--end) - var(--start) - 10px - (var(--rows) - 1) * 6px);
+  --tile: min(46px, calc(288px / var(--cols) - 2px), calc(var(--space) / var(--rows) * 0.747));
+  top: var(--start);
+  transform: translateX(-87px);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--tile));
+  gap: 6px 2px;
 }
-.river.long {
-  --tile: 22px;
-  width: 144px;
+.wall:not(:has(.back:not(.empty))) + .river {
+  /* Even with no wall, leave room for a raised hand tile. */
+  --end: calc(var(--radius) - 110px);
 }
 .tile {
   display: inline-block;

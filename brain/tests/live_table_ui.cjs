@@ -4,7 +4,25 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const root = process.argv[2] || "http://127.0.0.1:8768";
 const output = process.argv[3];
-const names = (c) => "一二三四五六七八九"[Number(c[1]) - 1] + "万筒条"["WBT".indexOf(c[0])];
+async function checkRivers(page) {
+  const { width, clear } = await page.evaluate(() => {
+    const tiles = [...document.querySelectorAll(".river .tile")];
+    const rects = tiles.map((t) => t.getBoundingClientRect());
+    const bounds = [
+      ...document.querySelectorAll(".center,.badge,.wall .tile:not(.empty),.hand .tile"),
+    ].map((el) => el.getBoundingClientRect());
+    return {
+      width: Math.min(...rects.map((r) => Math.min(r.width, r.height))),
+      clear: rects.every((a, i) =>
+        [...bounds, ...rects.slice(0, i)].every(
+          (b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top,
+        ),
+      ),
+    };
+  });
+  assert.ok(clear, "弃牌与其他牌或桌面信息重叠");
+  return width;
+}
 async function run(browser, rule, seat) {
   const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [];
@@ -36,6 +54,7 @@ async function run(browser, rule, seat) {
     p.setDefaultTimeout(5500);
     await p.goto(root);
     await p.waitForSelector("#plane .hand .tile");
+    assert.ok((await checkRivers(p)) >= 38, "1440 × 900 下的预览牌河过小");
     await p.selectOption("#rule", rule);
     if (seat !== -1) {
       await p.click("#join");
@@ -117,6 +136,7 @@ async function run(browser, rule, seat) {
     assert.ok(seat < 0 || actions > 0);
     assert.ok(await p.isEnabled("#view"));
     await p.waitForTimeout(200);
+    await checkRivers(p);
     await snap("done");
     assert.equal(snapshot.frames.at(-1).done, true);
     assert.equal(

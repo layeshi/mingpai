@@ -643,7 +643,7 @@ function draw() {
         `<span data-stack="${j / 2}" `,
       );
     }
-    html += `<div class="side ${lateral ? "lateral" : ""}" id="side${s}"><div class="hand">${hand(f, s, priv)}</div><div class="wall">${wall}</div><div class="river ${f.rivers[s].length > 24 ? "long" : ""}">${river}</div></div>`;
+    html += `<div class="side ${lateral ? "lateral" : ""}" id="side${s}"><div class="hand">${hand(f, s, priv)}</div><div class="wall">${wall}</div><div class="river">${river}</div></div>`;
     const status = f.out[s]
       ? "已和"
       : legal().length && s === me()
@@ -679,6 +679,11 @@ function draw() {
       side = $("side" + s);
     side.style.setProperty("--dir", dir);
     side.style.setProperty("--radius", (dir % 2 ? W : H) / 2 + "px");
+    const river = side.querySelector(".river");
+    const count = f.rivers[s].length;
+    const cols = count > 18 ? 8 : 6;
+    river.style.setProperty("--cols", cols);
+    river.style.setProperty("--rows", Math.max(1, Math.ceil(count / cols)));
   }
   for (const t of plane.querySelectorAll(".selectable")) {
     t.tabIndex = 0;
