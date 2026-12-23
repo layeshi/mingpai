@@ -103,6 +103,8 @@ View Table::snapshot(int s) const {
     v.discarded = discarded;
     v.lack = missing;
     v.retired = out;
+    v.lastDiscard = lastDiscard;
+    v.lastTurn = lastTurn;
     for (int i = 0; i < 4; ++i)
         for (auto p : packs[i])
             for (int j = 0; j < (p.type == 3 ? 4 : 3); ++j)
@@ -349,6 +351,7 @@ void Table::advance(const Replies &r) {
         remove(s, t);
         ++visible[t];
         ++discarded[s][t];
+        lastDiscard[t] = lastTurn[s] = ++turn;
         tile = t;
         phase = "PLAY";
     } else if (op == "CHI" || op == "PENG") {

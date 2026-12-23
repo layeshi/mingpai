@@ -1,5 +1,7 @@
 // One policy on all four seats in turn. Pair by wall and seat in train_regional.py.
 #include "attack.hpp"
+#include "b12.hpp"
+#include "b13.hpp"
 #include "learnt.hpp"
 #include "practice.hpp"
 #include "regional.hpp"
@@ -15,7 +17,8 @@ void check(bool ok, const char *why) {
     if (!ok)
         throw std::runtime_error(why);
 }
-void play(bool sc, int seed, int seat, const string &mode, bool mixed, const regional::Weights &w) {
+void play(bool sc, int seed, int seat, const string &mode, bool mixed, const regional::Weights &w,
+          const regional::Style &style) {
     regional::Table table(sc, shuffleWall(108, seed));
     long long peak = 0, otherPeak = 0;
     int multi = 0;
@@ -34,6 +37,12 @@ void play(bool sc, int seed, int seat, const string &mode, bool mixed, const reg
                 bool opening = v.phase == "LACK" || v.phase == "SWAP";
                 if (mode == "B11" || (mode == "opening" && !opening) || (mode == "later" && opening))
                     actions[s] = attack(v, false, v.lack[s], true).action;
+                else if (mode == "B12")
+                    actions[s] = regional::b12(v).action;
+                else if (mode == "B13")
+                    actions[s] = regional::b13(v).action;
+                else if (mode == "value")
+                    actions[s] = regional::valueAction(v, style).action;
                 else
                     actions[s] = regional::rankAction(v, w).action;
             }
@@ -93,11 +102,20 @@ int main(int argc, char **argv) {
     bool sc = rule == "sc";
     int first = std::stoi(argv[2]), count = std::stoi(argv[3]);
     if ((!sc && rule != "cs") || (lineup != "base" && lineup != "mixed") ||
-        !(mode == "B11" || mode == "train" || (sc && (mode == "opening" || mode == "later"))) ||
+        !(mode == "B13" || mode == "B12" || mode == "value" || mode == "B11" || mode == "train" ||
+          (sc && (mode == "opening" || mode == "later"))) ||
         first < 0 || first > 100000000 || count <= 0 || count > 50000)
         return 2;
     regional::Weights w{};
-    if (mode != "B11") {
+    regional::Style style{};
+    if (mode == "value") {
+        for (auto &item : style)
+            if (!(std::cin >> item) || item < -1000 || item > 1000)
+                return 2;
+        string extra;
+        if (std::cin >> extra)
+            return 2;
+    } else if (mode != "B11" && mode != "B12" && mode != "B13") {
         for (int *p :
              {&w.flush, &w.pairs, &w.pungs, &w.outs, &w.risk, &w.claim, &w.keepPair, &w.keepTriplet,
               &w.shortSuit, &w.openingPair, &w.openingTriplet, &w.openingLink, &w.gift})
@@ -110,7 +128,7 @@ int main(int argc, char **argv) {
     for (int seed = first; seed < first + count; ++seed)
         for (int s = 0; s < 4; ++s) {
             try {
-                play(sc, seed, s, mode, lineup == "mixed", w);
+                play(sc, seed, s, mode, lineup == "mixed", w, style);
             } catch (const std::exception &e) {
                 std::cerr << seed << ' ' << s << ' ' << e.what() << '\n';
                 return 1;

@@ -2,6 +2,7 @@
 // the coordinator can supply the four recorded (or simulated) responses.
 #include "attack.hpp"
 #include "b12.hpp"
+#include "b13.hpp"
 #include "regional.hpp"
 #include <chrono>
 #include <iostream>
@@ -30,7 +31,7 @@ void run() {
     int focus;
     check(bool(cin >> rule >> policy >> focus));
     check((rule == "sc" || rule == "cs") && (policy == "B10" || policy == "B11" ||
-                                            policy == "B12" || policy == "base"));
+                                            policy == "B12" || policy == "B13" || policy == "base"));
     check(focus >= -1 && focus < 4);
     vector<int> wall(108);
     for (auto &t : wall)
@@ -47,6 +48,7 @@ void run() {
             auto start = chrono::steady_clock::now();
             auto d = (policy == "base" || (focus != -1 && focus != s))
                          ? regional::choose(v, v.lack[s])
+                         : policy == "B13" ? regional::b13(v)
                          : policy == "B12" ? regional::b12(v)
                                            : attack(v, false, v.lack[s], policy == "B11");
             auto us =
@@ -84,7 +86,7 @@ int main(int argc, char **argv) {
     cin.tie(nullptr);
     try {
         if (argc == 2 && string(argv[1]) == "--policies") {
-            cout << "base B10 B11 B12\n";
+            cout << "base B10 B11 B12 B13\n";
             return 0;
         }
         if (argc == 2 && string(argv[1]) == "--table")

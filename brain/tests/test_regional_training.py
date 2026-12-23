@@ -2,6 +2,7 @@
 
 import gzip
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -9,12 +10,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "lab"))
-from external.exam import outcome, play
+from external.exam import judge, outcome, own_view, play
+from select_value import STYLES, select
 from train_regional import COLUMNS, DEV, FIELDS, WALLS, Experiment, parse, train
 
 SCORER = Path(sys.argv.pop(1))
 ARENA = Path(sys.argv.pop(1)) if len(sys.argv) > 1 else None
 ARCHIVE = ROOT / "evidence/b12"
+B13 = ROOT / "evidence/b13"
 TRAINING = ARCHIVE / "training"
 VALIDATION = ARCHIVE / "validation"
 
@@ -29,6 +32,22 @@ def recorded(pool, rule, first, count, candidates):
     assert first == log["first"]
     assert candidates == [(c["mode"], c["weights"]) for c in log["candidates"]]
     return log["candidates"]
+
+
+def shuffled(seed):
+    # Recreate the C++ shuffle with the MT19937 integer seed convention.
+    import numpy as np
+
+    rng = np.random.RandomState(seed)
+    tiles = [i // 4 for i in range(108)]
+    for n in range(108, 1, -1):
+        limit = (2**32 - 1) // n * n
+        x = rng.randint(2**32)
+        while x >= limit:
+            x = rng.randint(2**32)
+        j = x % n
+        tiles[n - 1], tiles[j] = tiles[j], tiles[n - 1]
+    return tiles[::-1]
 
 
 class RegionalTraining(unittest.TestCase):
@@ -72,34 +91,144 @@ class RegionalTraining(unittest.TestCase):
                         )
                     self.assertEqual([r[:-2] for r in rows], [r[:-2] for r in expected])
 
+    def test_selection_and_builtins(self):
+        styles = read(B13 / "selection/styles.json")
+        with tempfile.TemporaryDirectory() as folder:
+            run = Experiment(SCORER, Path(folder) / "replay")
+            for rule in styles:
+                rows = read(B13 / f"selection/{rule}.json")
+                self.assertEqual([r["weights"] for r in rows[1:]], STYLES[rule])
+                self.assertEqual(select(rows)["weights"], styles[rule])
+            for rule, lineup, first, _ in read(B13 / "validation/freeze.json")[
+                "groups"
+            ]:
+                for mode in ["B12", "B13"]:
+                    rows = run.batch((rule, first, 8, mode, lineup, []))
+                    with gzip.open(
+                        B13 / f"validation/{rule}-{lineup}-{mode}.tsv.gz"
+                    ) as stream:
+                        expected = parse(
+                            b"".join(stream.readline() for _ in rows), first, 8
+                        )
+                    self.assertEqual([r[:-2] for r in rows], [r[:-2] for r in expected])
+                    if mode == "B13":
+                        selected = run.batch(
+                            (rule, first, 8, "value", lineup, styles[rule])
+                        )
+                        self.assertEqual(
+                            [r[:-2] for r in rows], [r[:-2] for r in selected]
+                        )
+
+    @unittest.skipUnless(ARENA, "requires NumPy")
+    def test_b13_weights_and_thresholds(self):
+        import numpy as np
+        from train_value import export
+        from verify_value import compare
+
+        with tempfile.TemporaryDirectory() as folder:
+            inc = Path(folder) / "value.inc"
+            export(B13 / "model", inc)
+            self.assertEqual(
+                inc.read_bytes(), (ROOT / "src/b13_weights.inc").read_bytes()
+            )
+        base = np.tile([1.0, 0.3, 0.2, 0.5], (20, 1))
+        for score, loss, passed in [
+            (1.19, 0.1, False),
+            (1.3, 0.2, False),
+            (1.3, 0.1, True),
+        ]:
+            new = np.tile([score, 0.3, loss, 0.4], (20, 1))
+            self.assertEqual(compare(base, new)["passed"], passed)
+
+    @unittest.skipUnless(ARENA, "requires NumPy and value_samples")
+    def test_training_features(self):
+        import numpy as np
+        from train_value import BATCH, arrays, digest
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for i, rule in enumerate(("cs", "sc")):
+                model = root / "parent.bin"
+                np.concatenate(list(arrays(B13 / "initial", rule))).tofile(model)
+                files = [root / "hand", root / "risk"]
+                for parent in (False, True):
+                    plan = read(
+                        B13
+                        / (f"model/{rule}-plan.json" if parent else "initial/plan.json")
+                    )
+                    first = (
+                        plan["first"] if parent else plan["generator"]["seeds"][rule]
+                    )
+                    index = 0 if parent else i * plan["generator"]["deals"] // BATCH
+                    subprocess.run(
+                        [
+                            SCORER.with_name("value_samples"),
+                            rule,
+                            str(first),
+                            str(BATCH),
+                            *files,
+                            *([model] if parent else []),
+                        ],
+                        check=True,
+                        timeout=60,
+                    )
+                    self.assertEqual(
+                        [digest(f) for f in files], plan["samples"]["hashes"][index]
+                    )
+
     @unittest.skipUnless(
         ARENA, "additional arena cross-check requires NumPy and region_exam"
     )
     def test_export(self):
-        # Recreate the C++ shuffle with the MT19937 integer seed convention.
-        import numpy as np
-
         for rule in ("cs", "sc"):
-            with gzip.open(VALIDATION / f"{rule}-base-train.tsv.gz") as stream:
-                for _ in range(64):
-                    seed, seat, net, win, loss, cost, *_ = map(
-                        int, stream.readline().split()
+            for policy, path in [
+                ("B12", VALIDATION / f"{rule}-base-train.tsv.gz"),
+                ("B13", B13 / f"validation/{rule}-base-B13.tsv.gz"),
+            ]:
+                self.cross_check(rule, policy, path)
+
+    @unittest.skipUnless(ARENA, "requires NumPy and region_exam")
+    def test_discard_in_replayed_position(self):
+        # Post-validation regressions. Keep the entire B12 prefix fixed and
+        # inspect just the immediate responses, not the rest of the hand.
+        for rule, seed, index, unsafe, safer, payee, cost in [
+            ("cs", 81000011, 96, "PLAY W8", "PLAY B4", 2, 6),
+            ("sc", 82000008, 91, "PLAY B8", "PLAY B3", 1, 2),
+        ]:
+            tiles = shuffled(seed)
+            game = play(ARENA, rule, tiles, "B12", 0)
+            self.assertEqual(game["moves"][index][0], unsafe)
+            self.assertEqual(game["moves"][index + 1][payee], "HU")
+            self.assertIn([0, payee, cost, "HU"], game["ledger"])
+            changed = tiles.copy()
+            changed[96:103] = reversed(changed[96:103])
+            self.assertNotEqual(tiles, changed)
+            views = []
+            for wall in (tiles, changed):
+                with judge(ARENA, rule, wall, "B13", 0) as advance:
+                    frame = advance()
+                    for row in game["moves"][:index]:
+                        frame = advance(row)
+                    views.append(own_view(frame, 0))
+                    self.assertEqual(frame["players"][0]["brain"], safer)
+                    after = advance([safer, "PASS", "PASS", "PASS"])
+                    self.assertTrue(
+                        all("HU" not in p["legal"] for p in after["players"])
                     )
-                    rng = np.random.RandomState(seed)
-                    tiles = [i // 4 for i in range(108)]
-                    for n in range(108, 1, -1):
-                        limit = (2**32 - 1) // n * n
-                        x = rng.randint(2**32)
-                        while x >= limit:
-                            x = rng.randint(2**32)
-                        j = x % n
-                        tiles[n - 1], tiles[j] = tiles[j], tiles[n - 1]
-                    game = play(ARENA, rule, tiles[::-1], "B12", seat)
-                    result = outcome(game, seat)
-                    self.assertEqual(
-                        [result[k] for k in ("net", "win", "loss", "cost")],
-                        [net, win, loss, cost],
-                    )
+            self.assertEqual(*views)
+
+    def cross_check(self, rule, policy, path):
+        with gzip.open(path) as stream:
+            for _ in range(64):
+                seed, seat, net, win, loss, cost, *_ = map(
+                    int, stream.readline().split()
+                )
+                game = play(ARENA, rule, shuffled(seed), policy, seat)
+                result = outcome(game, seat)
+                self.assertEqual(
+                    [result[k] for k in ("net", "win", "loss", "cost")],
+                    [net, win, loss, cost],
+                )
 
 
 if __name__ == "__main__":

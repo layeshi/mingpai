@@ -33,6 +33,9 @@ struct View {
     array<Counts,4> discarded{}, exposed{};
     Seats lack{{-1,-1,-1,-1}};
     array<bool,4> retired{};
+    // Public discard order, including discards claimed by another seat. Zero = never.
+    Counts lastDiscard{};
+    Seats lastTurn{};
 };
 struct Decision {
     string action, reason;

@@ -59,7 +59,9 @@ class RegionalExam(unittest.TestCase):
             validate_sources([game, {**game, "wall": wall(5)}])
 
     def test_hidden(self):
-        for rule, policy in (("cs", "B11"), ("sc", "B11"), ("cs", "B12"), ("sc", "B12")):
+        for rule, policy in (
+            (r, p) for r in ("cs", "sc") for p in ("B11", "B12", "B13")
+        ):
 
             def observe(tiles, rule=rule, policy=policy):
                 with judge(BINARY, rule, tiles, policy, 0) as advance:

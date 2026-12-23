@@ -16,7 +16,9 @@ class Table {
     array<vector<Pack>, 4> packs;
     array<bool, 4> out{}, locked{}, passed{};
     Seats missing{{-1, -1, -1, -1}}, score{};
-    Counts visible{};
+    Counts visible{}, lastDiscard{};
+    Seats lastTurn{};
+    int turn = 0;
     string phase, pending;
     int actor = 0, tile = -1;
     vector<Transfer> ledger;

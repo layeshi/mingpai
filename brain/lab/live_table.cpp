@@ -2,6 +2,7 @@
 // most one new decision. Neither replay nor opening a table runs a strategy.
 #include "attack.hpp"
 #include "b12.hpp"
+#include "b13.hpp"
 #include "regional.hpp"
 #include <chrono>
 #include <iomanip>
@@ -69,6 +70,8 @@ void live_table() {
             auto start = chrono::steady_clock::now();
             if (policy == "@base")
                 d = regional::choose(v, v.lack[s]);
+            else if (policy == "@B13")
+                d = regional::b13(v);
             else if (policy == "@B12")
                 d = regional::b12(v);
             else if (policy == "@B10" || policy == "@B11")
