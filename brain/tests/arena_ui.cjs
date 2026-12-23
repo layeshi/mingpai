@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const path=require('node:path')
 async function test(){
-  const browser=await chromium.launch()
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
   try {
     const page=await browser.newPage({viewport:{width:1320,height:930}})
     const errors=[]
@@ -11,6 +11,7 @@ async function test(){
     page.setDefaultTimeout(7000)
     const snap=name=>page.screenshot({path:path.join(process.argv[3]||'build',name+'.png'),fullPage:true})
     await page.goto(process.argv[2]||'http://127.0.0.1:8765')
+    if(await page.locator('a[href="/research.html"]').count())await page.click('a[href="/research.html"]')
     await page.waitForLoadState('networkidle')
     await snap('setup')
     assert.match(await page.innerText('#preview'),/16 盘/)

@@ -32,6 +32,8 @@ class Table {
   public:
     Table(bool sichuan, const vector<int> &);
     View view(int) const;
+    View snapshot(int) const;
+    const Counts &revealed(int seat) const { return shown.at(seat); }
     void advance(const Replies &);
     bool done() const { return phase == "END"; }
     int lack(int s) const { return missing.at(s); }

@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const hand='w1 w2 w3 w4 w5 w6 p5 p5 p7 p8 p9 b4 b5 E'.split(' ')
 ;(async()=>{
-  const b=await chromium.launch()
+  const b=await chromium.launch({executablePath:process.env.CHROMIUM})
   try{
     const p=await b.newPage({viewport:{width:1190,height:860}})
     p.setDefaultTimeout(5000)

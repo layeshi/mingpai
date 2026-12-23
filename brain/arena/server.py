@@ -5,6 +5,7 @@ import json
 import mimetypes
 import re
 import subprocess
+import sqlite3
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -14,6 +15,7 @@ from uuid import uuid4
 import regional_reports
 import research
 from engine import ROOT, freeze
+from live_table import Tables
 from store import Run, read
 
 WEB = Path(__file__).with_name("web")
@@ -27,6 +29,7 @@ class Workspace:
         self.lock = threading.Lock()
         self.live = None
         self.thread = None
+        self.tables = Tables(path, binary.with_name("region_exam"))
         for p in path.glob("*/state.json"):
             if read(p)["state"] in ("running", "checking"):
                 Run(p.parent, binary).update("paused")
@@ -67,6 +70,8 @@ class Workspace:
             run.update("invalid", error=str(exc))
 
     def post(self, command, body):
+        if command == "table":
+            return self.tables.request(body)
         if command == "regional-review":
             return regional_reports.import_record(self.binary, body)
         if command == "analyze":
@@ -141,9 +146,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(
                     self.server.workspace.post(api, json.loads(self.rfile.read(length)))
                 )
-            if url.path in ("/", "/app.js", "/style.css", "/vision.html", "/vision.js",
+            if url.path in ("/", "/research.html", "/table.css", "/table.js", "/faces.js",
+                            "/app.js", "/style.css", "/vision.html", "/vision.js",
                             "/regional.html", "/regional.js", "/regional.css"):
-                file = WEB / (url.path[1:] or "index.html")
+                file = WEB / ("index.html" if url.path == "/research.html" else url.path[1:] or "table.html")
                 return self.send(file.read_bytes(), mimetypes.guess_type(file)[0])
             if api == "history":
                 return self.send(self.server.workspace.history())
@@ -181,6 +187,8 @@ class Handler(BaseHTTPRequestHandler):
             TypeError,
             IndexError,
             subprocess.SubprocessError,
+            sqlite3.Error,
+            RuntimeError,
         ) as exc:
             self.send({"error": str(exc)}, status=400)
 

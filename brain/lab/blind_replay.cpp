@@ -75,11 +75,15 @@ void run() {
     cout << '\n';
 }
 } // namespace
-int main() {
+void live_table();
+int main(int argc, char **argv) {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     try {
-        run();
+        if (argc == 2 && string(argv[1]) == "--table")
+            live_table();
+        else
+            run();
     } catch (const exception &e) {
         cerr << e.what() << '\n';
         return 1;

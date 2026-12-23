@@ -88,7 +88,11 @@ Table::Table(bool sichuan, const vector<int> &w) : sc(sichuan), wall(w), phase(s
         }
 }
 View Table::view(int s) const {
-    if (s < 0 || s > 3 || done()) throw std::invalid_argument("view");
+    if (done()) throw std::invalid_argument("view");
+    return snapshot(s);
+}
+View Table::snapshot(int s) const {
+    if (s < 0 || s > 3) throw std::invalid_argument("view");
     bool mine = s == actor, draw = phase == "DRAW";
     View v{s,        0,       actor,    phase,    phase, (mine || !draw) ? tile : -1,
            hands[s], visible, packs[s], {left()}, {},    {"PASS"}};
@@ -106,6 +110,10 @@ View Table::view(int s) const {
     auto &h = v.hand;
     auto &a = v.legal;
     int m = missing[s];
+    if (done()) {
+        a.clear();
+        return v;
+    }
     if (out[s]) return v;
     if (phase == "SWAP") {
         a.clear();

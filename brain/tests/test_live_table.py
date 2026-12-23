@@ -1,0 +1,116 @@
+"""Test local games against fixed, independent score and action checkpoints."""
+
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "arena"), str(ROOT / "lab")]
+from live_table import Tables, judge, present
+
+binary = Path(sys.argv[1]).resolve()
+for rule in ["cs", "sc"]:
+    fixture = json.loads((ROOT / "fixtures/regional" / (rule + ".json")).read_text())
+    prev = judge(binary, rule, fixture["wall"], [])
+    board = present(None, prev)
+    for i, move in enumerate(fixture["moves"]):
+        frame = judge(binary, rule, fixture["wall"], fixture["moves"][:i], move)
+        board = present(board, frame)
+        if rule == "cs" and i == 8:
+            assert 8 not in board["rivers"][3] and board["packs"][0] == [[2, 8]]
+            assert board["left"] == 50
+        if rule == "sc" and i == 66:
+            assert board["out"][2] and not board["done"]
+    assert board["done"] and board["scores"] == fixture["scores"]
+    assert frame["ledger"] == fixture["ledger"]
+
+
+def exercise(folder, rule, human, rotate=True, model=False):
+    svc = Tables(folder, binary)
+    config = {
+        "rule": rule,
+        "players": ["B11", "B10", "base", "ONNX" if model else "B11"],
+        "rotate": rotate,
+        "count": 2,
+        "seed": 42,
+    }
+    if human >= 0:
+        config["players"][human] = "human"
+        config["seed"] = None
+    r = svc.request({"op": "new", "config": config})
+    key = r["id"]
+
+    def call(op, **rest):
+        return svc.request(dict(op=op, id=key, num=r["num"], at=r["at"], **rest))
+
+    def refused(fn):
+        try:
+            fn()
+        except ValueError:
+            return
+        raise AssertionError("accepted an invalid request")
+
+    old = {"op": "step", "id": key, "num": 0, "at": 0}
+    for num in range(2):
+        if num:
+            r = call("next")
+        me = r["me"]
+        assert me == (-1 if human < 0 else (human + num) % 4)
+        assert r["at"] == 0
+        assisted = False
+        while not r["frames"][-1]["done"]:
+            assert r["at"] < 350
+            if r["at"] == 4:
+                svc = Tables(folder, binary)
+                before = r["frames"][-1]
+                r = call("load")
+                assert r["frames"][-1] == before
+                refused(lambda service=svc: service.request(old))
+            if me >= 0:
+                assert "seed" not in r["config"]
+                for f in r["frames"]:
+                    for s, h in enumerate(f["hands"]):
+                        if s != me:
+                            assert [x for x in h if x != -1] == f["shown"][s]
+                            assert all(
+                                not ev[2] and not ev[3]
+                                for ev in f["events"]
+                                if ev[0] == s
+                            )
+                            if f["phase"] == "DRAW" and f["actor"] == s:
+                                assert f["tile"] == -1
+            action = None
+            if r["legal"]:
+                refused(lambda: call("step"))
+                refused(lambda: call("step", action="@B11"))
+                r = call("hint")
+                assisted = True
+                action = r["hint"][0]
+                assert action in r["legal"]
+            pos = r["at"]
+            r = call("step", action=action)
+            assert r["at"] == pos + 1
+        assert r["assisted"] == assisted
+        assert len(r["results"]) == num + 1 and sum(r["results"][num]["scores"]) == 0
+        assert all(-1 not in h for h in r["frames"][0]["hands"])
+        assert call("load")["frames"] == r["frames"]
+        for prior, board in zip(r["frames"], r["frames"][1:]):
+            assert sum(board["scores"]) == 0
+            if board["phase"] == "DRAW":
+                assert board["left"] == prior["left"] - 1 and len(board["events"]) == 1
+            if board["claimed"] >= 0:
+                assert prior["phase"] == "PLAY" and prior["tile"] == board["claimed"]
+    assert "seed" in r["config"]
+    refused(lambda: call("next"))
+    call("delete")
+    refused(lambda: call("load"))
+    print(rule, human, model, "completed")
+
+
+with tempfile.TemporaryDirectory() as folder:
+    for rule in ("cs", "sc"):
+        exercise(folder, rule, -1)
+        exercise(folder, rule, 2)
+    if "--model" in sys.argv:
+        exercise(folder, "sc", 0, model=True)

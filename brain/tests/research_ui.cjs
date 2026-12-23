@@ -1,13 +1,14 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 ;(async()=>{
-  const browser=await chromium.launch()
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
   try{
     const page=await browser.newPage()
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
     page.setDefaultTimeout(15000)
     await page.goto(process.argv[2])
+    if(await page.locator('a[href="/research.html"]').count())await page.click('a[href="/research.html"]')
     await page.click('#research')
     await page.selectOption('#variant','sc')
     assert.match(await page.innerText('#rank'),/四川 v1/)
