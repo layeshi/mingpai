@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>明局 · 长沙与四川对战复盘</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/regional.css" />
+    <script src="/regional.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><i>明</i>明局 <span>对战复盘</span></a
+      ><a href="/">返回竞技场</a>
+    </header>
+    <main>
+      <aside>
+        <div class="eyebrow">地方玩法 / 开发评测</div>
+        <h2>选择记录</h2>
+        <label
+          >玩法<select id="rule">
+            <option value="cs">长沙经典</option>
+            <option value="sc">四川血战到底</option>
+          </select></label
+        >
+        <label>对照与来源<select id="report"></select></label>
+        <p id="origin"></p>
+        <details>
+          <summary>牌谱和桌规说明</summary>
+          <p id="note"></p>
+        </details>
+        <div class="import">
+          <h3>导入一盘牌</h3>
+          <p>
+            使用获准复盘的明局 JSON
+            记录，须含完整牌墙、四席动作和结算。文件仅在本机处理，不保存。
+          </p>
+          <a id="example" download>下载模拟样例</a>
+          <input
+            type="file"
+            id="file"
+            accept=".json,.jsonl"
+            aria-label="选择明局牌谱"
+          />
+          <button id="read" class="primary">核验并盲测</button>
+        </div>
+        <p id="invalid" role="alert"></p>
+      </aside>
+      <section id="result" hidden>
+        <article id="summary"></article>
+        <div class="block" id="review">
+          <div class="eyebrow" id="sample"></div>
+          <div class="bar">
+            <h2>逐步复盘</h2>
+            <button id="reset">还原原局</button>
+          </div>
+          <div class="selectors">
+            <label>牌局<select id="game"></select></label>
+            <label>玩家视角<select id="seat"></select></label>
+          </div>
+          <div class="bar">
+            <span id="where"></span><button id="first">首次分歧</button>
+          </div>
+          <div id="hand" class="tiles" aria-label="本人手牌"></div>
+          <p id="context"></p>
+          <div id="compare">
+            <div>
+              <small id="original"></small><strong id="actual"></strong>
+            </div>
+            <div><small>明局 B11</small><strong id="choice"></strong></div>
+          </div>
+          <p id="why"></p>
+          <details>
+            <summary id="legalCount"></summary>
+            <p id="legal"></p>
+          </details>
+          <div class="bar controls">
+            <button id="prev">上一步</button
+            ><button id="fork" class="primary">从此处接管</button
+            ><button id="next">下一步</button>
+          </div>
+          <p id="branch" aria-live="polite"></p>
+          <p class="hint" id="match"></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

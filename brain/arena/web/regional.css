@@ -1,0 +1,148 @@
+a {
+  color: var(--ever);
+}
+aside p,
+details {
+  margin-top: 14px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#invalid {
+  color: var(--gold);
+}
+#summary {
+  background: #123f35;
+  color: var(--white);
+  padding: 24px 28px;
+  border-radius: 12px;
+}
+#summary p,
+#summary small {
+  color: #dbe4d6;
+}
+#summary h2 {
+  margin-bottom: 6px;
+}
+#summary .metrics {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 6px;
+  text-align: right;
+  padding: 8px 0;
+  border-bottom: 1px solid #ffffff35;
+}
+.metrics span:first-child {
+  text-align: left;
+}
+#summary .metrics:last-child {
+  border: none;
+}
+#review {
+  max-width: 900px;
+}
+.selectors,
+#compare {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+#compare {
+  grid-template-columns: 1fr 1fr;
+  margin: 18px 0 10px;
+}
+#compare div {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px 15px;
+}
+#compare div + div {
+  background: #e1eee4;
+}
+#compare strong {
+  display: block;
+  font: 700 22px/1.6 var(--serif);
+}
+#hand {
+  margin: 14px 0 8px;
+}
+#context,
+#why {
+  font-size: 14px;
+}
+.controls {
+  margin-top: 18px;
+}
+#branch:not(:empty) {
+  margin-top: 15px;
+  border-left: 4px solid var(--gold);
+  background: #f7ecdc;
+  padding: 12px;
+}
+#result,
+.selectors label {
+  min-width: 0;
+}
+@media (max-width: 740px) {
+  #summary {
+    padding: 14px;
+    font-size: 13px;
+  }
+  #summary h2 {
+    font-size: 21px;
+  }
+  #compare strong {
+    font-size: 18px;
+  }
+  #compare div {
+    padding: 8px;
+  }
+  .controls button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .selectors {
+    gap: 8px;
+  }
+  #where {
+    font-size: 14px;
+  }
+}
+.import {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.import input,
+.import button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+.import a {
+  display: inline-block;
+  margin-top: 10px;
+}
+.import input {
+  font-size: 13px;
+}
+
+#sample {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .selectors {
+    grid-template-columns: minmax(0, 1fr) 86px;
+  }
+  .selectors select {
+    font-size: 14px;
+  }
+  #hand {
+    gap: 2px;
+  }
+  #hand .tile {
+    width: calc((100% - 26px) / 14);
+    min-width: 19px;
+  }
+}

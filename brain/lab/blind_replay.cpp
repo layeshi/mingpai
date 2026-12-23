@@ -1,0 +1,87 @@
+// Private judge process. Each request is answered with decision snapshots BEFORE
+// the coordinator can supply the four recorded (or simulated) responses.
+#include "attack.hpp"
+#include "regional.hpp"
+#include <chrono>
+#include <iostream>
+#include <numeric>
+#include <sstream>
+#include <stdexcept>
+using namespace mingju;
+using namespace mingju::mcr;
+using namespace std;
+
+namespace {
+void check(bool value) {
+    if (!value)
+        throw invalid_argument("invalid regional input");
+}
+string counts(const Counts &values) {
+    string result;
+    for (int i = 0; i < 27; i++) {
+        check(values[i] >= 0 && values[i] <= 4);
+        result += char('0' + values[i]);
+    }
+    return result;
+}
+void run() {
+    string rule, policy;
+    int focus;
+    check(bool(cin >> rule >> policy >> focus));
+    check((rule == "sc" || rule == "cs") && (policy == "B10" || policy == "B11" || policy == "base"));
+    check(focus >= -1 && focus < 4);
+    vector<int> wall(108);
+    for (auto &t : wall)
+        check(bool(cin >> t));
+    regional::Table table(rule == "sc", wall);
+    string line;
+    getline(cin, line);
+    for (int i = 0; !table.done(); i++) {
+        check(i < 350);
+        auto common = table.view(0);
+        cout << "STEP\t" << i << '\t' << common.phase << '\t' << common.actor << '\t' << common.left[0];
+        for (int s = 0; s < 4; s++) {
+            auto v = table.view(s);
+            auto start = chrono::steady_clock::now();
+            auto d = (policy == "base" || (focus != -1 && focus != s))
+                         ? regional::choose(v, v.lack[s])
+                         : attack(v, false, v.lack[s], policy == "B11");
+            auto us =
+                chrono::duration_cast<chrono::microseconds>(chrono::steady_clock::now() - start).count();
+            cout << '\t' << counts(v.hand) << '\t' << counts(v.visible) << '\t' << v.tile << '\t'
+                 << v.lack[s] << '\t' << v.retired[s] << '\t';
+            for (auto &a : v.legal)
+                cout << a << ';';
+            cout << '\t' << d.action << '\t' << d.reason << '\t' << us << '\t';
+            for (auto p : v.packs)
+                cout << p.type << ',' << p.tile << ';';
+        }
+        cout << '\n' << flush;
+        check(bool(getline(cin, line)));
+        istringstream in(line);
+        Replies responses;
+        for (auto &a : responses)
+            check(bool(getline(in, a, '\t')));
+        check(in.eof());
+        table.advance(responses);
+    }
+    auto scores = table.scores();
+    check(accumulate(scores.begin(), scores.end(), 0) == 0);
+    cout << "END";
+    for (int score : scores)
+        cout << '\t' << score;
+    for (auto &x : table.transfers())
+        cout << '\t' << x.from << ',' << x.to << ',' << x.amount << ',' << x.reason;
+    cout << '\n';
+}
+} // namespace
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    try {
+        run();
+    } catch (const exception &e) {
+        cerr << e.what() << '\n';
+        return 1;
+    }
+}

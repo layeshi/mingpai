@@ -105,3 +105,4 @@ dialog::backdrop{background:#082821aa}
 #picker{width:min(500px,94vw)}
 #advice:not(:empty){background:var(--ever);color:var(--white);padding:15px;border-radius:6px}
 .visionLink{display:block;margin-bottom:12px;text-align:center}
+.visionLink.primary{padding:10px 8px;border-radius:6px;text-decoration:none}

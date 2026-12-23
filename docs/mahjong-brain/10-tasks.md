@@ -4,6 +4,10 @@
 
 共 55 项。每项在本地 `.scratch/mahjong-brain/issues/` 独立维护。编号用于定位，按前置任务及实际可用输入安排工作。本文列出初始分工，各任务首行 `Status:` 表示分工标签。开发交付与验收以任务末尾 `Comments` 里的记录为准。
 
+## 当前方向
+
+[长沙与四川实战评测任务](../../.scratch/brain-external-eval/spec.md)是下一轮工作入口。原国标研发条目保留作历史记录，不再开展国标优化。
+
 ## 当前交付
 
 2026-12-22 已完成 01–18 的工程开发与验证。[验收记录](../../brain/evidence/README.md)包含复式国标 M1、安卓模拟器验证和电脑竞技场。19–41 的[开发交付与验收边界](../../brain/evidence/p4-p7/README.md)覆盖 P4–P7。27、31 的标准真机测量和 35 的新用户签收待实测，正式牌力另验。
@@ -116,10 +120,10 @@
 | --- | --- | --- | --- |
 | [47 扩展研究平台的版本和失误分析](../../.scratch/mahjong-brain/issues/47-research-tools.md) | 17、25 | `needs-triage` | 研究平台扩展版和操作回放 |
 | [48 分批建设并核验九类专项题库](../../.scratch/mahjong-brain/issues/48-benchmark-bank.md) | 08、13、18 | `needs-triage` | 九类题库清单、批次报告与剩余缺口 |
-| [49 固定正式算法评测方案](../../.scratch/mahjong-brain/issues/49-freeze-protocol.md) | 18、21、27 | `needs-info` | 冻结的对战方案、样本清单和授权记录 |
+| [49 固定正式算法评测方案](../../.scratch/mahjong-brain/issues/49-freeze-protocol.md) | 18、27、对应玩法的 38 或 41 | `needs-info` | 冻结的对战方案、样本清单和授权记录 |
 | [50 验证手机交付策略的机器人对战能力](../../.scratch/mahjong-brain/issues/50-device-strength.md) | 31、49 | `ready-for-human` | M2 评测记录与未通过原因 |
 | [51 冻结真人分组、同意与统计方案](../../.scratch/mahjong-brain/issues/51-human-protocol.md) | 35、49 | `needs-info` | 分组依据、脱敏同意流程和正式评测方案 |
 | [52 组织 H2、H3 真人直接对战](../../.scratch/mahjong-brain/issues/52-human-comparison.md) | 35、50、51 | `ready-for-human` | 脱敏真人评测报告和里程碑证据 |
 | [53 验收解释真实性与学习效果](../../.scratch/mahjong-brain/issues/53-teaching-trial.md) | 08、34 | `ready-for-human` | 教学签收表、分组结果与问题复现 |
 | [54 汇总分玩法验收与版本回退](../../.scratch/mahjong-brain/issues/54-release-review.md) | 18、22、25、52、53 | `ready-for-human` | 分项结论、版本比较、已知限制与回退记录 |
-| [55 按单次授权开展候选策略优化](../../.scratch/mahjong-brain/issues/55-optimization-run.md) | 21、25、31 | `needs-info` | 实验授权记录、资源消耗、候选版本和比较报告 |
+| [55 按单次授权开展候选策略优化](../../.scratch/mahjong-brain/issues/55-optimization-run.md) | 25、31、对应玩法的 38 或 41 | `needs-info` | 实验授权记录、资源消耗、候选版本和比较报告 |

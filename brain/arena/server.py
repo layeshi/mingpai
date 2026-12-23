@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
+import regional_reports
 import research
 from engine import ROOT, freeze
 from store import Run, read
@@ -66,6 +67,8 @@ class Workspace:
             run.update("invalid", error=str(exc))
 
     def post(self, command, body):
+        if command == "regional-review":
+            return regional_reports.import_record(self.binary, body)
         if command == "analyze":
             return research.analyze(self.binary,body["rows"])
         with self.lock:
@@ -129,7 +132,7 @@ class Handler(BaseHTTPRequestHandler):
             if write:
                 length = int(self.headers.get("Content-Length", "0"))
                 if (
-                    length > 4096
+                    length > (65536 if api == "regional-review" else 4096)
                     or length <= 0
                     or self.headers.get("Content-Type") != "application/json"
                     or self.headers.get("Origin") != "http://" + host
@@ -138,12 +141,22 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(
                     self.server.workspace.post(api, json.loads(self.rfile.read(length)))
                 )
-            if url.path in ("/", "/app.js", "/style.css", "/vision.html", "/vision.js"):
+            if url.path in ("/", "/app.js", "/style.css", "/vision.html", "/vision.js",
+                            "/regional.html", "/regional.js", "/regional.css"):
                 file = WEB / (url.path[1:] or "index.html")
                 return self.send(file.read_bytes(), mimetypes.guess_type(file)[0])
             if api == "history":
                 return self.send(self.server.workspace.history())
             params = parse_qs(url.query)
+            if api == "regional":
+                return self.send(regional_reports.catalog(
+                    self.server.regional_dir, params.get("name", [None])[0]
+                ))
+            if api == "regional-example":
+                rule = params["rule"][0]
+                if rule not in ("cs", "sc"):
+                    raise ValueError("未知玩法")
+                return self.send((ROOT / "fixtures" / "regional" / (rule + ".json")).read_bytes())
             if api == "catalog":
                 return self.send(research.catalog())
             if api == "sample":
@@ -183,10 +196,12 @@ if __name__ == "__main__":
     p.add_argument("--binary", type=Path, default=ROOT.parent / "build/brain/mingju_match")
     p.add_argument("--store", type=Path, default=ROOT.parent / "build/experiments")
     p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--regional-dir", type=Path, help="本机地方评测报告的父目录")
     args = p.parse_args()
     if not args.binary.is_file() or not args.binary.with_name("mingju_audit").is_file():
         p.error("请先构建 mingju_match 和 mingju_audit")
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    server.regional_dir = args.regional_dir
     server.workspace = Workspace(args.store, args.binary)
     print(f"明局算法竞技场 http://127.0.0.1:{server.server_port}", flush=True)
     try:
