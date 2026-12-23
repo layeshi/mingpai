@@ -83,3 +83,25 @@ dialog::backdrop{background:#082821aa}
 @media(max-width:1150px){.tabletop{right:-5%;scale:.75;transform-origin:top center}#intro{padding:32px}}
 @media(max-width:980px){.tabletop{display:none}main{grid-template-columns:250px minmax(0,1fr);padding:24px 3vw;gap:3vw}aside{padding-right:18px}}
 @media(max-width:740px){main{display:block}aside{border:none;padding:0 0 24px}.history{font-size:0}.history select{font-size:13px;max-width:40vw}.brand{font-size:20px;gap:6px}.brand span{padding-left:6px;font-size:13px}dialog{padding:14px}.tile{width:28px;font-size:16px}.line{gap:6px}header{padding:12px 3vw}#intro{padding:24px}}
+#research{width:100%;margin-bottom:24px;color:var(--ever)}
+#lab pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e7ece3;padding:14px}
+#lab summary{margin:12px 0}
+#lab .line{flex-wrap:wrap}
+#lab #variant{max-width:180px}
+#lab .line button{min-width:96px}
+#lab details{overflow-wrap:anywhere}
+#lab .block:last-child{border-bottom:none}
+.vision aside p{font-size:14px;margin:12px 0}
+.vision .line{margin:16px 0;flex-wrap:wrap}
+.vision .line button{min-width:90px;padding:8px}
+.vision input[type=checkbox]{width:auto}
+.vision canvas{display:block;width:100%;border-radius:10px;margin:16px 0;background:#123f35}
+.vision section{min-width:0}
+.vision pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+#status{margin-bottom:16px;color:var(--gold)}
+#rows>div{display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+#rows button,#opts button{font-size:14px;padding:7px}
+#opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#picker{width:min(500px,94vw)}
+#advice:not(:empty){background:var(--ever);color:var(--white);padding:15px;border-radius:6px}
+.visionLink{display:block;margin-bottom:12px;text-align:center}

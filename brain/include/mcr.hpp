@@ -31,6 +31,8 @@ struct View {
     Fan fan;
     vector<string> legal;
     array<Counts,4> discarded{}, exposed{};
+    Seats lack{{-1,-1,-1,-1}};
+    array<bool,4> retired{};
 };
 struct Decision {
     string action, reason;

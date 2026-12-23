@@ -558,7 +558,8 @@ class Main : Activity() {
         val offset = if (replay) index else moves.size
         val actual = runtime.tier.policy(rule, policy)
         val versionName =
-            if (actual == 10) "增强试验版"
+            if (actual == 11) "攻守试验版"
+            else if (actual == 10) "增强试验版"
             else if (profile == 0) "B$actual"
             else (if (profile == 1) "CS" else "SC") + (if (actual == 1) " 独立 v1" else " 共享 B2")
         label(
@@ -577,11 +578,13 @@ class Main : Activity() {
                         3 to "B3 两步进攻",
                         4 to "B4 攻守",
                         7 to "概率抽样",
+                        11 to "攻守试验版 · 结合牌河与副露",
                         10 to "增强试验版 · 番型与听口",
                     ) + (if (model.path.isNotEmpty()) listOf(5 to "B5 单模型 · 研究") else emptyList())
                 else listOf(
                     1 to "本地独立 v1",
                     2 to "共享牌形 B2",
+                    11 to "攻守试验版 · 结合牌河与副露",
                     10 to if (profile == 1) "增强试验版 · 保将与吃碰" else "增强试验版 · 换牌与杠分",
                 )
             AlertDialog.Builder(this)
@@ -691,6 +694,10 @@ class Main : Activity() {
                             }
                         label(reason(a[4]) + "\n不同选择不代表失分。点选其他动作可试走一步。", 14)
                     }
+                    if (!replay)
+                        button("查看参考与依据") {
+                            message(human(a[3]), reason(a[4]) + "\n仅比较当前策略，不代表胜率。")
+                        }
                     grid(
                         opts.map { human(it) },
                         when {
@@ -725,10 +732,6 @@ class Main : Activity() {
                             render()
                         }
                     }
-                    if (!replay)
-                        button("查看参考与依据") {
-                            message(human(a[3]), reason(a[4]) + "\n仅比较当前策略，不代表胜率。")
-                        }
                 }
                 if (history.isNotEmpty())
                     button("查看公开记录") {

@@ -8,6 +8,8 @@
 
 2026-12-22 已完成 01–18 的工程开发与验证。[验收记录](../../brain/evidence/README.md)包含复式国标 M1、安卓模拟器验证和电脑竞技场。19–41 的[开发交付与验收边界](../../brain/evidence/p4-p7/README.md)覆盖 P4–P7。27、31 的标准真机测量和 35 的新用户签收待实测，正式牌力另验。
 
+2026-12-23 [第二轮开发记录](../../brain/evidence/round2/README.md)覆盖 55 攻守试验、47 研究台扩展、42–44 五行视觉原型和 48 九类合成题库。实拍、眼镜、正式牌力和真机长测仍待验证。
+
 ## 初始工作顺序
 
 最先处理 [01 定义规则版本与玩家视角的数据契约](../../.scratch/mahjong-brain/issues/01-contracts.md) 和 [02 打通电脑与安卓的 C++ 最小构建](../../.scratch/mahjong-brain/issues/02-shared-build.md)，再用 [03 验证 Kotlin 和 JNI 传递牌局数据](../../.scratch/mahjong-brain/issues/03-jni-roundtrip.md) 验证安卓联通。[04 核对首批开源组件与数据使用范围](../../.scratch/mahjong-brain/issues/04-reuse-inventory.md) 可与核心工作并行。视觉侧先做 [42 制定视觉与记牌的独立样本方案](../../.scratch/mahjong-brain/issues/42-vision-protocol.md)，无需购买眼镜或采集真人影像。

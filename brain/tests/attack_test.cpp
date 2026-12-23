@@ -62,9 +62,20 @@ void robbedUpgrade() {
 } // namespace
 int main() {
     waits();
+    View risk{};
+    risk.discarded[1].fill(1);
+    risk.discarded[1][4] = 0;
+    int high = exposure(risk, 1, 4, false);
+    risk.discarded[1][4] = 1;
+    check(high > exposure(risk, 1, 4, false), "previous discard");
+    risk.lack[1] = 0;
+    check(!exposure(risk, 1, 4, false), "missing suit");
+    risk.retired[1] = true;
+    check(!exposure(risk, 1, 12, false), "retired");
     robbedUpgrade();
+    for (int policy : {10, 11})
     for (string rule : {"mcr-v1", "cs-v1", "sc-v1"}) {
-        string req = rule + " 183 10\n";
+        string req = rule + " 183 " + std::to_string(policy) + "\n";
         for (int i = 0;; ++i) {
             check(i < 100, "practice loop");
             auto answer = practice(req);

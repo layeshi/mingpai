@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
+import research
 from engine import ROOT, freeze
 from store import Run, read
 
@@ -65,7 +66,11 @@ class Workspace:
             run.update("invalid", error=str(exc))
 
     def post(self, command, body):
+        if command == "analyze":
+            return research.analyze(self.binary,body["rows"])
         with self.lock:
+            if command == "probe":
+                return research.probe(self.lookup(body["id"]), body["pair"])
             if command == "branch":
                 return self.lookup(body["id"]).branch(body["game"], body["step"], body["action"])
             if command == "pause":
@@ -109,7 +114,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; media-src 'self' blob:; frame-ancestors 'none'")
         self.end_headers()
         self.wfile.write(data)
 
@@ -133,15 +138,22 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(
                     self.server.workspace.post(api, json.loads(self.rfile.read(length)))
                 )
-            if url.path in ("/", "/app.js", "/style.css"):
+            if url.path in ("/", "/app.js", "/style.css", "/vision.html", "/vision.js"):
                 file = WEB / (url.path[1:] or "index.html")
                 return self.send(file.read_bytes(), mimetypes.guess_type(file)[0])
             if api == "history":
                 return self.send(self.server.workspace.history())
             params = parse_qs(url.query)
+            if api == "catalog":
+                return self.send(research.catalog())
+            if api == "sample":
+                return self.send(research.sample(params["category"][0],int(params["index"][0])))
             run = self.server.workspace.lookup(params["id"][0])
             if api == "run":
-                return self.send(run.details())
+                data = run.details()
+                if data["state"] == "complete":
+                    data["clusters"] = research.diagnose(run,data)
+                return self.send(data)
             if api == "game":
                 return self.send(run.game(int(params["game"][0])))
             if api == "plan":

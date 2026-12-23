@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明局 · 牌面识别</title><link rel="stylesheet" href="/style.css"><script defer src="/vision.js"></script></head>
+<body><header><a href="/" class="brand"><i>明</i>明局 <span>牌面识别 · 原型</span></a><a href="/">返回竞技场</a></header>
+<main class="vision">
+<aside>
+<h2>载入画面</h2>
+<p>先用合成样例练习。仅限全员同意、无赌注教学。画面留在当前浏览器。</p>
+<div class="line"><button id="example" class="primary">合成牌桌</button><button id="extend">追加弃牌</button></div>
+<label><input type="checkbox" id="consent"> 已获练习及素材使用同意</label>
+<label>图片或录像<input type="file" id="file" accept="image/*,video/*" disabled></label>
+<div class="line"><button id="camera" disabled>本机相机</button><button id="stop">停止并清空</button></div>
+<details><summary>取景要求与自定义牌样</summary><p>横屏对齐 5 行，牌面朝上、留空隙、深色桌布。上方四行从上到下分别为东南西北的公开弃牌，最下一行是本人门清手牌。每行最多 16 张。暂不识别副露和自由布局。</p>
+<label>牌样图 · 横向 9、9、9、7 张，依次为万筒条、东南西北中发白<input type="file" id="atlas" accept="image/*" disabled></label><p id="template">内置合成字形</p></details>
+</aside>
+<section><div class="bar"><h2>画面与牌局</h2><span id="source">合成样例</span></div>
+<canvas id="frame" width="1000" height="500" aria-label="牌桌画面"></canvas>
+<video id="feed" muted playsinline hidden></video>
+<p id="status" role="status"></p>
+<div class="bar"><h3>逐行核对</h3><button id="hold">暂停取帧</button></div>
+<p class="hint">点牌修改或移除，问号表示识别不确定。已有多张弃牌时只统计张数，未知顺序留空。模板相似度不代表正确概率。</p>
+<div id="rows"></div>
+<div class="line"><button id="confirm" class="primary">确认并计算牌效</button><button id="undo">撤销</button><button id="redo">重放</button></div>
+<pre id="advice"></pre><h3>事件记录</h3><ol id="events"></ol>
+<details><summary>查看结构化观测</summary><pre id="json"></pre></details>
+</section></main>
+<dialog id="picker"><div class="bar"><h3>选择牌面</h3><button id="cancel">取消</button></div><div id="opts"></div></dialog>
+</body></html>

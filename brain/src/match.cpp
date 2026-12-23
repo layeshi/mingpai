@@ -1,4 +1,5 @@
 #include "network.hpp"
+#include "attack.hpp"
 #include <chrono>
 #include <cstdlib>
 #include <iostream>
@@ -88,7 +89,9 @@ void play(istream &in, ostream &out) {
                             d = decide(v, 2, random);
                             d.reason = "fallback " + string(e.what());
                         }
-                } else
+                } else if (p == 10 || p == 11)
+                    d = mingju::attack(v, true, -1, p == 11);
+                else
                     d = decide(v, p, random);
                 auto us =
                     chrono::duration_cast<chrono::microseconds>(chrono::steady_clock::now() - start)

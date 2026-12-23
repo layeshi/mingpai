@@ -1,0 +1,18 @@
+{
+  "firstSorted": {
+    "category": "discard",
+    "n": 2000,
+    "optimal": 358,
+    "meanLoss": 0.038024590163934426,
+    "worstLoss": 0.13934426229508196,
+    "source": "613c550bee5a983e8f02ad021bfba0584297b8409e6cc9f09dfc34f808ec8097"
+  },
+  "basic-v1": {
+    "category": "discard",
+    "n": 2000,
+    "optimal": 2000,
+    "meanLoss": 0.0,
+    "worstLoss": 0.0,
+    "source": "613c550bee5a983e8f02ad021bfba0584297b8409e6cc9f09dfc34f808ec8097"
+  }
+}

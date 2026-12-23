@@ -14,7 +14,7 @@ struct Outcome {
     Seats score{}, win{}, loss{};
     long long peak = 0;
 };
-template <class T> Outcome game(T table, int candidate, int neural, const vector<Network> &nets) {
+template <class T> Outcome game(T table, int candidate, int neural, const vector<Network> &nets, bool defend) {
     constexpr bool standard = std::is_same_v<T, mcr::Table>;
     Outcome result;
     for (int i = 0; !table.done(); ++i) {
@@ -26,7 +26,7 @@ template <class T> Outcome game(T table, int candidate, int neural, const vector
             if constexpr (!standard) missing = table.lack(seat);
             if (seat == candidate) {
                 auto start = Clock::now();
-                replies[seat] = attack(v, standard, missing).action;
+                replies[seat] = attack(v, standard, missing, defend).action;
                 auto us =
                     std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - start).count();
                 result.peak = std::max<long long>(result.peak, us);
@@ -63,7 +63,8 @@ int main(int argc, char **argv) {
     string rule = argv[1];
     if (rule != "mcr" && rule != "cs" && rule != "sc") return 2;
     vector<Network> nets;
-    if (argc == 5) {
+    bool compare = argc == 5 && string(argv[4]) == "--defense";
+    if (argc == 5 && !compare) {
         if (rule != "mcr") return 2;
         nets.emplace_back(argv[4]);
     }
@@ -71,16 +72,17 @@ int main(int argc, char **argv) {
     for (int i = 0; i < count; i++) {
         int seed = first + i;
         auto wall = shuffleWall(rule == "mcr" ? 136 : 108, seed);
-        auto run = [&](int seat, int neural) {
-            return rule == "mcr" ? game(mcr::Table(wall, seed % 4), seat, neural, nets)
-                                 : game(regional::Table(rule == "sc", wall), seat, -1, nets);
+        auto run = [&](int seat, int neural, bool defend = false) {
+            return rule == "mcr" ? game(mcr::Table(wall, seed % 4), seat, neural, nets, defend)
+                                 : game(regional::Table(rule == "sc", wall), seat, -1, nets, defend);
         };
         Outcome b;
-        if (nets.empty()) b = run(-1, -1);
+        if (!compare && nets.empty()) b = run(-1, -1);
         for (int s = 0; s < 4; s++) {
             int neural = nets.empty() ? -1 : (s + 1) % 4;
             if (neural >= 0) b = run(-1, neural);
-            auto a = run(s, neural);
+            if (compare) b = run(s, -1);
+            auto a = run(s, neural, compare);
             std::cout << seed << '\t' << s << '\t' << b.score[s] << '\t' << a.score[s] << '\t'
                       << b.win[s] << '\t' << a.win[s] << '\t' << b.loss[s] << '\t' << a.loss[s] << '\t'
                       << a.peak << '\n';

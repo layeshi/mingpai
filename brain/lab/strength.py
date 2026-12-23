@@ -46,16 +46,21 @@ def main(binary, out, model=None):
     out.mkdir(parents=True, exist_ok=False)
     start = time.monotonic()
     starts, count = ({"mcr": 760000}, 256) if model else (STARTS, COUNT)
+    defense = str(model) == "--defense"
+    if defense:
+        starts, count = dict(mcr=810000, cs=820000, sc=830000), COUNT
     manifest = dict(starts=starts, count=count, workers=6, seconds_limit=600,
                     binary=sha256(binary.read_bytes()).hexdigest(),
                     source=sha256((ROOT / "src/attack.cpp").read_bytes()).hexdigest())
-    if model:
+    if defense:
+        manifest.update(candidate="B11", reference="B10")
+    elif model:
         manifest["model"] = sha256(model.read_bytes()).hexdigest()
     (out / "plan.json").write_text(json.dumps(manifest, indent=2) + "\n")
     results = {}
     with ThreadPoolExecutor(6) as pool:
         for rule, first in starts.items():
-            size = 8 if model else 32
+            size = 8 if model and not defense else 32
 
             def batch(seed):
                 remaining = start + manifest["seconds_limit"] - time.monotonic()

@@ -21,3 +21,6 @@ local.properties
 *.pt
 *.pth
 *.tflite
+
+# 隔离封存题和随机种子
+/.scratch/mahjong-brain/private/

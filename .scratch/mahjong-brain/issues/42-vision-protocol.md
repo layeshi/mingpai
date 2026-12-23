@@ -21,3 +21,5 @@ P8 · 视觉与眼镜 · [设计依据](../../../docs/mahjong-brain/07-android.m
 采样脚本、独立标注规范与授权模板。
 
 ## Comments
+
+- 2026-12-23 · [采样脚本](../../../brain/vision/sample.py)及[标注和授权模板](../../../brain/vision/README.md)已交。合成 12 帧每五帧采样得到 3 张，验证重复文件和无授权均被拒绝。 [第二轮记录](../../../brain/evidence/round2/README.md)

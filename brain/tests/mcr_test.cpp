@@ -1,4 +1,5 @@
 #include "network.hpp"
+#include "attack.hpp"
 #include <algorithm>
 #include <iostream>
 #include <numeric>
@@ -14,6 +15,9 @@ using namespace std;
     } while (false)
 static void same(const View &a, const View &b) {
     CHECK(features(a)==features(b));
+    CHECK(a.discarded == b.discarded && a.exposed == b.exposed);
+    auto left = mingju::attack(a, true, -1, true), right = mingju::attack(b, true, -1, true);
+    CHECK(left.action == right.action && left.reason == right.reason);
     CHECK(a.request == b.request && a.hand == b.hand && a.visible == b.visible && a.legal == b.legal &&
           a.left == b.left && a.fan.total == b.fan.total && a.fan.details == b.fan.details &&
           a.actor == b.actor && a.tile == b.tile && a.wind == b.wind && a.seat == b.seat &&

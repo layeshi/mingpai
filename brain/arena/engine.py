@@ -11,7 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TILES = [s + str(i + 1) for s, n in zip("WBTFJ", (9, 9, 9, 4, 3)) for i in range(n)]
-VERSIONS = {"B0": "random-1", "B1": "links-1", "B2": "shape-live-1", "B3":"lookahead-1","B4":"defense-1"}
+VERSIONS = {"B0": "random-1", "B1": "links-1", "B2": "shape-live-1", "B3":"lookahead-1","B4":"defense-1",
+            "B10":"attack-1", "B11":"balance-1"}
 RULE = "mcr-v1"
 
 
@@ -51,7 +52,7 @@ def freeze(
         or len(opponents) != 3
         or any(v not in VERSIONS for v in [candidate, reference, *opponents])
     ):
-        raise ValueError("仅支持复式国标及 B0–B4 固定版本")
+        raise ValueError("仅支持复式国标及 B0–B4、B10 和 B11")
     if (
         type(count) != int
         or not 1 <= count <= 100
@@ -176,7 +177,7 @@ def play(binary, cfg, job, branch=None):
         raise ValueError("牌墙与清单不一致")
     args = ["play", str(job["wind"])]
     for policy, seed in zip(job["policies"], job["seeds"]):
-        args.extend([policy[1], str(seed)])
+        args.extend([policy[1:], str(seed)])
     step, seat, action = branch or (-1, -1, "-")
     args.extend([str(step), str(seat), action.replace(" ", "_"), *tiles])
     start = time.monotonic()

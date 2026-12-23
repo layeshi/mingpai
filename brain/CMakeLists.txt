@@ -22,6 +22,11 @@ endif()
 
 if(NOT ANDROID)
     add_executable(mingju_check src/main.cpp)
+    add_executable(defense_audit lab/defense_audit.cpp)
+    target_link_libraries(defense_audit PRIVATE mingju_core)
+    add_executable(bank_audit bank/audit.cpp)
+    target_include_directories(bank_audit PRIVATE src vendor/mahjong)
+    target_link_libraries(bank_audit PRIVATE mingju_core)
     add_executable(paired lab/paired.cpp)
     target_link_libraries(paired PRIVATE mingju_core)
     add_executable(mingju_match src/match.cpp)
@@ -41,10 +46,14 @@ if(NOT ANDROID)
         add_test(NAME pilot_budget COMMAND ${Python3_EXECUTABLE} ${tests}/test_pilot.py)
         add_test(NAME snapshots COMMAND ${Python3_EXECUTABLE}
             ${tests}/test_views.py $<TARGET_FILE:mingju_check>)
+        add_test(NAME bank COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/bank/verify.py
+            ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/bank $<TARGET_FILE:bank_audit>)
+        add_test(NAME scoring COMMAND ${Python3_EXECUTABLE} ${tests}/test_bank.py)
         add_test(NAME corpus COMMAND ${Python3_EXECUTABLE} ${tests}/check_corpus.py)
         add_test(NAME mcr COMMAND mingju_audit)
         add_test(NAME matches COMMAND ${Python3_EXECUTABLE}
             ${tests}/test_matches.py $<TARGET_FILE:mingju_match>)
+        add_test(NAME research COMMAND ${Python3_EXECUTABLE} ${tests}/test_research.py $<TARGET_FILE:mingju_match>)
         add_test(NAME arena COMMAND ${Python3_EXECUTABLE}
             ${tests}/test_arena.py $<TARGET_FILE:mingju_match>)
     endif()

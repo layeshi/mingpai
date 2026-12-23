@@ -2,6 +2,8 @@
 const $ = id => document.getElementById(id)
 const seats = ['东','南','西','北']
 const names = ['随机合法','基础牌理','向听与进张','两步进攻','攻守兼顾']
+names[10]='增强试验版'
+names[11]='攻守试验版'
 const states = {running:'对战中',paused:'已暂停',checking:'核验记录中',complete:'已完成',invalid:'未通过检查'}
 const intro = $('workspace').innerHTML
 const esc = val => String(val).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -106,6 +108,7 @@ function render(){
     table(['净分 / 盘',...seats],r.sides.map((s,i)=>[label(i),...s.seats.map(a=>sign(a.net))]))+
     table(['相对对手分差',...c.opponents.map((v,i)=>'#'+(i+1)+' '+v)],r.sides.map((s,i)=>[label(i),...s.opponents.map(a=>sign(a.margin))]))+
     '<p class="hint">'+r.walls.map(w=>'墙 '+(w.group+1)+'　'+sign(w.delta)).join('　·　')+'</p></details></section>'
+  if(valid)html+=diagnostics(r)
   html+='<section class="block"><div class="bar"><h3>同墙回放</h3><button id="filter" class="small">'+(onlyLoss?'显示全部':'只看退步盘')+'</button></div><div id="pairs"></div></section>'
   $('workspace').innerHTML=html
   if($('toggle'))bind('toggle',async()=>{
@@ -113,6 +116,7 @@ function render(){
     await api(r.state==='running'?'pause':'resume',{id:current})
     await refresh(current)
   })
+  if(valid)bindCases(r)
   bind('filter',()=>{onlyLoss=!onlyLoss;render()})
   const rows=r.pairs.filter(p=>!onlyLoss||p.delta!=null&&p.delta<0).sort((a,b)=>(a.delta??Infinity)-(b.delta??Infinity))
   $('pairs').innerHTML=rows.length?table(['墙 / 座位','甲','乙','差值','首次分歧'],rows.map(p=>[
@@ -214,3 +218,93 @@ function display(){
   })
 }
 historyList().catch(alertUser)
+
+function diagnostics(r){
+  const items=r.clusters.map(g=>'<details><summary>'+g.label+'　'+g.cases.length+' 盘　合计 '+sign(g.total)+'</summary>'+
+    table(['配对','甲 → 乙','分差','替换甲的首次分歧'],g.cases.map(c=>[
+      '<button id="case'+c.pair+'">#'+(c.pair+1)+' · 第 '+(c.step+1)+' 步</button>',
+      c.moves.map(action).join(' → '),sign(c.delta),
+      '<button id="probe'+c.pair+'">只改这一步</button> <span id="result'+c.pair+'"></span>'
+    ]))+'</details>').join('')
+  return '<section class="block"><h3>退步分析</h3><p class="hint">按首次分歧和终局分组。替换这一步后继续用甲的策略，单盘结果仅提供复查线索。</p>'+
+    (items||'<p>没有可归类的退步盘。</p>')+'</section>'
+}
+function bindCases(r){
+  for(const g of r.clusters) for(const c of g.cases){
+    bind('case'+c.pair,()=>openPair(r.pairs[c.pair]))
+    bind('probe'+c.pair,async()=>{
+      const target=$('result'+c.pair)
+      const d=await api('probe',{id:r.id,pair:c.pair})
+      target.textContent='净分 '+sign(d.original)+' → '+sign(d.score)+(d.payer?' · 放铳':d.win?' · 和牌':'')
+    })
+  }
+}
+
+const categories={rules:'规则与和牌',efficiency:'向听与进张',discard:'弃牌与牌形',claims:'吃碰杠',high_value:'高价值牌型',defense:'防守与危险牌',push_fold:'攻守转换',endgame:'残局',observation:'观测缺失'}
+bind('dismiss',()=>$('lab').close())
+bind('research',async()=>{
+  const d=await api('catalog')
+  $('labBody').innerHTML=`<section class="block"><div class="bar"><h3>同墙版本比较</h3>
+  <select id="variant" aria-label="档案玩法"><option value="mcr">复式国标</option><option value="cs">长沙经典</option><option value="sc">四川血战</option></select></div>
+  <div id="rank"></div></section><section class="block"><h3>安卓模拟器 · 离线回放</h3><div id="devices"></div></section>
+  <section class="block"><h3>研究预算</h3><p>合成训练流程已验证 · ${d.train.rows} 条样本，教师和学生各 ${d.train.steps} 步</p>
+  ${d.budgets.length?table(['本地预试','已结算秒数','预算秒数','上次状态'],d.budgets.map(x=>[esc(x.name),fmt(x.used),x.limit,esc(x.status)])):'暂无本地预试账本'}</section>
+  <section class="block"><h3>专项题库 · 仅开放开发题</h3><div id="bank"></div><div id="exercise"></div></section>`
+  function show(){
+    const rule=$('variant').value,base={mcr:'B2',cs:'长沙 v1',sc:'四川 v1'}[rule]
+    $('rank').innerHTML='<p>对手为三名 '+base+'。仅列开发记录，按每轮净分排序，未参与正式排名。</p>'+
+      d.trials.filter(t=>t.rule===rule).map(t=>{
+        const versions=t.title==='第一轮'?[base,'B10']:['B10','B11']
+        return '<h4>'+t.title+' · '+t.walls+' 墙　'+versions[1]+' 减 '+versions[0]+'　'+sign(t.mean)+'</h4>'+
+          table(['版本','每盘净分','和牌率','放铳率'],[0,1].sort((a,b)=>t.net[b]-t.net[a]).map(i=>[versions[i],sign(t.net[i]),rate(t.win[i]),rate(t.deal_in[i])]))+
+          '<details><summary>95% 区间 '+t.ci.map(sign).join(' 至 ')+' · 查看退步记录和构建</summary>牌墙种子 '+t.first+'–'+(t.first+t.walls-1)+'，退步 '+t.down+' 墙，超时 '+t.games_over_limit+' 盘。最大单座退步在种子 '+t.worst[0]+' 的'+seats[t.worst[1]]+'位，得分 '+t.worst[2]+' → '+t.worst[3]+'。<br>构建 '+esc(t.binary)+'</details>'
+      }).join('')+(rule==='mcr'?'<button id="loadPair">载入第二轮阵容，另开小样本对战</button>':'')
+    if($('loadPair'))bind('loadPair',()=>{
+      $('lab').close()
+      $('candidate').value='B11';$('reference').value='B10'
+      for(const id of ['o1','o2','o3'])$(id).value='B2'
+      preview()
+    })
+    $('devices').innerHTML=table(['版本 · 阶段','请求数','P95 ms','最慢 ms'],Object.entries(d.device)
+      .filter(([k])=>k.includes(rule+'-v1-DRAW')).map(([k,v])=>[k.startsWith('balance')?'B11 · 摸牌':k.startsWith('attack')?'B10 · 摸牌':'基础 · 摸牌',v.requests,fmt(v.p95_us/1000),fmt(v.max_us/1000)]))
+  }
+  $('variant').onchange=show
+  show()
+  const counts=d.bank.counts||{}
+  $('bank').innerHTML=table(['专项','开发','验证','封存',''],Object.entries(counts).map(([k,n])=>[categories[k],n.development,n.validation,n.sealed,'<button id="bank-'+k+'">练习</button>']))
+  for(const k of Object.keys(counts)){
+    let i=0
+    bind('bank-'+k,async()=>{
+      const item=await api('sample?category='+k+'&index='+i)
+      i=(i+1)%counts[k].development
+      exercise(item)
+      bind('another',()=>$('bank-'+k).click())
+      $('exercise').scrollIntoView()
+    })
+  }
+  $('lab').showModal()
+})
+
+function exercise(item){
+  const d=item.input,a=item.answer
+  const code=t=>t.length===1?['F1','F2','F3','F4','J1','J2','J3']['ESWNRGH'.indexOf(t)]:({w:'W',p:'B',b:'T'})[t[0]]+t[1]
+  const readable=t=>t.replace(/[wpb][1-9]|[ESWNRGH]/g,x=>tileText(code(x)))
+  const line=(title,arr)=>'<p>'+title+'</p>'+tiles(arr.map(code))
+  let h='<h4>'+categories[item.category]+' · '+esc(item.id)+'</h4><h3>'+esc(item.question)+'</h3>'+line('本人手牌',d.hand)
+  if(d.visible?.length)h+=line('其他已知牌',d.visible)
+  if(d.offered)h+=line(d.fromLeft?'上家打出':'非上家打出',[d.offered])
+  if(d.missing)h+='<p>定缺 '+({w:'万',p:'筒',b:'条'})[d.missing]+'</p>'
+  if(d.unseen)h+=line('未见牌池',d.unseen)
+  if(d.threat)h+=line('风险成本 '+d.costFifths+'/5 分的牌',d.threat)
+  if(d.events)h+=table(['事件号','座位','弃牌'],d.events.map(([i,s,t])=>[i,seats[s],readable(t)]))
+  if(d.ranges)h+=table(['假设听口','权重','损失'],Object.entries(d.ranges).map(([ts,v])=>[readable(ts),...v]))
+  const outcomes={deduplicate:'合并重复帧',conflict:'同号冲突',accept:'正常接收',gap:'漏号',unknown:'未知牌',fifth:'出现第五张'}
+  function answer(v){
+    if('win' in v)return v.win?'可以和牌':'不能和牌'
+    if(v.action)return outcomes[v.action]+(v.confirm?'，暂停并确认':'，新增 '+v.new+' 条，还有 '+v.unseen+' 张未见')
+    if(v.outs)return '向听 '+v.shanten+'　进张未见 '+v.total+' 张　'+Object.entries(v.outs).map(([t,n])=>readable(t)+'×'+n).join('、')
+    if(v.before)return '威胁前　'+answer(v.before)+'威胁后　'+answer(v.after)
+    return v.best.map(readable).join(' / ')+table(['选择','预期收益损失'],Object.entries(v.loss).sort((x,y)=>x[1]-y[1]).map(([t,n])=>[readable(t),n+'/'+v.denominator]))
+  }
+  $('exercise').innerHTML=h+'<p class="hint">'+esc(item.reference)+'</p><details><summary>核对答案与依据</summary>'+answer(a)+'</details><button id="another">下一题</button>'
+}

@@ -2,6 +2,7 @@
 #include "regional.hpp"
 #include "shanten.h"
 #include <algorithm>
+#include <numeric>
 #include <sstream>
 #include <stdexcept>
 
@@ -11,7 +12,7 @@ namespace {
 struct Rating {
     int score = -100000;
     int liveSelf = 0, liveClaim = 0;
-    int distance = 0;
+    int distance = 0, penalty = 0;
 };
 
 // Track high-value three-chow patterns. Discount mixed shifted chows (6 fan). Each required
@@ -190,7 +191,36 @@ Decision opening(const View &v) {
 }
 } // namespace
 
-Decision attack(const View &v, bool standard, int missing) {
+// Count unseen ways to form a pung or chow with this discard. A single
+// wait remains possible even without a chow. No furiten in these rules.
+int exposure(const View &v, int s, int t, bool standard) {
+    if (v.retired.at(s) || s == v.seat || v.lack[s] == t / 9) return 0;
+    auto unseen = [&](int x) {
+        for (auto p : v.packs)
+            if (standard && !p.offer && p.tile == x) return 0;
+        return std::max(0, 4 - v.visible.at(x) - v.hand.at(x));
+    };
+    int n = unseen(t), ways = n * n + n;
+    if (t < 27) {
+        for (int i = t - 2; i <= t; ++i)
+            if (i >= 0 && i / 9 == t / 9 && (i + 2) / 9 == t / 9) {
+                int product = 1;
+                for (int j = i; j <= i + 2; ++j)
+                    if (j != t) product *= unseen(j);
+                ways += product;
+            }
+    }
+    const auto &river = v.discarded[s], &open = v.exposed[s];
+    int drops = std::accumulate(river.begin(), river.end(), 0);
+    int groups = std::accumulate(open.begin(), open.end(), 0) / 3;
+    int pressure = std::clamp(drops + 3 * groups - 5, 0, 17);
+    // Same-suit exposure increases the cost of feeding a potential flush.
+    int suit = std::accumulate(open.begin() + t / 9 * 9,
+                               open.begin() + std::min(34, t / 9 * 9 + 9), 0);
+    return pressure * ways * (river[t] ? 2 : 5) * (suit >= 6 ? 3 : 2) / 100;
+}
+
+Decision attack(const View &v, bool standard, int missing, bool defend) {
     if (missing < -1 || missing > 2 || (standard && missing != -1))
         throw std::invalid_argument("missing suit");
     auto &legal = v.legal;
@@ -210,6 +240,12 @@ Decision attack(const View &v, bool standard, int missing) {
         }
     }
     Judge judge(v, standard, missing);
+    Counts risk{};
+    if (defend)
+        for (int t = 0; t < 34; ++t)
+            if (v.hand[t])
+                for (int s = 0; s < 4; ++s)
+                    risk[t] += exposure(v, s, t, standard);
     Rating best;
     string choice;
     for (auto &a : legal) {
@@ -253,6 +289,13 @@ Decision attack(const View &v, bool standard, int missing) {
                     r.score -= 70;
                 r.score += v.visible[discard] * 7;
             }
+            if (defend && discard >= 0) {
+                int left = standard ? v.left[v.seat] : v.left[0] / 4;
+                int weight = r.liveSelf + r.liveClaim ? 1 : r.distance == 1 ? 3 : 5;
+                if (left <= 3 && !r.liveSelf && !r.liveClaim) weight += 6;
+                r.penalty = risk[discard] * weight / 6;
+                r.score -= r.penalty;
+            }
             r.score += bonus;
             if (op == "CHI" || op == "PENG") r.score -= standard ? 32 : (missing < 0 ? 8 : -90);
             if (r.score > best.score) {
@@ -275,6 +318,9 @@ Decision attack(const View &v, bool standard, int missing) {
         reason += "。常态自摸听口未见 " + std::to_string(best.liveSelf) + " 张，接和听口未见 " +
                   std::to_string(best.liveClaim) + " 张";
     if (!standard && (choice == "PENG" || choice.find("CHI ") == 0)) reason += "（含后续试弃）";
+    if (defend)
+        reason += "。按弃牌、副露及未见搭子权衡，试弃风险扣分 " +
+                  std::to_string(best.penalty) + "（排序用）";
     return {choice, reason};
 }
 } // namespace mingju

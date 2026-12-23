@@ -31,12 +31,12 @@ fun main(args: Array<String>) {
         return value
     }
     do {
-        for (policy in listOf(1, 10)) {
+        for (policy in listOf(1, 10, 11)) {
             for (profile in listOf("mcr-v1", "cs-v1", "sc-v1")) {
                 val seed = 183 + n
                 var req = "$profile $seed $policy\n"
                 for (i in 0..90) {
-                    val tag = if (policy == 1) profile else "attack-$profile"
+                    val tag = if (policy == 1) profile else if (policy == 11) "balance-$profile" else "attack-$profile"
                     val a = timed(tag) { Brain.practice(req, "", 500) }.split("|")
                     check(a.size >= 7)
                     if (duration == 0L) println("$seed $profile $policy $i " + a.joinToString("|"))

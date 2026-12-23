@@ -96,6 +96,13 @@ View Table::view(int s) const {
         if (i != s)
             for (int t = 0; t < 27; t++)
                 v.visible[t] += shown[i][t];
+    v.discarded = discarded;
+    v.lack = missing;
+    v.retired = out;
+    for (int i = 0; i < 4; ++i)
+        for (auto p : packs[i])
+            for (int j = 0; j < (p.type == 3 ? 4 : 3); ++j)
+                ++v.exposed[i][p.tile + (p.type == 1 ? j - 1 : 0)];
     auto &h = v.hand;
     auto &a = v.legal;
     int m = missing[s];
@@ -333,6 +340,7 @@ void Table::advance(const Replies &r) {
     if (op == "PLAY") {
         remove(s, t);
         ++visible[t];
+        ++discarded[s][t];
         tile = t;
         phase = "PLAY";
     } else if (op == "CHI" || op == "PENG") {

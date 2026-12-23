@@ -2,6 +2,7 @@
 
 import os
 import re
+import sys
 import subprocess
 import xml.etree.ElementTree as ET
 
@@ -31,6 +32,19 @@ def click(text):
 
 shell("am", "start", "-W", "cn.mingju.practice/mingju.Main")
 read()
+if "--balance" in sys.argv:
+    for region in ("复式国标", "长沙经典", "四川血战"):
+        click(region)
+        click("新开一盘")
+        click("策略")
+        click("攻守试验版")
+        assert any("攻守试验版" in s for s in nodes)
+        click("查看参考与依据")
+        assert not any("暂停" in s for s in nodes)
+        click("知道了")
+        click("练习首页")
+    print("B11 UI passed")
+    sys.exit(0)
 click("单手练习")
 for i in range(5):
     click("1万")
@@ -57,9 +71,7 @@ try:
         shell("cmd", "thermalservice", "override-status", str(step))
         read()
         assert (
-            any(levels[step] in k for k in nodes)
-            if step
-            else not any("热负载" in k for k in nodes)
+            any(levels[step] in k for k in nodes) if step else not any("热负载" in k for k in nodes)
         )
 finally:
     shell("cmd", "thermalservice", "reset")

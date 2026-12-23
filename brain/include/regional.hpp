@@ -12,7 +12,7 @@ struct Transfer {
 class Table {
     bool sc;
     vector<int> wall;
-    array<Counts, 4> hands{}, shown{};
+    array<Counts, 4> hands{}, shown{}, discarded{};
     array<vector<Pack>, 4> packs;
     array<bool, 4> out{}, locked{}, passed{};
     Seats missing{{-1, -1, -1, -1}}, score{};

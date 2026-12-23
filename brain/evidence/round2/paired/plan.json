@@ -1,0 +1,14 @@
+{
+  "starts": {
+    "mcr": 810000,
+    "cs": 820000,
+    "sc": 830000
+  },
+  "count": 1024,
+  "workers": 6,
+  "seconds_limit": 600,
+  "binary": "34d75d5d61d19ab979fa9ef3ae8e239fb1134991ba864a61110520c88066ec67",
+  "source": "2e76936ffd1ed387b61406726084a822a74b2478a754380e6c2494520b657e2f",
+  "candidate": "B11",
+  "reference": "B10"
+}
