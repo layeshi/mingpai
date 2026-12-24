@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>明局 · 虚拟牌局</title>
+    <link href="/studio.css" rel="stylesheet" />
+    <script type="module" src="/studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="logo" href="http://127.0.0.1:8765/"><b>明</b> 明局</a
+        ><span class="bar"></span>虚拟牌局<span class="space"></span
+        ><button id="sample">看原样片</button
+        ><a href="#history" id="queue">导出记录</a>
+      </div>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <span class="label">佩戴视角 · 本机生成</span>
+          <h1>牌局摄影台</h1>
+        </div>
+        <div class="right">
+          <button id="import">导入牌谱</button
+          ><input id="file" type="file" accept=".json" hidden /><button
+            class="random"
+            id="random"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c5 0 6-12 12-12h3m-3-3 3 3-3 3"
+              /></svg
+            >随机新一盘
+          </button>
+        </div>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <div class="board">
+        <div class="monitor">
+          <div class="screen">
+            <canvas
+              id="frame"
+              width="1280"
+              height="720"
+              aria-label="当前牌局三维走位预览"
+            ></canvas>
+            <div class="overlay">
+              <span id="caption">准备牌桌</span><span id="counter">00:00</span>
+            </div>
+            <div id="waiting">正在安排四席对战…</div>
+          </div>
+          <div class="transport">
+            <div class="line">
+              <button class="play" id="play" aria-label="播放或暂停">▶</button
+              ><button id="prev" title="上个动作">❮</button
+              ><button id="next" title="下个动作">❯</button
+              ><strong id="step">正在生成…</strong><span class="space"></span
+              ><select id="rate" aria-label="播放速度">
+                <option value="1">1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+                <option value=".5">0.5×</option>
+              </select>
+            </div>
+            <div id="rail">
+              <div id="segment"></div>
+              <div id="marks"></div>
+              <input
+                type="range"
+                id="scrub"
+                min="0"
+                max="1"
+                step=".01"
+                value="0"
+                aria-label="播放进度"
+              />
+            </div>
+            <div class="times">
+              <span id="clock">00:00</span><small>金色区间为导出范围</small
+              ><span id="total">00:00</span>
+            </div>
+          </div>
+          <section class="cut">
+            <div class="line">
+              <h2>导出范围</h2>
+              <span class="space"></span><button id="from">从当前开始</button
+              ><button id="whole">选整盘</button>
+            </div>
+            <div class="cutInputs">
+              <label
+                >起点（秒）<input
+                  id="start"
+                  type="number"
+                  min="0"
+                  step=".1"
+                  value="0" /></label
+              ><label
+                >时长（秒）<input
+                  id="length"
+                  type="number"
+                  min=".2"
+                  step=".1"
+                  value="15" /></label
+              ><label>跳到关键动作<select id="jump"></select></label>
+            </div>
+            <p>
+              预览只显示牌桌和轨迹。导出时由 Blender
+              渲染人物、抓牌动作和室内光影。
+            </p>
+          </section>
+        </div>
+        <aside>
+          <div class="line">
+            <h2>拍摄设置</h2>
+            <span class="space"></span><button id="reshot">同一盘换动作</button>
+          </div>
+          <div class="pair">
+            <label
+              >玩法<select id="rule">
+                <option value="cs">长沙经典</option>
+                <option value="sc">四川血战到底</option>
+              </select></label
+            >
+            <label
+              >佩戴座位<select id="seat">
+                <option value="0">东家</option>
+                <option value="1">南家</option>
+                <option value="2">西家</option>
+                <option value="3">北家</option>
+              </select></label
+            >
+            <label
+              >场景<select id="room">
+                <option value="club">棋牌室</option>
+                <option value="home">家庭客厅</option>
+              </select></label
+            >
+            <label
+              >光照<select id="light">
+                <option value="day">日光</option>
+                <option value="warm">暖灯</option>
+                <option value="glare">强反光</option>
+              </select></label
+            >
+            <label
+              >牌具<select id="style">
+                <option value="jade">翠绿 · 42 mm</option>
+                <option value="ocean">深蓝 · 38 mm</option>
+              </select></label
+            >
+            <label
+              >摆放<select id="layout">
+                <option value="natural">自然散放</option>
+                <option value="tidy">整齐</option>
+                <option value="crowded">拥挤</option>
+              </select></label
+            >
+          </div>
+          <div class="line cast">
+            <span>人物组合</span><span id="cast"></span
+            ><span class="space"></span><button id="recast">换一组</button>
+          </div>
+          <details>
+            <summary>复现与人物设置 <span id="seedtag"></span></summary>
+            <div id="advanced" class="pair"></div>
+            <div class="line">
+              <button id="recam">只换镜头</button><span class="space"></span
+              ><button id="apply">应用设置</button>
+            </div>
+          </details>
+          <div class="out">
+            <h2>导出视频</h2>
+            <div class="pair">
+              <label
+                >规格<select id="quality">
+                  <option value="full">1080p · 30 帧</option>
+                  <option value="small">720p · 15 帧</option>
+                  <option value="proof">试片 · 8 帧</option>
+                </select></label
+              ><label
+                >盘数<input id="count" type="number" min="1" max="20" value="1"
+              /></label>
+            </div>
+            <p id="estimate"></p>
+            <button class="primary" id="render" disabled>开始生成 MP4</button>
+            <p id="path"></p>
+          </div>
+        </aside>
+      </div>
+      <section id="history">
+        <div class="line">
+          <h2>导出记录</h2>
+          <span class="space"></span><span id="disk"></span>
+        </div>
+        <div id="jobs"></div>
+      </section>
+    </main>
+    <dialog id="viewer">
+      <div class="line">
+        <h2 id="viewtitle"></h2>
+        <span class="space"></span><button id="close">关闭 ×</button>
+      </div>
+      <video controls playsinline muted></video>
+    </dialog>
+  </body>
+</html>
