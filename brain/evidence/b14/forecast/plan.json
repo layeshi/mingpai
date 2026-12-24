@@ -1,0 +1,35 @@
+{
+  "binary": "04170a28ec8c6816fb9559a7e5d26e8f67e8db1c0847846ff1b526173c2bfad8",
+  "sources": {
+    "include/b13.hpp": "a46d39db7ee565988a86fa789cbeec5c714c9acc1e91f545cc1254b14b9df4af",
+    "include/b14.hpp": "935b3eca6a3bd00753bbe74513d6f4886843dcdc650cb0e259b74cf47f02de5b",
+    "include/value.hpp": "0df5278b6abf3dc07c8e9fadfb33c76c183a6d71df75f4f767590c9fd8f29789",
+    "src/b13_weights.inc": "9aa74038a52d867cfa32761f37cdab91dd4187b18e0753cb1aabfca4964a34bd",
+    "src/routes.cpp": "ac0b83f6740a368a66bcf4e78a3f3a69ee983a753b6354cc275c03b36d8eacd1",
+    "src/value.cpp": "53cbd95a5ae7510c75b5004a65a7a0da1e0a85a406a812ce408c101d73dec46d",
+    "src/regional.cpp": "fcc227ea35e7253325ee295aa6f9f40a4afac43253697a7a90bfc77d78b8d908",
+    "src/suit_fit.hpp": "a19f390a9f162ed6be3fb891ac57a5a5ef5f824ccd3ebc4e0ae1079fee02b180",
+    "lab/route_samples.cpp": "371c911e9ae54e90fdee3b4a6e0a5f276cb5a9c6811a2fd226d28289094e6244",
+    "lab/train_value.py": "04edf10c6b026e359fbbe32a3f5607c2fc47b6ea8d9e81495c1082732a788de9",
+    "lab/train_routes.py": "56ea12b5b6f328966325e8c4107333d486f019abe3ff136d44fd6c485ac0c941",
+    "src/learnt.cpp": "da5edd10965b8a38b7160228fea98898a6467af2f8a6f74365cf25eab0e22ab8",
+    "src/practice.cpp": "d97c1afdcae313d84f1f6ba45d89a41a2ec8919d1b444cd6d6ea87e247867390",
+    "include/mcr.hpp": "b8b5f4f66ed7355e284b034b5eea72ae8f410db5f2637d8d64966d956563153b",
+    "include/regional.hpp": "67f8a0d4fd6a19de7a9527379db22b16ccbe99981fa5d6efabccae6f7cfb2879",
+    "include/forecast.hpp": "f3698fe577282296894a9fa127be42e04f2654bb77a4801de71ad9bba9db4fac",
+    "src/forecast.cpp": "d31d9f82f07c03aa0e1f455cccb89d2c17ce3a27c96fc0f63f90ba21aeb63db5",
+    "lab/forecast_samples.cpp": "24af27a04bb55c4e0551694bd61553dcfbb3bc32414f1d7f19bb9d2241b06b58"
+  },
+  "first": {
+    "cs": 89000000,
+    "sc": 90000000
+  },
+  "deals": 280000,
+  "batch": 4000,
+  "holdout": 8000,
+  "epochs": 11,
+  "seed": 142,
+  "numpy": "2.5.5",
+  "workers": 8,
+  "seconds": 3600
+}

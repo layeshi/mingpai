@@ -1,0 +1,16 @@
+{
+  "first": 91500000,
+  "deals": 400000,
+  "seed": 145,
+  "batch": 4000,
+  "epochs": 14,
+  "binary": "7d33a22ff4c4cc5f9aa36c3f6cac134bc6d5963e7c4eb529f3c1fb8a582b883b",
+  "sources": {
+    "new2.cpp": "0fa6278d17cf8ab2630d8231bcff6844d5a0bde41a1a5281dade8400d0e91562",
+    "gen2.cpp": "0b8710631cf8ef23bc3e85e377a1f4b621e3c46f5e4d6428cee5e31173c1fb93",
+    "ahead.inc": "4b1ccae2ef48ecdec996665a733cadc40b5aa4449f44c7c4cc65aa0b7ae2152e",
+    "learn2.py": "c916a54e622cd43d023faf8e3ccab5e0e4912c0c0819abcf17f34284b1683d85",
+    "dev.inc": "cf744f23e1739f9b1d1977ae393e7e4c1a7da9640cf0c2d8b4fe6ad0ffafd83c",
+    "dev2.inc": "7bf771bac1e082254171e3b9cfbd128867b529b9532f895cb44c4db86993900d"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "workers": 8,
+  "seconds": 3600,
+  "binary": "772ced31247af990f78b27210485c6b63f438f51a8e6d5dc71d9f20560e5f036",
+  "columns": [
+    "seed",
+    "seat",
+    "net",
+    "win",
+    "deal_in",
+    "cost",
+    "high",
+    "kong",
+    "check",
+    "show",
+    "birds",
+    "multi",
+    "peak_us",
+    "opponent_us"
+  ],
+  "sources": {
+    "src/attack.cpp": "2e76936ffd1ed387b61406726084a822a74b2478a754380e6c2494520b657e2f",
+    "src/regional.cpp": "fcc227ea35e7253325ee295aa6f9f40a4afac43253697a7a90bfc77d78b8d908",
+    "src/learnt.cpp": "da5edd10965b8a38b7160228fea98898a6467af2f8a6f74365cf25eab0e22ab8",
+    "src/practice.cpp": "d97c1afdcae313d84f1f6ba45d89a41a2ec8919d1b444cd6d6ea87e247867390",
+    "lab/regional_score.cpp": "c10b5e221b97965b5a2d30d4ccfcf6e6dd1766a76004e5cfd9b7aef019173718",
+    "lab/train_regional.py": "da7d33e0dd68aca865aec1f52153c81bee40544e2390588b6f888106149ac118",
+    "include/learnt.hpp": "b7348dc67d2f9f0092e3463984daf7ecc162a540f437d5f8c43d9f3f6fd128de",
+    "include/b12.hpp": "7eb110ee2d2a70f1ece92846a3f72f64b2000a608153111a2142d19977dac14d",
+    "include/mcr.hpp": "b8b5f4f66ed7355e284b034b5eea72ae8f410db5f2637d8d64966d956563153b",
+    "include/regional.hpp": "67f8a0d4fd6a19de7a9527379db22b16ccbe99981fa5d6efabccae6f7cfb2879",
+    "src/suit_fit.hpp": "a19f390a9f162ed6be3fb891ac57a5a5ef5f824ccd3ebc4e0ae1079fee02b180",
+    "src/value.cpp": "47ead6b5b81e4d928dc3522d9bfddcd016bbda7db90c8a3d04692c3a9fb561e8",
+    "include/value.hpp": "0df5278b6abf3dc07c8e9fadfb33c76c183a6d71df75f4f767590c9fd8f29789",
+    "src/b13_weights.inc": "9aa74038a52d867cfa32761f37cdab91dd4187b18e0753cb1aabfca4964a34bd",
+    "lab/select_value.py": "b6dddb0552f7336c9e8dbf5fb06760eafcaef7e00e38fa77f1a7d7d025c14d9a",
+    "include/b13.hpp": "a46d39db7ee565988a86fa789cbeec5c714c9acc1e91f545cc1254b14b9df4af",
+    "include/b14.hpp": "bd6b5a639faf2fd055fa6274408cc3dc1cd189578ac7b64f0994cb3523d476d9",
+    "include/forecast.hpp": "f3698fe577282296894a9fa127be42e04f2654bb77a4801de71ad9bba9db4fac",
+    "src/value_net.hpp": "1f2e18e02559f44bafb379b28665f94bccab4c63c75ea335c4b282e085df134f",
+    "src/b14.cpp": "d3f6c56d4afde1b6c2bb6dfc2914012f39bec2c27508a6b6927e3a42ce7ce2b4",
+    "src/routes.cpp": "ac0b83f6740a368a66bcf4e78a3f3a69ee983a753b6354cc275c03b36d8eacd1",
+    "src/forecast.cpp": "d31d9f82f07c03aa0e1f455cccb89d2c17ce3a27c96fc0f63f90ba21aeb63db5",
+    "src/b14_weights.inc": "cf744f23e1739f9b1d1977ae393e7e4c1a7da9640cf0c2d8b4fe6ad0ffafd83c",
+    "src/b14_forecast.inc": "7bf771bac1e082254171e3b9cfbd128867b529b9532f895cb44c4db86993900d",
+    "src/b14_ahead.inc": "bb283e491c3ce8796d659bb0292c08d69259754ffeb5d7128a5f3845747941ba",
+    "src/b14_refined.inc": "a561e00cbcb9f344928c603e530fb70e0ae16e3a8211fd857db1911eca59eba7",
+    "lab/verify_routes.py": "0efc99210c268a5aff07dc4862b8d081c8a5f022fef13e033459c012c57929e7",
+    "lab/verify_value.py": "4470104b850eda3d538c3ee9411290f729f83e31ab1568e628280a7af7676283",
+    "lab/verify_regional.py": "c944ac062eedd77990cc13dcac12c47b14cbb86a01eee4f10a844d174d5b6cf7"
+  },
+  "groups": [
+    [
+      "sc",
+      "base",
+      94000000,
+      100000
+    ],
+    [
+      "sc",
+      "mixed",
+      96000000,
+      2048
+    ]
+  ],
+  "bootstrap": 5000,
+  "seed": 14,
+  "numpy": "2.5.5",
+  "policies": [
+    "B13",
+    "B14"
+  ],
+  "mixed": "following seat B11, two base",
+  "primary": "base requires positive B13 and lower 2.5 percentile of B14 - 1.20 * B13 > 0"
+}

@@ -1,0 +1,13 @@
+{
+  "base": {
+    "records": 400000,
+    "sha256": "20b39daab83877a9567d2489b75de1635130c2e6beb676263e989b6488b88f89"
+  },
+  "mixed": {
+    "records": 8192,
+    "sha256": "912edfe6994e6c62df15bcb2a1b09dc57f6cebc1c12f0fd7b4680c42527403bf"
+  },
+  "checked": "all non-timing fields",
+  "binary": "e49e8e2ce0a2d14f27b4ec73c10ffcfa6891b15a5b31c2a44d6f10328f8b8c35",
+  "elapsed_s": 50.121474666986614
+}

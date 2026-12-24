@@ -22,9 +22,9 @@ METRICS = ["net", "win", "deal_in", "cost"]
 SEED = 13
 
 
-def compare(before, after):
+def compare(before, after, *, seed=SEED, require_safer=True):
     # Sample complete walls. Identical indices for A/B, all seats and metrics.
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(seed)
     size = len(before)
     data = np.ascontiguousarray(np.vstack([before.T, after.T]))
     draws = []
@@ -46,18 +46,20 @@ def compare(before, after):
         margin=new[0] - 1.20 * base[0],
         margin_ci=margin,
         passed=bool(
-            base[0] > 0 and margin[0] > 0 and result["deal_in"]["delta_ci"][1] < 0
+            base[0] > 0
+            and margin[0] > 0
+            and (not require_safer or result["deal_in"]["delta_ci"][1] < 0)
         ),
     )
     return result
 
 
-def summarize(out):
+def summarize(out, groups=GROUPS, policies=("B12", "B13"), **criteria):
     report = {}
-    for rule, lineup, first, count in GROUPS:
+    for rule, lineup, first, count in groups:
         walls = []
         group = {"walls": count, "first": first}
-        for policy in ("B12", "B13"):
+        for policy in policies:
             path = out / f"{rule}-{lineup}-{policy}.tsv.gz"
             rows = np.asarray(parse(gzip.decompress(path.read_bytes()), first, count))
             if not (
@@ -79,10 +81,12 @@ def summarize(out):
             )
             group[policy] = stats
             walls.append(rows[:, 2:6].reshape(count, 4, 4).mean(1))
-        group["paired"] = compare(*walls)
+        group["paired"] = compare(*walls, **criteria)
         report[f"{rule}-{lineup}"] = group
     report["passed"] = all(
-        report[f"{rule}-base"]["paired"]["passed"] for rule in ("cs", "sc")
+        report[f"{rule}-base"]["paired"]["passed"]
+        for rule, lineup, *_ in groups
+        if lineup == "base"
     )
     return report
 

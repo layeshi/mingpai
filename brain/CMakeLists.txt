@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.18)
 project(mingju LANGUAGES CXX)
 add_library(mingju_core STATIC
-    src/shape.cpp src/view.cpp src/mcr.cpp src/attack.cpp src/policy.cpp src/network.cpp src/regional.cpp src/learnt.cpp src/value.cpp src/practice.cpp
+    src/shape.cpp src/view.cpp src/mcr.cpp src/attack.cpp src/policy.cpp src/network.cpp src/regional.cpp src/learnt.cpp src/value.cpp src/routes.cpp src/forecast.cpp src/b14.cpp src/practice.cpp
     vendor/mahjong/fan_calculator.cpp vendor/mahjong/shanten.cpp)
 target_include_directories(mingju_core PUBLIC include PRIVATE vendor/mahjong)
 target_compile_features(mingju_core PUBLIC cxx_std_17)
@@ -29,6 +29,14 @@ if(NOT ANDROID)
     target_link_libraries(bank_audit PRIVATE mingju_core)
     add_executable(region_exam lab/blind_replay.cpp lab/live_table.cpp)
     target_link_libraries(region_exam PRIVATE mingju_core)
+    add_executable(forecast_samples lab/forecast_samples.cpp)
+    target_link_libraries(forecast_samples PRIVATE mingju_core)
+    add_executable(opportunities lab/opportunities.cpp)
+    target_link_libraries(opportunities PRIVATE mingju_core)
+    add_executable(choice_samples lab/choice_samples.cpp)
+    target_link_libraries(choice_samples PRIVATE mingju_core)
+    add_executable(route_samples lab/route_samples.cpp)
+    target_link_libraries(route_samples PRIVATE mingju_core)
     add_executable(value_samples lab/value_samples.cpp)
     target_link_libraries(value_samples PRIVATE mingju_core)
     add_executable(regional_score lab/regional_score.cpp)

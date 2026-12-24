@@ -1,0 +1,32 @@
+{
+  "binary": "8d20e3b4be17bafd7380621618e6f90997dc95cbd9bfc3a8e74c01285ea3bef1",
+  "sources": {
+    "include/b13.hpp": "a46d39db7ee565988a86fa789cbeec5c714c9acc1e91f545cc1254b14b9df4af",
+    "include/b14.hpp": "935b3eca6a3bd00753bbe74513d6f4886843dcdc650cb0e259b74cf47f02de5b",
+    "include/value.hpp": "0df5278b6abf3dc07c8e9fadfb33c76c183a6d71df75f4f767590c9fd8f29789",
+    "src/b13_weights.inc": "9aa74038a52d867cfa32761f37cdab91dd4187b18e0753cb1aabfca4964a34bd",
+    "src/routes.cpp": "ac0b83f6740a368a66bcf4e78a3f3a69ee983a753b6354cc275c03b36d8eacd1",
+    "src/value.cpp": "53cbd95a5ae7510c75b5004a65a7a0da1e0a85a406a812ce408c101d73dec46d",
+    "src/regional.cpp": "fcc227ea35e7253325ee295aa6f9f40a4afac43253697a7a90bfc77d78b8d908",
+    "src/suit_fit.hpp": "a19f390a9f162ed6be3fb891ac57a5a5ef5f824ccd3ebc4e0ae1079fee02b180",
+    "lab/route_samples.cpp": "371c911e9ae54e90fdee3b4a6e0a5f276cb5a9c6811a2fd226d28289094e6244",
+    "lab/train_value.py": "04edf10c6b026e359fbbe32a3f5607c2fc47b6ea8d9e81495c1082732a788de9",
+    "lab/train_routes.py": "08c526b89180eacf4a12f14ade066af1ab176b05bbfc8132ddd21013287612a6",
+    "src/learnt.cpp": "da5edd10965b8a38b7160228fea98898a6467af2f8a6f74365cf25eab0e22ab8",
+    "src/practice.cpp": "d97c1afdcae313d84f1f6ba45d89a41a2ec8919d1b444cd6d6ea87e247867390",
+    "include/mcr.hpp": "b8b5f4f66ed7355e284b034b5eea72ae8f410db5f2637d8d64966d956563153b",
+    "include/regional.hpp": "67f8a0d4fd6a19de7a9527379db22b16ccbe99981fa5d6efabccae6f7cfb2879"
+  },
+  "first": {
+    "cs": 87000000,
+    "sc": 88000000
+  },
+  "deals": 480000,
+  "batch": 4000,
+  "holdout": 8000,
+  "epochs": 15,
+  "seed": 140,
+  "numpy": "2.5.5",
+  "workers": 8,
+  "seconds": 3600
+}

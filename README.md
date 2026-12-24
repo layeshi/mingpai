@@ -10,6 +10,12 @@ P4–P7 已开发国标模型对照、离线安卓练习、长沙经典和四川
 
 三种玩法均可在对局或复盘的「策略」中选择「增强试验版」。[无人对战报告](brain/evidence/strength/README.md)列出同墙得分、和牌率、放铳率和安卓模拟器验证结果。
 
+## 长沙与四川 B14 进张推演
+
+[训练、独立对战与复现](brain/evidence/b14/README.md) · [长沙逐项结果](brain/evidence/b14/cs-validation/summary.json) · [四川逐项结果](brain/evidence/b14/sc-validation/summary.json)
+
+在[本机竞技场](http://127.0.0.1:8814/)选择「B14 · 进张推演」。面对三名固定基础对手，两地各 10 万副新牌墙，B14 相比 B13 每盘净得分在长沙提高 22.12%，四川提高 23.49%。两地主对照的放铳率分别升至 12.01% 和 37.05%。[长沙另取 24 万墙复核](brain/evidence/b14/cs-confirm/summary.json)，提升 20.23%，95% 区间为 18.91%–21.58%，尚不能确认稳定超过 20%。B13 仍可选择，默认阵容和 B11 提示保持不变。结果限于桌面模拟。
+
 ## 长沙与四川 B13 稳健攻守
 
 [训练与独立验证](brain/evidence/b13/README.md) · [逐项成绩](brain/evidence/b13/validation/summary.json)

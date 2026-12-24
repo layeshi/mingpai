@@ -1,0 +1,13 @@
+{
+  "seed": 85195000,
+  "deals": 240000,
+  "batch": 2000,
+  "workers": 8,
+  "binary": "447df33c8515a32d61aad4105bfccc9f0d8a597e50b7d50ebc762d825182ab1b",
+  "sources": {
+    "advantage.cpp": "00a0c0588a741772969cff32090cce85c5f994b11e5a3fae5728d4b5aebbeb5c",
+    "collect.inc": "271602e89e438750416ce845f12353dbd865290720db85974d908db075083d59",
+    "cf.cpp": "473a6b2b0d0c54b92b1da932639bd8c2bf2e363c84f8c0ece4b596cf700feb8b",
+    "cf.py": "766db3cd9f788cbeedbf9a8f212e77f319d7accf29c2db277415672feb2bfe0c"
+  }
+}

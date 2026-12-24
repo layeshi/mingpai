@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "lab"))
 from external.exam import CODES, own_view, require, wall
 
-POLICIES = ("base", "B10", "B11", "B12", "B13", "ONNX", "human")
+POLICIES = ("base", "B10", "B11", "B12", "B13", "B14", "ONNX", "human")
 
 
 def judge(binary, rule, tiles, moves, choices=None, hint=False):
@@ -219,7 +219,7 @@ class Tables:
             )
             if probe.returncode == 0:
                 supported = probe.stdout.split()
-                self.local_policies.extend(p for p in ("B12", "B13") if p in supported)
+                self.local_policies.extend(p for p in ("B12", "B13", "B14") if p in supported)
         self.path = Path(folder) / "tables.sqlite"
         self.lock = threading.Lock()
         self.agents = {}
@@ -318,7 +318,7 @@ class Tables:
             }
         if op == "new":
             cfg = validate(body.get("config"))
-            for policy in ("B12", "B13"):
+            for policy in ("B12", "B13", "B14"):
                 if policy in cfg["players"]:
                     require(
                         policy in self.local_policies,

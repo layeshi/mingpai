@@ -1,0 +1,12 @@
+{
+  "seed": 91900000,
+  "deals": 200000,
+  "batch": 2000,
+  "workers": 8,
+  "binary": "20e190b57e3aa9a2895e606196ea30d1e6d4d5319cce3eb63707218d1e11c761",
+  "sources": {
+    "opportunities.cpp": "7e7705ffbdd0b8faf06fff5e8cf90acb4c152289ef1f4973f9e53f81170afe13",
+    "../../brain/src/b14.cpp": "cc57ea44dc079bc58b794b22e72b075fe7aaa3fe18bdbf518afdea25eeae0cd4",
+    "op_run.py": "d25bde39a9afc6953e9cdadc0691d7ae0b57229052df3d58baabe612df66afff"
+  }
+}

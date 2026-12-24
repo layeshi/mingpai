@@ -18,6 +18,7 @@ SCORER = Path(sys.argv.pop(1))
 ARENA = Path(sys.argv.pop(1)) if len(sys.argv) > 1 else None
 ARCHIVE = ROOT / "evidence/b12"
 B13 = ROOT / "evidence/b13"
+B14 = ROOT / "evidence/b14"
 TRAINING = ARCHIVE / "training"
 VALIDATION = ARCHIVE / "validation"
 
@@ -216,6 +217,120 @@ class RegionalTraining(unittest.TestCase):
                         all("HU" not in p["legal"] for p in after["players"])
                     )
             self.assertEqual(*views)
+
+    @unittest.skipUnless(ARENA, "NumPy and training executables required")
+    def test_routes(self):
+        import numpy as np
+        from train_choices import export as export_rank
+        from train_routes import export
+        from train_regional import digest
+        from verify_value import compare
+
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "sample"
+            rank = B14 / "choices"
+            export_rank(read(rank / "rank.json")["weights"], output)
+            self.assertEqual(
+                output.read_bytes(), (ROOT / "src/b14_rank.inc").read_bytes()
+            )
+            supply = B14 / "supply"
+            export(supply, output)
+            self.assertEqual(
+                output.read_bytes(), (ROOT / "src/b14_supply.inc").read_bytes()
+            )
+            first = str(read(supply / "plan.json")["seed"])
+            subprocess.run(
+                [SCORER.with_name("opportunities"), first, "2000", output],
+                check=True,
+                timeout=60,
+            )
+            self.assertEqual(digest(output), read(supply / "samples.json")[first])
+            first = str(read(rank / "plan.json")["seed"])
+            subprocess.run(
+                [SCORER.with_name("choice_samples"), first, "2000", output],
+                check=True,
+                timeout=90,
+            )
+            self.assertEqual(digest(output), read(rank / "samples.json")[first])
+            for kind, tag in [
+                ("routes", "weights"),
+                ("forecast", "forecast"),
+                ("ahead", "ahead"),
+                ("refined", "refined"),
+            ]:
+                source = B14 / kind
+                export(source, output)
+                self.assertEqual(
+                    output.read_bytes(), (ROOT / f"src/b14_{tag}.inc").read_bytes()
+                )
+                plan = read(source / "plan.json")
+                if kind in ("routes", "forecast"):
+                    for rule, first in plan["first"].items():
+                        binary = (
+                            "forecast_samples"
+                            if kind == "forecast"
+                            else "route_samples"
+                        )
+                        expected = read(source / f"{rule}-samples.json")["hashes"][
+                            f"{rule}-{first}"
+                        ]
+                        subprocess.run(
+                            [
+                                SCORER.with_name(binary),
+                                rule,
+                                str(first),
+                                "4000",
+                                output,
+                            ],
+                            timeout=60,
+                            check=True,
+                        )
+                        self.assertEqual(digest(output), expected)
+                else:
+                    first = plan["first"]
+                    expected = read(source / "samples.json")[str(first)]
+                    subprocess.run(
+                        [
+                            SCORER.with_name("route_samples"),
+                            kind,
+                            str(first),
+                            "4000",
+                            output,
+                        ],
+                        timeout=90,
+                        check=True,
+                    )
+                    self.assertEqual(digest(output), expected)
+        base = np.tile([1.0, 0.3, 0.2, 0.5], (20, 1))
+        for ratio, passed in [(1.19, False), (1.2, False), (1.21, True)]:
+            after = np.tile([ratio, 0.28, 0.23, 0.6], (20, 1))
+            self.assertEqual(
+                compare(base, after, seed=14, require_safer=False)["passed"], passed
+            )
+
+    @unittest.skipUnless(ARENA, "requires NumPy and region_exam")
+    def test_b14_archive(self):
+        for rule in ("sc", "cs"):
+            directory = B14 / f"{rule}-validation"
+            plan = read(directory / "freeze.json")
+            for name, lineup, start, count in plan["groups"]:
+                self.assertEqual(rule, name)
+                self.assertGreaterEqual(start, 93000000)
+                for policy in ("B13", "B14"):
+                    path = directory / f"{rule}-{lineup}-{policy}.tsv.gz"
+                    if lineup == "base":
+                        self.cross_check(rule, policy, path)
+                    raw = subprocess.check_output(
+                        [SCORER, rule, str(start), "16", policy, lineup]
+                    )
+                    with gzip.open(path) as stream:
+                        expected = parse(
+                            b"".join(stream.readline() for _ in range(64)), start, 16
+                        )
+                    self.assertEqual(
+                        [r[:-2] for r in parse(raw, start, 16)],
+                        [r[:-2] for r in expected],
+                    )
 
     def cross_check(self, rule, policy, path):
         with gzip.open(path) as stream:

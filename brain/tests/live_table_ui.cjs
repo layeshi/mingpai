@@ -63,6 +63,7 @@ async function run(browser, rule, seat) {
     assert.equal(await p.inputValue("#players select"), "B11");
     await p.selectOption("#players select", "B12");
     await p.selectOption("#players select", "B13");
+    await p.selectOption("#players select", "B14");
     await p.click("#more summary");
     await p.fill("#seed", rule === "cs" ? "42" : "20261278");
     await p.selectOption("#speed", "4");
@@ -141,7 +142,7 @@ async function run(browser, rule, seat) {
     await p.waitForTimeout(200);
     await checkRivers(p);
     await snap("done");
-    assert.equal(snapshot.config.players[0], "B13");
+    assert.equal(snapshot.config.players[0], "B14");
     assert.equal(snapshot.frames.at(-1).done, true);
     assert.equal(
       snapshot.results[0].scores.reduce((a, b) => a + b, 0),

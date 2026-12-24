@@ -2,6 +2,7 @@
 #include "attack.hpp"
 #include "b12.hpp"
 #include "b13.hpp"
+#include "b14.hpp"
 #include "learnt.hpp"
 #include "practice.hpp"
 #include "regional.hpp"
@@ -39,8 +40,12 @@ void play(bool sc, int seed, int seat, const string &mode, bool mixed, const reg
                     actions[s] = attack(v, false, v.lack[s], true).action;
                 else if (mode == "B12")
                     actions[s] = regional::b12(v).action;
+                else if (mode == "B14")
+                    actions[s] = regional::b14(v).action;
                 else if (mode == "B13")
                     actions[s] = regional::b13(v).action;
+                else if (mode == "route")
+                    actions[s] = regional::routeAction(v,style).action;
                 else if (mode == "value")
                     actions[s] = regional::valueAction(v, style).action;
                 else
@@ -102,20 +107,21 @@ int main(int argc, char **argv) {
     bool sc = rule == "sc";
     int first = std::stoi(argv[2]), count = std::stoi(argv[3]);
     if ((!sc && rule != "cs") || (lineup != "base" && lineup != "mixed") ||
-        !(mode == "B13" || mode == "B12" || mode == "value" || mode == "B11" || mode == "train" ||
+        !(mode == "B14" || mode == "B13" || mode == "B12" || mode == "value" ||
+          mode == "route" || mode == "B11" || mode == "train" ||
           (sc && (mode == "opening" || mode == "later"))) ||
         first < 0 || first > 100000000 || count <= 0 || count > 50000)
         return 2;
     regional::Weights w{};
     regional::Style style{};
-    if (mode == "value") {
+    if (mode == "value" || mode == "route") {
         for (auto &item : style)
             if (!(std::cin >> item) || item < -1000 || item > 1000)
                 return 2;
         string extra;
         if (std::cin >> extra)
             return 2;
-    } else if (mode != "B11" && mode != "B12" && mode != "B13") {
+    } else if (mode != "B11" && mode != "B12" && mode != "B13" && mode != "B14") {
         for (int *p :
              {&w.flush, &w.pairs, &w.pungs, &w.outs, &w.risk, &w.claim, &w.keepPair, &w.keepTriplet,
               &w.shortSuit, &w.openingPair, &w.openingTriplet, &w.openingLink, &w.gift})

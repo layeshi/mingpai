@@ -1,0 +1,12 @@
+{
+  "seed": 85500000,
+  "deals": 240000,
+  "batch": 2000,
+  "workers": 8,
+  "binary": "9dd23e77ec964f59b99357b9901fd5c34aaabc8c7c81fd18a0ec710fcf2f35fa",
+  "sources": {
+    "trajectory.cpp": "42841759591aef397876f137f4e7dd2fc227d055a2c5c59635e5405be881cffd",
+    "../../brain/src/b14.cpp": "cc57ea44dc079bc58b794b22e72b075fe7aaa3fe18bdbf518afdea25eeae0cd4",
+    "tr.py": "1d4564fa1f977036510ea6a6f417d0b75912b4e940dcc969ac8dbefee67e7f94"
+  }
+}

@@ -8,6 +8,7 @@ const versions = {
   B11: "B11 · 攻守",
   B12: "B12 · 净得分",
   B13: "B13 · 稳健攻守",
+  B14: "B14 · 进张推演",
   ONNX: "四川 ONNX",
   human: "我",
 };
@@ -955,7 +956,7 @@ document.addEventListener("keydown", (e) => {
 async function init() {
   const data = await api("list");
   available = data.available;
-  for (const policy of ["B12", "B13"]) {
+  for (const policy of ["B12", "B13", "B14"]) {
     if (data.policies?.includes(policy)) localPolicies.unshift(policy);
   }
   modelError = data.modelError;

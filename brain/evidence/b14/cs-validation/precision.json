@@ -1,0 +1,16 @@
+{
+  "rule": "cs",
+  "walls": 100000,
+  "seed": 14,
+  "replicates": 200000,
+  "margin": 0.0200265,
+  "supplemental_margin_ci": [
+    -0.000177,
+    0.04016503749999999
+  ],
+  "original_margin_ci": [
+    -0.00017110000000007376,
+    0.040953937499999926
+  ],
+  "original_passed": false
+}
