@@ -9,6 +9,7 @@
 3. [四方牌桌、真实牌面与观战控制](issues/03-table.md)
 4. [人机同桌和辅助练习](issues/04-human.md)
 5. [端到端验收与原有功能回归](issues/05-acceptance.md)
+6. [普通话、长沙话和四川话报牌](issues/06-voices.md)
 
 ## 第一轮已确认范围
 

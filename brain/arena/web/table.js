@@ -1,4 +1,5 @@
 import { code, name, tile, installFaces } from "./faces.js";
+import { tableAudio } from "./table-audio.js";
 const $ = (id) => document.getElementById(id);
 const winds = [..."东南西北"],
   suits = "万筒条";
@@ -99,8 +100,7 @@ let game = null,
   timer,
   selected = [],
   viewer = -1,
-  muted = true,
-  ctx;
+  pauseCount = 0;
 let previews = {},
   errorTime;
 const latest = () => game && pos === game.at;
@@ -161,7 +161,7 @@ function setup() {
   $("mySeat").hidden = !human;
   $("players").replaceChildren();
   winds.forEach((w, s) => {
-    const row = document.createElement("label");
+    const row = document.createElement("div");
     row.className = "seatRow";
     row.innerHTML = `<span class="wind">${w}</span>`;
     const input = document.createElement("select");
@@ -184,7 +184,7 @@ function setup() {
         draw();
       };
     }
-    row.append(input);
+    row.append(input, audio.seatSelect(s, w));
     $("players").append(row);
   });
   $("modelNote").textContent = sc ? modelError || "四川 ONNX 为本机外部模型，可按席位选用。" : "";
@@ -222,32 +222,14 @@ button("reset", () => {
   human = false;
   setup();
 });
-function tone(op) {
-  if (muted || !ctx) return;
-  const emphasis = ["PENG", "CHI", "GANG", "HU", "SELF", "OPEN", "BU"].includes(op);
-  for (let i = 0; i < (emphasis ? 2 : 1); i++) {
-    const start = ctx.currentTime + i * 0.095;
-    const o = ctx.createOscillator(),
-      g = ctx.createGain();
-    o.frequency.value = (op === "DRAW" ? 480 : emphasis ? 1020 : 780) + i * 185;
-    o.frequency.exponentialRampToValueAtTime(225, start + 0.045);
-    g.gain.setValueAtTime(0.0001, start);
-    g.gain.exponentialRampToValueAtTime(0.17, start + 0.003);
-    g.gain.exponentialRampToValueAtTime(0.0001, start + 0.07);
-    o.connect(g).connect(ctx.destination);
-    o.start(start);
-    o.stop(start + 0.08);
-  }
-}
-button("sound", async () => {
-  if (muted) {
-    ctx ??= new AudioContext();
-    await ctx.resume();
-  }
-  muted = !muted;
-  symbol("sound", muted ? "mute" : "sound", muted ? "开启声音" : "静音");
-  tone("PLAY");
-});
+const audio = tableAudio(
+  $("voice"),
+  $("voiceCast"),
+  (on) => symbol("sound", on ? "sound" : "mute", on ? "静音" : "开启声音"),
+  message,
+  () => !game,
+);
+button("sound", audio.toggle);
 button("expand", async () => {
   if (document.fullscreenElement) await document.exitFullscreen();
   else await document.body.requestFullscreen();
@@ -296,7 +278,9 @@ $("config").onsubmit = (e) => {
     },
   });
 };
-function pause() {
+function pause(finishCall = false) {
+  pauseCount++;
+  if (!finishCall) audio.stop();
   playing = false;
   justFinished = false;
   clearTimeout(timer);
@@ -314,12 +298,12 @@ function schedule() {
       game.num + 1 < game.config.count
     ) {
       timer = setTimeout(() => perform("next"), 4000);
-    } else pause();
+    } else pause(true);
     return;
   }
   const op = f.events.at(-1)[1].split(" ")[0];
   const ms = op === "DRAW" ? 1050 : op === "PLAY" ? 1450 : op === "DEAL" ? 1400 : 2050;
-  timer = setTimeout(() => advance(), ms / speed());
+  timer = setTimeout(advance, Math.max(ms / speed(), audio.delay()));
 }
 function seek(n, animate = false) {
   if (busy || !game) return;
@@ -331,7 +315,7 @@ function seek(n, animate = false) {
   render();
   if (animate) {
     animateFrame(prev, from);
-    if (live() && latest()) pause();
+    if (live() && latest()) pause(true);
   }
   schedule();
 }
@@ -356,6 +340,7 @@ function toggle() {
   if (current().done) {
     pos = 0;
     selected = [];
+    audio.play(current().events);
   }
   playing = true;
   render();
@@ -378,7 +363,7 @@ $("auto").onchange = schedule;
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) pause();
 });
-window.addEventListener("pagehide", pause);
+window.addEventListener("pagehide", () => pause());
 async function perform(op, fields = {}) {
   if (busy) return;
   busy = true;
@@ -387,7 +372,9 @@ async function perform(op, fields = {}) {
   const old = current(),
     from = locations();
   const wasLive = live();
+  const beforePause = pauseCount;
   const cold = ["new", "load", "next"].includes(op);
+  if (cold) audio.stop();
   try {
     controls();
     const r = await api(op, {
@@ -414,7 +401,8 @@ async function perform(op, fields = {}) {
     if (current().done && !($("auto").checked && r.num + 1 < r.config.count)) playing = false;
     busy = false;
     render();
-    if (op === "step") animateFrame(old, from);
+    if (op === "step") animateFrame(old, from, beforePause === pauseCount);
+    if (op === "new" || op === "next") audio.play(current().events);
     schedule();
   } catch (e) {
     busy = false;
@@ -734,11 +722,16 @@ function locations() {
     wall: Array.from(document.querySelectorAll("[data-stack]"), rect),
   };
 }
-function animateFrame(prev, from) {
+function animateFrame(prev, from, audible = true) {
   const f = current(),
     [s, action] = privateEvent(f.events.at(-1));
   const [op, c] = action.split(" ");
-  tone(op);
+  if (audible)
+    audio.play(f.events.map(privateEvent), {
+      rule: game.config.rule,
+      claimed: f.claimed,
+      order: game.order,
+    });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || s < 0) return;
   const side = $("side" + s);
   let target, source;
@@ -838,9 +831,8 @@ function controls() {
             ? "现场对战"
             : "已暂停";
   $("status").classList.toggle("on", !!game && (playing || waiting));
-  $("round").textContent = game
-    ? `${rules[game.config.rule]} · 第 ${game.num + 1}/${game.config.count} 盘`
-    : rules[$("rule").value] + " · 示例牌局";
+  $("tableRule").textContent = rules[game ? game.config.rule : $("rule").value];
+  $("roundNo").textContent = game ? `第 ${game.num + 1}/${game.config.count} 盘` : "示例牌局";
   $("start").disabled = busy || !available;
   $("play").disabled = !game || waiting;
   symbol("play", playing ? "pause" : "play", playing ? "暂停" : end ? "从头回放" : "继续");

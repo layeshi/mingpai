@@ -119,7 +119,7 @@ class Handler(BaseHTTPRequestHandler):
             else json.dumps(content, ensure_ascii=False).encode()
         )
         self.send_response(status)
-        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header("Content-Type", mime if mime == "audio/mpeg" else mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Security-Policy", "default-src 'self'; media-src 'self' blob:; frame-ancestors 'none'")
@@ -146,7 +146,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(
                     self.server.workspace.post(api, json.loads(self.rfile.read(length)))
                 )
-            if url.path in ("/", "/research.html", "/table.css", "/table.js", "/faces.js",
+            if url.path in ("/voices/zh.mp3", "/voices/cs.mp3", "/voices/sc.mp3"):
+                return self.send((WEB / url.path[1:]).read_bytes(), "audio/mpeg")
+            if url.path in ("/", "/research.html", "/table.css", "/table.js", "/faces.js", "/table-audio.js",
                             "/app.js", "/style.css", "/vision.html", "/vision.js",
                             "/regional.html", "/regional.js", "/regional.css"):
                 file = WEB / ("index.html" if url.path == "/research.html" else url.path[1:] or "table.html")
