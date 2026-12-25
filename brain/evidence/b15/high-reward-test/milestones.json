@@ -1,0 +1,89 @@
+{
+  "development_only": true,
+  "arms": [
+    {
+      "index": 0,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 1,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 2,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 3,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 4,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 5,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 6,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 7,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 8,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 9,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 10,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 11,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 12,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 13,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    }
+  ]
+}

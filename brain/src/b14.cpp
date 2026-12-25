@@ -1,3 +1,10 @@
+#include "b15_cs.hpp"
+#include "b15_fast.hpp"
+#include "b15_supply.hpp"
+#include "b15_dual.hpp"
+#include <optional>
+#include "b15_risk.hpp"
+#include "suit_fit.hpp"
 #include "b12.hpp"
 #include "b14.hpp"
 #include "forecast.hpp"
@@ -12,6 +19,7 @@ namespace {
 #include "b14_weights.inc"
 #include "b14_forecast.inc"
 #include "b14_supply.inc"
+#include "csSupply.inc"
 #include "b14_ahead.inc"
 #include "b14_refined.inc"
 
@@ -40,7 +48,7 @@ Cost danger(const View &v, int t) {
 
 // Estimate relative draw and call opportunities. Normalize over the
 // currently unseen kinds only. An unavailable tile cannot enter the draw.
-void estimateSupply(const View &v, Cost (&costs)[27], bool includeCalls) {
+void estimateSupply(const View &v, Cost (&costs)[27], bool includeCalls, int stage=0) {
     float pool[27]{}, active[27]{}, direct[27]{}, chiRate[27]{};
     float total = 0, supply = 0, show = 0, immediate = 0, chowSum = 0;
     for (int i = 0; i < 27; ++i) {
@@ -48,6 +56,17 @@ void estimateSupply(const View &v, Cost (&costs)[27], bool includeCalls) {
         if (!n)
             continue;
         auto y = infer<6>(probabilityInput(v, i), supplyWeights);
+        if(stage>=601 && stage<=605){
+            auto newer=balance::utility<192>(balance::availability(v,i),csSupply);
+            for(int j=0;j<6;++j)newer[j]=1.f/(1.f+std::exp(-newer[j]));
+            if(stage!=602)y[0]=newer[0];
+            if(stage!=601)for(int j=1;j<=3;j++)y[j]=newer[j];
+            if(stage==604||stage==605){y[4]=newer[4];y[5]=newer[5];}
+            if(stage==605){
+                y[2]=.4f*y[2]+.6f*std::clamp(newer[6],0.f,1.f);
+                y[3]=.5f*y[3]+.5f*std::clamp(newer[7],0.f,1.f);
+            }
+        }
         pool[i] = n * y[0];
         active[i] = y[1];
         direct[i] = y[2];
@@ -97,15 +116,16 @@ struct Prospects {
         risk += probability * opt.cost;
     }
 };
-Ahead examine(const View &v, Counts cards, vector<Pack> groups, const Cost *costs) {
+Ahead examine(const View &v, Counts cards, vector<Pack> groups, const Cost *costs, const plans::Supply *pool=nullptr,int fast=0) {
     auto full = routeInput(v, cards, groups);
     Ahead row{};
     std::copy(full.begin(), full.end(), row.begin());
     View table = v;
     table.left[0] = std::max(0, v.left[0] - 4);
+    int incoming=-1;
     auto eval = [&](const View &w, int out) {
         auto x = handInput(w, cards, groups);
-        auto [won, b, f, e, d, l, g, q] = changshaParent(x);
+        auto [won, b, f, e, d, l, g, q] = pool?plans::futureHand(x,cards,*pool,incoming,fast):changshaParent(x);
         float loss = out < 0 ? 0 : costs[out].hit + 5 * costs[out].big;
         float val = 1.52f * won + 5 * b + 1.25f * (d + 5 * l) + .04f * x[37] + .1f * x[38];
         return Option{val - loss, won, b, d + 5 * l, x[37], x[38], loss};
@@ -152,6 +172,7 @@ Ahead examine(const View &v, Counts cards, vector<Pack> groups, const Cost *cost
             --cards[i];
             continue;
         }
+        incoming=i;
         ++table.visible[i];
         auto best = [&](int skip) {
             Option z{};
@@ -254,8 +275,8 @@ using RankInput = array<float, 256>;
 // immediate discard, type of claim, and interactions with table pressure.
 // Slot 255 is zero here. Only the offline generator stores a label there.
 RankInput contextual(const View &v, const Counts &h, const vector<Pack> &p, const Cost *costs,
-                     int t, const string &a) {
-    auto x = examine(v, h, p, costs);
+                     int t, const string &a,const plans::Supply *pool=nullptr,int fast=0) {
+    auto x = examine(v, h, p, costs,pool,fast);
     auto d = infer<8>(x, deepWeights);
     auto e = infer<8>(x, refinedWeights);
     auto r = infer<8>(routeInput(v, h, p), csRoutes);
@@ -336,9 +357,11 @@ RankInput contextual(const View &v, const Counts &h, const vector<Pack> &p, cons
 }
 
 #include "b14_rank.inc"
+#include "b15_cs_features.hpp"
 enum class Stage { First, Refine, Play };
 Decision rankRoutes(const View &v, const Style &style, Stage stage, unsigned explore,
-                    vector<training::Candidate> *capture = nullptr) {
+                    vector<training::Candidate> *capture = nullptr,
+                    vector<balance::Choice> *choices = nullptr,int fast=0) {
     if (v.legal.empty())
         throw std::invalid_argument("no legal action");
     if (v.legal.size() == 1)
@@ -384,7 +407,7 @@ Decision rankRoutes(const View &v, const Style &style, Stage stage, unsigned exp
     // original estimator. Only the new Changsha policy uses supply.
     bool updated = stage == Stage::Play && !capture && !sc && (style[3] == 345 || style[3] == 301);
     if (updated)
-        estimateSupply(v, costs, style[3] == 345);
+        estimateSupply(v, costs, style[3] == 345, fast);
     struct State {
         Counts cards;
         vector<Pack> packs;
@@ -503,6 +526,27 @@ Decision rankRoutes(const View &v, const Style &style, Stage stage, unsigned exp
         if (it != states.end() && it > states.begin() + 2 && it->rating >= best - .5f)
             std::iter_swap(it, states.begin() + 2);
     }
+    if (choices) {
+        std::optional<plans::Supply> pool;
+        if(fast>=501 && fast<=503)pool.emplace(v);
+        auto emit=[&](const State &s) {
+            choices->push_back(describeCS(v,s.cards,s.packs,costs,s.discard,s.action,s.rating,pool?&*pool:nullptr,fast));
+        };
+        if(explore && states.size()>1) {
+            int index=1+explore%std::min<int>(states.size()-1,5);
+            if(v.actor!=v.seat && explore%4!=0)
+                for(int i=1;i<int(states.size());i++) if(states[i].action!=pick){index=i;break;}
+            emit(states.front());
+            emit(states[index]);
+        }else{
+            for(int i=0;i<int(states.size());i++){
+                auto &s=states[i];
+                if(s.action!="PASS"&&(i>=style[11] || s.rating<best-.75f))continue;
+                emit(s);
+            }
+        }
+        return {pick,""};
+    }
     if (capture) {
         if (states.size() < 2)
             return {pick, ""};
@@ -568,6 +612,12 @@ Decision rankRoutes(const View &v, const Style &style, Stage stage, unsigned exp
                                 : "按余牌、听口和放铳风险排序"};
 }
 } // namespace
+vector<balance::Choice> balance::shortlist(const View &v,int width,unsigned sample,int fast){
+    vector<Choice> rows;
+    Style cs{140,60,195,345,6,-5,-4,100,40,0,0,width};
+    rankRoutes(v,cs,Stage::Play,sample,nullptr,&rows,fast);
+    return rows;
+}
 vector<training::Candidate> training::alternatives(const View &v) {
     vector<Candidate> rows;
     rankRoutes(v, Style{140, 60, 175, 20, 6, -4, -3, 90, 40, 3, 10, 2}, Stage::Play, 0, &rows);

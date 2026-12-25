@@ -1,0 +1,25 @@
+{
+  "source": "ac708222c837ed3dd0319585815683f1fa03d5440f1e2c3c5a4ac2a6a7c84a80",
+  "pilot": {
+    "worst": 1.3877787807814457e-17,
+    "groups": 1491,
+    "actions": 10735,
+    "different": [
+      400,
+      808
+    ],
+    "digests": [
+      "410937e92c6bf5b6cfdc8ddde6e41b7d7270932382c111d1fea7b9ecef72cbbe",
+      "740d08b7eeb5619e197785469f90378ba1cea4d1c2f04e057db18a00701b8aa7"
+    ]
+  },
+  "first": 156700000,
+  "step": 100000,
+  "count": 16000,
+  "held": 2000,
+  "rounds": 4,
+  "budget": 3600,
+  "binary": "5c933aa21bd9a323ea6c4932c343bde0ab925f2a1ff4875e7265bc48099c52b6",
+  "normalization": "ae7e4ea91fb0671a795e933ffc4f616dbe2d48546a5071f7667d13b57d859fcc",
+  "proposal_floor": 0.2
+}

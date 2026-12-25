@@ -1,0 +1,8 @@
+{
+  "first": 157440000,
+  "count": 262144,
+  "batch": 64,
+  "workers": 8,
+  "seconds": 3600,
+  "binary": "34b0fc07745eac0a95f5693cba09fb621308b99ff90779cc11a4db1701fec5ff"
+}

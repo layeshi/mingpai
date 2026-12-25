@@ -1,0 +1,56 @@
+{
+  "decisions": 25894,
+  "rows": 179399,
+  "accuracy": 0.7947787132154167,
+  "nll": 0.5211426019668579,
+  "group": {
+    "action0": {
+      "count": 4206,
+      "correct": 3971
+    },
+    "action1": {
+      "count": 17872,
+      "correct": 13065
+    },
+    "action2": {
+      "count": 1002,
+      "correct": 837
+    },
+    "action3": {
+      "count": 1851,
+      "correct": 1769
+    },
+    "action4": {
+      "count": 282,
+      "correct": 260
+    },
+    "action5": {
+      "count": 0,
+      "correct": 0
+    },
+    "action6": {
+      "count": 667,
+      "correct": 664
+    },
+    "action7": {
+      "count": 14,
+      "correct": 14
+    },
+    "teacher2": {
+      "count": 5182,
+      "correct": 3997
+    },
+    "teacher3": {
+      "count": 7457,
+      "correct": 5713
+    },
+    "teacher4": {
+      "count": 4926,
+      "correct": 4017
+    },
+    "teacher5": {
+      "count": 8329,
+      "correct": 6853
+    }
+  }
+}

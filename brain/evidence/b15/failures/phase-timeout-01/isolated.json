@@ -1,0 +1,70 @@
+{
+  "binary": "28386ad03f9fa420b67300fe7957fcf71e6ac29ec6a6719c5c73ffebed5d9e8e",
+  "diagnostic_only": true,
+  "replay": [
+    {
+      "wall": 182215544,
+      "seat": 3,
+      "seconds": 0.045278667006641626,
+      "status": 0,
+      "stderr": "",
+      "rows": 44
+    },
+    {
+      "wall": 182215407,
+      "seat": 3,
+      "seconds": 0.04335558298043907,
+      "status": 0,
+      "stderr": "",
+      "rows": 44
+    },
+    {
+      "wall": 182215499,
+      "seat": 0,
+      "seconds": 0.04698541690595448,
+      "status": 0,
+      "stderr": "",
+      "rows": 44
+    },
+    {
+      "wall": 182215640,
+      "seat": 0,
+      "seconds": 0.04907383304089308,
+      "status": 0,
+      "stderr": "",
+      "rows": 44
+    },
+    {
+      "wall": 182215590,
+      "seat": 1,
+      "seconds": 0.044350167037919164,
+      "status": 0,
+      "stderr": "",
+      "rows": 44
+    },
+    {
+      "wall": 182215733,
+      "seat": 1,
+      "seconds": 0.04146370803937316,
+      "status": 0,
+      "stderr": "",
+      "rows": 44
+    },
+    {
+      "wall": 182215685,
+      "seat": 2,
+      "seconds": 0.040270416997373104,
+      "status": 0,
+      "stderr": "",
+      "rows": 44
+    },
+    {
+      "wall": 182215812,
+      "seat": 3,
+      "seconds": 0.040891582844778895,
+      "status": 0,
+      "stderr": "",
+      "rows": 44
+    }
+  ]
+}

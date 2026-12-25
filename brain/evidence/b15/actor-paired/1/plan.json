@@ -1,0 +1,12 @@
+{
+  "binary": "d17df9eaaf402d1cb3a08cc19eb3e8400afe22f20c145f151e5bb463cc153188",
+  "args": [
+    "build/b15/actor-pair1.weights"
+  ],
+  "first": 150000000,
+  "count": 24000,
+  "batch": 250,
+  "workers": 8,
+  "seconds": 3600,
+  "numpy": "2.5.5"
+}

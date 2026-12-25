@@ -1,0 +1,10 @@
+{
+  "binary": "4a1cc7207b515481f2f46213daf4b432a5f802e86f2a94623b0be5d8c8a95d31",
+  "args": [],
+  "first": 144000000,
+  "count": 640000,
+  "batch": 2000,
+  "workers": 4,
+  "seconds": 3600,
+  "numpy": "2.5.5"
+}

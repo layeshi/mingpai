@@ -1,0 +1,2441 @@
+{
+  "source": "build/b15/actor-rl5/csActorRL5.json",
+  "policy_hash": "ad0a8fbc44a40dd3c69b4966e343bd4924f83a88f1570aa0d2d16a707de04530",
+  "binary_weights": "7ccf1d58446af61dc959cea28db557e6c0b6d8049cac81360701196d6c798f4f",
+  "probe": "38e9cbfc4fbc571da8ef536656363c551aa3beec4c36ebf6c3d6053deb0eb0ba",
+  "max_probability_error": 1.7881393432617188e-07,
+  "parts": [
+    {
+      "rows": 22061,
+      "decisions": 3087,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        93,
+        75,
+        82
+      ],
+      "opponents": [
+        168,
+        18,
+        13,
+        24,
+        15,
+        12
+      ]
+    },
+    {
+      "rows": 22505,
+      "decisions": 3276,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        94,
+        79,
+        77
+      ],
+      "opponents": [
+        173,
+        12,
+        22,
+        13,
+        15,
+        15
+      ]
+    },
+    {
+      "rows": 21674,
+      "decisions": 3053,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        98,
+        82,
+        70
+      ],
+      "opponents": [
+        180,
+        15,
+        16,
+        13,
+        16,
+        10
+      ]
+    },
+    {
+      "rows": 21173,
+      "decisions": 3023,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        97,
+        81,
+        72
+      ],
+      "opponents": [
+        178,
+        15,
+        16,
+        17,
+        11,
+        13
+      ]
+    },
+    {
+      "rows": 21232,
+      "decisions": 3037,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        103,
+        81,
+        66
+      ],
+      "opponents": [
+        184,
+        15,
+        15,
+        13,
+        13,
+        10
+      ]
+    },
+    {
+      "rows": 22355,
+      "decisions": 3164,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        98,
+        70,
+        82
+      ],
+      "opponents": [
+        168,
+        15,
+        22,
+        16,
+        17,
+        12
+      ]
+    },
+    {
+      "rows": 22289,
+      "decisions": 3156,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        87,
+        82,
+        81
+      ],
+      "opponents": [
+        169,
+        16,
+        13,
+        14,
+        19,
+        19
+      ]
+    },
+    {
+      "rows": 21889,
+      "decisions": 3106,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        106,
+        76,
+        68
+      ],
+      "opponents": [
+        182,
+        18,
+        7,
+        13,
+        17,
+        13
+      ]
+    },
+    {
+      "rows": 21645,
+      "decisions": 3044,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        104,
+        76,
+        70
+      ],
+      "opponents": [
+        180,
+        16,
+        8,
+        13,
+        16,
+        17
+      ]
+    },
+    {
+      "rows": 22557,
+      "decisions": 3171,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        102,
+        69,
+        79
+      ],
+      "opponents": [
+        171,
+        20,
+        13,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "rows": 22260,
+      "decisions": 3054,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        98,
+        75,
+        77
+      ],
+      "opponents": [
+        173,
+        12,
+        22,
+        14,
+        15,
+        14
+      ]
+    },
+    {
+      "rows": 21817,
+      "decisions": 3071,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        94,
+        76,
+        80
+      ],
+      "opponents": [
+        170,
+        16,
+        11,
+        16,
+        15,
+        22
+      ]
+    },
+    {
+      "rows": 22594,
+      "decisions": 3225,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        93,
+        73,
+        84
+      ],
+      "opponents": [
+        166,
+        22,
+        13,
+        17,
+        17,
+        15
+      ]
+    },
+    {
+      "rows": 23261,
+      "decisions": 3210,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        102,
+        65,
+        83
+      ],
+      "opponents": [
+        167,
+        18,
+        13,
+        14,
+        17,
+        21
+      ]
+    },
+    {
+      "rows": 22590,
+      "decisions": 3186,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        96,
+        68,
+        85
+      ],
+      "opponents": [
+        164,
+        10,
+        12,
+        21,
+        24,
+        18
+      ]
+    },
+    {
+      "rows": 22069,
+      "decisions": 3097,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        90,
+        83,
+        77
+      ],
+      "opponents": [
+        173,
+        14,
+        21,
+        14,
+        18,
+        10
+      ]
+    },
+    {
+      "rows": 21991,
+      "decisions": 3112,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        99,
+        81,
+        70
+      ],
+      "opponents": [
+        180,
+        19,
+        11,
+        11,
+        17,
+        12
+      ]
+    },
+    {
+      "rows": 21870,
+      "decisions": 3000,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        97,
+        84,
+        69
+      ],
+      "opponents": [
+        181,
+        12,
+        13,
+        18,
+        9,
+        17
+      ]
+    },
+    {
+      "rows": 21943,
+      "decisions": 3106,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        87,
+        78,
+        85
+      ],
+      "opponents": [
+        165,
+        24,
+        16,
+        18,
+        12,
+        15
+      ]
+    },
+    {
+      "rows": 20974,
+      "decisions": 3042,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        97,
+        73,
+        80
+      ],
+      "opponents": [
+        170,
+        20,
+        21,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "rows": 21968,
+      "decisions": 3150,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        100,
+        66,
+        84
+      ],
+      "opponents": [
+        166,
+        17,
+        24,
+        9,
+        16,
+        18
+      ]
+    },
+    {
+      "rows": 22070,
+      "decisions": 3162,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        89,
+        80,
+        81
+      ],
+      "opponents": [
+        169,
+        9,
+        18,
+        21,
+        17,
+        16
+      ]
+    },
+    {
+      "rows": 22095,
+      "decisions": 3196,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        104,
+        84,
+        62
+      ],
+      "opponents": [
+        188,
+        8,
+        9,
+        15,
+        13,
+        17
+      ]
+    },
+    {
+      "rows": 21719,
+      "decisions": 3070,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        104,
+        80,
+        65
+      ],
+      "opponents": [
+        184,
+        6,
+        15,
+        11,
+        17,
+        16
+      ]
+    },
+    {
+      "rows": 22521,
+      "decisions": 3216,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        114,
+        75,
+        61
+      ],
+      "opponents": [
+        189,
+        8,
+        13,
+        8,
+        20,
+        12
+      ]
+    },
+    {
+      "rows": 21503,
+      "decisions": 3009,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        113,
+        69,
+        67
+      ],
+      "opponents": [
+        182,
+        15,
+        17,
+        13,
+        12,
+        10
+      ]
+    },
+    {
+      "rows": 22784,
+      "decisions": 3241,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        96,
+        70,
+        84
+      ],
+      "opponents": [
+        166,
+        14,
+        16,
+        24,
+        14,
+        16
+      ]
+    },
+    {
+      "rows": 21479,
+      "decisions": 3040,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        98,
+        66,
+        86
+      ],
+      "opponents": [
+        164,
+        20,
+        17,
+        24,
+        10,
+        15
+      ]
+    },
+    {
+      "rows": 21896,
+      "decisions": 3167,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        90,
+        92,
+        68
+      ],
+      "opponents": [
+        182,
+        13,
+        13,
+        14,
+        16,
+        12
+      ]
+    },
+    {
+      "rows": 21749,
+      "decisions": 3063,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        101,
+        72,
+        77
+      ],
+      "opponents": [
+        173,
+        15,
+        16,
+        17,
+        11,
+        18
+      ]
+    },
+    {
+      "rows": 21895,
+      "decisions": 3079,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        109,
+        81,
+        60
+      ],
+      "opponents": [
+        190,
+        8,
+        15,
+        11,
+        10,
+        16
+      ]
+    },
+    {
+      "rows": 21892,
+      "decisions": 3135,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        102,
+        80,
+        67
+      ],
+      "opponents": [
+        182,
+        13,
+        17,
+        12,
+        14,
+        11
+      ]
+    },
+    {
+      "rows": 21239,
+      "decisions": 2972,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        97,
+        76,
+        77
+      ],
+      "opponents": [
+        173,
+        18,
+        13,
+        12,
+        13,
+        21
+      ]
+    },
+    {
+      "rows": 21377,
+      "decisions": 3050,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        78,
+        84,
+        88
+      ],
+      "opponents": [
+        162,
+        16,
+        23,
+        13,
+        22,
+        14
+      ]
+    },
+    {
+      "rows": 21688,
+      "decisions": 3112,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        97,
+        77,
+        76
+      ],
+      "opponents": [
+        174,
+        13,
+        16,
+        15,
+        15,
+        17
+      ]
+    },
+    {
+      "rows": 21571,
+      "decisions": 3134,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        100,
+        68,
+        82
+      ],
+      "opponents": [
+        168,
+        14,
+        18,
+        15,
+        21,
+        14
+      ]
+    },
+    {
+      "rows": 22429,
+      "decisions": 3198,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        104,
+        69,
+        77
+      ],
+      "opponents": [
+        173,
+        17,
+        15,
+        19,
+        15,
+        11
+      ]
+    },
+    {
+      "rows": 21986,
+      "decisions": 3121,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        120,
+        66,
+        64
+      ],
+      "opponents": [
+        186,
+        17,
+        16,
+        11,
+        9,
+        11
+      ]
+    },
+    {
+      "rows": 21829,
+      "decisions": 3036,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        99,
+        72,
+        79
+      ],
+      "opponents": [
+        171,
+        13,
+        18,
+        21,
+        12,
+        15
+      ]
+    },
+    {
+      "rows": 21710,
+      "decisions": 3087,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        104,
+        63,
+        82
+      ],
+      "opponents": [
+        167,
+        15,
+        15,
+        17,
+        23,
+        12
+      ]
+    },
+    {
+      "rows": 21485,
+      "decisions": 3036,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        92,
+        88,
+        70
+      ],
+      "opponents": [
+        180,
+        14,
+        6,
+        13,
+        15,
+        22
+      ]
+    },
+    {
+      "rows": 20976,
+      "decisions": 2997,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        100,
+        82,
+        68
+      ],
+      "opponents": [
+        182,
+        14,
+        13,
+        18,
+        16,
+        7
+      ]
+    },
+    {
+      "rows": 22382,
+      "decisions": 3176,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        100,
+        72,
+        78
+      ],
+      "opponents": [
+        172,
+        8,
+        16,
+        16,
+        21,
+        17
+      ]
+    },
+    {
+      "rows": 21068,
+      "decisions": 3048,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        98,
+        85,
+        67
+      ],
+      "opponents": [
+        183,
+        12,
+        7,
+        16,
+        14,
+        18
+      ]
+    },
+    {
+      "rows": 22234,
+      "decisions": 3204,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        114,
+        76,
+        60
+      ],
+      "opponents": [
+        190,
+        13,
+        7,
+        13,
+        15,
+        12
+      ]
+    },
+    {
+      "rows": 21799,
+      "decisions": 3060,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        98,
+        73,
+        79
+      ],
+      "opponents": [
+        171,
+        19,
+        12,
+        18,
+        16,
+        14
+      ]
+    },
+    {
+      "rows": 22659,
+      "decisions": 3191,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        112,
+        69,
+        68
+      ],
+      "opponents": [
+        181,
+        13,
+        20,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "rows": 21410,
+      "decisions": 3070,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        91,
+        75,
+        84
+      ],
+      "opponents": [
+        166,
+        15,
+        18,
+        14,
+        18,
+        19
+      ]
+    },
+    {
+      "rows": 21906,
+      "decisions": 3113,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        93,
+        74,
+        83
+      ],
+      "opponents": [
+        167,
+        17,
+        20,
+        23,
+        13,
+        10
+      ]
+    },
+    {
+      "rows": 22111,
+      "decisions": 3088,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        110,
+        79,
+        61
+      ],
+      "opponents": [
+        189,
+        17,
+        13,
+        11,
+        6,
+        14
+      ]
+    },
+    {
+      "rows": 21151,
+      "decisions": 3068,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        96,
+        79,
+        75
+      ],
+      "opponents": [
+        175,
+        14,
+        17,
+        12,
+        13,
+        19
+      ]
+    },
+    {
+      "rows": 22124,
+      "decisions": 3108,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        87,
+        90,
+        72
+      ],
+      "opponents": [
+        177,
+        19,
+        17,
+        17,
+        8,
+        11
+      ]
+    },
+    {
+      "rows": 21292,
+      "decisions": 3105,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        98,
+        68,
+        84
+      ],
+      "opponents": [
+        166,
+        18,
+        20,
+        14,
+        14,
+        18
+      ]
+    },
+    {
+      "rows": 22001,
+      "decisions": 3054,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        98,
+        73,
+        79
+      ],
+      "opponents": [
+        171,
+        15,
+        18,
+        20,
+        11,
+        15
+      ]
+    },
+    {
+      "rows": 22650,
+      "decisions": 3151,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        98,
+        82,
+        70
+      ],
+      "opponents": [
+        180,
+        14,
+        15,
+        11,
+        18,
+        12
+      ]
+    },
+    {
+      "rows": 21978,
+      "decisions": 3101,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        100,
+        68,
+        82
+      ],
+      "opponents": [
+        168,
+        10,
+        15,
+        18,
+        20,
+        19
+      ]
+    },
+    {
+      "rows": 21753,
+      "decisions": 3123,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        101,
+        73,
+        76
+      ],
+      "opponents": [
+        174,
+        12,
+        18,
+        13,
+        18,
+        15
+      ]
+    },
+    {
+      "rows": 22765,
+      "decisions": 3216,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        94,
+        79,
+        77
+      ],
+      "opponents": [
+        173,
+        14,
+        16,
+        13,
+        15,
+        19
+      ]
+    },
+    {
+      "rows": 21421,
+      "decisions": 3059,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        96,
+        67,
+        87
+      ],
+      "opponents": [
+        163,
+        15,
+        26,
+        12,
+        18,
+        16
+      ]
+    },
+    {
+      "rows": 21900,
+      "decisions": 3089,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        96,
+        77,
+        77
+      ],
+      "opponents": [
+        173,
+        11,
+        21,
+        12,
+        18,
+        15
+      ]
+    },
+    {
+      "rows": 22804,
+      "decisions": 3214,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        95,
+        88,
+        66
+      ],
+      "opponents": [
+        183,
+        11,
+        18,
+        11,
+        9,
+        17
+      ]
+    },
+    {
+      "rows": 22525,
+      "decisions": 3146,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        98,
+        75,
+        77
+      ],
+      "opponents": [
+        173,
+        17,
+        7,
+        12,
+        24,
+        17
+      ]
+    },
+    {
+      "rows": 21317,
+      "decisions": 3079,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        109,
+        65,
+        76
+      ],
+      "opponents": [
+        174,
+        11,
+        12,
+        23,
+        8,
+        22
+      ]
+    },
+    {
+      "rows": 22366,
+      "decisions": 3180,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        104,
+        81,
+        65
+      ],
+      "opponents": [
+        185,
+        12,
+        12,
+        18,
+        9,
+        14
+      ]
+    },
+    {
+      "rows": 22366,
+      "decisions": 3140,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        103,
+        77,
+        70
+      ],
+      "opponents": [
+        180,
+        15,
+        16,
+        11,
+        12,
+        16
+      ]
+    },
+    {
+      "rows": 22296,
+      "decisions": 3190,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        103,
+        89,
+        58
+      ],
+      "opponents": [
+        192,
+        11,
+        14,
+        9,
+        13,
+        11
+      ]
+    },
+    {
+      "rows": 21626,
+      "decisions": 3096,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        94,
+        90,
+        66
+      ],
+      "opponents": [
+        184,
+        9,
+        11,
+        16,
+        18,
+        12
+      ]
+    },
+    {
+      "rows": 21710,
+      "decisions": 3093,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        100,
+        71,
+        79
+      ],
+      "opponents": [
+        171,
+        19,
+        11,
+        10,
+        18,
+        21
+      ]
+    },
+    {
+      "rows": 21592,
+      "decisions": 3091,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        88,
+        74,
+        88
+      ],
+      "opponents": [
+        162,
+        24,
+        13,
+        17,
+        16,
+        18
+      ]
+    },
+    {
+      "rows": 21245,
+      "decisions": 3012,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        97,
+        74,
+        78
+      ],
+      "opponents": [
+        171,
+        11,
+        15,
+        19,
+        16,
+        17
+      ]
+    },
+    {
+      "rows": 22153,
+      "decisions": 3192,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        101,
+        85,
+        64
+      ],
+      "opponents": [
+        186,
+        21,
+        16,
+        13,
+        8,
+        6
+      ]
+    },
+    {
+      "rows": 22222,
+      "decisions": 3203,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        96,
+        79,
+        75
+      ],
+      "opponents": [
+        175,
+        19,
+        10,
+        25,
+        8,
+        13
+      ]
+    },
+    {
+      "rows": 22255,
+      "decisions": 3132,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        86,
+        78,
+        86
+      ],
+      "opponents": [
+        164,
+        14,
+        25,
+        12,
+        20,
+        15
+      ]
+    },
+    {
+      "rows": 21698,
+      "decisions": 3078,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        77,
+        92,
+        81
+      ],
+      "opponents": [
+        169,
+        15,
+        10,
+        18,
+        20,
+        18
+      ]
+    },
+    {
+      "rows": 21247,
+      "decisions": 3048,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        105,
+        85,
+        60
+      ],
+      "opponents": [
+        190,
+        12,
+        16,
+        8,
+        12,
+        12
+      ]
+    },
+    {
+      "rows": 22389,
+      "decisions": 3128,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        96,
+        80,
+        74
+      ],
+      "opponents": [
+        176,
+        6,
+        8,
+        16,
+        18,
+        26
+      ]
+    },
+    {
+      "rows": 21912,
+      "decisions": 3078,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        92,
+        91,
+        67
+      ],
+      "opponents": [
+        183,
+        14,
+        11,
+        13,
+        9,
+        20
+      ]
+    },
+    {
+      "rows": 21738,
+      "decisions": 3047,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        102,
+        78,
+        70
+      ],
+      "opponents": [
+        180,
+        10,
+        12,
+        15,
+        11,
+        22
+      ]
+    },
+    {
+      "rows": 20936,
+      "decisions": 2939,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        106,
+        68,
+        76
+      ],
+      "opponents": [
+        174,
+        15,
+        14,
+        16,
+        13,
+        18
+      ]
+    },
+    {
+      "rows": 22098,
+      "decisions": 3187,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        111,
+        60,
+        79
+      ],
+      "opponents": [
+        171,
+        14,
+        20,
+        11,
+        14,
+        20
+      ]
+    },
+    {
+      "rows": 21850,
+      "decisions": 3071,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        87,
+        79,
+        84
+      ],
+      "opponents": [
+        166,
+        19,
+        15,
+        15,
+        14,
+        21
+      ]
+    },
+    {
+      "rows": 22013,
+      "decisions": 3186,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        102,
+        87,
+        61
+      ],
+      "opponents": [
+        189,
+        13,
+        15,
+        11,
+        7,
+        15
+      ]
+    },
+    {
+      "rows": 21378,
+      "decisions": 3039,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        104,
+        77,
+        69
+      ],
+      "opponents": [
+        181,
+        14,
+        11,
+        13,
+        12,
+        19
+      ]
+    },
+    {
+      "rows": 20268,
+      "decisions": 2877,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        107,
+        81,
+        61
+      ],
+      "opponents": [
+        188,
+        11,
+        11,
+        12,
+        7,
+        20
+      ]
+    },
+    {
+      "rows": 22028,
+      "decisions": 3049,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        103,
+        70,
+        77
+      ],
+      "opponents": [
+        173,
+        14,
+        21,
+        9,
+        12,
+        21
+      ]
+    },
+    {
+      "rows": 21557,
+      "decisions": 3034,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        93,
+        73,
+        84
+      ],
+      "opponents": [
+        166,
+        16,
+        20,
+        16,
+        17,
+        15
+      ]
+    },
+    {
+      "rows": 21293,
+      "decisions": 3021,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        97,
+        65,
+        88
+      ],
+      "opponents": [
+        162,
+        18,
+        18,
+        13,
+        14,
+        25
+      ]
+    },
+    {
+      "rows": 21870,
+      "decisions": 3111,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        108,
+        66,
+        76
+      ],
+      "opponents": [
+        174,
+        13,
+        15,
+        20,
+        13,
+        15
+      ]
+    },
+    {
+      "rows": 22216,
+      "decisions": 3098,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        93,
+        70,
+        87
+      ],
+      "opponents": [
+        163,
+        25,
+        18,
+        11,
+        14,
+        19
+      ]
+    },
+    {
+      "rows": 20676,
+      "decisions": 2970,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        119,
+        57,
+        74
+      ],
+      "opponents": [
+        176,
+        17,
+        10,
+        11,
+        16,
+        20
+      ]
+    },
+    {
+      "rows": 21997,
+      "decisions": 3101,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        96,
+        77,
+        77
+      ],
+      "opponents": [
+        173,
+        16,
+        13,
+        18,
+        17,
+        13
+      ]
+    },
+    {
+      "rows": 22010,
+      "decisions": 3154,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        100,
+        67,
+        83
+      ],
+      "opponents": [
+        167,
+        12,
+        17,
+        14,
+        21,
+        19
+      ]
+    },
+    {
+      "rows": 21863,
+      "decisions": 3125,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        101,
+        83,
+        66
+      ],
+      "opponents": [
+        184,
+        14,
+        14,
+        13,
+        15,
+        10
+      ]
+    },
+    {
+      "rows": 20838,
+      "decisions": 2953,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        103,
+        78,
+        69
+      ],
+      "opponents": [
+        181,
+        14,
+        13,
+        12,
+        19,
+        11
+      ]
+    },
+    {
+      "rows": 21570,
+      "decisions": 3056,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        89,
+        70,
+        91
+      ],
+      "opponents": [
+        159,
+        14,
+        21,
+        16,
+        17,
+        23
+      ]
+    },
+    {
+      "rows": 22235,
+      "decisions": 3143,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        101,
+        76,
+        73
+      ],
+      "opponents": [
+        177,
+        15,
+        14,
+        17,
+        17,
+        10
+      ]
+    },
+    {
+      "rows": 22361,
+      "decisions": 3173,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        93,
+        69,
+        88
+      ],
+      "opponents": [
+        162,
+        28,
+        17,
+        17,
+        11,
+        15
+      ]
+    },
+    {
+      "rows": 22068,
+      "decisions": 3139,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        100,
+        79,
+        71
+      ],
+      "opponents": [
+        179,
+        9,
+        24,
+        15,
+        10,
+        13
+      ]
+    },
+    {
+      "rows": 21406,
+      "decisions": 3005,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        96,
+        75,
+        79
+      ],
+      "opponents": [
+        171,
+        23,
+        15,
+        13,
+        12,
+        16
+      ]
+    },
+    {
+      "rows": 21487,
+      "decisions": 2975,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        95,
+        75,
+        80
+      ],
+      "opponents": [
+        170,
+        9,
+        23,
+        12,
+        14,
+        22
+      ]
+    },
+    {
+      "rows": 21330,
+      "decisions": 3014,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        95,
+        81,
+        74
+      ],
+      "opponents": [
+        176,
+        22,
+        16,
+        9,
+        16,
+        11
+      ]
+    },
+    {
+      "rows": 20811,
+      "decisions": 3004,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        104,
+        83,
+        63
+      ],
+      "opponents": [
+        187,
+        16,
+        14,
+        15,
+        6,
+        12
+      ]
+    },
+    {
+      "rows": 21760,
+      "decisions": 3132,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        102,
+        101,
+        47
+      ],
+      "opponents": [
+        203,
+        8,
+        10,
+        7,
+        13,
+        9
+      ]
+    },
+    {
+      "rows": 22326,
+      "decisions": 3149,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        95,
+        70,
+        85
+      ],
+      "opponents": [
+        165,
+        23,
+        10,
+        17,
+        17,
+        18
+      ]
+    },
+    {
+      "rows": 22922,
+      "decisions": 3230,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        106,
+        78,
+        66
+      ],
+      "opponents": [
+        184,
+        11,
+        14,
+        9,
+        20,
+        12
+      ]
+    },
+    {
+      "rows": 21561,
+      "decisions": 3025,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        83,
+        93,
+        73
+      ],
+      "opponents": [
+        176,
+        15,
+        16,
+        14,
+        14,
+        14
+      ]
+    },
+    {
+      "rows": 22130,
+      "decisions": 3119,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        92,
+        79,
+        79
+      ],
+      "opponents": [
+        171,
+        14,
+        12,
+        26,
+        17,
+        10
+      ]
+    },
+    {
+      "rows": 21818,
+      "decisions": 3056,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        100,
+        67,
+        83
+      ],
+      "opponents": [
+        167,
+        12,
+        23,
+        11,
+        23,
+        14
+      ]
+    },
+    {
+      "rows": 21970,
+      "decisions": 3087,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        99,
+        78,
+        73
+      ],
+      "opponents": [
+        177,
+        11,
+        12,
+        17,
+        16,
+        17
+      ]
+    },
+    {
+      "rows": 22172,
+      "decisions": 3108,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        105,
+        77,
+        68
+      ],
+      "opponents": [
+        182,
+        11,
+        16,
+        11,
+        15,
+        15
+      ]
+    },
+    {
+      "rows": 22351,
+      "decisions": 3139,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        93,
+        79,
+        78
+      ],
+      "opponents": [
+        172,
+        14,
+        15,
+        10,
+        18,
+        21
+      ]
+    },
+    {
+      "rows": 22878,
+      "decisions": 3288,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        90,
+        85,
+        75
+      ],
+      "opponents": [
+        175,
+        16,
+        16,
+        13,
+        13,
+        17
+      ]
+    },
+    {
+      "rows": 21539,
+      "decisions": 3035,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        93,
+        79,
+        78
+      ],
+      "opponents": [
+        172,
+        20,
+        15,
+        16,
+        14,
+        13
+      ]
+    },
+    {
+      "rows": 21744,
+      "decisions": 3096,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        89,
+        73,
+        88
+      ],
+      "opponents": [
+        162,
+        23,
+        13,
+        18,
+        14,
+        20
+      ]
+    },
+    {
+      "rows": 21523,
+      "decisions": 3077,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        96,
+        90,
+        64
+      ],
+      "opponents": [
+        186,
+        17,
+        9,
+        8,
+        15,
+        15
+      ]
+    },
+    {
+      "rows": 21989,
+      "decisions": 3095,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        98,
+        72,
+        79
+      ],
+      "opponents": [
+        170,
+        14,
+        13,
+        12,
+        21,
+        19
+      ]
+    },
+    {
+      "rows": 21952,
+      "decisions": 3037,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        110,
+        65,
+        75
+      ],
+      "opponents": [
+        175,
+        20,
+        12,
+        16,
+        13,
+        14
+      ]
+    },
+    {
+      "rows": 21205,
+      "decisions": 3018,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        96,
+        84,
+        70
+      ],
+      "opponents": [
+        180,
+        15,
+        19,
+        11,
+        13,
+        12
+      ]
+    },
+    {
+      "rows": 21375,
+      "decisions": 3046,
+      "no_choice": 0,
+      "held": false,
+      "groups": [
+        90,
+        76,
+        84
+      ],
+      "opponents": [
+        166,
+        13,
+        25,
+        20,
+        19,
+        7
+      ]
+    },
+    {
+      "rows": 22274,
+      "decisions": 3149,
+      "no_choice": 1,
+      "held": false,
+      "groups": [
+        88,
+        79,
+        82
+      ],
+      "opponents": [
+        167,
+        23,
+        14,
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "rows": 22266,
+      "decisions": 3151,
+      "no_choice": 0,
+      "held": true,
+      "groups": [
+        98,
+        79,
+        73
+      ],
+      "opponents": [
+        177,
+        8,
+        14,
+        19,
+        13,
+        19
+      ]
+    },
+    {
+      "rows": 22072,
+      "decisions": 3120,
+      "no_choice": 0,
+      "held": true,
+      "groups": [
+        96,
+        80,
+        74
+      ],
+      "opponents": [
+        176,
+        14,
+        12,
+        16,
+        19,
+        13
+      ]
+    },
+    {
+      "rows": 21868,
+      "decisions": 3090,
+      "no_choice": 0,
+      "held": true,
+      "groups": [
+        102,
+        70,
+        78
+      ],
+      "opponents": [
+        172,
+        10,
+        19,
+        19,
+        18,
+        12
+      ]
+    },
+    {
+      "rows": 21966,
+      "decisions": 3066,
+      "no_choice": 0,
+      "held": true,
+      "groups": [
+        101,
+        79,
+        70
+      ],
+      "opponents": [
+        180,
+        8,
+        13,
+        10,
+        17,
+        22
+      ]
+    },
+    {
+      "rows": 22076,
+      "decisions": 3083,
+      "no_choice": 0,
+      "held": true,
+      "groups": [
+        97,
+        69,
+        84
+      ],
+      "opponents": [
+        166,
+        24,
+        15,
+        10,
+        15,
+        20
+      ]
+    },
+    {
+      "rows": 21109,
+      "decisions": 3012,
+      "no_choice": 0,
+      "held": true,
+      "groups": [
+        89,
+        84,
+        77
+      ],
+      "opponents": [
+        173,
+        15,
+        12,
+        18,
+        18,
+        14
+      ]
+    },
+    {
+      "rows": 21851,
+      "decisions": 3084,
+      "no_choice": 0,
+      "held": true,
+      "groups": [
+        100,
+        83,
+        67
+      ],
+      "opponents": [
+        183,
+        13,
+        13,
+        19,
+        16,
+        6
+      ]
+    },
+    {
+      "rows": 21802,
+      "decisions": 3138,
+      "no_choice": 0,
+      "held": true,
+      "groups": [
+        114,
+        61,
+        75
+      ],
+      "opponents": [
+        175,
+        12,
+        19,
+        15,
+        17,
+        12
+      ]
+    }
+  ]
+}

@@ -60,7 +60,10 @@ class RegionalExam(unittest.TestCase):
 
     def test_hidden(self):
         for rule, policy in (
-            (r, p) for r in ("cs", "sc") for p in ("B11", "B12", "B13", "B14")
+            (r, p)
+            for r in ("cs", "sc")
+            for p in ("B11", "B12", "B13", "B14", "B15")
+            if p != "B15" or r == "sc"
         ):
 
             def observe(tiles, rule=rule, policy=policy):

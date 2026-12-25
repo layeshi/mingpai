@@ -28,7 +28,7 @@ for rule in ["cs", "sc"]:
 
 def exercise(folder, rule, human, rotate=True, model=False):
     svc = Tables(folder, binary)
-    assert {"B12", "B13", "B14"}.issubset(svc.request({"op": "list"})["policies"])
+    assert {"B12", "B13", "B14", "B15"}.issubset(svc.request({"op": "list"})["policies"])
     config = {
         "rule": rule,
         "players": ["B14", "B13", "base", "ONNX" if model else "B12"],
@@ -36,6 +36,16 @@ def exercise(folder, rule, human, rotate=True, model=False):
         "count": 2,
         "seed": 42,
     }
+    if rule == "sc":
+        config["players"][2] = "B15"
+    else:
+        invalid = {**config, "players": ["B15", "B13", "B14", "base"]}
+        try:
+            svc.request({"op": "new", "config": invalid})
+        except ValueError as exc:
+            assert "B15" in str(exc)
+        else:
+            raise AssertionError("B15 accepted for Changsha")
     if human >= 0:
         config["players"][human] = "human"
         config["seed"] = None

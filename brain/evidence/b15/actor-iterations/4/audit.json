@@ -1,0 +1,38 @@
+{
+  "temporary_files_verified": 128,
+  "model": "fbc2392b2d88bf7339b8a3d8f1790fe37798c7843d33531e13d3058b9d36c191",
+  "held_games_with_decisions": {
+    "2": [
+      600,
+      238,
+      153,
+      30,
+      78,
+      128
+    ],
+    "1": [
+      623,
+      132,
+      144,
+      25,
+      100,
+      195
+    ],
+    "0": [
+      775,
+      1005,
+      260,
+      72,
+      85,
+      120
+    ]
+  },
+  "columns": [
+    "games",
+    "net",
+    "win",
+    "high",
+    "deal_in",
+    "cost_before_birds"
+  ]
+}

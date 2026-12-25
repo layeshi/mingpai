@@ -1,0 +1,26 @@
+{
+  "train": {
+    "groups": 78104,
+    "alternatives": 750330,
+    "any": 19030,
+    "all": 6823,
+    "changes": 12207,
+    "original": 17434,
+    "original_self": 3478,
+    "missed": 1596,
+    "current_waits": 1397
+  },
+  "held": {
+    "groups": 5239,
+    "alternatives": 50202,
+    "any": 1256,
+    "all": 481,
+    "changes": 775,
+    "original": 1175,
+    "original_self": 246,
+    "missed": 81,
+    "current_waits": 77
+  },
+  "first_held": 154302880,
+  "seconds": 167.6304005421698
+}

@@ -1,0 +1,9 @@
+{
+  "source": "mates-test",
+  "first": 182900000,
+  "walls": 96,
+  "games": 3456,
+  "identical_non_timing_columns": true,
+  "binary": "0f5c28a4855cc114a5868111f0dae89bafc3ac862acdd42af1bcf7b158d60fec",
+  "old_binary": "a106da019d1c534617427c766107b1ce62a6f474e371332486f07a2229d0dd9e"
+}

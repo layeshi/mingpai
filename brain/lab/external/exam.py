@@ -86,7 +86,9 @@ def validate_sources(records):
 @contextmanager
 def judge(binary, rule, tiles, policy, seat):
     require(
-        rule in RULES and policy in ("B10", "B11", "B12", "B13", "B14", "base") and seat in range(-1, 4),
+        rule in RULES
+        and (policy in ("B10", "B11", "B12", "B13", "B14", "base") or (policy == "B15" and rule == "sc"))
+        and seat in range(-1, 4),
         "玩法或策略无效",
     )
     require(len(tiles) == 108 and all(type(t) == int for t in tiles), "牌墙无效")

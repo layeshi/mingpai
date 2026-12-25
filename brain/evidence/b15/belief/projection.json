@@ -1,0 +1,10 @@
+{
+  "boards": 74,
+  "draws": 18944,
+  "microseconds_per_sample": 3.21948902027027,
+  "max_inference_error": 1.1580061931582009e-07,
+  "sample_mean_rmse": 0.038158178039348345,
+  "natural": 0.40737997640234336,
+  "projected": 0.32702731338625074,
+  "sampled": 0.3271465689729443
+}

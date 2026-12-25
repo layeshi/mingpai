@@ -1,0 +1,23 @@
+{
+  "development_only": true,
+  "arms": [
+    {
+      "index": 0,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 1,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 2,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "samples": "134e68cdfc99c3e8d6d93b07b678afc902b28ecdc5f22808b3f80aea37bd36b2",
+  "prior": "c37ac013e4aab9e400e323dce2f8ae0d5565aa6a89a407fb20d89ba3cc920022",
+  "train": 166572,
+  "held": 7236,
+  "epochs": 20
+}

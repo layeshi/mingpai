@@ -332,6 +332,20 @@ class RegionalTraining(unittest.TestCase):
                         [r[:-2] for r in expected],
                     )
 
+    @unittest.skipUnless(ARENA, "requires NumPy and region_exam")
+    def test_sichuan_b15_archive(self):
+        folder = ROOT / "evidence/b15/sc-validation-03"
+        self.assertTrue(all(read(folder / "summary.json")["gates"].values()))
+        for lineup, first, _ in read(folder / "freeze.json")["groups"]:
+            path = folder / f"sc-{lineup}-balance.tsv.gz"
+            if lineup == "base":
+                self.cross_check("sc", "B15", path)
+            raw = subprocess.check_output([SCORER, "sc", str(first), "16", "B15", lineup])
+            with gzip.open(path) as stream:
+                expected = parse(b"".join(stream.readline() for _ in range(64)), first, 16)
+            self.assertEqual([r[:-2] for r in parse(raw, first, 16)], [r[:-2] for r in expected])
+        self.assertEqual(subprocess.run([SCORER, "cs", "1", "1", "B15", "base"]).returncode, 2)
+
     def cross_check(self, rule, policy, path):
         with gzip.open(path) as stream:
             for _ in range(64):

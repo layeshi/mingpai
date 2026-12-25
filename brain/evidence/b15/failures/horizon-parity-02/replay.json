@@ -1,0 +1,34 @@
+[
+  {
+    "seconds": 0.14369470812380314,
+    "code": 0,
+    "err": "",
+    "rows": 40,
+    "peak_us": 2421,
+    "opponent_us": 20
+  },
+  {
+    "seconds": 0.16893287491984665,
+    "code": 0,
+    "err": "",
+    "rows": 40,
+    "peak_us": 3100,
+    "opponent_us": 31
+  },
+  {
+    "seconds": 0.14348554192110896,
+    "code": 0,
+    "err": "",
+    "rows": 40,
+    "peak_us": 2055,
+    "opponent_us": 20
+  },
+  {
+    "seconds": 0.14164712489582598,
+    "code": 0,
+    "err": "",
+    "rows": 40,
+    "peak_us": 2038,
+    "opponent_us": 46
+  }
+]

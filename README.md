@@ -10,6 +10,12 @@ P4–P7 已开发国标模型对照、离线安卓练习、长沙经典和四川
 
 三种玩法均可在对局或复盘的「策略」中选择「增强试验版」。[无人对战报告](brain/evidence/strength/README.md)列出同墙得分、和牌率、放铳率和安卓模拟器验证结果。
 
+## 四川 B15 攻防兼备
+
+在桌面竞技场选择「四川血战到底」后，可为机器人选择「B15 · 攻防兼备」。独立主测每版 20 万盘，B15 每盘净得 0.94558 分，比同批 B14 提高 17.21%，放铳率 31.48%，低于同批 B13 的 33.28%。长沙的 762 和 794 仅作为实验参数保存，未通过正式验收。默认策略保持不变。
+
+[保留参数及复核方法](brain/evidence/b15/retained/README.md) · [版本及攻防指标对照](brain/evidence/b15/versions.md) · [训练与验收记录](brain/evidence/b15/README.md)
+
 ## 长沙与四川 B14 进张推演
 
 [训练、独立对战与复现](brain/evidence/b14/README.md) · [长沙逐项结果](brain/evidence/b14/cs-validation/summary.json) · [四川逐项结果](brain/evidence/b14/sc-validation/summary.json)

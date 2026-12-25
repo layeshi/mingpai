@@ -1,0 +1,47 @@
+{
+  "development_only": true,
+  "arms": [
+    {
+      "index": 0,
+      "near": true,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 1,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 2,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 3,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 4,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 5,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    },
+    {
+      "index": 6,
+      "near": false,
+      "advanced": false,
+      "formal_measured": false
+    }
+  ]
+}

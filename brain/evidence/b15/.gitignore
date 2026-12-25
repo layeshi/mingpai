@@ -1,0 +1,9 @@
+# 本机运行日志与批量开发对照。保留随版本发布的验收和复核原表。
+*.log
+failures/horizon-parity-02/power-events.txt
+*.tsv.gz
+!sc-validation-*/*.tsv.gz
+!stage-retry-test/*.tsv.gz
+!stage-retry-test/reference/*.tsv.gz
+!high-762/replay.tsv.gz
+!high-794/replay.tsv.gz

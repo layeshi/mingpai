@@ -19,6 +19,8 @@ class Table {
     Counts visible{}, lastDiscard{};
     Seats lastTurn{};
     int turn = 0;
+    RegionalRiver river{};
+    array<Exchange,4> exchanges{};
     string phase, pending;
     int actor = 0, tile = -1;
     vector<Transfer> ledger;
@@ -33,6 +35,8 @@ class Table {
 
   public:
     Table(bool sichuan, const vector<int> &);
+    // Desktop simulations are constructed from an observation and a hypothetical allocation only.
+    static Table simulatedChangsha(const View &, const array<array<int,27>,4> &, const vector<int> &);
     View view(int) const;
     View snapshot(int) const;
     const Counts &revealed(int seat) const { return shown.at(seat); }

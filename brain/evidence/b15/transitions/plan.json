@@ -1,0 +1,12 @@
+{
+  "binary": "6adadbcc9829d2c4860f71b9a8c63e13cd604d81ad00f95264daa45ad37d4779",
+  "args": [
+    "build/b15/trajectories/critic.bin"
+  ],
+  "first": 153100000,
+  "count": 40000,
+  "batch": 250,
+  "workers": 8,
+  "seconds": 3600,
+  "numpy": "2.5.5"
+}

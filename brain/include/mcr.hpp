@@ -21,6 +21,15 @@ struct Fan {
     int total = -4;
     string details;
 };
+// Public discards in play order, including tiles subsequently claimed.
+// Each entry is 27 * seat + tile. No draw or wall identity is recorded.
+struct RegionalRiver {
+    array<uint8_t,108> tile{};
+    int size=0;
+};
+struct Exchange {
+    array<uint8_t,27> sent{}, received{};
+};
 struct View {
     int seat, wind, actor;
     string phase, request;
@@ -36,6 +45,9 @@ struct View {
     // Public discard order, including discards claimed by another seat. Zero = never.
     Counts lastDiscard{};
     Seats lastTurn{};
+    RegionalRiver river{};
+    int previousLiability=0; // own settled discard/rob payments, excluding self draws
+    Exchange exchanged{}; // only this player’s own exchange
 };
 struct Decision {
     string action, reason;

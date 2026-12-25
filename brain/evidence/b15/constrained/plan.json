@@ -1,0 +1,25 @@
+{
+  "source": "ac708222c837ed3dd0319585815683f1fa03d5440f1e2c3c5a4ac2a6a7c84a80",
+  "probe": "f4ee20696c1f1982f6375833c05fc758a765c8b8b76fbd28c140489faff8be8a",
+  "choices": 11526,
+  "positions": 1613,
+  "first": 156050000,
+  "step": 100000,
+  "count": 16000,
+  "held": 2000,
+  "rounds": 6,
+  "budget": 3600,
+  "binary": "e3cac2b46f4028892a549425e386385049397e0d306a852b2a130ffa456561d4",
+  "normalization": "ae7e4ea91fb0671a795e933ffc4f616dbe2d48546a5071f7667d13b57d859fcc",
+  "target": [
+    0.35,
+    0.1,
+    0.105
+  ],
+  "initial": [
+    1.5,
+    2.8,
+    4.2
+  ],
+  "smoothing": 0.5
+}

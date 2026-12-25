@@ -1,0 +1,10 @@
+{
+  "first": 155241000,
+  "count": 8192,
+  "batch": 64,
+  "workers": 6,
+  "style": "ad6635ecb4bbfb4db95a652b9a6b041e0e6e94e8360cabbecc18f0ae4b7dd58b",
+  "weights": "36fdc8ae3e070016ec88181d64b229dc6952115d24f141237faef508c4cc4269",
+  "binary": "00be1e3b3e070f9b9c9ea417eb8659f95dfef86e22892fd9a83f4a2260ceda5f",
+  "seconds": 3600
+}

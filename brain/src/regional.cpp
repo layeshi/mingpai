@@ -105,6 +105,10 @@ View Table::snapshot(int s) const {
     v.retired = out;
     v.lastDiscard = lastDiscard;
     v.lastTurn = lastTurn;
+    v.river = river;
+    v.exchanged = exchanges[s];
+    for(const auto& p:ledger)
+        if(p.from==s && (p.reason=="HU"||p.reason=="ROB")) v.previousLiability+=p.amount;
     for (int i = 0; i < 4; ++i)
         for (auto p : packs[i])
             for (int j = 0; j < (p.type == 3 ? 4 : 3); ++j)
@@ -277,6 +281,8 @@ void Table::advance(const Replies &r) {
                 int t = parse(r[s].substr(pos, 2));
                 remove(s, t);
                 ++received[(s + 1) % 4][t];
+                ++exchanges[s].sent[t];
+                ++exchanges[(s + 1) % 4].received[t];
             }
         }
         for (int s = 0; s < 4; s++)
@@ -351,6 +357,7 @@ void Table::advance(const Replies &r) {
         remove(s, t);
         ++visible[t];
         ++discarded[s][t];
+        river.tile.at(river.size++) = static_cast<uint8_t>(27 * s + t);
         lastDiscard[t] = lastTurn[s] = ++turn;
         tile = t;
         phase = "PLAY";

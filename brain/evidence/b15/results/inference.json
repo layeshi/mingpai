@@ -1,0 +1,7 @@
+{
+  "binary": "36db9e3cd8ffcfcf163f3f4672bd959ebef1bb725981197477790eabf55fcb96",
+  "samples": "631e6250c9d78e985abe0861eaa78124094420fdd3c1c914ae868d717b54d853",
+  "rows": 256,
+  "classes": 9,
+  "maximum_error": 2.3890716549512803e-07
+}

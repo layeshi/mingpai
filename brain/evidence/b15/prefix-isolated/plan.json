@@ -1,0 +1,24 @@
+{
+  "first": 159001000,
+  "count": 16384,
+  "workers": 8,
+  "seconds": 3600,
+  "batch": 64,
+  "binary": "edeb1f3ffea55bfe51974a1c841fa5d4aa605bd6c4126d99ca776eaabc538ab8",
+  "settings": "f4a8be00bcb3f87abfa473bc714286ed1b8364a2e9ef976bb39072dcfe667bde",
+  "source": "38737577ffc340e54eb2cdc676f8e21ddab9f4ee7a84a368008e3baba6361994",
+  "keys": [
+    [
+      0,
+      -1
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      794,
+      10
+    ]
+  ]
+}

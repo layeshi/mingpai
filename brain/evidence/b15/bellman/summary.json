@@ -1,0 +1,22 @@
+{
+  "train": {
+    "actions": 325149,
+    "groups": 46119,
+    "terminal": 70983,
+    "base": 32535,
+    "selfplay": 3363
+  },
+  "held": {
+    "actions": 21805,
+    "groups": 3078,
+    "terminal": 4681,
+    "base": 2182,
+    "selfplay": 218,
+    "zero": 4.602168897588808,
+    "original": 4.2816249003895654,
+    "repeat_only": 4.342240898829618,
+    "average": 4.305597509683477
+  },
+  "first_held": 154721440,
+  "seconds": 544.1402592079248
+}

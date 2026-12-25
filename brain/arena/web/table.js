@@ -9,6 +9,7 @@ const versions = {
   B12: "B12 · 净得分",
   B13: "B13 · 稳健攻守",
   B14: "B14 · 进张推演",
+  B15: "B15 · 攻防兼备",
   ONNX: "四川 ONNX",
   human: "我",
 };
@@ -169,7 +170,9 @@ function setup() {
       input.add(opt("human", "我 · 本人操作"));
       input.disabled = true;
     } else {
+      if (!sc && bots[s] === "B15") bots[s] = defaults[s];
       for (const k of [...localPolicies, ...(sc ? ["ONNX"] : [])]) {
+        if (k === "B15" && !sc) continue;
         const o = opt(k, versions[k]);
         o.disabled = k === "ONNX" && !!modelError;
         input.add(o);
@@ -956,7 +959,7 @@ document.addEventListener("keydown", (e) => {
 async function init() {
   const data = await api("list");
   available = data.available;
-  for (const policy of ["B12", "B13", "B14"]) {
+  for (const policy of ["B12", "B13", "B14", "B15"]) {
     if (data.policies?.includes(policy)) localPolicies.unshift(policy);
   }
   modelError = data.modelError;

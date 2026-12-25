@@ -1,0 +1,51 @@
+{
+  "binary": "62082a0659e6778a355594da1af7580ef58848c449abf654f0f1678bedfdb1a7",
+  "screen": "62082a0659e6778a355594da1af7580ef58848c449abf654f0f1678bedfdb1a7",
+  "weights": [
+    4700,
+    100,
+    70,
+    350,
+    160,
+    5402,
+    1,
+    150,
+    290,
+    630,
+    30,
+    0,
+    0,
+    100,
+    0,
+    85,
+    0,
+    150,
+    20,
+    0,
+    25,
+    106,
+    55,
+    75
+  ],
+  "first": 182480000,
+  "result": {
+    "B13": {
+      "games": 256,
+      "same_fields": 12,
+      "peak_us": 149,
+      "reference_sha256": "85f2e4c7af1d6179d52d4eb9ca2c1e82d07cb6992f841f74b9cb4d9acc500f09"
+    },
+    "B14": {
+      "games": 256,
+      "same_fields": 12,
+      "peak_us": 95,
+      "reference_sha256": "44012af4075b8071ab1aba940f5fd1eb26a2d14bf6e7c45c2939caca24d7a022"
+    },
+    "balance": {
+      "games": 256,
+      "same_fields": 12,
+      "peak_us": 12892,
+      "reference_sha256": "5b746631513465a8ce88361965e14b45998cc7d27cf5d8e65b9cf154ad1f14fd"
+    }
+  }
+}

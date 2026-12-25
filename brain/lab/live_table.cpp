@@ -4,6 +4,7 @@
 #include "b12.hpp"
 #include "b13.hpp"
 #include "b14.hpp"
+#include "b15_sichuan.hpp"
 #include "regional.hpp"
 #include <chrono>
 #include <iomanip>
@@ -71,6 +72,8 @@ void live_table() {
             auto start = chrono::steady_clock::now();
             if (policy == "@base")
                 d = regional::choose(v, v.lack[s]);
+            else if (policy == "@B15" && rule == "sc")
+                d = regional::b15Sichuan(v);
             else if (policy == "@B14")
                 d = regional::b14(v);
             else if (policy == "@B13")

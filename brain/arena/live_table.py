@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "lab"))
 from external.exam import CODES, own_view, require, wall
 
-POLICIES = ("base", "B10", "B11", "B12", "B13", "B14", "ONNX", "human")
+POLICIES = ("base", "B10", "B11", "B12", "B13", "B14", "B15", "ONNX", "human")
 
 
 def judge(binary, rule, tiles, moves, choices=None, hint=False):
@@ -164,6 +164,7 @@ def validate(cfg):
         and all(p in POLICIES for p in players),
         "需要四个座位，最多一人上桌",
     )
+    require(rule == "sc" or "B15" not in players, "B15 当前仅支持四川血战到底")
     require(rule == "sc" or "ONNX" not in players, "外部模型仅用于四川血战到底")
     count, seed = cfg.get("count"), cfg.get("seed")
     require(type(count) is int and 1 <= count <= 100, "请输入 1–100 盘")
@@ -219,7 +220,7 @@ class Tables:
             )
             if probe.returncode == 0:
                 supported = probe.stdout.split()
-                self.local_policies.extend(p for p in ("B12", "B13", "B14") if p in supported)
+                self.local_policies.extend(p for p in ("B12", "B13", "B14", "B15") if p in supported)
         self.path = Path(folder) / "tables.sqlite"
         self.lock = threading.Lock()
         self.agents = {}
@@ -318,7 +319,7 @@ class Tables:
             }
         if op == "new":
             cfg = validate(body.get("config"))
-            for policy in ("B12", "B13", "B14"):
+            for policy in ("B12", "B13", "B14", "B15"):
                 if policy in cfg["players"]:
                     require(
                         policy in self.local_policies,

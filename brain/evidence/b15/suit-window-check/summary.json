@@ -1,0 +1,27 @@
+{
+  "groups": 4445,
+  "inside": 1305,
+  "outside_opportunities": 516,
+  "old_opportunities": 474,
+  "missed": 42,
+  "missed_self": 9,
+  "earlier": 18,
+  "total_self_delta": 11,
+  "miss_by_cards": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    11,
+    12,
+    6,
+    6,
+    5,
+    1,
+    1,
+    0
+  ],
+  "seconds": 44.22885470883921
+}
