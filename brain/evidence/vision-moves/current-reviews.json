@@ -1,0 +1,263 @@
+[
+  {
+    "seed": 351074,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 341767,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 360415,
+    "seat_reviews": [
+      {
+        "kind": "discard",
+        "id": 312,
+        "seat": 2,
+        "code": "W1",
+        "t_ms": 45200.0,
+        "basis": "seat_review",
+        "proposal_frame": 226,
+        "proposal_seat": 2,
+        "vote_frames": [
+          225,
+          226,
+          227
+        ],
+        "review_reason": "seat_unseen",
+        "reported_ms": 45400.0,
+        "frame": 227,
+        "votes": [
+          {
+            "frame": 225,
+            "ms": 45000.0,
+            "scores": [
+              0.000191,
+              2.3e-05,
+              0.999054,
+              2e-06
+            ],
+            "entity": 9
+          },
+          {
+            "frame": 226,
+            "ms": 45200.0,
+            "scores": [
+              0.000277,
+              7.2e-05,
+              0.99832,
+              4e-06
+            ],
+            "entity": 9
+          },
+          {
+            "frame": 227,
+            "ms": 45400.0,
+            "scores": [
+              0.000614,
+              3.1e-05,
+              0.998663,
+              2e-06
+            ],
+            "entity": 9
+          }
+        ],
+        "outcome": "correct"
+      },
+      {
+        "kind": "discard",
+        "id": 417,
+        "seat": 3,
+        "code": "W9",
+        "t_ms": 65600.0,
+        "basis": "seat_review",
+        "proposal_frame": 327,
+        "proposal_seat": 2,
+        "vote_frames": [
+          327,
+          328
+        ],
+        "review_reason": "seat_conflict",
+        "reported_ms": 65600.0,
+        "frame": 328,
+        "votes": [
+          {
+            "frame": 327,
+            "ms": 65400.0,
+            "scores": [
+              0.0,
+              0.003672,
+              0.0,
+              0.995782
+            ],
+            "entity": 15
+          },
+          {
+            "frame": 328,
+            "ms": 65600.0,
+            "scores": [
+              0.0,
+              0.001382,
+              0.0,
+              0.998145
+            ],
+            "entity": 15
+          }
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 391135,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 371824,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [
+      {
+        "reason": "unconfirmed_source",
+        "seat": 0,
+        "id": 503,
+        "frame": 523,
+        "code": "W5",
+        "after_id": 481,
+        "entity": 64,
+        "zone": "river"
+      }
+    ],
+    "probes": []
+  },
+  {
+    "seed": 380773,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 321840,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 330145,
+    "seat_reviews": [
+      {
+        "kind": "discard",
+        "id": 403,
+        "seat": 3,
+        "code": "B9",
+        "t_ms": 61000.0,
+        "basis": "seat_review",
+        "proposal_frame": 304,
+        "proposal_seat": 2,
+        "vote_frames": [
+          304,
+          305
+        ],
+        "review_reason": "seat_conflict",
+        "reported_ms": 61000.0,
+        "frame": 305,
+        "votes": [
+          {
+            "frame": 304,
+            "ms": 60800.0,
+            "scores": [
+              4e-06,
+              0.01182,
+              0.000566,
+              0.962894
+            ],
+            "entity": 56
+          },
+          {
+            "frame": 305,
+            "ms": 61000.0,
+            "scores": [
+              0.0,
+              0.007293,
+              1e-06,
+              0.988397
+            ],
+            "entity": 56
+          }
+        ],
+        "outcome": "correct"
+      },
+      {
+        "kind": "discard",
+        "id": 604,
+        "seat": 2,
+        "code": "T4",
+        "t_ms": 96200.0,
+        "basis": "seat_review",
+        "proposal_frame": 481,
+        "proposal_seat": 2,
+        "vote_frames": [
+          480,
+          481,
+          482
+        ],
+        "review_reason": "seat_unseen",
+        "reported_ms": 96400.0,
+        "frame": 482,
+        "votes": [
+          {
+            "frame": 480,
+            "ms": 96000.0,
+            "scores": [
+              0.000109,
+              0.0,
+              0.998517,
+              0.000155
+            ],
+            "entity": 60
+          },
+          {
+            "frame": 481,
+            "ms": 96200.0,
+            "scores": [
+              0.000991,
+              0.0,
+              0.984277,
+              0.00287
+            ],
+            "entity": 60
+          },
+          {
+            "frame": 482,
+            "ms": 96400.0,
+            "scores": [
+              0.00147,
+              0.0,
+              0.973605,
+              0.003831
+            ],
+            "entity": 60
+          }
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  }
+]

@@ -171,6 +171,9 @@ def verify_round(job, pred, folder):
                     "observed_vacancy",
                     "after_claim",
                     "interrupted_landing",
+                    "pan_landing",
+                    "hand_reappeared",
+                    "masked_landing",
                 ):
                     fast.append(rapid(row, e, witnesses))
             counts.extend(

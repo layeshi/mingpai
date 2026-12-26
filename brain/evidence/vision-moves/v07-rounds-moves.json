@@ -1,0 +1,46 @@
+[
+  {
+    "seed": 128425,
+    "counts": {
+      "hand_to_pack": 1,
+      "withdrawn": 1,
+      "under_count": 0
+    },
+    "updates": [
+      {
+        "kind": "hand_to_pack",
+        "frame": 350,
+        "ms": 70000.0,
+        "pack": 1,
+        "seat": 0,
+        "removed": [
+          {
+            "id": 417,
+            "code": "T1",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 67000.0,
+            "frame": 335
+          }
+        ],
+        "codes": [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        "call_frame": 338,
+        "called": "T1",
+        "missing": 0
+      }
+    ],
+    "reviews": [],
+    "deliveries": []
+  },
+  {
+    "seed": 121416,
+    "counts": {},
+    "updates": [],
+    "reviews": [],
+    "deliveries": []
+  }
+]

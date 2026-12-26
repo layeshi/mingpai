@@ -1,0 +1,153 @@
+[
+  {
+    "seed": 195147,
+    "seat_reviews": [
+      {
+        "kind": "discard",
+        "id": 475,
+        "seat": 3,
+        "code": "B9",
+        "t_ms": 78000.0,
+        "basis": "seat_review",
+        "proposal_frame": 388,
+        "proposal_seat": 1,
+        "vote_frames": [
+          389,
+          390
+        ],
+        "review_reason": "seat_unseen",
+        "reported_ms": 78000.0,
+        "frame": 390,
+        "votes": [
+          {
+            "frame": 389,
+            "ms": 77800.0,
+            "scores": [
+              0.0,
+              0.001207,
+              1e-06,
+              0.997937
+            ],
+            "entity": 31
+          },
+          {
+            "frame": 390,
+            "ms": 78000.0,
+            "scores": [
+              2e-06,
+              0.001135,
+              4e-06,
+              0.997905
+            ],
+            "entity": 31
+          }
+        ],
+        "outcome": "correct"
+      },
+      {
+        "kind": "discard",
+        "id": 645,
+        "seat": 2,
+        "code": "B9",
+        "t_ms": 105600.0,
+        "basis": "seat_review",
+        "proposal_frame": 528,
+        "proposal_seat": 2,
+        "vote_frames": [
+          527,
+          529
+        ],
+        "review_reason": "seat_conflict",
+        "reported_ms": 105800.0,
+        "frame": 529,
+        "votes": [
+          {
+            "frame": 527,
+            "ms": 105400.0,
+            "scores": [
+              0.039681,
+              1e-06,
+              0.947601,
+              0.002965
+            ],
+            "entity": 65
+          },
+          {
+            "frame": 529,
+            "ms": 105800.0,
+            "scores": [
+              0.032393,
+              1e-06,
+              0.955001,
+              0.001848
+            ],
+            "entity": 65
+          }
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "replaced": [],
+    "withheld": [],
+    "probes": [
+      {
+        "id": 328,
+        "code": "W6",
+        "seat": 2,
+        "frame": 255,
+        "first": 254,
+        "probe_id": 343,
+        "source": 45,
+        "target": 45,
+        "outcome": "same"
+      }
+    ]
+  },
+  {
+    "seed": 191763,
+    "seat_reviews": [],
+    "replaced": [
+      {
+        "kind": "discard",
+        "id": 341,
+        "seat": 0,
+        "code": "T9",
+        "t_ms": 54400.0,
+        "reported_ms": 54400.0,
+        "basis": "short_landing",
+        "support_frame": 271,
+        "superseded_id": 337,
+        "superseded_frame": 270,
+        "frame": 272,
+        "outcome": "correct"
+      },
+      {
+        "kind": "discard",
+        "id": 446,
+        "seat": 0,
+        "code": "W8",
+        "t_ms": 72600.0,
+        "reported_ms": 72600.0,
+        "basis": "short_landing",
+        "support_frame": 362,
+        "superseded_id": 438,
+        "superseded_frame": 361,
+        "frame": 363,
+        "outcome": "correct"
+      }
+    ],
+    "withheld": [
+      {
+        "reason": "unconfirmed_source",
+        "seat": 0,
+        "id": 449,
+        "frame": 369,
+        "code": "W6",
+        "after_id": 446,
+        "entity": 106,
+        "zone": "flight"
+      }
+    ],
+    "probes": []
+  }
+]

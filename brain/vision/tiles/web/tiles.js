@@ -208,6 +208,8 @@ function clearInventory() {
     $("withheld").hidden =
       true;
   $("withheld").replaceChildren();
+  $("riverReview").replaceChildren();
+  $("riverReview").hidden = true;
   $("memoryRows").replaceChildren();
   $("source").textContent = $("reviewNotice").textContent = "";
 }
@@ -224,8 +226,138 @@ function transferText(t) {
     seconds(t.move.ms)
   );
 }
+const frameAt = (n) => log.findLast((f) => f.frame === n);
+function compareMove(parent, label, origin, dest, note) {
+  const from = frameAt(origin.frame),
+    to = frameAt(dest.frame);
+  if (!from || !to) {
+    parent.append(" · 来源超出当前回看范围");
+    return;
+  }
+  compareButton(parent, label, from, origin.id, to, dest.id, note);
+}
+
+function moveUpdate(li, u, row) {
+  const at = seconds(u.ms) + "　";
+  if (u.kind === "river_taken") {
+    const src = u.removed;
+    const info =
+      sides[src.seat] +
+      "牌河移出 " +
+      nameOf(src) +
+      " · " +
+      sides[u.seat] +
+      "副露 " +
+      showCodes(u.codes);
+    li.textContent = at + info + "（按张数核对）";
+    compareMove(
+      li,
+      "核对移牌",
+      src,
+      u.arrival,
+      info + " · 两处分别读到，未确认同一张实体牌",
+    );
+  } else if (u.kind === "hand_to_pack") {
+    const info =
+      "本人手牌扣除 " +
+      showCodes(u.removed.map((t) => t.code)) +
+      " · 已列入副露";
+    li.textContent = at + info;
+    for (const [i, src] of u.removed.entries()) {
+      const target = row.memory.items.find(
+        (t) => t.pack === u.pack && t.code === src.code,
+      );
+      if (target)
+        compareMove(
+          li,
+          "手牌来源" + (u.removed.length > 1 ? " " + (i + 1) : ""),
+          src,
+          target,
+          info + " · 仅核对数量，未确认同一张实体牌",
+        );
+    }
+  } else if (u.kind === "river_seat_kept") {
+    const info =
+      nameOf(u.origin) +
+      " · 画面位置变化，沿用" +
+      sides[u.origin.seat] +
+      "牌河";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "复核原座位",
+      u.origin,
+      u.observation,
+      info + " · 此帧曾识别为" + sides[u.observation.seat],
+    );
+  } else if (u.kind === "pack_reacquired") {
+    const previous = row.memory.updates.filter(
+      (x) => x.kind === u.kind && x.pack === u.pack,
+    );
+    if (u !== previous[0]) return false;
+    const info =
+      sides[u.seat] + "副露换号 · 去掉 " + previous.length + " 张重复记录";
+    li.textContent = at + info;
+    const target = row.memory.items.find(
+      (t) => t.pack === u.pack && t.code === u.removed.code,
+    );
+    if (target)
+      compareMove(
+        li,
+        "核对换号",
+        u.removed,
+        target,
+        info + " · 比较同组同名牌，未确认单张对应关系",
+      );
+  } else return false;
+  return true;
+}
+
+const reviewLabels = {
+  same_spot: "旧牌重新入镜，未重复报出",
+  paired_flips: "相邻翻牌，未确认是弃牌",
+  successive_flips: "同一座位接连翻牌，暂不计入弃牌",
+  lost_proposal: "后续画面未确认，未计入弃牌",
+};
+function showRiverReview() {
+  const box = $("riverReview");
+  box.replaceChildren();
+  const row = log.findLast((r) =>
+    r.reviews?.some((n) => reviewLabels[n.reason]),
+  );
+  box.hidden = !row;
+  if (!row) return;
+  const notes = row.reviews.filter((n) => reviewLabels[n.reason]);
+  const note = notes.at(-1),
+    prior = note.prior;
+  const names = notes.map(nameOf).join("、");
+  const message =
+    sides[note.seat] + " · " + names + " · " + reviewLabels[note.reason];
+  box.textContent = seconds(row.t_ms) + "　" + message;
+  if (note.reason === "same_spot") {
+    compareMove(
+      box,
+      "对照原位置",
+      prior,
+      note,
+      message +
+        " · 两次核对分别使用 " +
+        prior.before.markers.length +
+        "、" +
+        prior.after.markers.length +
+        " 张周围的牌",
+    );
+  } else if (note.reason === "lost_proposal") {
+    const button = document.createElement("button");
+    button.textContent = "核对候选";
+    button.onclick = () => inspectSource(prior, message);
+    box.append(button);
+  } else compareMove(box, "核对翻牌", prior, note, message);
+}
+
 function showUpdates(m) {
   $("handPending").hidden = !m.hand_pending;
+  showRiverReview();
   const list = $("updateList");
   list.replaceChildren();
   if (m.updates) {
@@ -233,6 +365,12 @@ function showUpdates(m) {
       for (const update of log[i].memory.updates) {
         if (update.kind === "hand_unsettled") continue;
         const li = document.createElement("li");
+        if (list.children.length >= 8) break;
+        if (moveUpdate(li, update, log[i])) {
+          list.append(li);
+          continue;
+        }
+        if (update.kind === "pack_reacquired") continue;
         if (update.kind === "hand_confirmed") {
           li.textContent =
             seconds(update.ms) +
@@ -377,6 +515,7 @@ function showInventory(data) {
   );
   const notice = recent?.reviews
     .map((r) => {
+      if (reviewLabels[r.reason]) return "";
       switch (r.reason) {
         case "unconfirmed_source":
           return "";
@@ -623,6 +762,23 @@ function record(data) {
           (e.reported_ms !== undefined
             ? "　" + (e.reported_ms / 1000).toFixed(2) + " 秒报出"
             : "");
+        const basis = {
+          pan_landing: "转头入镜后连续读到",
+          masked_landing: "遮挡结束后连续读到",
+          hand_reappeared: "手牌移出后换号",
+          source_rechecked: "追加一帧确认来源",
+        }[e.basis];
+        if (basis) li.append("　" + basis);
+        if (e.departure) {
+          const d = e.departure;
+          compareMove(
+            li,
+            "核对手牌移出",
+            { frame: d.held_frame, id: d.id },
+            d,
+            nameOf(d) + " · 先前从手牌移动到牌河，换号后仍需核对",
+          );
+        }
         if (e.basis === "seat_review") {
           const earlier = log.findLast((f) => f.frame === e.proposal_frame);
           const after = log.findLast((f) => f.t_ms === e.reported_ms);
@@ -1020,19 +1176,21 @@ async function infer(source) {
     clean.getContext("2d").drawImage(capture, 0, 0);
     display();
     $("version").textContent =
-      data.profile === "v12"
-        ? "V12 · 本机识别"
-        : data.profile === "v11"
-          ? "V11 · 本机识别"
-          : data.profile === "v10"
-            ? "V10 · 本机识别"
-            : data.profile === "v09"
-              ? "V09 · 本机识别"
-              : data.profile === "v08"
-                ? "V08 · 本机识别"
-                : data.profile === "v07"
-                  ? "V07 · 本机双模型"
-                  : "V06 · 本机识别";
+      data.profile === "v13"
+        ? "V13 · 本机识别"
+        : data.profile === "v12"
+          ? "V12 · 本机识别"
+          : data.profile === "v11"
+            ? "V11 · 本机识别"
+            : data.profile === "v10"
+              ? "V10 · 本机识别"
+              : data.profile === "v09"
+                ? "V09 · 本机识别"
+                : data.profile === "v08"
+                  ? "V08 · 本机识别"
+                  : data.profile === "v07"
+                    ? "V07 · 本机双模型"
+                    : "V06 · 本机识别";
     $("status").textContent = data.ms + " ms · 本机推理";
     if (running) {
       if (nextSample() >= video.duration - 0.0005) pause();

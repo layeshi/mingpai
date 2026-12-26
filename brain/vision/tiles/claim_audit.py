@@ -94,7 +94,7 @@ def verify_round(job, pred, folder):
                 swap["updates"].extend(
                     u for u in updates if u["kind"].startswith("hand_")
                 )
-            if receipt.get("profile") not in ("v09", "v10", "v11", "v12"):
+            if receipt.get("profile") not in ("v09", "v10", "v11", "v12", "v13"):
                 continue
             refs = [
                 dict(t, quad=t["quad_px"])

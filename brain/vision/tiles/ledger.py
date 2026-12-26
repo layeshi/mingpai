@@ -105,7 +105,11 @@ class Ledger:
 
 
 def replay(tracks: Path, dest: Path, profile="v06"):
-    if profile == "v12":
+    if profile == "v13":
+        from moves import MoveInventory
+
+        state = MoveInventory()
+    elif profile == "v12":
         from packs import PackInventory
 
         state = PackInventory()
@@ -132,7 +136,7 @@ def replay(tracks: Path, dest: Path, profile="v06"):
             r = json.loads(line)
             validate_row(r, i, ms, segment)
             ms, segment = r["t_ms"], r["segment"]
-            if profile in ("v08", "v09", "v10", "v11", "v12"):
+            if profile in ("v08", "v09", "v10", "v11", "v12", "v13"):
                 memory = state.step(r)
                 items = memory["items"]
                 if (

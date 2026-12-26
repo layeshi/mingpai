@@ -16,12 +16,12 @@ def verify_round(job, pred, folder):
     receipt = verify(job / "video.mp4", pred)
     checks = read(folder / "checksums.json")
     if (
-        receipt.get("profile") != "v12"
+        receipt.get("profile") not in ("v12", "v13")
         or receipt != read(folder / "receipt.json")
         or digest(folder / "report.json") != checks["results"]["report.json"]
         or any(digest(job / name) != sha for name, sha in checks["source"].items())
     ):
-        raise ValueError("副露复核需要配套的 V12 录像、预测和评分")
+        raise ValueError("副露复核需要配套的 V12 或 V13 录像、预测和评分")
     marks = {
         (x["pred"]["frame"], x["pred"]["id"]): x["outcome"]
         for x in report["discards"]["rows"]

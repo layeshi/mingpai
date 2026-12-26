@@ -266,9 +266,11 @@ def audit(root, predictions):
             "profile": receipt.get("profile", "v06"),
             **delivery(report, rows),
         }
-        if result["profile"] in ("v08", "v09", "v10", "v11", "v12"):
+        if result["profile"] in ("v08", "v09", "v10", "v11", "v12", "v13"):
             with track.open() as fp:
-                result["sources"] = provenance(fp, rows, result["profile"] == "v12")
+                result["sources"] = provenance(
+                    fp, rows, result["profile"] in ("v12", "v13")
+                )
         results.append(result)
     return results
 

@@ -46,7 +46,9 @@ const path = require("node:path");
       frames.every((f, i) => i === 0 || f.t_ms - frames[i - 1].t_ms <= 101),
     );
     assert(frames.length >= 5);
-    if (["v08", "v09", "v10", "v11", "v12"].includes(frames[0].profile)) {
+    if (
+      ["v08", "v09", "v10", "v11", "v12", "v13"].includes(frames[0].profile)
+    ) {
       for (const r of frames) {
         assert(
           r.memory.items.every(
@@ -112,7 +114,7 @@ const path = require("node:path");
     const reset = await download("#export");
     assert.equal(reset.length, 1);
     assert.equal(reset[0].changes.length, 0);
-    if (["v08", "v09", "v10", "v11", "v12"].includes(reset[0].profile)) {
+    if (["v08", "v09", "v10", "v11", "v12", "v13"].includes(reset[0].profile)) {
       assert.deepEqual(reset[0].memory.items, []);
       assert.equal(await p.locator("#memoryRows button").count(), 0);
       assert.equal(await p.textContent("#source"), "");

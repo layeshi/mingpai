@@ -80,6 +80,12 @@ PROFILES["v12"] = (
 )
 
 
+PROFILES["v13"] = (
+    "v13.py",
+    PROFILES["v12"][1] + ("moves.py", "river_review.py", "river_map.py", "v13.py"),
+)
+
+
 def digest(path):
     with path.open("rb") as fp:
         return hashlib.file_digest(fp, "sha256").hexdigest()

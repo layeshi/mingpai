@@ -1,0 +1,1003 @@
+[
+  {
+    "seed": 351074,
+    "rule": "sc",
+    "counts": {
+      "calls": 4,
+      "source_visible": 4,
+      "no_extra": 4,
+      "complete": 3,
+      "both": 3,
+      "exchanges": 1,
+      "hand_exact": 0,
+      "hand_excess": 0,
+      "hand_missing": 13
+    },
+    "claims": [
+      {
+        "source": 1,
+        "seat": 2,
+        "code": "W9",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 253
+      },
+      {
+        "source": 3,
+        "seat": 1,
+        "code": "T9",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 381
+      },
+      {
+        "source": 1,
+        "seat": 0,
+        "code": "W5",
+        "action": "PENG",
+        "meld_complete": false,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": false,
+        "frame": 413
+      },
+      {
+        "source": 1,
+        "seat": 0,
+        "code": "W7",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 467
+      }
+    ],
+    "exchange": {
+      "end": 28.82893,
+      "until": 35.13663,
+      "first_exact": {
+        "frame": 163,
+        "time": 32.6,
+        "lag_ms": 3771
+      },
+      "updates": [
+        {
+          "kind": "hand_unsettled",
+          "frame": 136,
+          "ms": 27200.0
+        },
+        {
+          "kind": "hand_replaced",
+          "frame": 163,
+          "ms": 32600.0,
+          "removed": [
+            "T1",
+            "T2",
+            "T9"
+          ],
+          "added": [
+            "W1",
+            "W2",
+            "W7"
+          ]
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 199,
+          "ms": 39800.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 301,
+          "ms": 60200.0,
+          "count": 13,
+          "retained": []
+        }
+      ]
+    },
+    "transfers": [
+      {
+        "kind": "river_to_meld",
+        "id": 76,
+        "code": "W9",
+        "source": 1,
+        "seat": 2,
+        "frame": 238,
+        "origin_frame": 232,
+        "ms": 47600.0,
+        "origin_id": 29,
+        "destination_id": 29,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 562,
+        "code": "W7",
+        "source": 1,
+        "seat": 0,
+        "frame": 451,
+        "origin_frame": 442,
+        "ms": 90200.0,
+        "origin_id": 60,
+        "destination_id": 60,
+        "outcome": "same"
+      }
+    ],
+    "readings": {
+      "consistent_reads_correct": 155,
+      "zoom_read_correct": 2
+    }
+  },
+  {
+    "seed": 341767,
+    "rule": "cs",
+    "counts": {
+      "calls": 4,
+      "source_visible": 4,
+      "no_extra": 4,
+      "complete": 2,
+      "both": 2
+    },
+    "claims": [
+      {
+        "source": 3,
+        "seat": 0,
+        "code": "T8",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 167
+      },
+      {
+        "source": 1,
+        "seat": 0,
+        "code": "B1",
+        "action": "PENG",
+        "meld_complete": false,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 220
+      },
+      {
+        "source": 0,
+        "seat": 1,
+        "code": "T5",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 247
+      },
+      {
+        "source": 2,
+        "seat": 3,
+        "code": "B1",
+        "action": "CHI",
+        "meld_complete": false,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 300
+      }
+    ],
+    "exchange": null,
+    "transfers": [
+      {
+        "kind": "river_to_meld",
+        "id": 201,
+        "code": "T8",
+        "source": 3,
+        "seat": 0,
+        "frame": 154,
+        "origin_frame": 146,
+        "ms": 30800.0,
+        "origin_id": 7,
+        "destination_id": 7,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 238,
+        "code": "B1",
+        "source": 1,
+        "seat": 0,
+        "frame": 204,
+        "origin_frame": 196,
+        "ms": 40800.0,
+        "origin_id": 30,
+        "destination_id": 30,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 213,
+        "code": "T5",
+        "source": 0,
+        "seat": 1,
+        "frame": 235,
+        "origin_frame": 230,
+        "ms": 47000.0,
+        "origin_id": 19,
+        "destination_id": 19,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 313,
+        "code": "B1",
+        "source": 2,
+        "seat": 3,
+        "frame": 284,
+        "origin_frame": 278,
+        "ms": 56800.0,
+        "origin_id": 45,
+        "destination_id": 45,
+        "outcome": "same"
+      }
+    ],
+    "readings": {
+      "consistent_reads_correct": 13,
+      "consistent_reads_unmatched": 2,
+      "zoom_read_correct": 1
+    }
+  },
+  {
+    "seed": 360415,
+    "rule": "cs",
+    "counts": {
+      "calls": 4,
+      "source_visible": 3,
+      "no_extra": 4,
+      "complete": 4,
+      "both": 4
+    },
+    "claims": [
+      {
+        "source": 2,
+        "seat": 0,
+        "code": "T7",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 169
+      },
+      {
+        "source": 1,
+        "seat": 2,
+        "code": "B2",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": false,
+        "frame": 219
+      },
+      {
+        "source": 1,
+        "seat": 2,
+        "code": "T4",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": false,
+        "identity_linked": false,
+        "frame": 302
+      },
+      {
+        "source": 0,
+        "seat": 3,
+        "code": "W8",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": false,
+        "frame": 369
+      }
+    ],
+    "exchange": null,
+    "transfers": [
+      {
+        "kind": "river_to_meld",
+        "id": 216,
+        "code": "T7",
+        "source": 2,
+        "seat": 0,
+        "frame": 155,
+        "origin_frame": 145,
+        "ms": 31000.0,
+        "origin_id": 12,
+        "destination_id": 12,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 275,
+        "code": "B2",
+        "source": 1,
+        "seat": 2,
+        "frame": 209,
+        "origin_frame": 199,
+        "ms": 41800.0,
+        "origin_id": 50,
+        "destination_id": 5,
+        "outcome": "different"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 423,
+        "code": "W8",
+        "source": 0,
+        "seat": 3,
+        "frame": 355,
+        "origin_frame": 349,
+        "ms": 71000.0,
+        "origin_id": 58,
+        "destination_id": 58,
+        "outcome": "same"
+      }
+    ],
+    "readings": {
+      "consistent_reads_correct": 44,
+      "consistent_reads_unmatched": 4
+    }
+  },
+  {
+    "seed": 391135,
+    "rule": "sc",
+    "counts": {
+      "calls": 3,
+      "source_visible": 3,
+      "no_extra": 3,
+      "complete": 3,
+      "both": 3,
+      "exchanges": 1,
+      "hand_exact": 0,
+      "hand_excess": 0,
+      "hand_missing": 13
+    },
+    "claims": [
+      {
+        "source": 1,
+        "seat": 0,
+        "code": "B7",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 212
+      },
+      {
+        "source": 3,
+        "seat": 2,
+        "code": "B6",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 306
+      },
+      {
+        "source": 2,
+        "seat": 1,
+        "code": "W2",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 419
+      }
+    ],
+    "exchange": {
+      "end": 28.29189,
+      "until": 35.02828,
+      "first_exact": {
+        "frame": 151,
+        "time": 30.2,
+        "lag_ms": 1908
+      },
+      "updates": [
+        {
+          "kind": "hand_unsettled",
+          "frame": 130,
+          "ms": 26000.0
+        },
+        {
+          "kind": "hand_replaced",
+          "frame": 151,
+          "ms": 30200.0,
+          "removed": [
+            "W2",
+            "W7",
+            "W9"
+          ],
+          "added": [
+            "B1",
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 343,
+          "ms": 68600.0,
+          "count": 11,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 526,
+          "ms": 105200.0,
+          "count": 11,
+          "retained": []
+        }
+      ]
+    },
+    "transfers": [
+      {
+        "kind": "river_to_meld",
+        "id": 290,
+        "code": "B7",
+        "source": 1,
+        "seat": 0,
+        "frame": 201,
+        "origin_frame": 194,
+        "ms": 40200.0,
+        "origin_id": 52,
+        "destination_id": 52,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 371,
+        "code": "B6",
+        "source": 3,
+        "seat": 2,
+        "frame": 291,
+        "origin_frame": 284,
+        "ms": 58200.0,
+        "origin_id": 27,
+        "destination_id": 27,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 470,
+        "code": "W2",
+        "source": 2,
+        "seat": 1,
+        "frame": 404,
+        "origin_frame": 397,
+        "ms": 80800.0,
+        "origin_id": 59,
+        "destination_id": 59,
+        "outcome": "same"
+      }
+    ],
+    "readings": {
+      "consistent_reads_correct": 143
+    }
+  },
+  {
+    "seed": 371824,
+    "rule": "sc",
+    "counts": {
+      "calls": 2,
+      "source_visible": 2,
+      "no_extra": 2,
+      "complete": 1,
+      "both": 1,
+      "exchanges": 1,
+      "hand_exact": 1,
+      "hand_excess": 0,
+      "hand_missing": 0
+    },
+    "claims": [
+      {
+        "source": 2,
+        "seat": 3,
+        "code": "W1",
+        "action": "PENG",
+        "meld_complete": false,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 390
+      },
+      {
+        "source": 1,
+        "seat": 2,
+        "code": "B8",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": false,
+        "frame": 460
+      }
+    ],
+    "exchange": {
+      "end": 29.22159,
+      "until": 35.87556,
+      "first_exact": {
+        "frame": 148,
+        "time": 29.6,
+        "lag_ms": 378
+      },
+      "updates": [
+        {
+          "kind": "hand_confirmed",
+          "frame": 228,
+          "ms": 45600.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 314,
+          "ms": 62800.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 408,
+          "ms": 81600.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 415,
+          "ms": 83000.0,
+          "count": 13,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 497,
+          "ms": 99400.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 568,
+          "ms": 113600.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 661,
+          "ms": 132200.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 725,
+          "ms": 145000.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 737,
+          "ms": 147400.0,
+          "count": 13,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 779,
+          "ms": 155800.0,
+          "count": 14,
+          "retained": []
+        }
+      ]
+    },
+    "transfers": [
+      {
+        "kind": "river_to_meld",
+        "id": 361,
+        "code": "W1",
+        "source": 2,
+        "seat": 3,
+        "frame": 375,
+        "origin_frame": 369,
+        "ms": 75000.0,
+        "origin_id": 60,
+        "destination_id": 60,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 431,
+        "code": "B8",
+        "source": 1,
+        "seat": 2,
+        "frame": 446,
+        "origin_frame": 440,
+        "ms": 89200.0,
+        "origin_id": 36,
+        "destination_id": 36,
+        "outcome": "same"
+      }
+    ],
+    "readings": {
+      "consistent_reads_correct": 566,
+      "consistent_reads_unmatched": 28,
+      "zoom_read_correct": 3,
+      "consistent_reads_wrong_code": 3
+    }
+  },
+  {
+    "seed": 380773,
+    "rule": "cs",
+    "counts": {
+      "calls": 3,
+      "source_visible": 3,
+      "no_extra": 3,
+      "complete": 3,
+      "both": 3
+    },
+    "claims": [
+      {
+        "source": 1,
+        "seat": 2,
+        "code": "B1",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 165
+      },
+      {
+        "source": 2,
+        "seat": 0,
+        "code": "B9",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 191
+      },
+      {
+        "source": 2,
+        "seat": 3,
+        "code": "T8",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": false,
+        "frame": 261
+      }
+    ],
+    "exchange": null,
+    "transfers": [
+      {
+        "kind": "river_to_meld",
+        "id": 185,
+        "code": "B1",
+        "source": 1,
+        "seat": 2,
+        "frame": 153,
+        "origin_frame": 147,
+        "ms": 30600.0,
+        "origin_id": 2,
+        "destination_id": 2,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 118,
+        "code": "B9",
+        "source": 2,
+        "seat": 0,
+        "frame": 180,
+        "origin_frame": 174,
+        "ms": 36000.0,
+        "origin_id": 16,
+        "destination_id": 16,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 267,
+        "code": "T8",
+        "source": 2,
+        "seat": 3,
+        "frame": 246,
+        "origin_frame": 240,
+        "ms": 49200.0,
+        "origin_id": 54,
+        "destination_id": 54,
+        "outcome": "same"
+      }
+    ],
+    "readings": {
+      "consistent_reads_correct": 141,
+      "consistent_reads_unmatched": 8,
+      "consistent_reads_wrong_code": 5
+    }
+  },
+  {
+    "seed": 321840,
+    "rule": "cs",
+    "counts": {
+      "calls": 3,
+      "source_visible": 3,
+      "no_extra": 3,
+      "complete": 3,
+      "both": 3
+    },
+    "claims": [
+      {
+        "source": 2,
+        "seat": 0,
+        "code": "B9",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 206
+      },
+      {
+        "source": 2,
+        "seat": 3,
+        "code": "W9",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 275
+      },
+      {
+        "source": 3,
+        "seat": 0,
+        "code": "T1",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 380
+      }
+    ],
+    "exchange": null,
+    "transfers": [
+      {
+        "kind": "river_to_meld",
+        "id": 266,
+        "code": "B9",
+        "source": 2,
+        "seat": 0,
+        "frame": 198,
+        "origin_frame": 186,
+        "ms": 39600.0,
+        "origin_id": 27,
+        "destination_id": 27,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 344,
+        "code": "W9",
+        "source": 2,
+        "seat": 3,
+        "frame": 260,
+        "origin_frame": 254,
+        "ms": 52000.0,
+        "origin_id": 56,
+        "destination_id": 56,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 497,
+        "code": "T1",
+        "source": 3,
+        "seat": 0,
+        "frame": 369,
+        "origin_frame": 363,
+        "ms": 73800.0,
+        "origin_id": 39,
+        "destination_id": 39,
+        "outcome": "same"
+      }
+    ],
+    "readings": {
+      "consistent_reads_correct": 15,
+      "consistent_reads_unmatched": 2
+    }
+  },
+  {
+    "seed": 330145,
+    "rule": "sc",
+    "counts": {
+      "calls": 4,
+      "source_visible": 4,
+      "no_extra": 4,
+      "complete": 4,
+      "both": 4,
+      "exchanges": 1,
+      "hand_exact": 1,
+      "hand_excess": 0,
+      "hand_missing": 0
+    },
+    "claims": [
+      {
+        "source": 3,
+        "seat": 2,
+        "code": "B7",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 276
+      },
+      {
+        "source": 3,
+        "seat": 2,
+        "code": "B9",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 326
+      },
+      {
+        "source": 0,
+        "seat": 2,
+        "code": "B8",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": false,
+        "frame": 396
+      },
+      {
+        "source": 2,
+        "seat": 0,
+        "code": "B2",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 424
+      }
+    ],
+    "exchange": {
+      "end": 28.53485,
+      "until": 34.81553,
+      "first_exact": {
+        "frame": 145,
+        "time": 29.0,
+        "lag_ms": 465
+      },
+      "updates": [
+        {
+          "kind": "hand_unsettled",
+          "frame": 134,
+          "ms": 26800.0
+        },
+        {
+          "kind": "hand_replaced",
+          "frame": 145,
+          "ms": 29000.0,
+          "removed": [
+            "W2",
+            "W7",
+            "W8"
+          ],
+          "added": [
+            "B1",
+            "B3",
+            "B7"
+          ]
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 181,
+          "ms": 36200.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 363,
+          "ms": 72600.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 489,
+          "ms": 97800.0,
+          "count": 11,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 568,
+          "ms": 113600.0,
+          "count": 11,
+          "retained": []
+        }
+      ]
+    },
+    "transfers": [
+      {
+        "kind": "river_to_meld",
+        "id": 395,
+        "code": "B7",
+        "source": 3,
+        "seat": 2,
+        "frame": 262,
+        "origin_frame": 256,
+        "ms": 52400.0,
+        "origin_id": 55,
+        "destination_id": 55,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 403,
+        "code": "B9",
+        "source": 3,
+        "seat": 2,
+        "frame": 312,
+        "origin_frame": 305,
+        "ms": 62400.0,
+        "origin_id": 56,
+        "destination_id": 56,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 528,
+        "code": "B2",
+        "source": 2,
+        "seat": 0,
+        "frame": 410,
+        "origin_frame": 404,
+        "ms": 82000.0,
+        "origin_id": 28,
+        "destination_id": 28,
+        "outcome": "same"
+      }
+    ],
+    "readings": {
+      "consistent_reads_correct": 546,
+      "zoom_read_correct": 2
+    }
+  }
+]

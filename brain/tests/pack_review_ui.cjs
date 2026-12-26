@@ -16,7 +16,10 @@ const path = require("node:path");
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(base);
-    await page.locator("#version").filter({ hasText: "V12" }).waitFor();
+    await page
+      .locator("#version")
+      .filter({ hasText: /V12|V13/ })
+      .waitFor();
     let inspected = 0;
     const decisions = new Set();
     const independent = process.argv.includes("--v12");

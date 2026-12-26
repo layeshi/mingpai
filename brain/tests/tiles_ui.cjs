@@ -37,7 +37,9 @@ const path = require("node:path");
     assert.ok(
       (await p.textContent("#version")).includes(json.profile.toUpperCase()),
     );
-    if (["v07", "v08", "v09", "v10", "v11", "v12"].includes(json.profile)) {
+    if (
+      ["v07", "v08", "v09", "v10", "v11", "v12", "v13"].includes(json.profile)
+    ) {
       await p.click("#blue");
       await loaded();
       assert.ok(await p.isChecked("#backs"));

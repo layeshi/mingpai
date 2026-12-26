@@ -1,0 +1,236 @@
+[
+  {
+    "seed": 128425,
+    "rule": "sc",
+    "counts": {
+      "calls": 1,
+      "source_visible": 1,
+      "no_extra": 1,
+      "complete": 1,
+      "both": 1,
+      "exchanges": 1,
+      "hand_exact": 0,
+      "hand_excess": 0,
+      "hand_missing": 7
+    },
+    "claims": [
+      {
+        "source": 3,
+        "seat": 0,
+        "code": "T1",
+        "action": "GANG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 358
+      }
+    ],
+    "exchange": {
+      "end": 27.65572,
+      "until": 34.14898,
+      "first_exact": {
+        "frame": 145,
+        "time": 29.0,
+        "lag_ms": 1344
+      },
+      "updates": [
+        {
+          "kind": "hand_unsettled",
+          "frame": 130,
+          "ms": 26000.0
+        },
+        {
+          "kind": "hand_replaced",
+          "frame": 151,
+          "ms": 30200.0,
+          "removed": [
+            "W5",
+            "W6",
+            "W9"
+          ],
+          "added": [
+            "T1",
+            "T5",
+            "T6"
+          ]
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 191,
+          "ms": 38200.0,
+          "count": 13,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 259,
+          "ms": 51800.0,
+          "count": 14,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 262,
+          "ms": 52400.0,
+          "count": 13,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 265,
+          "ms": 53000.0,
+          "count": 13,
+          "retained": [
+            {
+              "id": 313,
+              "frame": 259
+            }
+          ]
+        },
+        {
+          "kind": "hand_to_meld_count",
+          "code": "T1",
+          "id": 411,
+          "frame": 344,
+          "ms": 68800.0
+        },
+        {
+          "kind": "hand_to_meld_count",
+          "code": "T1",
+          "id": 410,
+          "frame": 350,
+          "ms": 70000.0
+        },
+        {
+          "kind": "hand_to_pack",
+          "frame": 350,
+          "ms": 70000.0,
+          "pack": 1,
+          "seat": 0,
+          "removed": [
+            {
+              "id": 417,
+              "code": "T1",
+              "zone": "hand",
+              "seat": 0,
+              "ms": 67000.0,
+              "frame": 335
+            }
+          ],
+          "codes": [
+            "T1",
+            "T1",
+            "T1"
+          ],
+          "call_frame": 338,
+          "called": "T1"
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 365,
+          "ms": 73000.0,
+          "count": 11,
+          "retained": []
+        },
+        {
+          "kind": "hand_confirmed",
+          "frame": 369,
+          "ms": 73800.0,
+          "count": 11,
+          "retained": [
+            {
+              "id": 450,
+              "frame": 365
+            }
+          ]
+        }
+      ]
+    },
+    "transfers": [
+      {
+        "kind": "river_to_meld",
+        "id": 388,
+        "code": "T1",
+        "source": 3,
+        "seat": 0,
+        "frame": 338,
+        "origin_frame": 330,
+        "ms": 67600.0,
+        "origin_id": 34,
+        "destination_id": 34,
+        "outcome": "same"
+      }
+    ],
+    "readings": {}
+  },
+  {
+    "seed": 121416,
+    "rule": "cs",
+    "counts": {
+      "calls": 2,
+      "source_visible": 2,
+      "no_extra": 2,
+      "complete": 2,
+      "both": 2
+    },
+    "claims": [
+      {
+        "source": 0,
+        "seat": 1,
+        "code": "W9",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 204
+      },
+      {
+        "source": 1,
+        "seat": 3,
+        "code": "B3",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 233
+      }
+    ],
+    "exchange": null,
+    "transfers": [
+      {
+        "kind": "river_to_meld",
+        "id": 245,
+        "code": "W9",
+        "source": 0,
+        "seat": 1,
+        "frame": 190,
+        "origin_frame": 183,
+        "ms": 38000.0,
+        "origin_id": 37,
+        "destination_id": 37,
+        "outcome": "same"
+      },
+      {
+        "kind": "river_to_meld",
+        "id": 122,
+        "code": "B3",
+        "source": 1,
+        "seat": 3,
+        "frame": 218,
+        "origin_frame": 213,
+        "ms": 43600.0,
+        "origin_id": 44,
+        "destination_id": 44,
+        "outcome": "same"
+      }
+    ],
+    "readings": {
+      "consistent_reads_unmatched": 15,
+      "consistent_reads_correct": 38,
+      "zoom_read_correct": 6
+    }
+  }
+]

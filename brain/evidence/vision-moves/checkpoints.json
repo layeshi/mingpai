@@ -1,0 +1,86 @@
+{
+  "counts": {
+    "exact": {
+      "1to1": 177,
+      "0to0": 136,
+      "1to0": 1,
+      "0to1": 2
+    },
+    "hand_exact": {
+      "1to1": 278,
+      "0to0": 38
+    },
+    "river_exact": {
+      "1to1": 197,
+      "0to1": 3,
+      "0to0": 70,
+      "1to0": 1
+    },
+    "public_exact": {
+      "1to1": 149,
+      "0to0": 124,
+      "1to0": 1,
+      "0to1": 2
+    },
+    "meld_exact": {
+      "1to1": 163,
+      "0to0": 75
+    }
+  },
+  "games": [
+    {
+      "seed": 351074,
+      "changes": []
+    },
+    {
+      "seed": 341767,
+      "changes": []
+    },
+    {
+      "seed": 360415,
+      "changes": []
+    },
+    {
+      "seed": 391135,
+      "changes": []
+    },
+    {
+      "seed": 371824,
+      "changes": []
+    },
+    {
+      "seed": 380773,
+      "changes": []
+    },
+    {
+      "seed": 321840,
+      "changes": [
+        {
+          "frame": 389,
+          "action": "PLAY",
+          "was_correct": true,
+          "missing": "本人牌河9万",
+          "excess": "无"
+        },
+        {
+          "frame": 409,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "对家牌河1筒",
+          "excess": "本人牌河1筒"
+        },
+        {
+          "frame": 418,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "对家牌河1筒",
+          "excess": "本人牌河1筒"
+        }
+      ]
+    },
+    {
+      "seed": 330145,
+      "changes": []
+    }
+  ]
+}

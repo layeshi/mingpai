@@ -2,8 +2,8 @@
 # Open the offline comparison. Keep the original V06 report and evaluation available.
 set -eu
 cd "${0:A:h}"
-profile=v12
-root="$PWD/outputs/vision-packs"
+profile=v13
+root="$PWD/outputs/vision-moves"
 case "${1:-}" in
   --v06) profile=v06; shift ;;
   --v07) profile=v07; root="$PWD/outputs/vision-retrain"; shift ;;
@@ -11,7 +11,8 @@ case "${1:-}" in
   --v09) profile=v09; root="$PWD/outputs/vision-claims"; shift ;;
   --v10) profile=v10; root="$PWD/outputs/vision-identity"; shift ;;
   --v11) profile=v11; root="$PWD/outputs/vision-settling"; shift ;;
-  --v12) shift ;;
+  --v12) profile=v12; root="$PWD/outputs/vision-packs"; shift ;;
+  --v13) shift ;;
 esac
 target="$root/index.html"
 if [[ "$profile" == v06 ]]; then
@@ -23,7 +24,7 @@ if [[ "$#" -gt 0 ]]; then
     test -s "$target"
     if [[ "$profile" != v06 ]]; then
       games=2
-      if [[ "$profile" == v12 ]]; then games=8; fi
+      if [[ "$profile" == v12 || "$profile" == v13 ]]; then games=8; fi
       for version in baseline current; do
         test -s "$root/$version/index.html"
         for ((i=1; i<=games; i++)); do
