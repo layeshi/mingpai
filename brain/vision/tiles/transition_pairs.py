@@ -86,7 +86,7 @@ def paired(job, original, current, profiles=("v06", "v07")):
         "small": small,
         **(
             {"links": links}
-            if profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13")
+            if profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13", "v14")
             else {}
         ),
     }
@@ -99,6 +99,7 @@ if __name__ == "__main__":
     versions = cli.add_mutually_exclusive_group()
     versions.add_argument("--v08", action="store_true")
     versions.add_argument("--v09", action="store_true")
+    versions.add_argument("--v14", action="store_true")
     versions.add_argument("--v13", action="store_true")
     versions.add_argument("--v12", action="store_true")
     versions.add_argument("--v11", action="store_true")
@@ -112,7 +113,9 @@ if __name__ == "__main__":
                 path.parent,
                 root / "baseline" / path.parent.name,
                 root / "current" / path.parent.name,
-                ("v12", "v13")
+                ("v13", "v14")
+                if args.v14
+                else ("v12", "v13")
                 if args.v13
                 else ("v11", "v12")
                 if args.v12

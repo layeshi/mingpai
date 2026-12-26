@@ -1,0 +1,59 @@
+[
+  {
+    "seed": 173923,
+    "seat_reviews": [
+      {
+        "kind": "discard",
+        "id": 288,
+        "seat": 3,
+        "code": "T2",
+        "t_ms": 38800.0,
+        "basis": "seat_review",
+        "proposal_frame": 191,
+        "proposal_seat": 1,
+        "vote_frames": [
+          193,
+          194
+        ],
+        "review_reason": "seat_conflict",
+        "reported_ms": 38800.0,
+        "frame": 194,
+        "votes": [
+          {
+            "frame": 193,
+            "ms": 38600.0,
+            "scores": [
+              0.0,
+              0.001699,
+              2e-05,
+              0.992931
+            ],
+            "entity": 4
+          },
+          {
+            "frame": 194,
+            "ms": 38800.0,
+            "scores": [
+              0.0,
+              0.000721,
+              1.9e-05,
+              0.996184
+            ],
+            "entity": 4
+          }
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 171912,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  }
+]

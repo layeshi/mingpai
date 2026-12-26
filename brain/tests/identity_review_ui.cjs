@@ -41,7 +41,7 @@ const fs = require("node:fs");
     await p.goto(base);
     await p
       .locator("#version")
-      .filter({ hasText: /V10|V11|V12|V13/ })
+      .filter({ hasText: /V10|V11|V12|V13|V14/ })
       .waitFor();
     let i = 0;
     await p.route("**/read", (r) =>

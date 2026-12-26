@@ -1,0 +1,330 @@
+[
+  {
+    "seed": 351074,
+    "counts": {
+      "covered_arrival": 2
+    },
+    "events": [
+      {
+        "id": 427,
+        "code": "B8",
+        "seat": 2,
+        "kind": "discard",
+        "t_ms": 102800.0,
+        "reported_ms": 102800.0,
+        "support_frame": 513,
+        "basis": "covered_arrival",
+        "mask_frame": 511,
+        "back_frame": 509,
+        "frame": 514,
+        "outcome": "correct",
+        "support_entity": 33,
+        "reported_entity": 33
+      },
+      {
+        "id": 682,
+        "code": "B4",
+        "seat": 1,
+        "kind": "discard",
+        "t_ms": 121400.0,
+        "reported_ms": 121400.0,
+        "support_frame": 606,
+        "basis": "covered_arrival",
+        "mask_frame": 605,
+        "back_frame": 603,
+        "frame": 607,
+        "outcome": "correct",
+        "support_entity": 66,
+        "reported_entity": 66
+      }
+    ],
+    "runs": []
+  },
+  {
+    "seed": 341767,
+    "counts": {},
+    "events": [],
+    "runs": []
+  },
+  {
+    "seed": 360415,
+    "counts": {
+      "edge_landing": 1
+    },
+    "events": [
+      {
+        "id": 253,
+        "code": "T1",
+        "seat": 0,
+        "kind": "discard",
+        "t_ms": 36000.0,
+        "reported_ms": 36000.0,
+        "support_frame": 179,
+        "basis": "edge_landing",
+        "origin": {
+          "id": 224,
+          "code": "T1",
+          "zone": "hand",
+          "seat": 0,
+          "ms": 33800.0,
+          "frame": 169
+        },
+        "edge_frame": 178,
+        "frame": 180,
+        "outcome": "correct",
+        "support_entity": 36,
+        "reported_entity": 36
+      }
+    ],
+    "runs": []
+  },
+  {
+    "seed": 391135,
+    "counts": {},
+    "events": [],
+    "runs": []
+  },
+  {
+    "seed": 371824,
+    "counts": {
+      "clear_spot": 1,
+      "river_retained": 1,
+      "retained_observations": 141,
+      "excess_observations": 0,
+      "missing_without_retention": 13,
+      "verified_location": 141
+    },
+    "events": [
+      {
+        "id": 598,
+        "code": "W4",
+        "seat": 2,
+        "kind": "discard",
+        "t_ms": 130400.0,
+        "reported_ms": 130400.0,
+        "support_frame": 651,
+        "basis": "clear_spot",
+        "empty_views": [
+          {
+            "ms": 129600.0,
+            "first": {
+              "frame": 648,
+              "anchors": 16,
+              "clearance": 2.3545
+            },
+            "second": {
+              "frame": 648,
+              "anchors": 16,
+              "clearance": 2.3499
+            }
+          },
+          {
+            "ms": 129400.0,
+            "first": {
+              "frame": 647,
+              "anchors": 16,
+              "clearance": 2.3662
+            },
+            "second": {
+              "frame": 647,
+              "anchors": 16,
+              "clearance": 2.3617
+            }
+          },
+          {
+            "ms": 129200.0,
+            "first": {
+              "frame": 646,
+              "anchors": 16,
+              "clearance": 2.3549
+            },
+            "second": {
+              "frame": 646,
+              "anchors": 16,
+              "clearance": 2.3505
+            }
+          }
+        ],
+        "frame": 652,
+        "outcome": "correct",
+        "support_entity": 107,
+        "reported_entity": 107
+      },
+      {
+        "kind": "river_retained",
+        "frame": 668,
+        "ms": 133600.0,
+        "source": {
+          "id": 481,
+          "code": "W5",
+          "zone": "river",
+          "seat": 0,
+          "ms": 103400.0,
+          "frame": 517
+        },
+        "play_frame": 508,
+        "reads": [
+          508,
+          509,
+          510,
+          511
+        ],
+        "next_frame": 538
+      }
+    ],
+    "runs": [
+      {
+        "id": 481,
+        "source_frame": 517,
+        "code": "W5",
+        "seat": 0,
+        "start": 668,
+        "points": 13,
+        "entity": 64,
+        "excess_frames": 0,
+        "end": 808,
+        "age_ms": 58200.0
+      }
+    ]
+  },
+  {
+    "seed": 380773,
+    "counts": {},
+    "events": [],
+    "runs": []
+  },
+  {
+    "seed": 321840,
+    "counts": {
+      "river_relabel": 1,
+      "separate_copies": 1,
+      "river_split": 1
+    },
+    "events": [
+      {
+        "kind": "river_relabel",
+        "frame": 388,
+        "new_id": 548,
+        "previous_id": 245,
+        "origin": {
+          "id": 245,
+          "code": "W9",
+          "zone": "river",
+          "seat": 1,
+          "ms": 76800.0,
+          "frame": 384
+        },
+        "references": [
+          {
+            "frame": 384,
+            "ms": 76800.0,
+            "markers": [
+              67,
+              282,
+              312,
+              387,
+              435,
+              490
+            ],
+            "distance": 0.0242
+          },
+          {
+            "frame": 383,
+            "ms": 76600.0,
+            "markers": [
+              67,
+              282,
+              294,
+              312,
+              387,
+              435,
+              490
+            ],
+            "distance": 0.0057
+          }
+        ]
+      },
+      {
+        "id": 548,
+        "code": "W9",
+        "seat": 0,
+        "kind": "discard",
+        "t_ms": 77800.0,
+        "reported_ms": 77800.0,
+        "support_frame": 388,
+        "basis": "separate_copies",
+        "origin": {
+          "id": 500,
+          "code": "W9",
+          "zone": "hand",
+          "seat": 0,
+          "ms": 76200.0,
+          "frame": 381
+        },
+        "former": {
+          "id": 245,
+          "code": "W9",
+          "zone": "river",
+          "seat": 1,
+          "ms": 76800.0,
+          "frame": 384
+        },
+        "sibling": {
+          "id": 245,
+          "code": "W9",
+          "zone": "river",
+          "seat": 1,
+          "ms": 77800.0,
+          "frame": 389
+        },
+        "frame": 389,
+        "outcome": "correct",
+        "support_entity": 2,
+        "reported_entity": 2
+      },
+      {
+        "kind": "river_split",
+        "frame": 389,
+        "ms": 77800.0,
+        "origin": {
+          "id": 245,
+          "code": "W9",
+          "zone": "river",
+          "seat": 1,
+          "ms": 76800.0,
+          "frame": 384
+        },
+        "current": {
+          "id": 548,
+          "code": "W9",
+          "zone": "river",
+          "seat": 0,
+          "ms": 77800.0,
+          "frame": 389
+        },
+        "sibling": {
+          "id": 245,
+          "code": "W9",
+          "zone": "river",
+          "seat": 1,
+          "ms": 77800.0,
+          "frame": 389
+        },
+        "support_frame": 388,
+        "entities": [
+          20,
+          2,
+          20
+        ],
+        "outcome": "split"
+      }
+    ],
+    "runs": []
+  },
+  {
+    "seed": 330145,
+    "counts": {},
+    "events": [],
+    "runs": []
+  }
+]

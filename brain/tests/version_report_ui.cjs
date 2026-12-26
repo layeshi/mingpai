@@ -22,7 +22,8 @@ const { pathToFileURL } = require("node:url");
     const buttons = p.locator("nav button");
     assert.equal(await buttons.count(), summary.games + 1);
     const rows = p.locator("tbody tr");
-    const moves = process.argv.includes("--v13");
+    const stays = process.argv.includes("--v14");
+    const moves = stays || process.argv.includes("--v13");
     const packs = moves || process.argv.includes("--v12");
     const settling = packs || process.argv.includes("--v11");
     const identity = settling || process.argv.includes("--v10");
@@ -117,19 +118,21 @@ const { pathToFileURL } = require("node:url");
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
-    const versions = moves
-      ? ["V12", "V13"]
-      : packs
-        ? ["V11", "V12"]
-        : settling
-          ? ["V10", "V11"]
-          : identity
-            ? ["V09", "V10"]
-            : claims
-              ? ["V08", "V09"]
-              : timing
-                ? ["V07", "V08"]
-                : ["V06", "V07"];
+    const versions = stays
+      ? ["V13", "V14"]
+      : moves
+        ? ["V12", "V13"]
+        : packs
+          ? ["V11", "V12"]
+          : settling
+            ? ["V10", "V11"]
+            : identity
+              ? ["V09", "V10"]
+              : claims
+                ? ["V08", "V09"]
+                : timing
+                  ? ["V07", "V08"]
+                  : ["V06", "V07"];
     for (const label of versions) {
       await p.getByRole("link", { name: "回看 " + label }).click();
       await p.waitForFunction(

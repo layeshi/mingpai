@@ -1,4 +1,4 @@
-// Replay real V13 observations without touching the original player during review.
+// Replay archived observations without touching the original player during review.
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -6,6 +6,8 @@ const { chromium } = require("playwright");
 
 (async () => {
   const [base, jobs, predictions] = process.argv.slice(2);
+  const stays = process.argv.includes("--v14");
+  const profile = stays ? "v14" : "v13";
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,
   });
@@ -16,19 +18,34 @@ const { chromium } = require("playwright");
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(base);
-    await page.locator("#version").filter({ hasText: "V13" }).waitFor();
-    const cases = new Map([
-      ["river_taken", ["核对移牌", /未确认同一张实体牌/]],
-      ["hand_to_pack", ["手牌来源", /仅核对数量/]],
-      ["pack_reacquired", ["核对换号", /同组同名牌/]],
-      ["river_seat_kept", ["复核原座位", /沿用/]],
-      ["same_spot", ["对照原位置", /重新入镜/]],
-      ["paired_flips", ["核对翻牌", /相邻翻牌/]],
-      ["successive_flips", ["核对翻牌", /接连翻牌/]],
-      ["pan_landing", ["核对两帧", /读到牌面/]],
-      ["masked_landing", ["核对两帧", /读到牌面/]],
-      ["hand_reappeared", ["核对手牌移出", /从手牌移动到牌河/]],
-    ]);
+    await page
+      .locator("#version")
+      .filter({ hasText: /V13|V14/ })
+      .waitFor();
+    const cases = new Map(
+      stays
+        ? [
+            ["river_retained", ["核对保留依据", /最后一次看清/]],
+            ["river_split", ["核对两张同名牌", /同一画面/]],
+            ["retry", ["核对手牌移出", /从手牌移动到牌河/]],
+            ["covered_arrival", ["查看遮挡", /未从牌背推断/]],
+            ["edge_landing", ["核对离手落点", /本人手牌与牌河/]],
+            ["separate_copies", ["核对离手落点", /本人手牌与牌河/]],
+            ["clear_spot", ["回看原桌面", /参照牌/]],
+          ]
+        : [
+            ["river_taken", ["核对移牌", /未确认同一张实体牌/]],
+            ["hand_to_pack", ["手牌来源", /仅核对数量/]],
+            ["pack_reacquired", ["核对换号", /同组同名牌/]],
+            ["river_seat_kept", ["复核原座位", /沿用/]],
+            ["same_spot", ["对照原位置", /重新入镜/]],
+            ["paired_flips", ["核对翻牌", /相邻翻牌/]],
+            ["successive_flips", ["核对翻牌", /接连翻牌/]],
+            ["pan_landing", ["核对两帧", /读到牌面/]],
+            ["masked_landing", ["核对两帧", /读到牌面/]],
+            ["hand_reappeared", ["核对手牌移出", /从手牌移动到牌河/]],
+          ],
+    );
     const done = new Set();
     let inspected = 0;
     for (const clip of fs
@@ -37,7 +54,7 @@ const { chromium } = require("playwright");
       const dir = path.join(predictions, clip);
       assert.equal(
         JSON.parse(fs.readFileSync(path.join(dir, "receipt.json"))).profile,
-        "v13",
+        profile,
       );
       const rows = fs
         .readFileSync(path.join(dir, "tracks.jsonl"), "utf8")
@@ -50,7 +67,10 @@ const { chromium } = require("playwright");
           ...row.reviews,
           ...row.changes,
         ]) {
-          const kind = u.reason || u.basis || u.kind;
+          const retry =
+            u.kind === "discard" &&
+            row.tiles.find((t) => t.id === u.id)?.landing_retry;
+          const kind = retry ? "retry" : u.reason || u.basis || u.kind;
           if (!cases.has(kind) || done.has(kind)) continue;
           const [label, explanation] = cases.get(kind);
           const selected = new Set([0, row.frame]);
@@ -61,7 +81,14 @@ const { chromium } = require("playwright");
             u.support_frame,
             u.departure?.frame,
             u.departure?.held_frame,
+            retry?.frame,
+            retry?.held_frame,
             u.mask_frame,
+            u.play_frame,
+            u.next_frame,
+            u.source?.frame,
+            ...(u.reads || []),
+            ...(u.empty_views || []).map((v) => v.first.frame),
           ]) {
             if (f != null) selected.add(f);
           }
@@ -75,6 +102,9 @@ const { chromium } = require("playwright");
             const r = rows[n];
             for (const update of r.memory.updates) {
               for (const extra of [
+                update.source,
+                update.sibling,
+                update.current,
                 update.origin,
                 update.arrival,
                 update.observation,
@@ -89,6 +119,24 @@ const { chromium } = require("playwright");
                   selected.add(t.frame);
               }
             }
+            for (const event of r.changes) {
+              if (event.kind !== "discard") continue;
+              const pending = r.tiles.find(
+                (t) => t.id === event.id,
+              )?.landing_retry;
+              for (const n of [
+                pending?.held_frame,
+                pending?.frame,
+                event.departure?.held_frame,
+                event.departure?.frame,
+                event.origin?.frame,
+                event.mask_frame,
+                event.support_frame,
+                ...(event.empty_views || []).map((v) => v.first.frame),
+              ]) {
+                if (n != null) selected.add(n);
+              }
+            }
             for (const note of r.reviews) {
               if (note.prior?.frame != null) selected.add(note.prior.frame);
             }
@@ -101,7 +149,7 @@ const { chromium } = require("playwright");
                 ...rows[frames[Math.min(n, frames.length - 1)]],
                 duplicate: n++ >= frames.length,
                 ms: 0,
-                profile: "v13",
+                profile,
               },
             }),
           );
@@ -118,6 +166,19 @@ const { chromium } = require("playwright");
           const time = () =>
             page.locator("#video").evaluate((v) => v.currentTime);
           const initial = await time();
+          if (kind === "river_retained") {
+            const button = page.locator("#memoryRows .retained").first();
+            assert.match(await button.textContent(), /保留/);
+            await button.click();
+            await page.locator("#sourceCrop").waitFor();
+            assert.match(await page.textContent("#source"), /超过 30 秒/);
+            await page
+              .getByRole("button", { name: "看下一次出牌" })
+              .first()
+              .click();
+            await page.locator("#arrivalCrop").waitFor();
+            assert.match(await page.textContent("#source"), /随后/);
+          }
           const buttons = page.getByRole("button", {
             name: new RegExp("^" + label + "( [0-9]+)?$"),
           });
@@ -179,7 +240,7 @@ const { chromium } = require("playwright");
     assert.deepEqual(done, new Set(cases.keys()));
     assert.deepEqual(errors, []);
     console.log(
-      "V13",
+      profile.toUpperCase(),
       inspected,
       "次双画面核对，时间位置不变，导出与清空通过",
       [...done],

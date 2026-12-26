@@ -37,7 +37,7 @@ const fs = require("node:fs");
     };
     await page.goto(base);
     await ready();
-    assert.match(await page.textContent("#version"), /V09|V10|V11|V12|V13/);
+    assert.match(await page.textContent("#version"), /V09|V10|V11|V12|V13|V14/);
     await page.setInputFiles("#file", video);
     await ready();
     await page.click("#play");

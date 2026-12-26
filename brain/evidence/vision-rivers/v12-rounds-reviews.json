@@ -1,0 +1,101 @@
+[
+  {
+    "seed": 270067,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 260178,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 241012,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 220704,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 280214,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 230118,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 251461,
+    "seat_reviews": [
+      {
+        "kind": "discard",
+        "id": 348,
+        "seat": 3,
+        "code": "B9",
+        "t_ms": 56200.0,
+        "basis": "seat_review",
+        "proposal_frame": 280,
+        "proposal_seat": 2,
+        "vote_frames": [
+          280,
+          281
+        ],
+        "review_reason": "seat_conflict",
+        "reported_ms": 56200.0,
+        "frame": 281,
+        "votes": [
+          {
+            "frame": 280,
+            "ms": 56000.0,
+            "scores": [
+              0.0,
+              0.006926,
+              0.0,
+              0.990544
+            ],
+            "entity": 2
+          },
+          {
+            "frame": 281,
+            "ms": 56200.0,
+            "scores": [
+              0.0,
+              0.002319,
+              1e-06,
+              0.995889
+            ],
+            "entity": 2
+          }
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 290991,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  }
+]

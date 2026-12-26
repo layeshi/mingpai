@@ -1,0 +1,440 @@
+[
+  {
+    "seed": 481056,
+    "other_hand_named": {
+      "during_or_after_reveal": 9
+    },
+    "events": []
+  },
+  {
+    "seed": 451707,
+    "other_hand_named": {
+      "during_or_after_reveal": 21
+    },
+    "events": [
+      {
+        "ref": {
+          "seat": 2,
+          "code": "W3",
+          "time": 110.25507,
+          "id": 66,
+          "until": 111.02562,
+          "seen": 3,
+          "partial": 4,
+          "evidence": {
+            "clear": 3,
+            "detected": 3,
+            "named": 2,
+            "located": 2
+          }
+        },
+        "visibility": "visible",
+        "outcome": "missed",
+        "reference_frame": 552,
+        "samples": [
+          {
+            "frame": 552,
+            "visible": 80,
+            "track": 664,
+            "zone": "river",
+            "seat": 2,
+            "status": "recovered",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 553,
+            "visible": 80,
+            "track": 664,
+            "zone": "river",
+            "seat": 2,
+            "status": "matched",
+            "code_match": false,
+            "conflict": false
+          },
+          {
+            "frame": 554,
+            "visible": 80,
+            "track": 664,
+            "zone": "river",
+            "seat": 2,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 555,
+            "visible": 7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 441301,
+    "other_hand_named": {
+      "during_or_after_reveal": 11
+    },
+    "events": []
+  },
+  {
+    "seed": 471397,
+    "other_hand_named": {
+      "during_or_after_reveal": 50
+    },
+    "events": []
+  },
+  {
+    "seed": 460135,
+    "other_hand_named": {
+      "during_or_after_reveal": 10
+    },
+    "events": [
+      {
+        "ref": {
+          "seat": 1,
+          "code": "W1",
+          "time": 42.17657,
+          "id": 51,
+          "until": 42.84947,
+          "seen": 0,
+          "partial": 1,
+          "evidence": {
+            "clear": 0,
+            "detected": 0,
+            "named": 0,
+            "located": 0
+          }
+        },
+        "visibility": "review",
+        "outcome": "unreported",
+        "reference_frame": 214,
+        "samples": [
+          {
+            "frame": 211,
+            "visible": 0
+          },
+          {
+            "frame": 212,
+            "visible": 0
+          },
+          {
+            "frame": 213,
+            "visible": 0
+          },
+          {
+            "frame": 214,
+            "visible": 12
+          }
+        ]
+      },
+      {
+        "pred": {
+          "kind": "discard",
+          "id": 526,
+          "seat": 2,
+          "code": "W2",
+          "t_ms": 94000.0,
+          "reported_ms": 94000.0,
+          "basis": "short_landing",
+          "support_frame": 469,
+          "frame": 470,
+          "segment": 1
+        },
+        "outcome": "extra",
+        "samples": [],
+        "matched_at_report": {
+          "entity": 106,
+          "zone": "bird",
+          "visible": 80
+        }
+      },
+      {
+        "pred": {
+          "kind": "discard",
+          "id": 525,
+          "seat": 2,
+          "code": "B9",
+          "t_ms": 94800.0,
+          "reported_ms": 95000.0,
+          "frame": 475,
+          "segment": 1
+        },
+        "outcome": "extra",
+        "samples": [],
+        "matched_at_report": {
+          "entity": 107,
+          "zone": "bird",
+          "visible": 80
+        }
+      }
+    ]
+  },
+  {
+    "seed": 420844,
+    "other_hand_named": {
+      "during_or_after_reveal": 10
+    },
+    "events": [
+      {
+        "ref": {
+          "seat": 3,
+          "code": "B9",
+          "time": 58.23731,
+          "id": 50,
+          "until": 59.73731,
+          "seen": 3,
+          "partial": 7,
+          "evidence": {
+            "clear": 3,
+            "detected": 3,
+            "named": 3,
+            "located": 0
+          }
+        },
+        "visibility": "visible",
+        "outcome": "wrong_seat",
+        "pred": {
+          "kind": "discard",
+          "id": 270,
+          "seat": 2,
+          "code": "B9",
+          "t_ms": 58600.0,
+          "reported_ms": 59000.0,
+          "frame": 295,
+          "segment": 1
+        },
+        "out_of_order": false,
+        "reference_frame": 296,
+        "samples": [
+          {
+            "frame": 292,
+            "visible": 80,
+            "track": 270,
+            "zone": "river",
+            "seat": 2,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 293,
+            "visible": 80,
+            "track": 270,
+            "zone": "river",
+            "seat": 2,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 294,
+            "visible": 80,
+            "track": 270,
+            "zone": "river",
+            "seat": null,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 295,
+            "visible": 80,
+            "track": 270,
+            "zone": "river",
+            "seat": 2,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 296,
+            "visible": 80,
+            "track": 270,
+            "zone": "river",
+            "seat": null,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 297,
+            "visible": 80,
+            "track": 270,
+            "zone": "river",
+            "seat": null,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 298,
+            "visible": 80,
+            "track": 270,
+            "zone": "river",
+            "seat": null,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          }
+        ],
+        "matched_at_report": {
+          "entity": 50,
+          "zone": "river",
+          "visible": 80
+        }
+      },
+      {
+        "pred": {
+          "kind": "discard",
+          "id": 308,
+          "seat": 0,
+          "code": "T1",
+          "t_ms": 63200.0,
+          "reported_ms": 63200.0,
+          "basis": "short_landing",
+          "support_frame": 315,
+          "frame": 316,
+          "segment": 1
+        },
+        "outcome": "extra",
+        "samples": [],
+        "matched_at_report": {
+          "entity": 106,
+          "zone": "bird",
+          "visible": 80
+        }
+      },
+      {
+        "pred": {
+          "kind": "discard",
+          "id": 309,
+          "seat": 0,
+          "code": "W8",
+          "t_ms": 63400.0,
+          "reported_ms": 63600.0,
+          "frame": 318,
+          "segment": 1
+        },
+        "outcome": "extra",
+        "samples": [],
+        "matched_at_report": {
+          "entity": 107,
+          "zone": "bird",
+          "visible": 80
+        }
+      }
+    ]
+  },
+  {
+    "seed": 430346,
+    "other_hand_named": {
+      "during_or_after_reveal": 80
+    },
+    "events": []
+  },
+  {
+    "seed": 491571,
+    "other_hand_named": {
+      "during_or_after_reveal": 81
+    },
+    "events": [
+      {
+        "ref": {
+          "seat": 2,
+          "code": "B3",
+          "time": 116.98353,
+          "id": 24,
+          "until": 118.48353,
+          "seen": 7,
+          "partial": 8,
+          "evidence": {
+            "clear": 7,
+            "detected": 7,
+            "named": 7,
+            "located": 2
+          }
+        },
+        "visibility": "visible",
+        "outcome": "missed",
+        "reference_frame": 586,
+        "samples": [
+          {
+            "frame": 585,
+            "visible": 10
+          },
+          {
+            "frame": 586,
+            "visible": 80,
+            "track": 670,
+            "zone": "moving",
+            "seat": null,
+            "status": "moving",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 587,
+            "visible": 80,
+            "track": 670,
+            "zone": "river",
+            "seat": 2,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 588,
+            "visible": 80,
+            "track": 670,
+            "zone": "river",
+            "seat": 2,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 589,
+            "visible": 80,
+            "track": 670,
+            "zone": "river",
+            "seat": null,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 590,
+            "visible": 80,
+            "track": 670,
+            "zone": "river",
+            "seat": null,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 591,
+            "visible": 80,
+            "track": 670,
+            "zone": "river",
+            "seat": null,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          },
+          {
+            "frame": 592,
+            "visible": 80,
+            "track": 670,
+            "zone": "river",
+            "seat": null,
+            "status": "matched",
+            "code_match": true,
+            "conflict": false
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -136,12 +136,12 @@ def verify_round(job, pred, folder):
     receipt = verify(job / "video.mp4", pred)
     hashes = read(folder / "checksums.json")
     if (
-        receipt.get("profile") != "v13"
+        receipt.get("profile") not in ("v13", "v14")
         or receipt != read(folder / "receipt.json")
         or digest(folder / "report.json") != hashes["results"]["report.json"]
         or any(digest(job / n) != v for n, v in hashes["source"].items())
     ):
-        raise ValueError("需提供配套的 V13 输入、预测和报告")
+        raise ValueError("需提供配套的 V13 或 V14 输入、预测和报告")
     marks = {
         (v["pred"]["frame"], v["pred"]["id"]): v["outcome"]
         for v in r["discards"]["rows"]

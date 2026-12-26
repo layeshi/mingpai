@@ -239,7 +239,64 @@ function compareMove(parent, label, origin, dest, note) {
 
 function moveUpdate(li, u, row) {
   const at = seconds(u.ms) + "　";
-  if (u.kind === "river_taken") {
+  if (u.kind === "river_retained") {
+    const src = u.source;
+    const where = sides[src.seat] + "牌河 " + nameOf(src);
+    li.textContent =
+      at + where + " · 已超过 30 秒，最近看清于 " + seconds(src.ms);
+    compareMove(
+      li,
+      "核对保留依据",
+      { frame: u.play_frame, id: src.id },
+      src,
+      where +
+        " · 出牌后共 " +
+        u.reads.length +
+        " 帧清晰读数，右图为最后一次看清",
+    );
+    const later = frameAt(u.next_frame);
+    const next = later?.changes.find((e) => e.kind === "discard");
+    if (next)
+      compareMove(
+        li,
+        "看下一次出牌",
+        { frame: u.play_frame, id: src.id },
+        { frame: u.next_frame, id: next.id },
+        where + " · 随后" + sides[next.seat] + "打出 " + nameOf(next),
+      );
+  } else if (u.kind === "river_released") {
+    li.textContent =
+      at +
+      sides[u.source.seat] +
+      "牌河 " +
+      nameOf(u.source) +
+      (u.reason === "another_copy"
+        ? " · 出现同名牌，停止沿用"
+        : " · 位置证据变化，停止沿用");
+  } else if (u.kind === "hand_return") {
+    li.textContent =
+      at + nameOf(u.current) + " · 在本人手牌中再次看清，撤回临时牌河记录";
+    compareMove(
+      li,
+      "核对手牌回归",
+      u.source,
+      u.current,
+      "连续两次在本人手牌中读到同一编号",
+    );
+  } else if (u.kind === "river_split") {
+    li.textContent = at + nameOf(u.current) + " · 两处同时看清，分别计数";
+    compareMove(
+      li,
+      "核对两张同名牌",
+      u.sibling,
+      u.current,
+      "同一画面，两张同名牌分别在" +
+        sides[u.sibling.seat] +
+        "和" +
+        sides[u.current.seat] +
+        "牌河",
+    );
+  } else if (u.kind === "river_taken") {
     const src = u.removed;
     const info =
       sides[src.seat] +
@@ -626,7 +683,7 @@ function showInventory(data) {
       const old = t.ms < data.t_ms;
       button.classList.toggle("past", old);
       button.classList.toggle("conflict", conflicts.has(t.code));
-      const info = t.move
+      let info = t.move
         ? nameOf(t) + "　" + transferText(t)
         : label.textContent +
           " · " +
@@ -639,6 +696,17 @@ function showInventory(data) {
           (old
             ? " · 距当前 " + ((data.t_ms - t.ms) / 1000).toFixed(1) + " 秒"
             : " · 当前帧");
+      if (t.retained_river) {
+        const proof = t.retained_river;
+        button.classList.add("retained");
+        button.textContent += " · 保留";
+        info +=
+          " · 已超过 30 秒，出牌时有 " +
+          proof.reads.length +
+          " 帧清晰读数，随后看到另一家出牌";
+        const next = frameAt(proof.next_frame);
+        if (next) info += "（" + seconds(next.t_ms) + "）";
+      }
       button.title = info;
       button.setAttribute(
         "aria-label",
@@ -763,14 +831,23 @@ function record(data) {
             ? "　" + (e.reported_ms / 1000).toFixed(2) + " 秒报出"
             : "");
         const basis = {
+          retried_landing: "手牌离手后换号，连续两帧确认落位",
+          edge_landing: "从画面边缘入镜，连续两帧确认",
+          covered_arrival: "遮挡解除后连续两帧看清牌面",
+          separate_copies: "同时看清两张同名牌",
+          clear_spot: "对照此前三帧空位，连续两帧看清",
           pan_landing: "转头入镜后连续读到",
           masked_landing: "遮挡结束后连续读到",
           hand_reappeared: "手牌移出后换号",
           source_rechecked: "追加一帧确认来源",
         }[e.basis];
         if (basis) li.append("　" + basis);
-        if (e.departure) {
-          const d = e.departure;
+        const atReport = log.findLast((f) => f.t_ms === e.reported_ms);
+        const retry = atReport?.tiles.find((t) => t.id === e.id)?.landing_retry;
+        if (retry && e.basis !== "retried_landing")
+          li.append("　换号后重新核对落位");
+        if (e.departure || retry) {
+          const d = e.departure || retry;
           compareMove(
             li,
             "核对手牌移出",
@@ -778,6 +855,49 @@ function record(data) {
             d,
             nameOf(d) + " · 先前从手牌移动到牌河，换号后仍需核对",
           );
+        }
+        if (atReport && ["edge_landing", "separate_copies"].includes(e.basis)) {
+          compareMove(
+            li,
+            "核对离手落点",
+            e.origin,
+            { frame: atReport.frame, id: e.id },
+            nameOf(e) + " · 本人手牌与牌河读数对照，未确认同一实体",
+          );
+        }
+        if (atReport && e.basis === "covered_arrival")
+          compareMove(
+            li,
+            "查看遮挡",
+            { frame: e.mask_frame, id: e.id },
+            { frame: atReport.frame, id: e.id },
+            "遮挡前后的牌面以看清时为准，未从牌背推断牌名",
+          );
+        if (atReport && e.basis === "clear_spot") {
+          const ref = e.empty_views.at(-1).first;
+          const earlier = frameAt(ref.frame);
+          const anchor = earlier?.tiles.find(
+            (t) =>
+              t.zone === "river" &&
+              t.code &&
+              atReport.tiles.some(
+                (v) =>
+                  v.id === t.id &&
+                  v.zone === "river" &&
+                  v.code === t.code &&
+                  v.seat === t.seat,
+              ),
+          );
+          if (anchor)
+            compareMove(
+              li,
+              "回看原桌面",
+              { frame: ref.frame, id: anchor.id },
+              { frame: atReport.frame, id: e.id },
+              "请展开整桌对照，前图圈出参照牌，后图圈出新落点 · " +
+                ref.anchors +
+                " 个参照点",
+            );
         }
         if (e.basis === "seat_review") {
           const earlier = log.findLast((f) => f.frame === e.proposal_frame);
@@ -1085,6 +1205,11 @@ canvas.onclick = (e) => {
   if (found) select(found[1]);
 };
 function pause() {
+  if (running && (task || video.seeking)) {
+    // Finish the requested frame before making the paused log downloadable.
+    $("status").textContent = "正在完成当前帧…";
+    $("export").disabled = true;
+  }
   running = false;
   video.pause();
   clearTimeout(timer);
@@ -1169,6 +1294,7 @@ async function infer(source) {
     if (!response.ok) throw new Error();
     const data = await response.json();
     if (version !== revision) return;
+    task = null;
     if (time !== null) record(data);
     result = { ...data, time };
     clean.width = canvas.width = capture.width;
@@ -1176,21 +1302,9 @@ async function infer(source) {
     clean.getContext("2d").drawImage(capture, 0, 0);
     display();
     $("version").textContent =
-      data.profile === "v13"
-        ? "V13 · 本机识别"
-        : data.profile === "v12"
-          ? "V12 · 本机识别"
-          : data.profile === "v11"
-            ? "V11 · 本机识别"
-            : data.profile === "v10"
-              ? "V10 · 本机识别"
-              : data.profile === "v09"
-                ? "V09 · 本机识别"
-                : data.profile === "v08"
-                  ? "V08 · 本机识别"
-                  : data.profile === "v07"
-                    ? "V07 · 本机双模型"
-                    : "V06 · 本机识别";
+      data.profile === "v07"
+        ? "V07 · 本机双模型"
+        : (data.profile || "v06").toUpperCase() + " · 本机识别";
     $("status").textContent = data.ms + " ms · 本机推理";
     if (running) {
       if (nextSample() >= video.duration - 0.0005) pause();
@@ -1277,10 +1391,11 @@ $("play").onclick = () => {
   clearSource();
   running = true;
   $("play").textContent = "暂停识别";
+  if (task || video.seeking) return;
   if (nextSample() >= video.duration - 0.0005) {
     forget();
     video.currentTime = 0;
-  } else if (!video.seeking) advance();
+  } else advance();
 };
 $("time").oninput = () => {
   forget();

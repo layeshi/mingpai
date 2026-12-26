@@ -477,6 +477,11 @@ footer {
   border-color: #ead6b1;
   color: #785123;
 }
+#memoryRows button.retained {
+  color: #66400b;
+  background: #fff1d7;
+  border: 1px dashed #916322;
+}
 #memoryRows button:is(:hover, :focus-visible) {
   border-color: var(--green);
 }

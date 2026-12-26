@@ -1,0 +1,58 @@
+{
+  "counts": {
+    "exact": {
+      "1to1": 261,
+      "0to0": 86
+    },
+    "hand_exact": {
+      "1to1": 311,
+      "0to0": 36
+    },
+    "river_exact": {
+      "1to1": 253,
+      "0to0": 48
+    },
+    "public_exact": {
+      "1to1": 237,
+      "0to0": 70
+    },
+    "meld_exact": {
+      "0to0": 43,
+      "1to1": 226
+    }
+  },
+  "games": [
+    {
+      "seed": 481056,
+      "changes": []
+    },
+    {
+      "seed": 451707,
+      "changes": []
+    },
+    {
+      "seed": 441301,
+      "changes": []
+    },
+    {
+      "seed": 471397,
+      "changes": []
+    },
+    {
+      "seed": 460135,
+      "changes": []
+    },
+    {
+      "seed": 420844,
+      "changes": []
+    },
+    {
+      "seed": 430346,
+      "changes": []
+    },
+    {
+      "seed": 491571,
+      "changes": []
+    }
+  ]
+}

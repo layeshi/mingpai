@@ -1,0 +1,1059 @@
+[
+  {
+    "seed": 481056,
+    "wrong_river": [
+      206,
+      299
+    ],
+    "missing": [
+      {
+        "zone": "meld",
+        "seat": 0,
+        "code": "W1",
+        "name": "本人副露1万",
+        "points": 6,
+        "samples": [
+          {
+            "frame": 165,
+            "count": 1,
+            "last": {
+              "in_memory": 165,
+              "read": 165,
+              "id": 200
+            }
+          },
+          {
+            "frame": 175,
+            "count": 1,
+            "last": {
+              "in_memory": 175,
+              "read": 174,
+              "id": 201
+            }
+          },
+          {
+            "frame": 198,
+            "count": 1,
+            "last": {
+              "in_memory": 198,
+              "read": 174,
+              "id": 201
+            }
+          },
+          {
+            "frame": 206,
+            "count": 1,
+            "last": {
+              "in_memory": 206,
+              "read": 174,
+              "id": 201
+            }
+          },
+          {
+            "frame": 215,
+            "count": 1,
+            "last": {
+              "in_memory": 215,
+              "read": 174,
+              "id": 201
+            }
+          },
+          {
+            "frame": 226,
+            "count": 1,
+            "last": {
+              "in_memory": 226,
+              "read": 174,
+              "id": 201
+            }
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 1,
+        "code": "B9",
+        "name": "右家牌河9筒",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 206,
+            "count": 1,
+            "last": null
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 1,
+        "code": "T1",
+        "name": "右家牌河1条",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 299,
+            "count": 1,
+            "last": null
+          }
+        ]
+      }
+    ],
+    "extra": []
+  },
+  {
+    "seed": 451707,
+    "wrong_river": [
+      554,
+      650,
+      658,
+      667,
+      677,
+      690,
+      711,
+      720,
+      729,
+      741,
+      751,
+      763,
+      773,
+      783,
+      792,
+      801
+    ],
+    "missing": [
+      {
+        "zone": "meld",
+        "seat": 2,
+        "code": "T5",
+        "name": "对家副露5条",
+        "points": 10,
+        "samples": [
+          {
+            "frame": 711,
+            "count": 3,
+            "last": null
+          },
+          {
+            "frame": 720,
+            "count": 3,
+            "last": null
+          },
+          {
+            "frame": 729,
+            "count": 3,
+            "last": null
+          },
+          {
+            "frame": 741,
+            "count": 3,
+            "last": null
+          },
+          {
+            "frame": 751,
+            "count": 3,
+            "last": {
+              "in_memory": 750,
+              "read": 750,
+              "id": 604
+            }
+          },
+          {
+            "frame": 763,
+            "count": 3,
+            "last": {
+              "in_memory": 750,
+              "read": 750,
+              "id": 604
+            }
+          },
+          {
+            "frame": 773,
+            "count": 3,
+            "last": {
+              "in_memory": 750,
+              "read": 750,
+              "id": 604
+            }
+          },
+          {
+            "frame": 783,
+            "count": 3,
+            "last": {
+              "in_memory": 750,
+              "read": 750,
+              "id": 604
+            }
+          },
+          {
+            "frame": 792,
+            "count": 3,
+            "last": {
+              "in_memory": 750,
+              "read": 750,
+              "id": 604
+            }
+          },
+          {
+            "frame": 801,
+            "count": 3,
+            "last": {
+              "in_memory": 750,
+              "read": 750,
+              "id": 604
+            }
+          }
+        ]
+      },
+      {
+        "zone": "meld",
+        "seat": 2,
+        "code": "T8",
+        "name": "对家副露8条",
+        "points": 4,
+        "samples": [
+          {
+            "frame": 650,
+            "count": 3,
+            "last": null
+          },
+          {
+            "frame": 658,
+            "count": 2,
+            "last": {
+              "in_memory": 658,
+              "read": 653,
+              "id": 791
+            }
+          },
+          {
+            "frame": 667,
+            "count": 3,
+            "last": {
+              "in_memory": 666,
+              "read": 653,
+              "id": 791
+            }
+          },
+          {
+            "frame": 677,
+            "count": 3,
+            "last": {
+              "in_memory": 666,
+              "read": 653,
+              "id": 791
+            }
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "W3",
+        "name": "对家牌河3万",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 554,
+            "count": 1,
+            "last": null
+          }
+        ]
+      }
+    ],
+    "extra": [
+      {
+        "zone": "river",
+        "seat": 3,
+        "code": "T8",
+        "name": "左家牌河8条",
+        "points": 12,
+        "samples": [
+          {
+            "frame": 650,
+            "count": 1
+          },
+          {
+            "frame": 658,
+            "count": 1
+          },
+          {
+            "frame": 667,
+            "count": 1
+          },
+          {
+            "frame": 677,
+            "count": 1
+          },
+          {
+            "frame": 690,
+            "count": 1
+          },
+          {
+            "frame": 711,
+            "count": 1
+          },
+          {
+            "frame": 720,
+            "count": 1
+          },
+          {
+            "frame": 729,
+            "count": 1
+          },
+          {
+            "frame": 741,
+            "count": 1
+          },
+          {
+            "frame": 751,
+            "count": 1
+          },
+          {
+            "frame": 763,
+            "count": 1
+          },
+          {
+            "frame": 773,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 1,
+        "code": "T5",
+        "name": "右家牌河5条",
+        "points": 10,
+        "samples": [
+          {
+            "frame": 711,
+            "count": 1
+          },
+          {
+            "frame": 720,
+            "count": 1
+          },
+          {
+            "frame": 729,
+            "count": 1
+          },
+          {
+            "frame": 741,
+            "count": 1
+          },
+          {
+            "frame": 751,
+            "count": 1
+          },
+          {
+            "frame": 763,
+            "count": 1
+          },
+          {
+            "frame": 773,
+            "count": 1
+          },
+          {
+            "frame": 783,
+            "count": 1
+          },
+          {
+            "frame": 792,
+            "count": 1
+          },
+          {
+            "frame": 801,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "zone": "meld",
+        "seat": 2,
+        "code": "T6",
+        "name": "对家副露6条",
+        "points": 4,
+        "samples": [
+          {
+            "frame": 650,
+            "count": 1
+          },
+          {
+            "frame": 658,
+            "count": 1
+          },
+          {
+            "frame": 667,
+            "count": 1
+          },
+          {
+            "frame": 677,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 441301,
+    "wrong_river": [],
+    "missing": [],
+    "extra": []
+  },
+  {
+    "seed": 471397,
+    "wrong_river": [
+      242,
+      558,
+      797
+    ],
+    "missing": [
+      {
+        "zone": "meld",
+        "seat": 3,
+        "code": "T1",
+        "name": "左家副露1条",
+        "points": 4,
+        "samples": [
+          {
+            "frame": 242,
+            "count": 3,
+            "last": null
+          },
+          {
+            "frame": 415,
+            "count": 1,
+            "last": {
+              "in_memory": 415,
+              "read": 389,
+              "id": 326
+            }
+          },
+          {
+            "frame": 425,
+            "count": 1,
+            "last": {
+              "in_memory": 425,
+              "read": 389,
+              "id": 326
+            }
+          },
+          {
+            "frame": 433,
+            "count": 1,
+            "last": {
+              "in_memory": 433,
+              "read": 389,
+              "id": 326
+            }
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "B1",
+        "name": "对家牌河1筒",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 558,
+            "count": 1,
+            "last": null
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "W3",
+        "name": "对家牌河3万",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 797,
+            "count": 1,
+            "last": null
+          }
+        ]
+      }
+    ],
+    "extra": [
+      {
+        "zone": "river",
+        "seat": 0,
+        "code": "T1",
+        "name": "本人牌河1条",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 242,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 460135,
+    "wrong_river": [
+      213,
+      238,
+      401,
+      470,
+      478,
+      488
+    ],
+    "missing": [
+      {
+        "zone": "river",
+        "seat": 1,
+        "code": "W1",
+        "name": "右家牌河1万",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 213,
+            "count": 1,
+            "last": null
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "W3",
+        "name": "对家牌河3万",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 238,
+            "count": 1,
+            "last": null
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "W9",
+        "name": "对家牌河9万",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 401,
+            "count": 1,
+            "last": null
+          }
+        ]
+      }
+    ],
+    "extra": [
+      {
+        "zone": "meld",
+        "seat": 2,
+        "code": "W8",
+        "name": "对家副露8万",
+        "points": 16,
+        "samples": [
+          {
+            "frame": 344,
+            "count": 1
+          },
+          {
+            "frame": 352,
+            "count": 1
+          },
+          {
+            "frame": 363,
+            "count": 1
+          },
+          {
+            "frame": 373,
+            "count": 1
+          },
+          {
+            "frame": 383,
+            "count": 1
+          },
+          {
+            "frame": 392,
+            "count": 1
+          },
+          {
+            "frame": 401,
+            "count": 1
+          },
+          {
+            "frame": 411,
+            "count": 1
+          },
+          {
+            "frame": 421,
+            "count": 1
+          },
+          {
+            "frame": 431,
+            "count": 1
+          },
+          {
+            "frame": 440,
+            "count": 1
+          },
+          {
+            "frame": 449,
+            "count": 1
+          },
+          {
+            "frame": 459,
+            "count": 1
+          },
+          {
+            "frame": 470,
+            "count": 1
+          },
+          {
+            "frame": 478,
+            "count": 1
+          },
+          {
+            "frame": 488,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "W2",
+        "name": "对家牌河2万",
+        "points": 3,
+        "samples": [
+          {
+            "frame": 470,
+            "count": 1
+          },
+          {
+            "frame": 478,
+            "count": 1
+          },
+          {
+            "frame": 488,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "B9",
+        "name": "对家牌河9筒",
+        "points": 2,
+        "samples": [
+          {
+            "frame": 478,
+            "count": 1
+          },
+          {
+            "frame": 488,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 420844,
+    "wrong_river": [
+      143,
+      228,
+      294,
+      305,
+      317,
+      326,
+      336
+    ],
+    "missing": [
+      {
+        "zone": "river",
+        "seat": 3,
+        "code": "B9",
+        "name": "左家牌河9筒",
+        "points": 5,
+        "samples": [
+          {
+            "frame": 294,
+            "count": 1,
+            "last": null
+          },
+          {
+            "frame": 305,
+            "count": 1,
+            "last": null
+          },
+          {
+            "frame": 317,
+            "count": 1,
+            "last": null
+          },
+          {
+            "frame": 326,
+            "count": 1,
+            "last": null
+          },
+          {
+            "frame": 336,
+            "count": 1,
+            "last": null
+          }
+        ]
+      },
+      {
+        "zone": "meld",
+        "seat": 3,
+        "code": "T3",
+        "name": "左家副露3条",
+        "points": 2,
+        "samples": [
+          {
+            "frame": 286,
+            "count": 1,
+            "last": {
+              "in_memory": 286,
+              "read": 286,
+              "id": 265
+            }
+          },
+          {
+            "frame": 294,
+            "count": 1,
+            "last": {
+              "in_memory": 294,
+              "read": 294,
+              "id": 265
+            }
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 0,
+        "code": "B1",
+        "name": "本人牌河1筒",
+        "points": 2,
+        "samples": [
+          {
+            "frame": 143,
+            "count": 1,
+            "last": null
+          },
+          {
+            "frame": 228,
+            "count": 1,
+            "last": {
+              "in_memory": 228,
+              "read": 228,
+              "id": 196
+            }
+          }
+        ]
+      }
+    ],
+    "extra": [
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "B9",
+        "name": "对家牌河9筒",
+        "points": 5,
+        "samples": [
+          {
+            "frame": 294,
+            "count": 1
+          },
+          {
+            "frame": 305,
+            "count": 1
+          },
+          {
+            "frame": 317,
+            "count": 1
+          },
+          {
+            "frame": 326,
+            "count": 1
+          },
+          {
+            "frame": 336,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 0,
+        "code": "T1",
+        "name": "本人牌河1条",
+        "points": 3,
+        "samples": [
+          {
+            "frame": 317,
+            "count": 1
+          },
+          {
+            "frame": 326,
+            "count": 1
+          },
+          {
+            "frame": 336,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 0,
+        "code": "W8",
+        "name": "本人牌河8万",
+        "points": 3,
+        "samples": [
+          {
+            "frame": 317,
+            "count": 1
+          },
+          {
+            "frame": 326,
+            "count": 1
+          },
+          {
+            "frame": 336,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 430346,
+    "wrong_river": [],
+    "missing": [
+      {
+        "zone": "meld",
+        "seat": 2,
+        "code": "W2",
+        "name": "对家副露2万",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 219,
+            "count": 2,
+            "last": {
+              "in_memory": 219,
+              "read": 219,
+              "id": 237
+            }
+          }
+        ]
+      }
+    ],
+    "extra": []
+  },
+  {
+    "seed": 491571,
+    "wrong_river": [
+      263,
+      587,
+      596,
+      608,
+      628,
+      638,
+      649,
+      689,
+      700,
+      723,
+      732,
+      743,
+      751,
+      761
+    ],
+    "missing": [
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "B3",
+        "name": "对家牌河3筒",
+        "points": 8,
+        "samples": [
+          {
+            "frame": 587,
+            "count": 1,
+            "last": {
+              "in_memory": 587,
+              "read": 587,
+              "id": 631
+            }
+          },
+          {
+            "frame": 596,
+            "count": 1,
+            "last": {
+              "in_memory": 596,
+              "read": 588,
+              "id": 631
+            }
+          },
+          {
+            "frame": 608,
+            "count": 1,
+            "last": {
+              "in_memory": 608,
+              "read": 588,
+              "id": 631
+            }
+          },
+          {
+            "frame": 638,
+            "count": 1,
+            "last": {
+              "in_memory": 638,
+              "read": 630,
+              "id": 631
+            }
+          },
+          {
+            "frame": 649,
+            "count": 1,
+            "last": {
+              "in_memory": 649,
+              "read": 630,
+              "id": 631
+            }
+          },
+          {
+            "frame": 689,
+            "count": 1,
+            "last": {
+              "in_memory": 689,
+              "read": 682,
+              "id": 631
+            }
+          },
+          {
+            "frame": 700,
+            "count": 1,
+            "last": {
+              "in_memory": 700,
+              "read": 682,
+              "id": 631
+            }
+          },
+          {
+            "frame": 732,
+            "count": 1,
+            "last": {
+              "in_memory": 732,
+              "read": 725,
+              "id": 631
+            }
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "B5",
+        "name": "对家牌河5筒",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 263,
+            "count": 1,
+            "last": null
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "T9",
+        "name": "对家牌河9条",
+        "points": 1,
+        "samples": [
+          {
+            "frame": 628,
+            "count": 1,
+            "last": null
+          }
+        ]
+      }
+    ],
+    "extra": [
+      {
+        "zone": "river",
+        "seat": 0,
+        "code": "B3",
+        "name": "本人牌河3筒",
+        "points": 7,
+        "samples": [
+          {
+            "frame": 596,
+            "count": 1
+          },
+          {
+            "frame": 608,
+            "count": 1
+          },
+          {
+            "frame": 638,
+            "count": 1
+          },
+          {
+            "frame": 649,
+            "count": 1
+          },
+          {
+            "frame": 689,
+            "count": 1
+          },
+          {
+            "frame": 700,
+            "count": 1
+          },
+          {
+            "frame": 732,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "zone": "river",
+        "seat": 2,
+        "code": "W2",
+        "name": "对家牌河2万",
+        "points": 5,
+        "samples": [
+          {
+            "frame": 723,
+            "count": 1
+          },
+          {
+            "frame": 732,
+            "count": 1
+          },
+          {
+            "frame": 743,
+            "count": 1
+          },
+          {
+            "frame": 751,
+            "count": 1
+          },
+          {
+            "frame": 761,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  }
+]

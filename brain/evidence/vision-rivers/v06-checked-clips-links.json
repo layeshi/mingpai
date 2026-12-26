@@ -1,0 +1,128 @@
+[
+  {
+    "seed": 60813,
+    "areas": {
+      "hand_to_river": {
+        "total": 2,
+        "v13_paired": 2,
+        "v13_kept": 0,
+        "v14_paired": 2,
+        "v14_kept": 0
+      },
+      "river_to_meld": {
+        "total": 1,
+        "v13_paired": 1,
+        "v13_kept": 1,
+        "v14_paired": 1,
+        "v14_kept": 1
+      },
+      "hand_to_meld": {
+        "total": 2,
+        "v13_paired": 1,
+        "v13_kept": 0,
+        "v14_paired": 1,
+        "v14_kept": 0
+      }
+    },
+    "small": {
+      "total": 68,
+      "correct_meld_name": 68
+    },
+    "links": {}
+  },
+  {
+    "seed": 60802,
+    "areas": {
+      "hand_to_river": {
+        "total": 2,
+        "v13_paired": 2,
+        "v13_kept": 0,
+        "v14_paired": 2,
+        "v14_kept": 0
+      },
+      "river_to_meld": {
+        "total": 1,
+        "v13_paired": 1,
+        "v13_kept": 1,
+        "v14_paired": 1,
+        "v14_kept": 1
+      },
+      "hand_to_meld": {
+        "total": 2,
+        "v13_paired": 2,
+        "v13_kept": 0,
+        "v14_paired": 2,
+        "v14_kept": 0
+      }
+    },
+    "small": {
+      "total": 7,
+      "correct_meld_name": 6,
+      "no_match": 1
+    },
+    "links": {}
+  },
+  {
+    "seed": 60825,
+    "areas": {
+      "hand_to_river": {
+        "total": 2,
+        "v13_paired": 2,
+        "v13_kept": 0,
+        "v14_paired": 2,
+        "v14_kept": 0
+      },
+      "river_to_meld": {
+        "total": 1,
+        "v13_paired": 1,
+        "v13_kept": 1,
+        "v14_paired": 1,
+        "v14_kept": 1
+      },
+      "hand_to_meld": {
+        "total": 2,
+        "v13_paired": 2,
+        "v13_kept": 2,
+        "v14_paired": 2,
+        "v14_kept": 2
+      },
+      "wall_to_hand": {
+        "total": 1,
+        "v13_paired": 1,
+        "v13_kept": 0,
+        "v14_paired": 1,
+        "v14_kept": 0
+      }
+    },
+    "small": {},
+    "links": {}
+  },
+  {
+    "seed": 60820,
+    "areas": {
+      "hand_to_river": {
+        "total": 2,
+        "v13_paired": 2,
+        "v13_kept": 0,
+        "v14_paired": 2,
+        "v14_kept": 0
+      },
+      "river_to_meld": {
+        "total": 1
+      },
+      "hand_to_meld": {
+        "total": 2,
+        "v13_paired": 1,
+        "v13_kept": 1,
+        "v14_paired": 1,
+        "v14_kept": 1
+      }
+    },
+    "small": {
+      "total": 129,
+      "correct_meld_name": 121,
+      "no_match": 8
+    },
+    "links": {}
+  }
+]

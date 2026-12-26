@@ -86,8 +86,8 @@ def inspect(job, pred, report):
     }
 
 
-def run(source, scores, out):
-    pair(scores, ("v12", "v13"))
+def run(source, scores, out, v14=False):
+    pair(scores, ("v13", "v14") if v14 else ("v12", "v13"))
     results = []
     for n in range(1, read(scores / "current/summary.json")["games"] + 1):
         folder = scores / "current" / str(n)
@@ -107,4 +107,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("source", "scores", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument("--v14", action="store_true")
     run(**vars(p.parse_args()))

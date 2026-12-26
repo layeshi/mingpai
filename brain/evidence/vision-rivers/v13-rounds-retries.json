@@ -1,0 +1,18 @@
+[
+  {
+    "seed": 330145,
+    "from_hand": {
+      "id": 288,
+      "code": "B1",
+      "zone": "river",
+      "seat": 0,
+      "ms": 38000.0,
+      "frame": 190,
+      "held_frame": 186
+    },
+    "frame": 194,
+    "replacement": 307,
+    "basis": "observed_vacancy",
+    "outcome": "correct"
+  }
+]

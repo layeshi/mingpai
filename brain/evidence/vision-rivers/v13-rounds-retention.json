@@ -1,0 +1,1019 @@
+{
+  "stats": {
+    "reports": 126,
+    "started": 106,
+    "at_least_three_reads": 79,
+    "confirmed": 68,
+    "confirmed_end": {
+      "round_end": 52,
+      "another_copy": 10,
+      "position": 6
+    },
+    "oldest_confirmed_ms": 58200.0,
+    "extended": 1
+  },
+  "games": [
+    {
+      "seed": 351074,
+      "reports": 21,
+      "candidates": [
+        {
+          "frame": 191,
+          "id": 281,
+          "end": "round_end",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 211
+        },
+        {
+          "frame": 211,
+          "id": 270,
+          "end": "another_copy",
+          "oldest_ms": 3400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 231
+        },
+        {
+          "frame": 231,
+          "id": 76,
+          "end": "position",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 279,
+          "id": 367,
+          "end": "position",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 301
+        },
+        {
+          "frame": 301,
+          "id": 390,
+          "end": "call_window",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": null
+        },
+        {
+          "frame": 343,
+          "id": 413,
+          "end": "position",
+          "oldest_ms": 2200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 361
+        },
+        {
+          "frame": 361,
+          "id": 434,
+          "end": "position",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 422,
+          "id": 505,
+          "end": "another_copy",
+          "oldest_ms": 3400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 442
+        },
+        {
+          "frame": 477,
+          "id": 570,
+          "end": "round_end",
+          "oldest_ms": 3200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 494
+        },
+        {
+          "frame": 494,
+          "id": 642,
+          "end": "another_copy",
+          "oldest_ms": 2000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 514
+        },
+        {
+          "frame": 514,
+          "id": 427,
+          "end": "position",
+          "oldest_ms": 600.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 542
+        },
+        {
+          "frame": 542,
+          "id": 666,
+          "end": "round_end",
+          "oldest_ms": 3000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 568
+        },
+        {
+          "frame": 587,
+          "id": 701,
+          "end": "another_copy",
+          "oldest_ms": 3800.0,
+          "extended": false,
+          "reads": 3,
+          "next_frame": 607
+        },
+        {
+          "frame": 607,
+          "id": 682,
+          "end": "round_end",
+          "oldest_ms": 600.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 625
+        },
+        {
+          "frame": 625,
+          "id": 758,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 645
+        }
+      ]
+    },
+    {
+      "seed": 341767,
+      "reports": 9,
+      "candidates": [
+        {
+          "frame": 146,
+          "id": 201,
+          "end": "position",
+          "oldest_ms": 1200.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 178,
+          "id": 195,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 195
+        },
+        {
+          "frame": 195,
+          "id": 238,
+          "end": "position",
+          "oldest_ms": 1200.0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 228,
+          "id": 213,
+          "end": "position",
+          "oldest_ms": 600.0,
+          "extended": false,
+          "reads": 3,
+          "next_frame": null
+        },
+        {
+          "frame": 256,
+          "id": 286,
+          "end": "round_end",
+          "oldest_ms": 400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 277
+        },
+        {
+          "frame": 277,
+          "id": 313,
+          "end": "call_window",
+          "oldest_ms": 200.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 308,
+          "id": 323,
+          "end": "call_window",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": null
+        },
+        {
+          "frame": 331,
+          "id": 339,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 342
+        },
+        {
+          "frame": 342,
+          "id": 383,
+          "end": "call_window",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        }
+      ]
+    },
+    {
+      "seed": 360415,
+      "reports": 13,
+      "candidates": [
+        {
+          "frame": 145,
+          "id": 216,
+          "end": "position",
+          "oldest_ms": 1600.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 180,
+          "id": 253,
+          "end": "round_end",
+          "oldest_ms": 2600.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 197
+        },
+        {
+          "frame": 197,
+          "id": 275,
+          "end": "position",
+          "oldest_ms": 1800.0,
+          "extended": false,
+          "reads": 3,
+          "next_frame": null
+        },
+        {
+          "frame": 227,
+          "id": 312,
+          "end": "round_end",
+          "oldest_ms": 1400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 246
+        },
+        {
+          "frame": 265,
+          "id": 332,
+          "end": "another_copy",
+          "oldest_ms": 600.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 328,
+          "id": 417,
+          "end": "round_end",
+          "oldest_ms": 600.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 348
+        },
+        {
+          "frame": 348,
+          "id": 423,
+          "end": "position",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 377,
+          "id": 460,
+          "end": "round_end",
+          "oldest_ms": 2200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 411
+        },
+        {
+          "frame": 411,
+          "id": 481,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 417
+        },
+        {
+          "frame": 417,
+          "id": 524,
+          "end": "call_window",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 427,
+          "id": 531,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": null
+        }
+      ]
+    },
+    {
+      "seed": 391135,
+      "reports": 20,
+      "candidates": [
+        {
+          "frame": 192,
+          "id": 290,
+          "end": "position",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 3,
+          "next_frame": null
+        },
+        {
+          "frame": 221,
+          "id": 275,
+          "end": "round_end",
+          "oldest_ms": 2400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 239
+        },
+        {
+          "frame": 239,
+          "id": 327,
+          "end": "another_copy",
+          "oldest_ms": 2200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 262
+        },
+        {
+          "frame": 262,
+          "id": 364,
+          "end": "round_end",
+          "oldest_ms": 1400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 284
+        },
+        {
+          "frame": 284,
+          "id": 371,
+          "end": "position",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 315,
+          "id": 316,
+          "end": "call_window",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 336,
+          "id": 416,
+          "end": "position",
+          "oldest_ms": 1600.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 356
+        },
+        {
+          "frame": 356,
+          "id": 398,
+          "end": "round_end",
+          "oldest_ms": 1600.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 375
+        },
+        {
+          "frame": 375,
+          "id": 451,
+          "end": "another_copy",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 395,
+          "id": 470,
+          "end": "position",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 3,
+          "next_frame": null
+        },
+        {
+          "frame": 427,
+          "id": 506,
+          "end": "round_end",
+          "oldest_ms": 1200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 458
+        },
+        {
+          "frame": 458,
+          "id": 536,
+          "end": "weak",
+          "oldest_ms": 400.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 478,
+          "id": 566,
+          "end": "round_end",
+          "oldest_ms": 1400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 500
+        },
+        {
+          "frame": 518,
+          "id": 637,
+          "end": "round_end",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 535
+        },
+        {
+          "frame": 535,
+          "id": 628,
+          "end": "round_end",
+          "oldest_ms": 1400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 555
+        },
+        {
+          "frame": 555,
+          "id": 683,
+          "end": "round_end",
+          "oldest_ms": 1600.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 585
+        },
+        {
+          "frame": 585,
+          "id": 715,
+          "end": "round_end",
+          "oldest_ms": 600.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 604
+        },
+        {
+          "frame": 604,
+          "id": 743,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 626
+        }
+      ]
+    },
+    {
+      "seed": 371824,
+      "reports": 25,
+      "candidates": [
+        {
+          "frame": 198,
+          "id": 240,
+          "end": "round_end",
+          "oldest_ms": 1400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 219
+        },
+        {
+          "frame": 219,
+          "id": 245,
+          "end": "another_copy",
+          "oldest_ms": 400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 243
+        },
+        {
+          "frame": 243,
+          "id": 242,
+          "end": "round_end",
+          "oldest_ms": 2000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 269
+        },
+        {
+          "frame": 269,
+          "id": 105,
+          "end": "round_end",
+          "oldest_ms": 1600.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 285
+        },
+        {
+          "frame": 285,
+          "id": 284,
+          "end": "round_end",
+          "oldest_ms": 1400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 306
+        },
+        {
+          "frame": 325,
+          "id": 288,
+          "end": "round_end",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 345
+        },
+        {
+          "frame": 345,
+          "id": 345,
+          "end": "round_end",
+          "oldest_ms": 1800.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 369
+        },
+        {
+          "frame": 369,
+          "id": 361,
+          "end": "position",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 398,
+          "id": 393,
+          "end": "round_end",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 425
+        },
+        {
+          "frame": 425,
+          "id": 399,
+          "end": "round_end",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 439
+        },
+        {
+          "frame": 467,
+          "id": 449,
+          "end": "round_end",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 490
+        },
+        {
+          "frame": 490,
+          "id": 465,
+          "end": "position",
+          "oldest_ms": 200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 508
+        },
+        {
+          "frame": 508,
+          "id": 481,
+          "end": "round_end",
+          "oldest_ms": 58200.0,
+          "extended": true,
+          "reads": 4,
+          "next_frame": 538
+        },
+        {
+          "frame": 538,
+          "id": 510,
+          "end": "another_copy",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 559
+        },
+        {
+          "frame": 559,
+          "id": 537,
+          "end": "another_copy",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 582
+        },
+        {
+          "frame": 582,
+          "id": 543,
+          "end": "another_copy",
+          "oldest_ms": 400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 604
+        },
+        {
+          "frame": 652,
+          "id": 598,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 674
+        },
+        {
+          "frame": 697,
+          "id": 635,
+          "end": "another_copy",
+          "oldest_ms": 600.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 738,
+          "id": 674,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 770
+        },
+        {
+          "frame": 770,
+          "id": 468,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": null
+        }
+      ]
+    },
+    {
+      "seed": 380773,
+      "reports": 9,
+      "candidates": [
+        {
+          "frame": 146,
+          "id": 185,
+          "end": "position",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 173,
+          "id": 118,
+          "end": "position",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 199,
+          "id": 216,
+          "end": "round_end",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 220
+        },
+        {
+          "frame": 220,
+          "id": 250,
+          "end": "round_end",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 239
+        },
+        {
+          "frame": 239,
+          "id": 267,
+          "end": "position",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 270,
+          "id": 256,
+          "end": "call_window",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 289,
+          "id": 321,
+          "end": "call_window",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 308,
+          "id": 352,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 331
+        },
+        {
+          "frame": 331,
+          "id": 1000000001,
+          "end": "position",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        }
+      ]
+    },
+    {
+      "seed": 321840,
+      "reports": 14,
+      "candidates": [
+        {
+          "frame": 144,
+          "id": 67,
+          "end": "round_end",
+          "oldest_ms": 2200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 165
+        },
+        {
+          "frame": 165,
+          "id": 245,
+          "end": "round_end",
+          "oldest_ms": 2200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 185
+        },
+        {
+          "frame": 185,
+          "id": 266,
+          "end": "position",
+          "oldest_ms": 2000.0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 214,
+          "id": 282,
+          "end": "round_end",
+          "oldest_ms": 2200.0,
+          "extended": false,
+          "reads": 3,
+          "next_frame": 234
+        },
+        {
+          "frame": 283,
+          "id": 312,
+          "end": "round_end",
+          "oldest_ms": 1400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 304
+        },
+        {
+          "frame": 304,
+          "id": 387,
+          "end": "round_end",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 322
+        },
+        {
+          "frame": 342,
+          "id": 490,
+          "end": "position",
+          "oldest_ms": 1200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 361
+        },
+        {
+          "frame": 361,
+          "id": 497,
+          "end": "position",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 3,
+          "next_frame": null
+        },
+        {
+          "frame": 389,
+          "id": 548,
+          "end": "round_end",
+          "oldest_ms": 0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 408
+        },
+        {
+          "frame": 408,
+          "id": 556,
+          "end": "round_end",
+          "oldest_ms": 1200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 426
+        },
+        {
+          "frame": 426,
+          "id": 586,
+          "end": "round_end",
+          "oldest_ms": 1600.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": null
+        }
+      ]
+    },
+    {
+      "seed": 330145,
+      "reports": 15,
+      "candidates": [
+        {
+          "frame": 194,
+          "id": 307,
+          "end": "round_end",
+          "oldest_ms": 2200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 214
+        },
+        {
+          "frame": 214,
+          "id": 341,
+          "end": "round_end",
+          "oldest_ms": 2400.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 233
+        },
+        {
+          "frame": 233,
+          "id": 367,
+          "end": "round_end",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 255
+        },
+        {
+          "frame": 255,
+          "id": 395,
+          "end": "position",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 285,
+          "id": 419,
+          "end": "round_end",
+          "oldest_ms": 800.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 305
+        },
+        {
+          "frame": 305,
+          "id": 403,
+          "end": "position",
+          "oldest_ms": 1200.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 354,
+          "id": 349,
+          "end": "round_end",
+          "oldest_ms": 1200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 375
+        },
+        {
+          "frame": 375,
+          "id": 460,
+          "end": "position",
+          "oldest_ms": 400.0,
+          "extended": false,
+          "reads": 2,
+          "next_frame": null
+        },
+        {
+          "frame": 404,
+          "id": 528,
+          "end": "position",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 1,
+          "next_frame": null
+        },
+        {
+          "frame": 432,
+          "id": 541,
+          "end": "round_end",
+          "oldest_ms": 2200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 451
+        },
+        {
+          "frame": 451,
+          "id": 72,
+          "end": "round_end",
+          "oldest_ms": 2200.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 482
+        },
+        {
+          "frame": 482,
+          "id": 604,
+          "end": "another_copy",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 4,
+          "next_frame": 523
+        },
+        {
+          "frame": 545,
+          "id": 691,
+          "end": "round_end",
+          "oldest_ms": 1000.0,
+          "extended": false,
+          "reads": 3,
+          "next_frame": null
+        }
+      ]
+    }
+  ]
+}

@@ -105,7 +105,13 @@ def pack_members(entry, registered):
     return members
 
 
-def provenance(tracks, ledger, extended=False):
+def provenance(tracks, ledger, extended=False, durable=False):
+    river = None
+    if durable:
+        from stay_proof import RiverProof
+
+        river = RiverProof()
+
     # Check source existence directly, independently of the inventory algorithm.
     evidence = set()
     frames = deque()
@@ -193,6 +199,7 @@ def provenance(tracks, ledger, extended=False):
             counts["transfers"] += 1
         previous = meld
         persistent = pack_members(entry, registered) if extended else {}
+        anchored = river.step(r, entry) if river else {}
         current = set()
         for t in entry["items"]:
             zone = "hand" if t["zone"] == "hand" else "public"
@@ -228,7 +235,9 @@ def provenance(tracks, ledger, extended=False):
             witness = (t.get("pack"), source)
             if t["id"] in persistent:
                 current.add(witness)
-            if age > 30000 and witness in retained and witness in current:
+            if t["id"] in anchored:
+                counts["river_over_30s"] += 1
+            elif age > 30000 and witness in retained and witness in current:
                 counts["pack_over_30s"] += 1
             elif (
                 not 0 <= age <= (20000 if zone == "hand" else 30000)
@@ -266,10 +275,13 @@ def audit(root, predictions):
             "profile": receipt.get("profile", "v06"),
             **delivery(report, rows),
         }
-        if result["profile"] in ("v08", "v09", "v10", "v11", "v12", "v13"):
+        if result["profile"] in ("v08", "v09", "v10", "v11", "v12", "v13", "v14"):
             with track.open() as fp:
                 result["sources"] = provenance(
-                    fp, rows, result["profile"] in ("v12", "v13")
+                    fp,
+                    rows,
+                    result["profile"] in ("v12", "v13", "v14"),
+                    result["profile"] == "v14",
                 )
         results.append(result)
     return results

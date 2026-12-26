@@ -12,11 +12,11 @@ P4–P7 已开发国标模型对照、离线安卓练习、长沙经典和四川
 
 ## 自由牌桌识别
 
-在 Mac 上双击 [打开牌面识别.command](打开牌面识别.command)，或访问[已启动的本机识别页](http://127.0.0.1:8779/)。V13 支持绿背、蓝背样例和本地图片与录像，按相对座位筛选手牌、牌河、副露和牌墙。点选检测框查看编号与局部，连续识别时可区分当帧所见与记忆局面。吃、碰、杠按座位分组，点其中任一张牌可以核对来源和记录时间。点「复核座位」或「比较候选」查看有争议的弃牌，展开「查看整桌位置」核对两帧中牌的位置。在「局面变化」可核对牌河移出、同组换号和本人手牌扣减。旧牌重新入镜时，点「对照原位置」检查两次画面。跨区换号会标明原编号，换牌期间会提示手牌待确认。支持导出单帧或追踪记录。
+在 Mac 上双击 [打开牌面识别.command](打开牌面识别.command)，或访问[已启动的本机识别页](http://127.0.0.1:8779/)。V14 支持绿背、蓝背样例和本地图片与录像，按相对座位筛选手牌、牌河、副露和牌墙。点选检测框查看编号与局部，连续识别时可区分当帧所见与记忆局面。吃、碰、杠按座位分组，点其中任一张牌可以核对来源和记录时间。点「复核座位」或「比较候选」查看有争议的弃牌，展开「查看整桌位置」核对两帧中牌的位置。在「局面变化」可核对牌河移出、同组换号和本人手牌扣减。旧牌重新入镜时，点「对照原位置」检查两次画面。跨区换号会标明原编号，换牌期间会提示手牌待确认。点「核对保留依据」可查看超过 30 秒的牌河记录，点「核对两张同名牌」可比较两处落点。支持导出单帧或追踪记录。
 
 [数据集、模型及命令行说明](brain/vision/tiles/README.md) · [单帧测试](brain/evidence/vision-tiles/README.md) · [分座、连续追踪及限制](brain/evidence/tracking/README.md)。跨区域搬动和遮挡后仍可能换号，候选弃牌需人工核对。尚未建立完整牌谱或接入安卓与实物眼镜。
 
-双击 [打开记牌评测.command](打开记牌评测.command) 比较 V12 和 V13 在相同八盘录像上的结果，按弃牌、局面、追踪或牌面定位错例。[V13 测试与限制](brain/evidence/vision-moves/README.md) · [运行与复算](brain/vision/tiles/V13.md) · [V12 记录](brain/evidence/vision-packs/README.md) · [V11 记录](brain/evidence/vision-settling/README.md) · [V10 记录](brain/evidence/vision-identity/README.md) · [V09 记录](brain/evidence/vision-claims/README.md) · [V08 记录](brain/evidence/vision-actions/README.md) · [V07 记录](brain/evidence/vision-retrain/README.md) · [此前 V06 记录](brain/evidence/vision-evaluation/README.md)。评测只在预测结束后核对答案。
+双击 [打开记牌评测.command](打开记牌评测.command) 比较 V13 和 V14 在相同八盘录像上的结果，按弃牌、局面、追踪或牌面定位错例。[V14 测试与限制](brain/evidence/vision-rivers/README.md) · [运行与复算](brain/vision/tiles/V14.md) · [V13 记录](brain/evidence/vision-moves/README.md) · [V12 记录](brain/evidence/vision-packs/README.md) · [V11 记录](brain/evidence/vision-settling/README.md) · [V10 记录](brain/evidence/vision-identity/README.md) · [V09 记录](brain/evidence/vision-claims/README.md) · [V08 记录](brain/evidence/vision-actions/README.md) · [V07 记录](brain/evidence/vision-retrain/README.md) · [此前 V06 记录](brain/evidence/vision-evaluation/README.md)。评测只在预测结束后核对答案。
 
 ## 四川 B15 攻防兼备
 

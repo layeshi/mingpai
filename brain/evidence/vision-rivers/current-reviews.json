@@ -1,0 +1,113 @@
+[
+  {
+    "seed": 481056,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 451707,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 441301,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 471397,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 460135,
+    "seat_reviews": [
+      {
+        "kind": "discard",
+        "id": 300,
+        "seat": 2,
+        "code": "W3",
+        "t_ms": 47600.0,
+        "basis": "seat_review",
+        "proposal_frame": 238,
+        "proposal_seat": 2,
+        "vote_frames": [
+          237,
+          238,
+          239
+        ],
+        "review_reason": "seat_unseen",
+        "reported_ms": 47800.0,
+        "frame": 239,
+        "votes": [
+          {
+            "frame": 237,
+            "ms": 47400.0,
+            "scores": [
+              0.00015,
+              1.1e-05,
+              0.999093,
+              9e-06
+            ],
+            "entity": 2
+          },
+          {
+            "frame": 238,
+            "ms": 47600.0,
+            "scores": [
+              0.000196,
+              6e-06,
+              0.99918,
+              4e-06
+            ],
+            "entity": 2
+          },
+          {
+            "frame": 239,
+            "ms": 47800.0,
+            "scores": [
+              8.7e-05,
+              1e-06,
+              0.999731,
+              1e-06
+            ],
+            "entity": 2
+          }
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 420844,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 430346,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  },
+  {
+    "seed": 491571,
+    "seat_reviews": [],
+    "replaced": [],
+    "withheld": [],
+    "probes": []
+  }
+]

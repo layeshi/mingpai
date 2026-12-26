@@ -38,7 +38,9 @@ const path = require("node:path");
       (await p.textContent("#version")).includes(json.profile.toUpperCase()),
     );
     if (
-      ["v07", "v08", "v09", "v10", "v11", "v12", "v13"].includes(json.profile)
+      ["v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14"].includes(
+        json.profile,
+      )
     ) {
       await p.click("#blue");
       await loaded();

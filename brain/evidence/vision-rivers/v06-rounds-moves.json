@@ -1,0 +1,70 @@
+[
+  {
+    "seed": 89728,
+    "counts": {
+      "river_seat_kept": 1,
+      "seat_same": 1
+    },
+    "updates": [
+      {
+        "kind": "river_seat_kept",
+        "frame": 488,
+        "ms": 97600.0,
+        "origin": {
+          "id": 388,
+          "code": "W1",
+          "zone": "river",
+          "seat": 3,
+          "ms": 96800.0,
+          "frame": 484,
+          "play_frame": 314
+        },
+        "observation": {
+          "id": 388,
+          "code": "W1",
+          "zone": "river",
+          "seat": 2,
+          "ms": 97600.0,
+          "frame": 488
+        },
+        "outcome": "same"
+      }
+    ],
+    "reviews": [],
+    "deliveries": []
+  },
+  {
+    "seed": 88774,
+    "counts": {
+      "river_seat_kept": 1,
+      "seat_same": 1
+    },
+    "updates": [
+      {
+        "kind": "river_seat_kept",
+        "frame": 411,
+        "ms": 82200.0,
+        "origin": {
+          "id": 387,
+          "code": "B7",
+          "zone": "river",
+          "seat": 0,
+          "ms": 81600.0,
+          "frame": 408,
+          "play_frame": 321
+        },
+        "observation": {
+          "id": 387,
+          "code": "B7",
+          "zone": "river",
+          "seat": 3,
+          "ms": 82200.0,
+          "frame": 411
+        },
+        "outcome": "same"
+      }
+    ],
+    "reviews": [],
+    "deliveries": []
+  }
+]

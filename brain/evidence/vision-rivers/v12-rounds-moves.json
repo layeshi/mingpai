@@ -1,0 +1,1107 @@
+[
+  {
+    "seed": 270067,
+    "counts": {
+      "pan_landing": 1,
+      "river_taken": 1,
+      "withdrawn": 1,
+      "under_count": 0,
+      "taken_moved": 1,
+      "river_seat_kept": 2,
+      "seat_same": 2,
+      "same_spot": 1
+    },
+    "updates": [
+      {
+        "kind": "river_taken",
+        "frame": 410,
+        "ms": 82000.0,
+        "seat": 0,
+        "pack": 2,
+        "origin": {
+          "id": 401,
+          "code": "B9",
+          "zone": "river",
+          "seat": 3,
+          "ms": 78000.0,
+          "frame": 390
+        },
+        "support_frame": 390,
+        "reported": true,
+        "removed": {
+          "id": 401,
+          "code": "B9",
+          "zone": "river",
+          "seat": 3,
+          "ms": 78000.0,
+          "frame": 390
+        },
+        "arrival": {
+          "id": 424,
+          "code": "B9",
+          "zone": "meld",
+          "seat": 0,
+          "ms": 79400.0,
+          "frame": 397
+        },
+        "codes": [
+          "B9",
+          "B9",
+          "B9"
+        ],
+        "ids": [
+          412,
+          424,
+          432
+        ],
+        "missing": 0,
+        "source_entity": 7,
+        "outcome": "moved"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 544,
+        "ms": 108800.0,
+        "origin": {
+          "id": 314,
+          "code": "B6",
+          "zone": "river",
+          "seat": 3,
+          "ms": 108000.0,
+          "frame": 540,
+          "play_frame": 458
+        },
+        "observation": {
+          "id": 314,
+          "code": "B6",
+          "zone": "river",
+          "seat": 2,
+          "ms": 108800.0,
+          "frame": 544
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 708,
+        "ms": 141600.0,
+        "origin": {
+          "id": 474,
+          "code": "B7",
+          "zone": "river",
+          "seat": 2,
+          "ms": 141000.0,
+          "frame": 705,
+          "play_frame": 439
+        },
+        "observation": {
+          "id": 474,
+          "code": "B7",
+          "zone": "river",
+          "seat": 3,
+          "ms": 141600.0,
+          "frame": 708
+        },
+        "outcome": "same"
+      }
+    ],
+    "reviews": [
+      {
+        "reason": "same_spot",
+        "frame": 810,
+        "id": 799,
+        "seat": 3,
+        "code": "T9",
+        "prior": {
+          "id": 585,
+          "frame": 785,
+          "ms": 157000.0,
+          "code": "T9",
+          "seat": 3,
+          "support_frame": 809,
+          "before": {
+            "markers": [
+              273,
+              281,
+              314,
+              318,
+              341,
+              392,
+              465,
+              474,
+              506,
+              519,
+              520,
+              537,
+              586,
+              642,
+              714,
+              723,
+              751,
+              756
+            ],
+            "distance": 0.015
+          },
+          "after": {
+            "markers": [
+              273,
+              281,
+              314,
+              318,
+              341,
+              392,
+              465,
+              474,
+              506,
+              519,
+              520,
+              537,
+              586,
+              642,
+              714,
+              723,
+              751,
+              756
+            ],
+            "distance": 0.0295
+          }
+        },
+        "outcome": "same"
+      }
+    ],
+    "deliveries": [
+      {
+        "id": 401,
+        "seat": 3,
+        "kind": "discard",
+        "code": "B9",
+        "t_ms": 78000.0,
+        "reported_ms": 78000.0,
+        "support_frame": 389,
+        "basis": "pan_landing",
+        "frame": 390,
+        "outcome": "correct"
+      }
+    ]
+  },
+  {
+    "seed": 260178,
+    "counts": {},
+    "updates": [],
+    "reviews": [],
+    "deliveries": []
+  },
+  {
+    "seed": 241012,
+    "counts": {},
+    "updates": [],
+    "reviews": [],
+    "deliveries": []
+  },
+  {
+    "seed": 220704,
+    "counts": {
+      "river_taken": 1,
+      "withdrawn": 1,
+      "under_count": 0,
+      "taken_moved": 1,
+      "paired_flips": 2
+    },
+    "updates": [
+      {
+        "kind": "river_taken",
+        "frame": 242,
+        "ms": 48400.0,
+        "seat": 2,
+        "pack": 2,
+        "origin": {
+          "id": 312,
+          "code": "T7",
+          "zone": "river",
+          "seat": 1,
+          "ms": 44400.0,
+          "frame": 222
+        },
+        "support_frame": 222,
+        "reported": true,
+        "removed": {
+          "id": 312,
+          "code": "T7",
+          "zone": "river",
+          "seat": 1,
+          "ms": 44800.0,
+          "frame": 224
+        },
+        "arrival": {
+          "id": 282,
+          "code": "T7",
+          "zone": "meld",
+          "seat": 2,
+          "ms": 46000.0,
+          "frame": 230
+        },
+        "codes": [
+          "T6",
+          "T7",
+          "T8"
+        ],
+        "ids": [
+          335,
+          282,
+          338
+        ],
+        "missing": 0,
+        "source_entity": 54,
+        "outcome": "moved"
+      }
+    ],
+    "reviews": [
+      {
+        "reason": "paired_flips",
+        "frame": 364,
+        "seat": 0,
+        "code": "T3",
+        "id": 465,
+        "prior": {
+          "id": 465,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 72600.0,
+          "frame": 363
+        },
+        "outcome": "bird"
+      },
+      {
+        "reason": "paired_flips",
+        "frame": 364,
+        "seat": 0,
+        "code": "B2",
+        "id": 469,
+        "prior": {
+          "id": 465,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 72600.0,
+          "frame": 363
+        },
+        "outcome": "bird"
+      }
+    ],
+    "deliveries": []
+  },
+  {
+    "seed": 280214,
+    "counts": {
+      "successive_flips": 1,
+      "paired_flips": 1
+    },
+    "updates": [],
+    "reviews": [
+      {
+        "reason": "successive_flips",
+        "frame": 421,
+        "seat": 1,
+        "code": "B2",
+        "id": 447,
+        "prior": {
+          "kind": "discard",
+          "id": 421,
+          "seat": 1,
+          "code": "W6",
+          "t_ms": 81800.0,
+          "reported_ms": 81800.0,
+          "basis": "observed_vacancy",
+          "support_frame": 408,
+          "frame": 409
+        },
+        "outcome": "bird"
+      },
+      {
+        "reason": "paired_flips",
+        "frame": 424,
+        "seat": 1,
+        "code": "W4",
+        "id": 418,
+        "prior": {
+          "id": 447,
+          "code": "B2",
+          "zone": "river",
+          "seat": 1,
+          "ms": 84800.0,
+          "frame": 424
+        },
+        "outcome": "bird"
+      }
+    ],
+    "deliveries": []
+  },
+  {
+    "seed": 230118,
+    "counts": {
+      "pack_reacquired": 6,
+      "withdrawn": 6,
+      "under_count": 0,
+      "hand_reappeared": 1
+    },
+    "updates": [
+      {
+        "kind": "pack_reacquired",
+        "frame": 408,
+        "ms": 81600.0,
+        "seat": 0,
+        "pack": 3,
+        "removed": {
+          "id": 462,
+          "code": "B2",
+          "zone": "meld",
+          "seat": 0,
+          "ms": 77000.0,
+          "frame": 385
+        },
+        "ids": [
+          568,
+          569,
+          571
+        ],
+        "missing": 0
+      },
+      {
+        "kind": "pack_reacquired",
+        "frame": 408,
+        "ms": 81600.0,
+        "seat": 0,
+        "pack": 3,
+        "removed": {
+          "id": 461,
+          "code": "B2",
+          "zone": "meld",
+          "seat": 0,
+          "ms": 77000.0,
+          "frame": 385
+        },
+        "ids": [
+          568,
+          569,
+          571
+        ],
+        "missing": 0
+      },
+      {
+        "kind": "pack_reacquired",
+        "frame": 408,
+        "ms": 81600.0,
+        "seat": 0,
+        "pack": 3,
+        "removed": {
+          "id": 464,
+          "code": "B2",
+          "zone": "meld",
+          "seat": 0,
+          "ms": 77000.0,
+          "frame": 385
+        },
+        "ids": [
+          568,
+          569,
+          571
+        ],
+        "missing": 0
+      },
+      {
+        "kind": "pack_reacquired",
+        "frame": 468,
+        "ms": 93600.0,
+        "seat": 0,
+        "pack": 3,
+        "removed": {
+          "id": 568,
+          "code": "B2",
+          "zone": "meld",
+          "seat": 0,
+          "ms": 89400.0,
+          "frame": 447
+        },
+        "ids": [
+          653,
+          654,
+          655
+        ],
+        "missing": 0
+      },
+      {
+        "kind": "pack_reacquired",
+        "frame": 468,
+        "ms": 93600.0,
+        "seat": 0,
+        "pack": 3,
+        "removed": {
+          "id": 571,
+          "code": "B2",
+          "zone": "meld",
+          "seat": 0,
+          "ms": 89400.0,
+          "frame": 447
+        },
+        "ids": [
+          653,
+          654,
+          655
+        ],
+        "missing": 0
+      },
+      {
+        "kind": "pack_reacquired",
+        "frame": 468,
+        "ms": 93600.0,
+        "seat": 0,
+        "pack": 3,
+        "removed": {
+          "id": 569,
+          "code": "B2",
+          "zone": "meld",
+          "seat": 0,
+          "ms": 89400.0,
+          "frame": 447
+        },
+        "ids": [
+          653,
+          654,
+          655
+        ],
+        "missing": 0
+      }
+    ],
+    "reviews": [],
+    "deliveries": [
+      {
+        "id": 676,
+        "seat": 0,
+        "kind": "discard",
+        "code": "T7",
+        "t_ms": 101400.0,
+        "reported_ms": 101400.0,
+        "support_frame": 506,
+        "basis": "hand_reappeared",
+        "departure": {
+          "id": 669,
+          "code": "T7",
+          "zone": "river",
+          "seat": 0,
+          "ms": 100400.0,
+          "frame": 502,
+          "held_frame": 499
+        },
+        "frame": 507,
+        "outcome": "correct"
+      }
+    ]
+  },
+  {
+    "seed": 251461,
+    "counts": {
+      "masked_landing": 1,
+      "river_taken": 1,
+      "withdrawn": 3,
+      "under_count": 0,
+      "taken_moved": 1,
+      "hand_to_pack": 1
+    },
+    "updates": [
+      {
+        "kind": "river_taken",
+        "frame": 663,
+        "ms": 132600.0,
+        "seat": 0,
+        "pack": 4,
+        "origin": {
+          "id": 566,
+          "code": "T5",
+          "zone": "river",
+          "seat": 2,
+          "ms": 128200.0,
+          "frame": 641
+        },
+        "support_frame": 641,
+        "reported": true,
+        "removed": {
+          "id": 566,
+          "code": "T5",
+          "zone": "river",
+          "seat": 2,
+          "ms": 128200.0,
+          "frame": 641
+        },
+        "arrival": {
+          "id": 789,
+          "code": "T5",
+          "zone": "meld",
+          "seat": 0,
+          "ms": 129600.0,
+          "frame": 648
+        },
+        "codes": [
+          "T5",
+          "T5",
+          "T5"
+        ],
+        "ids": [
+          773,
+          789,
+          790
+        ],
+        "missing": 0,
+        "source_entity": 41,
+        "outcome": "moved"
+      },
+      {
+        "kind": "hand_to_pack",
+        "frame": 663,
+        "ms": 132600.0,
+        "pack": 4,
+        "seat": 0,
+        "removed": [
+          {
+            "id": 706,
+            "code": "T5",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 120400.0,
+            "frame": 602
+          },
+          {
+            "id": 704,
+            "code": "T5",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 120400.0,
+            "frame": 602
+          }
+        ],
+        "codes": [
+          "T5",
+          "T5",
+          "T5"
+        ],
+        "call_frame": 641,
+        "called": "T5",
+        "missing": 0
+      }
+    ],
+    "reviews": [],
+    "deliveries": [
+      {
+        "id": 566,
+        "seat": 2,
+        "kind": "discard",
+        "code": "T5",
+        "t_ms": 128200.0,
+        "reported_ms": 128200.0,
+        "support_frame": 640,
+        "basis": "masked_landing",
+        "mask_frame": 638,
+        "frame": 641,
+        "outcome": "correct"
+      }
+    ]
+  },
+  {
+    "seed": 290991,
+    "counts": {
+      "river_taken": 1,
+      "withdrawn": 1,
+      "under_count": 0,
+      "taken_moved": 1,
+      "river_seat_kept": 19,
+      "seat_same": 19
+    },
+    "updates": [
+      {
+        "kind": "river_taken",
+        "frame": 240,
+        "ms": 48000.0,
+        "seat": 3,
+        "pack": 1,
+        "origin": {
+          "id": 277,
+          "code": "T9",
+          "zone": "river",
+          "seat": 1,
+          "ms": 38200.0,
+          "frame": 191
+        },
+        "support_frame": 191,
+        "reported": true,
+        "removed": {
+          "id": 277,
+          "code": "T9",
+          "zone": "river",
+          "seat": 1,
+          "ms": 38600.0,
+          "frame": 193
+        },
+        "arrival": {
+          "id": 285,
+          "code": "T9",
+          "zone": "meld",
+          "seat": 3,
+          "ms": 43600.0,
+          "frame": 218
+        },
+        "codes": [
+          "T9",
+          "T9",
+          "T9"
+        ],
+        "ids": [
+          267,
+          285,
+          298
+        ],
+        "missing": 0,
+        "source_entity": 52,
+        "outcome": "moved"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 349,
+        "ms": 69800.0,
+        "origin": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 2,
+          "ms": 69000.0,
+          "frame": 345,
+          "play_frame": 283
+        },
+        "observation": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 0,
+          "ms": 69800.0,
+          "frame": 349
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 350,
+        "ms": 70000.0,
+        "origin": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 2,
+          "ms": 69000.0,
+          "frame": 345,
+          "play_frame": 332
+        },
+        "observation": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 70000.0,
+          "frame": 350
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 399,
+        "ms": 79800.0,
+        "origin": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 2,
+          "ms": 78200.0,
+          "frame": 391,
+          "play_frame": 332
+        },
+        "observation": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 79800.0,
+          "frame": 399
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 411,
+        "ms": 82200.0,
+        "origin": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 2,
+          "ms": 81400.0,
+          "frame": 407,
+          "play_frame": 332
+        },
+        "observation": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 82200.0,
+          "frame": 411
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 411,
+        "ms": 82200.0,
+        "origin": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 2,
+          "ms": 81400.0,
+          "frame": 407,
+          "play_frame": 283
+        },
+        "observation": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 0,
+          "ms": 82200.0,
+          "frame": 411
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 422,
+        "ms": 84400.0,
+        "origin": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 2,
+          "ms": 83600.0,
+          "frame": 418,
+          "play_frame": 332
+        },
+        "observation": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 84400.0,
+          "frame": 422
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 422,
+        "ms": 84400.0,
+        "origin": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 2,
+          "ms": 83600.0,
+          "frame": 418,
+          "play_frame": 283
+        },
+        "observation": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 0,
+          "ms": 84400.0,
+          "frame": 422
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 494,
+        "ms": 98800.0,
+        "origin": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 2,
+          "ms": 98000.0,
+          "frame": 490,
+          "play_frame": 283
+        },
+        "observation": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 0,
+          "ms": 98800.0,
+          "frame": 494
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 495,
+        "ms": 99000.0,
+        "origin": {
+          "id": 586,
+          "code": "T3",
+          "zone": "river",
+          "seat": 2,
+          "ms": 98000.0,
+          "frame": 490,
+          "play_frame": 486
+        },
+        "observation": {
+          "id": 586,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 99000.0,
+          "frame": 495
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 495,
+        "ms": 99000.0,
+        "origin": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 2,
+          "ms": 98000.0,
+          "frame": 490,
+          "play_frame": 332
+        },
+        "observation": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 99000.0,
+          "frame": 495
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 542,
+        "ms": 108400.0,
+        "origin": {
+          "id": 586,
+          "code": "T3",
+          "zone": "river",
+          "seat": 2,
+          "ms": 107000.0,
+          "frame": 535,
+          "play_frame": 486
+        },
+        "observation": {
+          "id": 586,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 108400.0,
+          "frame": 542
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 630,
+        "ms": 126000.0,
+        "origin": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 2,
+          "ms": 125200.0,
+          "frame": 626,
+          "play_frame": 283
+        },
+        "observation": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 0,
+          "ms": 126000.0,
+          "frame": 630
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 630,
+        "ms": 126000.0,
+        "origin": {
+          "id": 680,
+          "code": "T6",
+          "zone": "river",
+          "seat": 2,
+          "ms": 125200.0,
+          "frame": 626,
+          "play_frame": 581
+        },
+        "observation": {
+          "id": 680,
+          "code": "T6",
+          "zone": "river",
+          "seat": 0,
+          "ms": 126000.0,
+          "frame": 630
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 630,
+        "ms": 126000.0,
+        "origin": {
+          "id": 586,
+          "code": "T3",
+          "zone": "river",
+          "seat": 2,
+          "ms": 125200.0,
+          "frame": 626,
+          "play_frame": 486
+        },
+        "observation": {
+          "id": 586,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 126000.0,
+          "frame": 630
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 630,
+        "ms": 126000.0,
+        "origin": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 2,
+          "ms": 125200.0,
+          "frame": 626,
+          "play_frame": 332
+        },
+        "observation": {
+          "id": 406,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 126000.0,
+          "frame": 630
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 693,
+        "ms": 138600.0,
+        "origin": {
+          "id": 680,
+          "code": "T6",
+          "zone": "river",
+          "seat": 2,
+          "ms": 137600.0,
+          "frame": 688,
+          "play_frame": 581
+        },
+        "observation": {
+          "id": 680,
+          "code": "T6",
+          "zone": "river",
+          "seat": 0,
+          "ms": 138600.0,
+          "frame": 693
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 694,
+        "ms": 138800.0,
+        "origin": {
+          "id": 586,
+          "code": "T3",
+          "zone": "river",
+          "seat": 2,
+          "ms": 137800.0,
+          "frame": 689,
+          "play_frame": 486
+        },
+        "observation": {
+          "id": 586,
+          "code": "T3",
+          "zone": "river",
+          "seat": 0,
+          "ms": 138800.0,
+          "frame": 694
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 695,
+        "ms": 139000.0,
+        "origin": {
+          "id": 774,
+          "code": "B8",
+          "zone": "river",
+          "seat": 2,
+          "ms": 136800.0,
+          "frame": 684,
+          "play_frame": 673
+        },
+        "observation": {
+          "id": 774,
+          "code": "B8",
+          "zone": "river",
+          "seat": 0,
+          "ms": 139000.0,
+          "frame": 695
+        },
+        "outcome": "same"
+      },
+      {
+        "kind": "river_seat_kept",
+        "frame": 701,
+        "ms": 140200.0,
+        "origin": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 2,
+          "ms": 137800.0,
+          "frame": 689,
+          "play_frame": 283
+        },
+        "observation": {
+          "id": 372,
+          "code": "B2",
+          "zone": "river",
+          "seat": 0,
+          "ms": 140200.0,
+          "frame": 701
+        },
+        "outcome": "same"
+      }
+    ],
+    "reviews": [],
+    "deliveries": []
+  }
+]

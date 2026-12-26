@@ -33,21 +33,35 @@ const path = require("node:path");
     await p.setInputFiles("#file", process.argv[3]);
     await p.locator("#play").waitFor();
     await loaded();
-    await p.click("#play");
-    await p.waitForFunction(
-      () => document.querySelector("#video").currentTime > 4.2,
-      undefined,
+    // Keep the final response in flight when pause is pressed.
+    let resume;
+    const gate = new Promise((resolve) => {
+      resume = resolve;
+    });
+    await p.route("**/read", async (route) => {
+      if (Number(route.request().headers()["x-time"]) > 4200) await gate;
+      await route.continue();
+    });
+    const pending = p.waitForRequest(
+      (r) => r.url().endsWith("/read") && Number(r.headers()["x-time"]) > 4200,
       { timeout: 90000 },
     );
     await p.click("#play");
+    const requested = Number((await pending).headers()["x-time"]);
+    await p.click("#play");
+    assert(await p.isDisabled("#export"));
+    resume();
     await loaded();
     const frames = await download("#export");
+    assert.equal(frames.at(-1).t_ms, requested);
     assert(
       frames.every((f, i) => i === 0 || f.t_ms - frames[i - 1].t_ms <= 101),
     );
     assert(frames.length >= 5);
     if (
-      ["v08", "v09", "v10", "v11", "v12", "v13"].includes(frames[0].profile)
+      ["v08", "v09", "v10", "v11", "v12", "v13", "v14"].includes(
+        frames[0].profile,
+      )
     ) {
       for (const r of frames) {
         assert(
@@ -114,7 +128,11 @@ const path = require("node:path");
     const reset = await download("#export");
     assert.equal(reset.length, 1);
     assert.equal(reset[0].changes.length, 0);
-    if (["v08", "v09", "v10", "v11", "v12", "v13"].includes(reset[0].profile)) {
+    if (
+      ["v08", "v09", "v10", "v11", "v12", "v13", "v14"].includes(
+        reset[0].profile,
+      )
+    ) {
       assert.deepEqual(reset[0].memory.items, []);
       assert.equal(await p.locator("#memoryRows button").count(), 0);
       assert.equal(await p.textContent("#source"), "");

@@ -124,7 +124,7 @@ def extract(root, profile, timing=False, claims=False, identity=False):
                     frames=report["frames"],
                 )
         if timing:
-            if profile in ("v10", "v11", "v12", "v13"):
+            if profile in ("v10", "v11", "v12", "v13", "v14"):
                 games[key]["times"] = report_times(report)
             with (path / "ledger.jsonl").open() as fp:
                 games[key]["metrics"]["at_report"] = delivery(
@@ -146,21 +146,21 @@ def extract(root, profile, timing=False, claims=False, identity=False):
 
 
 def pair(root, profiles=("v06", "v07")):
-    timing = profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13")
-    claims = profiles[1] in ("v09", "v10", "v11", "v12", "v13")
+    timing = profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13", "v14")
+    claims = profiles[1] in ("v09", "v10", "v11", "v12", "v13", "v14")
     a, old = extract(
         root / "baseline",
         profiles[0],
         timing,
         claims,
-        profiles[1] in ("v10", "v11", "v12", "v13"),
+        profiles[1] in ("v10", "v11", "v12", "v13", "v14"),
     )
     b, new = extract(
         root / "current",
         profiles[1],
         timing,
         claims,
-        profiles[1] in ("v10", "v11", "v12", "v13"),
+        profiles[1] in ("v10", "v11", "v12", "v13", "v14"),
     )
     if old.keys() != new.keys():
         raise ValueError("牌墙不对应")
@@ -180,11 +180,11 @@ def pair(root, profiles=("v06", "v07")):
                 "newer": r["metrics"],
             }
         )
-        if profiles[1] in ("v11", "v12", "v13"):
+        if profiles[1] in ("v11", "v12", "v13", "v14"):
             pairs = paired_times(s["times"], r["times"])
             out[-1]["timing"] = timing_note(pairs, profiles)
             comparisons.extend(pairs)
-    if profiles[1] in ("v11", "v12", "v13"):
+    if profiles[1] in ("v11", "v12", "v13", "v14"):
         out[0]["timing"] = timing_note(comparisons, profiles)
     return out
 
@@ -192,10 +192,10 @@ def pair(root, profiles=("v06", "v07")):
 def render(root, profiles=("v06", "v07")):
     data = pair(root, profiles)
     metrics = list(METRICS)
-    if profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13"):
+    if profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13", "v14"):
         metrics.insert(6, DELIVERY)
-    if profiles[1] in ("v09", "v10", "v11", "v12", "v13"):
-        if profiles[1] in ("v10", "v11", "v12", "v13"):
+    if profiles[1] in ("v09", "v10", "v11", "v12", "v13", "v14"):
+        if profiles[1] in ("v10", "v11", "v12", "v13", "v14"):
             metrics.extend(IDENTITY)
         metrics.extend(CLAIMS)
     payload = json.dumps(
@@ -203,25 +203,25 @@ def render(root, profiles=("v06", "v07")):
     ).replace("<", "\\u003c")
     page = Path(__file__).with_name("compare.html").read_text()
     page = page.replace("V07", profiles[1].upper()).replace("V06", profiles[0].upper())
-    if profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13"):
+    if profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13", "v14"):
         page = page.replace(
             "<footer>",
             """<footer>
         <p>可见弃牌按首次判断时刻计分。下一行改用实际报出帧的录像时间，两行都要求座位和牌名正确，时间与落牌相差不超过 1.5 秒。等待确认会带来延迟。</p>""",
         )
-    if profiles[1] in ("v09", "v10", "v11", "v12", "v13"):
+    if profiles[1] in ("v09", "v10", "v11", "v12", "v13", "v14"):
         page = page.replace(
             "<footer>",
             """<footer>
         <p>末四行只核对动作落定后的第一个检查点。原牌河未多留也可能是之前没看到这张牌。副露齐全按本次涉及的牌种逐一核对累计张数。没有对应动作时显示横线。</p>""",
         )
-    if profiles[1] in ("v10", "v11", "v12", "v13"):
+    if profiles[1] in ("v10", "v11", "v12", "v13", "v14"):
         page = page.replace(
             "<footer>",
             """<footer>
         <p>两区编号按同一实体在牌河、副露中最近一次匹配的记录核对。未超量按帧统计，少记也可能符合这一条件，请结合局面全对率查看。</p>""",
         )
-    if profiles[1] in ("v11", "v12", "v13"):
+    if profiles[1] in ("v11", "v12", "v13", "v14"):
         page = page.replace(
             'el("errors").replaceChildren(',
             'el("errors").replaceChildren(make("strong",r.timing),',
@@ -235,6 +235,7 @@ if __name__ == "__main__":
     versions = p.add_mutually_exclusive_group()
     versions.add_argument("--v08", action="store_true")
     versions.add_argument("--v09", action="store_true")
+    versions.add_argument("--v14", action="store_true")
     versions.add_argument("--v13", action="store_true")
     versions.add_argument("--v12", action="store_true")
     versions.add_argument("--v11", action="store_true")
@@ -242,7 +243,9 @@ if __name__ == "__main__":
     args = p.parse_args()
     render(
         args.folder,
-        ("v12", "v13")
+        ("v13", "v14")
+        if args.v14
+        else ("v12", "v13")
         if args.v13
         else ("v11", "v12")
         if args.v12
