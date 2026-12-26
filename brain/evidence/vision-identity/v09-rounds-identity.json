@@ -1,0 +1,588 @@
+{
+  "v09": [
+    {
+      "seed": 185586,
+      "rule": "sc",
+      "rapid": [],
+      "links": [],
+      "count_adjustments": [],
+      "conflict_frames": 25,
+      "conflict_runs": [
+        {
+          "code": "T8",
+          "first": 551,
+          "max_count": 5,
+          "evidence": [
+            {
+              "id": 638,
+              "code": "T8",
+              "zone": "river",
+              "seat": 1,
+              "ms": 110200.0,
+              "frame": 551,
+              "entity": 64
+            },
+            {
+              "id": 473,
+              "code": "T8",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 106000.0,
+              "frame": 530,
+              "entity": 44
+            },
+            {
+              "id": 569,
+              "code": "T8",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 106000.0,
+              "frame": 530,
+              "entity": 60
+            },
+            {
+              "id": 504,
+              "code": "T8",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 98400.0,
+              "frame": 492,
+              "entity": 45
+            },
+            {
+              "id": 493,
+              "code": "T8",
+              "zone": "river",
+              "seat": 2,
+              "ms": 85000.0,
+              "frame": 425,
+              "entity": 60
+            }
+          ],
+          "last": 575
+        }
+      ]
+    },
+    {
+      "seed": 182128,
+      "rule": "cs",
+      "rapid": [],
+      "links": [],
+      "count_adjustments": [],
+      "conflict_frames": 88,
+      "conflict_runs": [
+        {
+          "code": "B6",
+          "first": 356,
+          "max_count": 5,
+          "evidence": [
+            {
+              "id": 385,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 71200.0,
+              "frame": 356,
+              "entity": 15
+            },
+            {
+              "id": 386,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 71200.0,
+              "frame": 356,
+              "entity": 16
+            },
+            {
+              "id": 372,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 71000.0,
+              "frame": 355,
+              "entity": 31
+            },
+            {
+              "id": 334,
+              "code": "B6",
+              "zone": "river",
+              "seat": 0,
+              "ms": 66600.0,
+              "frame": 333,
+              "entity": 31
+            },
+            {
+              "id": 300,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 1,
+              "ms": 60200.0,
+              "frame": 301,
+              "entity": 49
+            }
+          ],
+          "last": 443
+        }
+      ]
+    }
+  ],
+  "v10": [
+    {
+      "seed": 185586,
+      "rule": "sc",
+      "rapid": [
+        {
+          "kind": "discard",
+          "id": 288,
+          "seat": 0,
+          "code": "B5",
+          "t_ms": 39200.0,
+          "reported_ms": 39200.0,
+          "basis": "short_landing",
+          "support_frame": 195,
+          "frame": 196,
+          "support_ms": 39000.0,
+          "support_entity": 52,
+          "reported_entity": 52
+        },
+        {
+          "kind": "discard",
+          "id": 92,
+          "seat": 1,
+          "code": "W4",
+          "t_ms": 42800.0,
+          "reported_ms": 42800.0,
+          "basis": "short_landing",
+          "support_frame": 213,
+          "frame": 214,
+          "support_ms": 42600.0,
+          "support_entity": 12,
+          "reported_entity": 12
+        },
+        {
+          "kind": "discard",
+          "id": 305,
+          "seat": 2,
+          "code": "T3",
+          "t_ms": 47200.0,
+          "reported_ms": 47200.0,
+          "basis": "short_landing",
+          "support_frame": 235,
+          "frame": 236,
+          "support_ms": 47000.0,
+          "support_entity": 19,
+          "reported_entity": 19
+        },
+        {
+          "kind": "discard",
+          "id": 313,
+          "seat": 3,
+          "code": "B7",
+          "t_ms": 52800.0,
+          "reported_ms": 52800.0,
+          "basis": "observed_vacancy",
+          "support_frame": 263,
+          "frame": 264,
+          "support_ms": 52600.0,
+          "support_entity": 40,
+          "reported_entity": 40
+        },
+        {
+          "kind": "discard",
+          "id": 340,
+          "seat": 2,
+          "code": "T5",
+          "t_ms": 58600.0,
+          "reported_ms": 58600.0,
+          "basis": "short_landing",
+          "support_frame": 292,
+          "frame": 293,
+          "support_ms": 58400.0,
+          "support_entity": 22,
+          "reported_entity": 22
+        },
+        {
+          "kind": "discard",
+          "id": 115,
+          "seat": 3,
+          "code": "W9",
+          "t_ms": 62200.0,
+          "reported_ms": 62200.0,
+          "basis": "short_landing",
+          "support_frame": 310,
+          "frame": 311,
+          "support_ms": 62000.0,
+          "support_entity": 36,
+          "reported_entity": 36
+        },
+        {
+          "kind": "discard",
+          "id": 388,
+          "seat": 1,
+          "code": "B8",
+          "t_ms": 66800.0,
+          "reported_ms": 66800.0,
+          "basis": "observed_vacancy",
+          "support_frame": 333,
+          "frame": 334,
+          "support_ms": 66600.0,
+          "support_entity": 21,
+          "reported_entity": 21
+        },
+        {
+          "kind": "discard",
+          "id": 418,
+          "seat": 2,
+          "code": "W2",
+          "t_ms": 70800.0,
+          "reported_ms": 70800.0,
+          "basis": "short_landing",
+          "support_frame": 353,
+          "frame": 354,
+          "support_ms": 70600.0,
+          "support_entity": 58,
+          "reported_entity": 58
+        },
+        {
+          "kind": "discard",
+          "id": 458,
+          "seat": 3,
+          "code": "T6",
+          "t_ms": 77000.0,
+          "reported_ms": 77000.0,
+          "basis": "short_landing",
+          "support_frame": 384,
+          "frame": 385,
+          "support_ms": 76800.0,
+          "support_entity": 56,
+          "reported_entity": 56
+        },
+        {
+          "kind": "discard",
+          "id": 264,
+          "seat": 1,
+          "code": "B1",
+          "t_ms": 81400.0,
+          "reported_ms": 81400.0,
+          "basis": "observed_vacancy",
+          "support_frame": 406,
+          "frame": 407,
+          "support_ms": 81200.0,
+          "support_entity": 14,
+          "reported_entity": 14
+        },
+        {
+          "kind": "discard",
+          "id": 493,
+          "seat": 2,
+          "code": "T8",
+          "t_ms": 85000.0,
+          "reported_ms": 85000.0,
+          "basis": "short_landing",
+          "support_frame": 424,
+          "frame": 425,
+          "support_ms": 84800.0,
+          "support_entity": 60,
+          "reported_entity": 60
+        },
+        {
+          "kind": "discard",
+          "id": 517,
+          "seat": 3,
+          "code": "W6",
+          "t_ms": 91600.0,
+          "reported_ms": 91600.0,
+          "basis": "short_landing",
+          "support_frame": 457,
+          "frame": 458,
+          "support_ms": 91400.0,
+          "support_entity": 30,
+          "reported_entity": 30
+        },
+        {
+          "kind": "discard",
+          "id": 557,
+          "seat": 1,
+          "code": "W7",
+          "t_ms": 95400.0,
+          "reported_ms": 95400.0,
+          "basis": "short_landing",
+          "support_frame": 476,
+          "frame": 477,
+          "support_ms": 95200.0,
+          "support_entity": 61,
+          "reported_entity": 61
+        },
+        {
+          "kind": "discard",
+          "id": 413,
+          "seat": 2,
+          "code": "B3",
+          "t_ms": 99600.0,
+          "reported_ms": 99600.0,
+          "basis": "short_landing",
+          "support_frame": 497,
+          "frame": 498,
+          "support_ms": 99400.0,
+          "support_entity": 32,
+          "reported_entity": 32
+        },
+        {
+          "kind": "discard",
+          "id": 599,
+          "seat": 3,
+          "code": "T1",
+          "t_ms": 104200.0,
+          "reported_ms": 104200.0,
+          "basis": "short_landing",
+          "support_frame": 520,
+          "frame": 521,
+          "support_ms": 104000.0,
+          "support_entity": 63,
+          "reported_entity": 63
+        },
+        {
+          "kind": "discard",
+          "id": 638,
+          "seat": 1,
+          "code": "T8",
+          "t_ms": 108600.0,
+          "reported_ms": 108600.0,
+          "basis": "observed_vacancy",
+          "support_frame": 542,
+          "frame": 543,
+          "support_ms": 108400.0,
+          "support_entity": 64,
+          "reported_entity": 64
+        },
+        {
+          "kind": "discard",
+          "id": 656,
+          "seat": 2,
+          "code": "B8",
+          "t_ms": 112200.0,
+          "reported_ms": 112200.0,
+          "basis": "short_landing",
+          "support_frame": 560,
+          "frame": 561,
+          "support_ms": 112000.0,
+          "support_entity": 31,
+          "reported_entity": 31
+        },
+        {
+          "kind": "discard",
+          "id": 675,
+          "seat": 3,
+          "code": "W6",
+          "t_ms": 116200.0,
+          "reported_ms": 116200.0,
+          "basis": "short_landing",
+          "support_frame": 580,
+          "frame": 581,
+          "support_ms": 116000.0,
+          "support_entity": 66,
+          "reported_entity": 66
+        },
+        {
+          "kind": "discard",
+          "id": 720,
+          "seat": 2,
+          "code": "W9",
+          "t_ms": 124000.0,
+          "reported_ms": 124000.0,
+          "basis": "short_landing",
+          "support_frame": 619,
+          "frame": 620,
+          "support_ms": 123800.0,
+          "support_entity": 68,
+          "reported_entity": 68
+        },
+        {
+          "kind": "discard",
+          "id": 731,
+          "seat": 3,
+          "code": "W9",
+          "t_ms": 128200.0,
+          "reported_ms": 128200.0,
+          "basis": "short_landing",
+          "support_frame": 640,
+          "frame": 641,
+          "support_ms": 128000.0,
+          "support_entity": 69,
+          "reported_entity": 69
+        }
+      ],
+      "links": [
+        {
+          "frame": 270,
+          "id": 313,
+          "old_id": 79,
+          "link_reason": "river_gap",
+          "seat": 2,
+          "origin_seat": 3,
+          "origin_frame": 264,
+          "gap_ms": 1200.0,
+          "code": "B7",
+          "origin_id": 40,
+          "destination_id": 40,
+          "outcome": "same"
+        },
+        {
+          "frame": 432,
+          "id": 493,
+          "old_id": 504,
+          "link_reason": "river_gap",
+          "seat": 3,
+          "origin_seat": 2,
+          "origin_frame": 425,
+          "gap_ms": 1400.0,
+          "code": "T8",
+          "origin_id": 60,
+          "destination_id": 60,
+          "outcome": "same"
+        }
+      ],
+      "count_adjustments": [],
+      "conflict_frames": 0,
+      "conflict_runs": []
+    },
+    {
+      "seed": 182128,
+      "rule": "cs",
+      "rapid": [
+        {
+          "kind": "discard",
+          "id": 201,
+          "seat": 2,
+          "code": "B5",
+          "t_ms": 29600.0,
+          "reported_ms": 29600.0,
+          "basis": "short_landing",
+          "support_frame": 147,
+          "frame": 148,
+          "support_ms": 29400.0,
+          "support_entity": 12,
+          "reported_entity": 12
+        },
+        {
+          "kind": "discard",
+          "id": 230,
+          "seat": 3,
+          "code": "W7",
+          "t_ms": 33600.0,
+          "reported_ms": 33600.0,
+          "basis": "short_landing",
+          "support_frame": 167,
+          "frame": 168,
+          "support_ms": 33400.0,
+          "support_entity": 24,
+          "reported_entity": 24
+        },
+        {
+          "kind": "discard",
+          "id": 108,
+          "seat": 3,
+          "code": "T2",
+          "t_ms": 43800.0,
+          "reported_ms": 43800.0,
+          "basis": "short_landing",
+          "support_frame": 218,
+          "frame": 219,
+          "support_ms": 43600.0,
+          "support_entity": 20,
+          "reported_entity": 20
+        },
+        {
+          "kind": "discard",
+          "id": 325,
+          "seat": 2,
+          "code": "B4",
+          "t_ms": 59800.0,
+          "reported_ms": 59800.0,
+          "basis": "observed_vacancy",
+          "support_frame": 298,
+          "frame": 299,
+          "support_ms": 59600.0,
+          "support_entity": 55,
+          "reported_entity": 55
+        },
+        {
+          "kind": "discard",
+          "id": 334,
+          "seat": 0,
+          "code": "B6",
+          "t_ms": 66600.0,
+          "reported_ms": 66600.0,
+          "basis": "short_landing",
+          "support_frame": 332,
+          "frame": 333,
+          "support_ms": 66400.0,
+          "support_entity": 31,
+          "reported_entity": 31
+        },
+        {
+          "kind": "discard",
+          "id": 388,
+          "seat": 3,
+          "code": "B5",
+          "t_ms": 72600.0,
+          "reported_ms": 72600.0,
+          "basis": "short_landing",
+          "support_frame": 362,
+          "frame": 363,
+          "support_ms": 72400.0,
+          "support_entity": 19,
+          "reported_entity": 19
+        },
+        {
+          "kind": "discard",
+          "id": 405,
+          "seat": 1,
+          "code": "B3",
+          "t_ms": 81000.0,
+          "reported_ms": 81000.0,
+          "basis": "short_landing",
+          "support_frame": 404,
+          "frame": 405,
+          "support_ms": 80800.0,
+          "support_entity": 45,
+          "reported_entity": 45
+        }
+      ],
+      "links": [
+        {
+          "frame": 306,
+          "id": 325,
+          "old_id": 341,
+          "link_reason": "river_gap",
+          "seat": 0,
+          "origin_seat": 2,
+          "origin_frame": 299,
+          "gap_ms": 1400.0,
+          "code": "B4",
+          "origin_id": 55,
+          "destination_id": 55,
+          "outcome": "same"
+        },
+        {
+          "frame": 339,
+          "id": 334,
+          "old_id": 372,
+          "link_reason": "slot_swap",
+          "seat": 3,
+          "origin_seat": 0,
+          "origin_frame": 333,
+          "gap_ms": 1200.0,
+          "code": "B6",
+          "origin_id": 31,
+          "destination_id": 31,
+          "outcome": "same"
+        }
+      ],
+      "count_adjustments": [],
+      "conflict_frames": 0,
+      "conflict_runs": []
+    }
+  ]
+}

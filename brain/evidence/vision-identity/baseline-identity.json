@@ -1,0 +1,20 @@
+[
+  {
+    "seed": 195147,
+    "rule": "sc",
+    "rapid": [],
+    "links": [],
+    "count_adjustments": [],
+    "conflict_frames": 0,
+    "conflict_runs": []
+  },
+  {
+    "seed": 191763,
+    "rule": "cs",
+    "rapid": [],
+    "links": [],
+    "count_adjustments": [],
+    "conflict_frames": 0,
+    "conflict_runs": []
+  }
+]

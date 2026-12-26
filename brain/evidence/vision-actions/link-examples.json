@@ -1,0 +1,133 @@
+[
+  {
+    "seed": 173923,
+    "records": [
+      {
+        "reason": "hand_gap",
+        "id": 246,
+        "frame": 270,
+        "source": [
+          263,
+          8,
+          "hand",
+          80
+        ],
+        "arrival": [
+          270,
+          8,
+          "river",
+          80
+        ],
+        "decision": "same"
+      },
+      {
+        "reason": "hand_gap",
+        "id": 311,
+        "frame": 307,
+        "source": [
+          301,
+          23,
+          "hand",
+          80
+        ],
+        "arrival": [
+          307,
+          23,
+          "river",
+          80
+        ],
+        "decision": "same"
+      },
+      {
+        "reason": "wall_gap",
+        "id": 299,
+        "frame": 315,
+        "source": [
+          308,
+          59,
+          "wall",
+          80
+        ],
+        "arrival": [
+          315,
+          51,
+          "hand",
+          56
+        ],
+        "decision": "wrong"
+      },
+      {
+        "reason": "wall_gap",
+        "id": 650,
+        "frame": 682,
+        "source": [
+          676,
+          73,
+          "wall",
+          80
+        ],
+        "arrival": null,
+        "decision": "unverified"
+      }
+    ]
+  },
+  {
+    "seed": 171912,
+    "records": [
+      {
+        "reason": "hand_gap",
+        "id": 84,
+        "frame": 150,
+        "source": [
+          144,
+          0,
+          "hand",
+          80
+        ],
+        "arrival": [
+          150,
+          0,
+          "river",
+          65
+        ],
+        "decision": "same"
+      },
+      {
+        "reason": "wall_gap",
+        "id": 233,
+        "frame": 220,
+        "source": [
+          193,
+          106,
+          "wall",
+          80
+        ],
+        "arrival": [
+          220,
+          52,
+          "hand",
+          80
+        ],
+        "decision": "wrong"
+      },
+      {
+        "reason": "hand_gap",
+        "id": 282,
+        "frame": 281,
+        "source": [
+          276,
+          29,
+          "hand",
+          49
+        ],
+        "arrival": [
+          281,
+          29,
+          "river",
+          80
+        ],
+        "decision": "same"
+      }
+    ]
+  }
+]

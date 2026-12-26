@@ -1,0 +1,54 @@
+{
+  "zones": {
+    "other_hand": {
+      "truth": 1877,
+      "matched": 1844,
+      "zone": 1778,
+      "zone_and_seat": 1778
+    },
+    "wall": {
+      "truth": 1148,
+      "matched": 1087,
+      "zone": 1081,
+      "zone_and_seat": 1081
+    },
+    "river0": {
+      "truth": 640,
+      "matched": 640,
+      "zone_and_seat": 638
+    },
+    "river": {
+      "truth": 2537,
+      "matched": 2536,
+      "zone": 2523,
+      "zone_and_seat": 2480
+    },
+    "river1": {
+      "truth": 618,
+      "matched": 618,
+      "zone_and_seat": 606
+    },
+    "meld": {
+      "truth": 469,
+      "matched": 457,
+      "zone": 447,
+      "zone_and_seat": 447
+    },
+    "river3": {
+      "truth": 569,
+      "matched": 568,
+      "zone_and_seat": 564
+    },
+    "own": {
+      "truth": 1004,
+      "matched": 1004,
+      "zone": 1003,
+      "zone_and_seat": 1003
+    },
+    "river2": {
+      "truth": 710,
+      "matched": 710,
+      "zone_and_seat": 672
+    }
+  }
+}

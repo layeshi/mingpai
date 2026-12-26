@@ -68,7 +68,10 @@ def sample(frame, fps=30, offset=0.0):
         R = rot(p[4]) @ rx(p[3])
         rel = R.T @ (camera - p[:3])
         side = -1 if rel[1] < 0 else 1
-        cen = p[:3] + side * B / 2 * R[:, 1]
+        # The ocean body is shorter, but its coloured cap still ends at 1.11 cm.
+        # Rays to the nominal body plane would intersect the tile's own cap.
+        depth = B / 2 if side < 0 else shot.BACK_CENTER + shot.BACK_DEPTH / 2
+        cen = p[:3] + side * depth * R[:, 1]
         quad = project(
             cen
             + np.array([[-1, 1], [1, 1], [1, -1], [-1, -1]])
@@ -85,7 +88,7 @@ def sample(frame, fps=30, offset=0.0):
         )
         count = int(inside.sum())
         v = 0
-        if abs(rel[1]) > B / 2 and count:
+        if abs(rel[1]) > depth and count:
             for pt in points[inside]:
                 ray = Vector(pt) - eye
                 dist = ray.length
@@ -106,7 +109,7 @@ def sample(frame, fps=30, offset=0.0):
                 xyz_cm=p[:3].round(3).tolist(),
                 rx_rz_rad=p[3:].round(5).tolist(),
                 surface="edge"
-                if abs(rel[1]) <= B / 2
+                if abs(rel[1]) <= depth
                 else ("face" if side < 0 else "back"),
                 quad_px=quad.round(2).tolist(),
                 in_frame=count,

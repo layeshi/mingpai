@@ -1,0 +1,110 @@
+diff --git a/brain/virtual/audit.py b/brain/virtual/audit.py
+index 0ab52c1..4f138a5 100644
+--- a/brain/virtual/audit.py
++++ b/brain/virtual/audit.py
+@@ -9,6 +9,12 @@ from trajectory import Performance
+ from generate import read, check
+ 
+ 
++def check_back_visibility(candidates, visible):
++    """Fail closed on old renders where a whole game has self-occluded backs."""
++    if candidates and not visible:
++        raise ValueError("整盘牌背均不可见，请检查标注。旧蓝背录像可用 relabel_backs.py 在新目录重新标注")
++
++
+ def validate(job):
+     settings = read(job / "settings.json")
+     plan = read(job / "plan.json")
+@@ -40,6 +46,7 @@ def validate(job):
+     )
+     reader = cv2.VideoCapture(str(video))
+     hidden = 0
++    back_candidates = visible_backs = 0
+     cnt = 0
+     med = []
+     events = read(job / "events.json")["events"]
+@@ -57,6 +64,9 @@ def validate(job):
+                 kind = plan["record"]["wall"][k]
+                 assert q["code"] == "WBT"[kind // 9] + str(kind % 9 + 1)
+                 assert 0 <= q["visible"] <= q["in_frame"] <= 80
++                if q["surface"] == "back":
++                    back_candidates += int(q["in_frame"] == 80)
++                    visible_backs += int(q["visible"] > 0)
+                 if q["zone"] == "wall" and q["surface"] == "face" and q["visible"]:
+                     hidden += 1
+                 if q["surface"] == "face" and q["visible"] == 80:
+@@ -83,6 +93,8 @@ def validate(job):
+             cnt += 1
+     reader.release()
+     assert cnt == total and hidden == 0
++    if settings["start"] == 0 and total == round(plan["duration"] * fps):
++        check_back_visibility(back_candidates, visible_backs)
+     return dict(
+         frames=total,
+         tiles=108 * cnt,
+diff --git a/brain/virtual/labels.py b/brain/virtual/labels.py
+index e6769a1..0c1c95e 100644
+--- a/brain/virtual/labels.py
++++ b/brain/virtual/labels.py
+@@ -68,7 +68,10 @@ def sample(frame, fps=30, offset=0.0):
+         R = rot(p[4]) @ rx(p[3])
+         rel = R.T @ (camera - p[:3])
+         side = -1 if rel[1] < 0 else 1
+-        cen = p[:3] + side * B / 2 * R[:, 1]
++        # The ocean body is shorter, but its coloured cap still ends at 1.11 cm.
++        # Rays to the nominal body plane would intersect the tile's own cap.
++        depth = B / 2 if side < 0 else shot.BACK_CENTER + shot.BACK_DEPTH / 2
++        cen = p[:3] + side * depth * R[:, 1]
+         quad = project(
+             cen
+             + np.array([[-1, 1], [1, 1], [1, -1], [-1, -1]])
+@@ -85,7 +88,7 @@ def sample(frame, fps=30, offset=0.0):
+         )
+         count = int(inside.sum())
+         v = 0
+-        if abs(rel[1]) > B / 2 and count:
++        if abs(rel[1]) > depth and count:
+             for pt in points[inside]:
+                 ray = Vector(pt) - eye
+                 dist = ray.length
+@@ -106,7 +109,7 @@ def sample(frame, fps=30, offset=0.0):
+                 xyz_cm=p[:3].round(3).tolist(),
+                 rx_rz_rad=p[3:].round(5).tolist(),
+                 surface="edge"
+-                if abs(rel[1]) <= B / 2
++                if abs(rel[1]) <= depth
+                 else ("face" if side < 0 else "back"),
+                 quad_px=quad.round(2).tolist(),
+                 in_frame=count,
+diff --git a/brain/virtual/scene.py b/brain/virtual/scene.py
+index afe165d..8946014 100644
+--- a/brain/virtual/scene.py
++++ b/brain/virtual/scene.py
+@@ -11,6 +11,9 @@ import shutil
+ variant = performance.cfg if performance else {}
+ home = variant.get("room") == "home"
+ ocean = variant.get("style") == "ocean"
++# The coloured cap has the same thickness and offset on both tile styles.
++BACK_CENTER = 0.84
++BACK_DEPTH = 0.54
+ work = root / "build/virtual"
+ dest = work / os.getenv("TAKE", "proof")
+ dest.mkdir(exist_ok=True)
+@@ -402,7 +405,7 @@ def pieces():
+                 for f in tile.data.polygons:
+                     if f.normal.y < -0.9:
+                         f.material_index = 1
+-            back = box((0, 0, 0), (D - 0.015, 0.54, H - 0.01), jade, 0.15)
++            back = box((0, 0, 0), (D - 0.015, BACK_DEPTH, H - 0.01), jade, 0.15)
+             pool[name] = (tile, back)
+         else:
+             tile, back = (x.copy() for x in pool[name])
+@@ -423,7 +426,7 @@ def animate(t):
+     for i, objects in tiles.items():
+         seat, region, p = state(i, t)
+         T = rot(p[4]) @ rx(p[3])
+-        for o, off in zip(objects, [-0.19, 0.84]):
++        for o, off in zip(objects, [-0.19, BACK_CENTER]):
+             o.location = p[:3] + T[:, 1] * off
+             o.rotation_euler = Matrix(T).to_euler()
+     pos, T = pov(t)

@@ -1,0 +1,4 @@
+[
+  {"style": "ocean", "tested": 156, "max_error_cm": 0.0016526019411946897},
+  {"style": "jade", "tested": 100, "max_error_cm": 0.0014096562331801224}
+]

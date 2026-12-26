@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>明局 · 自由牌桌识别</title>
+    <link rel="stylesheet" href="/tiles.css" />
+    <script defer src="/tiles.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand"><b>明</b>明局 <span>自由牌桌识别</span></div>
+        <small id="version">本机离线运行</small>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="tools">
+        <div>
+          <h1>查看牌面</h1>
+          <p>
+            以佩戴者为本人。点选区域筛选牌面，点选一张牌查看它在录像中的轨迹。
+          </p>
+        </div>
+        <div class="buttons">
+          <button id="demo">绿背样例</button><button id="blue">蓝背样例</button
+          ><button id="choose" class="primary">打开图片或录像</button>
+          <input type="file" id="file" accept="image/*,video/*" hidden />
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="left">
+          <div class="bar">
+            <b id="name">虚拟样例</b
+            ><output id="status" role="status">读取中…</output>
+          </div>
+          <div class="screen">
+            <canvas
+              id="frame"
+              width="1152"
+              height="648"
+              aria-label="当前画面与识别标注"
+            ></canvas>
+            <video id="video" muted playsinline hidden></video>
+          </div>
+          <div id="controls" hidden>
+            <button id="play">连续识别</button>
+            <input
+              id="time"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0"
+              aria-label="选取录像时刻"
+            />
+            <output id="clock"></output>
+          </div>
+          <div class="options">
+            <label
+              ><input id="faces" type="checkbox" checked /><i></i>牌名</label
+            >
+            <label><input id="backs" type="checkbox" /><i></i>牌背</label>
+            <label
+              ><input id="review" type="checkbox" checked /><i></i>待核对</label
+            >
+            <label><input id="ids" type="checkbox" />编号</label>
+            <button id="clear">清空</button>
+          </div>
+          <div id="tracker">
+            <div class="bar">
+              <h3>连续追踪</h3>
+              <select id="sampling" aria-label="连续识别取帧间隔" hidden>
+                <option value="100">每 0.1 秒</option>
+                <option value="200">每 0.2 秒（5 帧/秒）</option>
+              </select>
+              <button id="export" disabled>导出追踪记录</button>
+            </div>
+            <p id="continuity">
+              打开录像并连续播放后记录轨迹，拖动进度会重新编号。
+            </p>
+            <p id="reviewNotice" hidden></p>
+            <div id="withheld" hidden></div>
+            <ol id="events"></ol>
+          </div>
+          <div id="inventory" hidden>
+            <div class="bar">
+              <h3>记忆局面</h3>
+              <span id="memoryCounts"></span>
+            </div>
+            <p id="memoryWarning" hidden>同种牌超过四张，请核对牌名和位置。</p>
+            <p class="note">
+              按牌种整理，可能有缺漏。浅黄为先前看到的牌，点牌可暂停查看原画面局部。
+            </p>
+            <p id="handPending" hidden>
+              开局手牌有变化，等待看清新手牌。旧记录已暂停使用。
+            </p>
+            <div id="updates" hidden>
+              <h3>局面变化</h3>
+              <ol id="updateList"></ol>
+            </div>
+            <div id="memoryRows"></div>
+            <div id="sourcePanel" hidden>
+              <canvas
+                id="sourceCrop"
+                hidden
+                width="192"
+                height="192"
+                aria-label="记录时的牌面局部"
+              ></canvas>
+              <canvas
+                id="arrivalCrop"
+                hidden
+                width="192"
+                height="192"
+                aria-label="第二次观测的牌面局部"
+              ></canvas>
+              <p id="source" role="status"></p>
+              <details id="deskView" hidden>
+                <summary>查看整桌位置</summary>
+                <div class="deskFrames">
+                  <figure hidden>
+                    <canvas id="firstDesk" aria-label="第一帧整桌位置"></canvas>
+                    <figcaption></figcaption>
+                  </figure>
+                  <figure hidden>
+                    <canvas id="lastDesk" aria-label="第二帧整桌位置"></canvas>
+                    <figcaption></figcaption>
+                  </figure>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <h2>这一帧</h2>
+          <div id="counts">
+            <span>已读出<b>—</b></span
+            ><span>牌背<b>—</b></span
+            ><span>待核对<b>—</b></span>
+          </div>
+          <div class="bar" id="group-head">
+            <h3>当前可见张数</h3>
+            <button id="all" aria-pressed="true">全部</button>
+          </div>
+          <div id="zones"></div>
+          <p class="note">
+            同一编号在本帧只计一次。牌背只计张数，未入镜的牌不补算。
+          </p>
+          <h3 id="filterLabel">检测结果</h3>
+          <div id="results"></div>
+          <div id="inspection">
+            <canvas
+              id="crop"
+              hidden
+              width="168"
+              height="168"
+              aria-label="选中牌面原始局部"
+            ></canvas>
+            <p id="detail">点选牌名或画面中的框，可核对位置和模型分数。</p>
+          </div>
+          <button id="save" disabled>导出本帧 JSON</button>
+        </aside>
+      </div>
+      <footer>
+        仅用于全员知情同意、无赌注的练习。所选画面只发送到本机识别进程，仅在内存保留上一帧缩略图、跟踪状态与已见牌记录，清空或闲置约
+        90 秒后释放。模型使用虚拟场景开发，实拍结果请逐张核对。
+      </footer>
+    </main>
+  </body>
+</html>

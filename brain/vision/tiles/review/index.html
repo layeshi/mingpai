@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>明局 · 记牌评测</title>
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <header>
+      <div class="band">
+        <div class="logo">
+          <span aria-hidden="true">明</span>明局<span class="rule"></span
+          >视觉评测
+        </div>
+        <div id="batch"></div>
+      </div>
+    </header>
+    <main>
+      <section class="head">
+        <div>
+          <h1>记牌回看</h1>
+          <div class="muted" id="meta"></div>
+        </div>
+        <label class="picker"
+          >录像<select aria-label="选择录像" id="game"></select
+        ></label>
+      </section>
+      <section class="metrics" id="metrics" aria-label="本盘指标"></section>
+      <div class="work">
+        <section class="viewer">
+          <div class="screen">
+            <video id="video" muted playsinline preload="auto"></video>
+            <svg id="marks" aria-hidden="true"></svg>
+            <div id="warning" hidden>
+              无法读取录像。请保留报告旁的编号文件夹和其中的 video.mp4。
+            </div>
+          </div>
+          <input
+            type="range"
+            aria-label="回看帧"
+            min="0"
+            step="1"
+            value="0"
+            id="scrub"
+          />
+          <div class="controls">
+            <button id="play">播放</button>
+            <button id="back" aria-label="上一帧">−1 帧</button>
+            <button id="next" aria-label="下一帧">+1 帧</button>
+            <output id="stamp"></output>
+            <button id="home">回到此项</button>
+          </div>
+          <div id="detail" aria-live="polite">
+            <div class="heading">
+              <strong id="title"></strong
+              ><button id="jump" hidden>报出帧</button>
+            </div>
+            <div class="pair">
+              <span>标注</span>
+              <div id="expected"></div>
+            </div>
+            <div class="pair obs">
+              <span>观测</span>
+              <div id="observed"></div>
+            </div>
+          </div>
+          <p class="tip">
+            青色实线为标注，橙色虚线为识别框。仅在对应帧显示。按 ← →
+            逐帧查看，按 ↑ ↓ 切换条目。
+          </p>
+        </section>
+        <aside>
+          <nav id="groups" aria-label="复查类别"></nav>
+          <div class="filters">
+            <select id="kind" aria-label="按结果筛选"></select
+            ><span id="count"></span>
+          </div>
+          <div id="items"></div>
+          <div class="pages">
+            <button id="prevPage">上一页</button><span id="page"></span
+            ><button id="nextPage">下一页</button>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>查看本批汇总与判定方法</summary>
+        <div class="metrics" id="all"></div>
+        <p id="more"></p>
+        <p id="points"></p>
+        <p>
+          清晰牌面要求正面全部入镜、至少 64 个采样点可见、面积至少 320
+          像素，排除他家手牌。命中须框重叠达标并且牌种正确。每张牌可以贡献多帧。
+        </p>
+        <p>
+          可见弃牌要求落地后 1.5
+          秒内、被拿走前至少两帧可读，核对出牌人和牌种。未见和待复核单列。公开局面包括四家牌河和副露，检查点还原须逐座逐种张数完全一致。检查点包含画外牌。副露的来源按同一张实体牌在两个区域的跟踪编号核对。
+        </p>
+        <p>
+          合成录像仅用于开发评测。动作栏只核对弃牌和副露结果。和牌、换三张、定缺等没有自动裁判。评测答案不能提供给实战观察或教学程序。
+        </p>
+      </details>
+    </main>
+    <script id="data" type="application/json">
+      DATA_JSON
+    </script>
+    <script src="review.js"></script>
+  </body>
+</html>

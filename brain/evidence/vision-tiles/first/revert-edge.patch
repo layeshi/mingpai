@@ -1,0 +1,61 @@
+--- a/brain/vision/tiles/evaluate.py
++++ b/brain/vision/tiles/evaluate.py
+@@ -43,25 +43,9 @@
+     counts["unmatched_named"] = sum(
+         p["code"] is not None for j, p in enumerate(pred) if j not in pairs.values()
+     )
+-    counts["border_named"] = sum(
+-        o.get("border", False) and bool(o["code"]) for o in pred
+-    )
+-    counts["border_unmatched_named"] = sum(
+-        o.get("border", False) and bool(o["code"]) and j not in pairs.values()
+-        for j, o in enumerate(pred)
+-    )
+     errors = []
+     for i, t in enumerate(truth):
+         p = pred[pairs[i]] if i in pairs else None
+-        if p and p["code"] and p.get("border"):
+-            if not t["code"]:
+-                counts["border_unverified"] += 1
+-            elif p["code"] == t["code"]:
+-                counts["border_correct"] += 1
+-            else:
+-                counts["border_wrong"] += 1
+-        if p and p["code"] and not t["code"]:
+-            counts["no_clear_truth_named"] += 1
+         if t["surface"] == "back":
+             if t["clear"]:
+                 counts["clear_back"] += 1
+--- a/brain/vision/tiles/predict.py
++++ b/brain/vision/tiles/predict.py
+@@ -127,11 +127,7 @@
+         for q, area, score, back, clear in self._fused(im):
+             if np.any(q.mean(0) < 0) or np.any(q.mean(0) > [w, h]):
+                 continue
+-            # The glyph is inset from the plastic edge. A cut through that inset
+-            # still requires abstention; a minor border clip needs stronger evidence.
+-            clipped = bool((q < 0).any() or (q >= [w, h]).any())
+-            core = q.mean(0) + 0.90 * (q - q.mean(0))
+-            edge = bool((core < 0).any() or (core >= [w, h]).any())
++            edge = bool((q < 0).any() or (q >= [w, h]).any())
+             state = "truncated" if edge else ("occluded" if clear < 0.55 else "clear")
+             surface = "back" if back >= 0.5 else "face"
+             if surface == "face" and state == "clear":
+@@ -145,7 +141,6 @@
+                     "quad": q.astype(float).round(2).tolist(),
+                     "score": round(float(score), 4),
+                     "surface": surface,
+-                    "border": clipped,
+                     "state": state,
+                     "code": None,
+                     "confidence": None,
+@@ -156,8 +151,7 @@
+                 k = int(np.argmax(p))
+                 item = items[idx]
+                 item["confidence"] = round(float(p[k]), 4)
+-                minimum = max(0.96, self.accept) if item["border"] else self.accept
+-                if k == 27 or p[k] < minimum:
++                if k == 27 or p[k] < self.accept:
+                     item["state"] = "uncertain"
+                 else:
+                     item["code"] = CODES[k]

@@ -11,6 +11,9 @@ import shutil
 variant = performance.cfg if performance else {}
 home = variant.get("room") == "home"
 ocean = variant.get("style") == "ocean"
+# The coloured cap has the same thickness and offset on both tile styles.
+BACK_CENTER = 0.84
+BACK_DEPTH = 0.54
 work = root / "build/virtual"
 dest = work / os.getenv("TAKE", "proof")
 dest.mkdir(exist_ok=True)
@@ -402,7 +405,7 @@ def pieces():
                 for f in tile.data.polygons:
                     if f.normal.y < -0.9:
                         f.material_index = 1
-            back = box((0, 0, 0), (D - 0.015, 0.54, H - 0.01), jade, 0.15)
+            back = box((0, 0, 0), (D - 0.015, BACK_DEPTH, H - 0.01), jade, 0.15)
             pool[name] = (tile, back)
         else:
             tile, back = (x.copy() for x in pool[name])
@@ -423,7 +426,7 @@ def animate(t):
     for i, objects in tiles.items():
         seat, region, p = state(i, t)
         T = rot(p[4]) @ rx(p[3])
-        for o, off in zip(objects, [-0.19, 0.84]):
+        for o, off in zip(objects, [-0.19, BACK_CENTER]):
             o.location = p[:3] + T[:, 1] * off
             o.rotation_euler = Matrix(T).to_euler()
     pos, T = pov(t)

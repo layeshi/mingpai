@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "seed": 195147,
+      "wall": "36d49577072b98ed069ef9856a2ab46194bd878a118c00bb830332fe632e8b07",
+      "rule": "sc",
+      "input": "0bd5432ae620be72813a1634ce1a9b261be6d3d1b453ce594691cdc65d64063a",
+      "output": "fac0f0ad56225b41a1fc9d22ad0fe111bb44ca0caab23cbf3159f10159149454",
+      "scores": "7f39fc19133d45636b1ff9afec477e8366d7cf8aea28e54aa84b3d6bac97818d",
+      "frames": 642,
+      "cases": 1762,
+      "compared_with_v05": true
+    },
+    {
+      "seed": 191763,
+      "wall": "b8b072ebec6b75752cfc183539399267ed61e6c9e52ca3379de8e7e20272da38",
+      "rule": "cs",
+      "input": "695651d9493dc930816edc2c19b18fb00b8cc954eccd1a43cf15161805242f13",
+      "output": "a5d682d23f9dbed597f4c497b6b9e6f980dce2f1775015de1c7a3ea0bb397f1a",
+      "scores": "5b8a9324e5643349878eb8e063e5883031ee6fbbd82267daf268838b17ba0c17",
+      "frames": 402,
+      "cases": 1333,
+      "compared_with_v05": true
+    }
+  ],
+  "prior_walls": 53,
+  "overlap": 0,
+  "archive_sha256": "d6fdcdc05040f62ac976d646aec7e06f9a06fd70e60d9a412b6d9c0993a8c3d7",
+  "index_sha256": "74c63be127812b9462a632d36d037e272f42702fb19e010cfc45c5038c0d7095"
+}

@@ -1,0 +1,51 @@
+#!/bin/zsh
+# Open the offline comparison. Keep the original V06 report and evaluation available.
+set -eu
+cd "${0:A:h}"
+profile=v11
+root="$PWD/outputs/vision-settling"
+case "${1:-}" in
+  --v06) profile=v06; shift ;;
+  --v07) profile=v07; root="$PWD/outputs/vision-retrain"; shift ;;
+  --v08) profile=v08; root="$PWD/outputs/vision-actions"; shift ;;
+  --v09) profile=v09; root="$PWD/outputs/vision-claims"; shift ;;
+  --v10) profile=v10; root="$PWD/outputs/vision-identity"; shift ;;
+  --v11) shift ;;
+esac
+target="$root/index.html"
+if [[ "$profile" == v06 ]]; then
+  root="$PWD/outputs/vision-evaluation"
+  target="$root/rounds/index.html"
+fi
+if [[ "$#" -gt 0 ]]; then
+  if [[ "$1" == "--check" ]]; then
+    test -s "$target"
+    if [[ "$profile" != v06 ]]; then
+      for version in baseline current; do
+        [[ -s "$root/$version/index.html" && -s "$root/$version/1/video.mp4" && -s "$root/$version/2/video.mp4" ]]
+      done
+    else
+      [[ -s "$root/rounds/1/video.mp4" && -s "$root/rounds/2/video.mp4" ]]
+    fi
+    print -r -- "$target"
+    exit 0
+  fi
+  job="${1:A}"
+  if [[ "${job:t}" == "video.mp4" ]]; then job="${job:h}"; fi
+  if [[ ! -s "$job/video.mp4" || ! -s "$job/frames.jsonl" || ! -s "$job/plan.json" ]]; then
+    echo "请指定已完成的虚拟摄影台录像目录，保留视频和对应标注。"
+    exit 1
+  fi
+  mkdir -p "$root"
+  output=$(mktemp -d "$root/replay-XXXXXXXX")
+  echo "正在逐帧识别。完成后自动打开本机开发回归报告。"
+  .venv/bin/python -B brain/vision/tiles/blind.py "$job/video.mp4" "$output/predictions/${job:t}" --profile "$profile"
+  .venv/bin/python -B brain/vision/tiles/assessment.py "$job" --development --predictions "$output/predictions" --out "$output/report"
+  target="$output/report/index.html"
+fi
+if [[ ! -s "$target" ]]; then
+  echo "本机尚未生成整盘报告。可把摄影台录像目录作为参数传入，或按操作说明重建两盘测试。"
+  open "$PWD/brain/vision/tiles/V11.md"
+  exit 1
+fi
+open "$target"

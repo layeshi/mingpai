@@ -1,0 +1,252 @@
+{
+  "audit": {
+    "train": {
+      "walls": 20,
+      "frames": 360,
+      "back": 14409,
+      "clear_back": 10279,
+      "occluded": 2611,
+      "face": 10331,
+      "clear_face": 8621,
+      "coverage": {
+        "style": [
+          "jade",
+          "ocean"
+        ],
+        "light": [
+          "day",
+          "glare",
+          "warm"
+        ],
+        "seat": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "room": [
+          "club",
+          "home"
+        ],
+        "cast": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "rule": [
+          "cs",
+          "sc"
+        ],
+        "layout": [
+          "crowded",
+          "natural",
+          "tidy"
+        ]
+      },
+      "classes": {
+        "B1": 386,
+        "B2": 300,
+        "B3": 364,
+        "B4": 349,
+        "B5": 275,
+        "B6": 266,
+        "B7": 264,
+        "B8": 401,
+        "B9": 385,
+        "T1": 405,
+        "T2": 341,
+        "T3": 291,
+        "T4": 256,
+        "T5": 218,
+        "T6": 307,
+        "T7": 216,
+        "T8": 315,
+        "T9": 317,
+        "W1": 483,
+        "W2": 380,
+        "W3": 284,
+        "W4": 296,
+        "W5": 293,
+        "W6": 242,
+        "W7": 273,
+        "W8": 387,
+        "W9": 327
+      }
+    },
+    "validation": {
+      "walls": 5,
+      "frames": 90,
+      "face": 2564,
+      "clear_face": 2155,
+      "occluded": 772,
+      "back": 3801,
+      "clear_back": 2681,
+      "coverage": {
+        "style": [
+          "jade",
+          "ocean"
+        ],
+        "light": [
+          "day",
+          "glare",
+          "warm"
+        ],
+        "seat": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "room": [
+          "club",
+          "home"
+        ],
+        "cast": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "rule": [
+          "cs",
+          "sc"
+        ],
+        "layout": [
+          "crowded",
+          "natural",
+          "tidy"
+        ]
+      },
+      "classes": {
+        "B1": 86,
+        "B2": 116,
+        "B3": 82,
+        "B4": 96,
+        "B5": 91,
+        "B6": 23,
+        "B7": 39,
+        "B8": 81,
+        "B9": 96,
+        "T1": 136,
+        "T2": 74,
+        "T3": 87,
+        "T4": 43,
+        "T5": 73,
+        "T6": 106,
+        "T7": 72,
+        "T8": 114,
+        "T9": 82,
+        "W1": 97,
+        "W2": 75,
+        "W3": 103,
+        "W4": 56,
+        "W5": 49,
+        "W6": 39,
+        "W7": 64,
+        "W8": 74,
+        "W9": 101
+      }
+    },
+    "test": {
+      "walls": 5,
+      "frames": 90,
+      "face": 2293,
+      "clear_face": 1898,
+      "back": 3955,
+      "clear_back": 2767,
+      "occluded": 766,
+      "coverage": {
+        "style": [
+          "jade",
+          "ocean"
+        ],
+        "light": [
+          "day",
+          "glare",
+          "warm"
+        ],
+        "seat": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "room": [
+          "club",
+          "home"
+        ],
+        "cast": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "rule": [
+          "cs",
+          "sc"
+        ],
+        "layout": [
+          "crowded",
+          "natural",
+          "tidy"
+        ]
+      },
+      "classes": {
+        "B1": 111,
+        "B2": 102,
+        "B3": 80,
+        "B4": 32,
+        "B5": 21,
+        "B6": 34,
+        "B7": 90,
+        "B8": 72,
+        "B9": 99,
+        "T1": 57,
+        "T2": 100,
+        "T3": 80,
+        "T4": 70,
+        "T5": 46,
+        "T6": 45,
+        "T7": 40,
+        "T8": 72,
+        "T9": 67,
+        "W1": 84,
+        "W2": 105,
+        "W3": 54,
+        "W4": 50,
+        "W5": 56,
+        "W6": 31,
+        "W7": 85,
+        "W8": 70,
+        "W9": 145
+      }
+    }
+  },
+  "changes": {
+    "train": {
+      "blue_frames": 180,
+      "old_backs": 0,
+      "new_backs": 7411,
+      "clear_backs": 4973
+    },
+    "validation": {
+      "blue_frames": 36,
+      "old_backs": 0,
+      "new_backs": 1547,
+      "clear_backs": 1220
+    },
+    "test": {
+      "blue_frames": 36,
+      "old_backs": 0,
+      "new_backs": 1628,
+      "clear_backs": 1277
+    }
+  }
+}

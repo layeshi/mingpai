@@ -1,0 +1,1075 @@
+"use strict";
+const $ = (id) => document.getElementById(id);
+const canvas = $("frame"),
+  ctx = canvas.getContext("2d"),
+  video = $("video");
+const clean = document.createElement("canvas");
+const reasons = {
+  private: "他家手牌",
+  carried: "移动待核对",
+  truncated: "部分出画",
+  small: "牌面太小",
+  occluded: "疑似遮挡",
+  uncertain: "牌名不确定",
+  clear: "清晰",
+};
+const labels = { W: "万", B: "筒", T: "条" };
+const help = "点选牌名或画面中的框，可核对位置和模型分数。";
+let revision = 0,
+  objectURL = null,
+  result = null,
+  running = false,
+  selected = -1,
+  task = null,
+  timer;
+const nameOf = (t) =>
+  t.code
+    ? t.code[1] + labels[t.code[0]]
+    : t.surface === "back"
+      ? "牌背"
+      : reasons[t.state];
+const kind = (t) =>
+  t.code ? "faces" : t.surface === "back" ? "backs" : "review";
+const pct = (val) => Math.round(val * 100) + "%";
+const point = (t) =>
+  [0, 1].map((k) => t.quad.reduce((sum, p) => sum + p[k] / 4, 0));
+const sides = ["本人", "右家", "对家", "左家"];
+const zones = {
+  hand: "手牌",
+  river: "牌河",
+  meld: "副露",
+  moving: "移动中",
+  unknown: "区域待定",
+  wall: "牌墙",
+};
+const groupName = (t) =>
+  (["hand", "river", "meld"].includes(t.zone)
+    ? sides[t.seat] || "座位待定"
+    : "") + zones[t.zone];
+const groupKey = (t) => t.zone + "-" + t.seat;
+let session = null,
+  focusId = null,
+  scope = null,
+  log = [],
+  events = [],
+  paths = new Map(),
+  partial = false;
+const uncertainDraws = new Set();
+const trackLabel = (id) => String(id) + (uncertainDraws.has(id) ? "？" : "");
+const previews = new Set();
+function clearSource() {
+  for (const preview of previews) {
+    preview.onloadedmetadata = preview.onseeked = preview.onerror = null;
+    preview.removeAttribute("src");
+    preview.load();
+  }
+  previews.clear();
+  $("sourcePanel").hidden = true;
+  $("deskView").hidden = true;
+  $("deskView").open = false;
+  for (const desk of [$("firstDesk"), $("lastDesk")]) {
+    desk.width = desk.height = 0;
+    desk.parentElement.hidden = true;
+    desk.nextElementSibling.textContent = "";
+  }
+  for (const box of [$("sourceCrop"), $("arrivalCrop")]) {
+    box.hidden = true;
+    box.getContext("2d").clearRect(0, 0, box.width, box.height);
+  }
+  $("source").textContent = "";
+}
+// Use the selected file in a separate decoder. Seeking the main player would
+// reset the observation stream, and re-running inference would change its state.
+function inspectSource(t, info) {
+  pause();
+  clearSource();
+  $("sourcePanel").hidden = false;
+  $("source").textContent = info;
+  loadCrop(t, $("sourceCrop"), info);
+  if (t.move) loadCrop({ id: t.id, ...t.move }, $("arrivalCrop"), info);
+}
+function compareButton(
+  parent,
+  label,
+  earlier,
+  firstId,
+  later,
+  lastId,
+  explanation,
+) {
+  if (!earlier || !later) return;
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.onclick = () =>
+    inspectSource(
+      {
+        id: firstId,
+        frame: earlier.frame,
+        ms: earlier.t_ms,
+        move: { id: lastId, frame: later.frame, ms: later.t_ms },
+      },
+      explanation + " · " + seconds(earlier.t_ms) + " → " + seconds(later.t_ms),
+    );
+  parent.append(button);
+}
+function showLocation(desk, player, row, tile) {
+  // Keep the original orientation and scale the outline with the source.
+  desk.width = Math.min(1024, player.videoWidth);
+  desk.height = Math.round(
+    (desk.width * player.videoHeight) / player.videoWidth,
+  );
+  const g = desk.getContext("2d");
+  g.drawImage(player, 0, 0, desk.width, desk.height);
+  const [x, y] = point(tile);
+  const sx = desk.width / row.size[0],
+    sy = desk.height / row.size[1];
+  const radius =
+    Math.max(
+      0.03 * desk.width,
+      ...tile.quad.map(([a, b]) => Math.hypot((a - x) * sx, (b - y) * sy)),
+    ) +
+    0.008 * desk.width;
+  g.beginPath();
+  g.arc(x * sx, y * sy, radius, 0, Math.PI * 2);
+  g.lineWidth = desk.width * 0.009;
+  g.strokeStyle = "#152d28";
+  g.stroke();
+  g.lineWidth = desk.width * 0.005;
+  g.strokeStyle = "#ffd957";
+  g.stroke();
+  desk.nextElementSibling.textContent = seconds(row.t_ms) + " · #" + tile.id;
+  desk.parentElement.hidden = false;
+  $("deskView").hidden = false;
+}
+function loadCrop(t, box, info) {
+  const row = log.findLast((f) => f.frame === t.frame && f.t_ms === t.ms);
+  const tile = row?.tiles.find((item) => item.id === t.id);
+  const unavailable = () => {
+    $("source").textContent = info + " · 来源画面暂时无法读取";
+  };
+  if (!tile || !objectURL) return unavailable();
+  const player = document.createElement("video");
+  previews.add(player);
+  player.muted = true;
+  player.playsInline = true;
+  player.onerror = unavailable;
+  player.onloadedmetadata = () => {
+    player.currentTime = t.ms / 1000;
+  };
+  player.onseeked = () => {
+    if (!previews.has(player)) return;
+    const [x, y] = point(tile);
+    const d =
+      2.6 *
+      Math.max(
+        ...tile.quad.map(([a, b]) =>
+          Math.max(Math.abs(a - x), Math.abs(b - y)),
+        ),
+      );
+    const sx = player.videoWidth / row.size[0],
+      sy = player.videoHeight / row.size[1];
+    box
+      .getContext("2d")
+      .drawImage(
+        player,
+        (x - d / 2) * sx,
+        (y - d / 2) * sy,
+        d * sx,
+        d * sy,
+        0,
+        0,
+        box.width,
+        box.height,
+      );
+    showLocation(
+      box === $("sourceCrop") ? $("firstDesk") : $("lastDesk"),
+      player,
+      row,
+      tile,
+    );
+    box.hidden = false;
+    $("sourcePanel").scrollIntoView({ block: "nearest" });
+  };
+  player.src = objectURL;
+}
+function clearInventory() {
+  clearSource();
+  $("memoryWarning").hidden = true;
+  $("memoryWarning").textContent = "";
+  $("updates").hidden = $("handPending").hidden = true;
+  $("updateList").replaceChildren();
+  $("sampling").hidden = true;
+  $("inventory").hidden =
+    $("reviewNotice").hidden =
+    $("withheld").hidden =
+      true;
+  $("withheld").replaceChildren();
+  $("memoryRows").replaceChildren();
+  $("source").textContent = $("reviewNotice").textContent = "";
+}
+const seconds = (ms) => (ms / 1000).toFixed(2) + " 秒";
+const showCodes = (codes) => codes.map((code) => nameOf({ code })).join("、");
+function transferText(t) {
+  return (
+    sides[t.move.source] +
+    "牌河 " +
+    seconds(t.ms) +
+    " → " +
+    sides[t.seat] +
+    "副露 " +
+    seconds(t.move.ms)
+  );
+}
+function showUpdates(m) {
+  $("handPending").hidden = !m.hand_pending;
+  const list = $("updateList");
+  list.replaceChildren();
+  if (m.updates) {
+    for (let i = log.length - 1; i >= 0 && list.children.length < 8; i--) {
+      for (const update of log[i].memory.updates) {
+        if (update.kind === "hand_unsettled") continue;
+        const li = document.createElement("li");
+        if (update.kind === "hand_replaced") {
+          li.textContent =
+            seconds(update.ms) +
+            "　手牌变化 · 少了 " +
+            showCodes(update.removed) +
+            "，多了 " +
+            showCodes(update.added);
+        } else if (update.kind === "hand_to_meld_count") {
+          li.textContent =
+            seconds(update.ms) +
+            "　本人副露增加，手牌少计一张" +
+            nameOf(update) +
+            " · 仅调整张数，未确认同一张牌";
+        } else if (update.kind === "river_to_meld") {
+          const { id, source, seat, code, frame, ms } = update;
+          li.textContent =
+            seconds(ms) +
+            "　" +
+            sides[source] +
+            "牌河 → " +
+            sides[seat] +
+            "副露 · " +
+            nameOf(update) +
+            "　#" +
+            id;
+          const earlier = log.findLast((f) => f.frame === update.origin_frame);
+          if (earlier) {
+            const linkRow = log.findLast(
+              (f) =>
+                f.frame > earlier.frame &&
+                f.frame <= frame &&
+                f.tiles.some(
+                  (t) =>
+                    t.id === id &&
+                    ["river_gap", "slot_swap"].includes(t.link_reason),
+                ),
+            );
+            const link = linkRow?.tiles.find((t) => t.id === id);
+            const note = link
+              ? " · 换号接续 #" + link.old_id + " → #" + id + "，待核对"
+              : "";
+            li.textContent += note;
+            const t = {
+              id,
+              code,
+              seat,
+              frame: earlier.frame,
+              ms: earlier.t_ms,
+              move: { source, frame, ms },
+            };
+            const button = document.createElement("button");
+            button.textContent = "对照画面";
+            button.onclick = () =>
+              inspectSource(t, nameOf(t) + "　" + transferText(t) + note);
+            li.append(button);
+            if (link?.probe_frame != null) {
+              compareButton(
+                li,
+                "复查小牌",
+                log.findLast((f) => f.frame === link.probe_frame),
+                link.probe_id,
+                linkRow,
+                id,
+                nameOf(t) + " · 两次局部复查读数一致，换号仍需人工核对",
+              );
+            }
+          }
+        } else continue;
+        list.append(li);
+      }
+    }
+  }
+  $("updates").hidden = !list.children.length;
+}
+function markConflicts(m) {
+  const warning = $("memoryWarning");
+  warning.hidden = !m.conflict;
+  warning.textContent = "";
+  const groups = new Map();
+  const conflicts = new Set();
+  if (!m.conflict) return conflicts;
+  for (const t of m.items) {
+    const zone = groupName(t);
+    if (!groups.has(t.code)) groups.set(t.code, new Map());
+    const locations = groups.get(t.code);
+    locations.set(zone, 1 + (locations.get(zone) || 0));
+  }
+  const lines = [];
+  for (const [code, locations] of groups) {
+    const total = Array.from(locations.values()).reduce((s, n) => s + n, 0);
+    if (total <= 4) continue;
+    conflicts.add(code);
+    lines.push(
+      nameOf({ code }) +
+        " 共 " +
+        total +
+        " 张，" +
+        Array.from(locations, ([zone, n]) => zone + " " + n + " 张").join("、"),
+    );
+  }
+  warning.textContent =
+    lines.join("。") + "。同种牌最多四张，请点选红框中的牌核对来源。";
+  return conflicts;
+}
+function showInventory(data) {
+  const m = data.memory;
+  if (!m) return clearInventory();
+  $("inventory").hidden = $("sampling").hidden = false;
+  $("memoryCounts").textContent =
+    m.items.length + " 张 · 其中 " + m.stale + " 张沿用旧记录";
+  const conflicts = markConflicts(m);
+  showUpdates(m);
+  const pending = data.tiles.filter((t) => t.pending_landing).length;
+  const recent = log.findLast(
+    (f) => data.t_ms - f.t_ms <= 4000 && f.reviews?.length,
+  );
+  const notice = recent?.reviews
+    .map((r) => {
+      switch (r.reason) {
+        case "unconfirmed_source":
+          return "";
+        case "seat_unseen":
+        case "seat_conflict": {
+          if (!data.tiles.some((t) => t.id === r.id && t.seat_pending))
+            return "";
+          return (
+            (r.reason === "seat_unseen"
+              ? "暂未看到对应座位的手牌"
+              : "座位读数不一致") +
+            "，正在复核 #" +
+            r.id
+          );
+        }
+        case "batch":
+          return r.count + " 张手牌同时移出，疑似摊牌，暂缓记录";
+        case "cluster":
+          return r.count + " 张相邻牌同时出现，未记作弃牌";
+        case "multiple":
+          return sides[r.seat] + "有多张牌接连落下，未记作弃牌";
+        default:
+          return sides[r.seat] + "疑似摊牌，新出现的牌待核对";
+      }
+    })
+    .filter(Boolean)
+    .join("。");
+  const missing = log.findLast((f) =>
+    f.reviews?.some((r) => r.reason === "unconfirmed_source"),
+  );
+  const hold = $("withheld");
+  hold.hidden = !missing;
+  hold.replaceChildren();
+  if (missing) {
+    for (const r of missing.reviews.filter(
+      (r) => r.reason === "unconfirmed_source",
+    )) {
+      const line = document.createElement("div");
+      const note =
+        seconds(missing.t_ms) +
+        "　" +
+        nameOf(r) +
+        (r.nearby_id != null
+          ? " · 手里另有同名牌，邻近的翻牌也待核对，未计入弃牌"
+          : " · 未确认从手牌移出，未计入弃牌");
+      line.textContent = note;
+      const button = document.createElement("button");
+      button.textContent = "查看来源";
+      button.onclick = () =>
+        inspectSource(
+          { id: r.id, frame: missing.frame, ms: missing.t_ms },
+          note,
+        );
+      line.append(button);
+      if (r.nearby_id != null) {
+        const prior = log.findLast(
+          (f) =>
+            f.frame < missing.frame &&
+            f.reviews?.some(
+              (item) =>
+                item.reason === "unconfirmed_source" && item.id === r.nearby_id,
+            ),
+        );
+        compareButton(
+          line,
+          "比较相邻牌",
+          prior,
+          r.nearby_id,
+          missing,
+          r.id,
+          "两次翻牌来源待核对，均未计入弃牌",
+        );
+      }
+      hold.append(line);
+    }
+  }
+  $("reviewNotice").textContent = [
+    notice,
+    data.tiles.some((t) => uncertainDraws.has(t.id))
+      ? "带问号的编号无法确认牌墙来源"
+      : "",
+    pending ? pending + " 张疑似弃牌，等待后续画面" : "",
+  ]
+    .filter(Boolean)
+    .join("。");
+  $("reviewNotice").hidden = !$("reviewNotice").textContent;
+  const rows = $("memoryRows");
+  rows.replaceChildren();
+  if (!m.items.length) {
+    rows.textContent = "还没有连续确认的牌，请继续识别。";
+    return;
+  }
+  for (const zone of ["hand", "river", "meld"]) {
+    for (const [seat, side] of sides.entries()) {
+      const items = m.items.filter((t) => t.zone === zone && t.seat === seat);
+      if (!items.length) continue;
+      const label = document.createElement("span");
+      label.textContent = side + zones[zone];
+      const list = document.createElement("div");
+      for (const t of items.sort(
+        (a, b) => a.code.localeCompare(b.code) || a.id - b.id,
+      )) {
+        const button = document.createElement("button");
+        button.textContent = nameOf(t);
+        const old = t.ms < data.t_ms;
+        button.classList.toggle("past", old);
+        button.classList.toggle("conflict", conflicts.has(t.code));
+        const info = t.move
+          ? nameOf(t) + "　" + transferText(t)
+          : label.textContent +
+            " · " +
+            nameOf(t) +
+            "　#" +
+            trackLabel(t.id) +
+            "　记录于 " +
+            (t.ms / 1000).toFixed(2) +
+            " 秒" +
+            (old
+              ? " · 距当前 " + ((data.t_ms - t.ms) / 1000).toFixed(1) + " 秒"
+              : " · 当前帧");
+        button.title = info;
+        button.setAttribute(
+          "aria-label",
+          (conflicts.has(t.code) ? "张数冲突 · " : "") + info,
+        );
+        button.onclick = () => inspectSource(t, info);
+        list.append(button);
+      }
+      rows.append(label, list);
+    }
+  }
+}
+function forget() {
+  clearInventory();
+  if (session) {
+    fetch("/forget", {
+      method: "POST",
+      headers: { "Content-Type": "image/jpeg", "X-Session": session },
+      keepalive: true,
+    }).catch(() => {});
+  }
+  session = null;
+  paths.clear();
+  uncertainDraws.clear();
+  log = [];
+  events = [];
+  partial = false;
+  scope = null;
+  focusId = null;
+  $("events").replaceChildren();
+  $("export").disabled = true;
+  $("continuity").textContent =
+    "打开录像并连续播放后记录轨迹，拖动进度会重新编号。";
+}
+function record(data) {
+  if (data.reset || running) clearSource();
+  if (data.reset || (log.length && data.segment !== log.at(-1).segment)) {
+    paths.clear();
+    uncertainDraws.clear();
+    log = [];
+    events = [];
+    focusId = null;
+    scope = null;
+    partial = true;
+  }
+  if (!data.duplicate) {
+    log.push(data);
+    if (log.length > 1200) {
+      log.shift();
+      partial = true;
+    }
+    for (const t of data.tiles) {
+      if (t.link_reason === "wall_gap") {
+        // Keep the raw observer record for auditing, but never draw an
+        // unverified link from a wall back to a player's hand.
+        uncertainDraws.add(t.id);
+        paths.delete(t.id);
+        if (focusId === t.id) focusId = null;
+      }
+      const trail = paths.get(t.id) || [];
+      trail.push({ p: point(t), time: data.t_ms });
+      if (trail.length > 60) trail.shift();
+      paths.set(t.id, trail);
+    }
+    for (const [id, trail] of paths)
+      if (data.t_ms - trail.at(-1).time > 4000) paths.delete(id);
+    for (const e of data.changes) if (e.kind === "discard") events.push(e);
+    if (events.length > 100) events.shift();
+  }
+  showInventory(data);
+  $("export").disabled = !log.length;
+  $("continuity").textContent =
+    (partial ? "记录已分段 · " : "") +
+    "已跟踪 " +
+    log.length +
+    " 帧 · 候选弃牌 " +
+    events.length +
+    " 次。保留最近 1,200 帧，拖动会重新开始。";
+  $("events").replaceChildren(
+    ...events
+      .slice()
+      .reverse()
+      .map((e) => {
+        const li = document.createElement("li");
+        li.textContent =
+          (e.t_ms / 1000).toFixed(2) +
+          " 秒　" +
+          sides[e.seat] +
+          "可能打出 " +
+          nameOf(e) +
+          "　#" +
+          trackLabel(e.id) +
+          (e.reported_ms !== undefined
+            ? "　" + (e.reported_ms / 1000).toFixed(2) + " 秒报出"
+            : "");
+        if (e.basis === "seat_review") {
+          const earlier = log.findLast((f) => f.frame === e.proposal_frame);
+          const after = log.findLast((f) => f.t_ms === e.reported_ms);
+          const verdict =
+            e.seat === e.proposal_seat
+              ? "复核后仍为" + sides[e.seat]
+              : sides[e.proposal_seat] + "改为" + sides[e.seat];
+          const note = verdict + " · " + e.vote_frames.length + " 帧支持";
+          li.append(document.createTextNode("　" + note));
+          compareButton(
+            li,
+            "复核座位",
+            earlier,
+            e.id,
+            after,
+            e.id,
+            nameOf(e) + " · " + note,
+          );
+        }
+        if (e.superseded_id != null) {
+          compareButton(
+            li,
+            "比较候选",
+            log.findLast((f) => f.frame === e.superseded_frame),
+            e.superseded_id,
+            log.findLast((f) => f.t_ms === e.reported_ms),
+            e.id,
+            "先前的单帧候选 #" +
+              e.superseded_id +
+              " 已消失，连续读到 " +
+              nameOf(e) +
+              " #" +
+              e.id,
+          );
+        }
+        if (e.support_frame != null) {
+          const before = log.findLast((f) => f.frame === e.support_frame);
+          const after = log.findLast((f) => f.t_ms === e.reported_ms);
+          if (before && after) {
+            const button = document.createElement("button");
+            button.textContent = "核对两帧";
+            button.onclick = () =>
+              inspectSource(
+                {
+                  id: e.id,
+                  frame: before.frame,
+                  ms: before.t_ms,
+                  move: { frame: after.frame, ms: after.t_ms },
+                },
+                nameOf(e) +
+                  "　#" +
+                  e.id +
+                  " · " +
+                  seconds(before.t_ms) +
+                  " 读到牌面，" +
+                  seconds(after.t_ms) +
+                  " 报出 · " +
+                  sides[e.seat] +
+                  "疑似弃牌",
+              );
+            li.append(button);
+          }
+        }
+        return li;
+      }),
+  );
+}
+function filterGroups() {
+  const el = $("zones");
+  el.replaceChildren();
+  $("all").setAttribute("aria-pressed", String(!scope));
+  $("filterLabel").textContent = scope ? "选中区域" : "检测结果";
+  if (!result) return;
+  function text(tag, content) {
+    const n = document.createElement(tag);
+    n.textContent = content;
+    el.append(n);
+    return n;
+  }
+  function option(g, content) {
+    const b = text("button", content);
+    b.setAttribute("aria-label", groupName(g) + " " + (g.visible || 0) + " 张");
+    b.setAttribute("aria-pressed", String(scope === groupKey(g)));
+    b.disabled = !g.visible;
+    b.onclick = () => {
+      scope = scope === groupKey(g) ? null : groupKey(g);
+      if (scope)
+        for (const t of result.tiles)
+          if (groupKey(t) === scope) $(kind(t)).checked = true;
+      focusId = null;
+      display();
+    };
+    return b;
+  }
+  for (const h of ["相对座位", "手牌", "牌河", "副露"]) text("small", h);
+  for (let side = 0; side < 4; side++) {
+    text("strong", sides[side]);
+    for (const zone of ["hand", "river", "meld"]) {
+      const group = result.groups.find(
+        (g) => g.zone === zone && g.seat === side,
+      );
+      option(
+        group || { zone, seat: side },
+        group ? String(group.visible) : "—",
+      );
+    }
+  }
+  for (const g of result.groups)
+    if (g.seat === null)
+      option(g, groupName(g) + "　" + g.visible + " 张").className = "other";
+}
+$("all").onclick = () => {
+  scope = null;
+  focusId = null;
+  display();
+};
+$("ids").onchange = () => {
+  if (result) paint();
+};
+$("export").onclick = () => {
+  if (!log.length) return;
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(
+    new Blob([log.map((r) => JSON.stringify(r)).join("\n") + "\n"], {
+      type: "application/x-ndjson",
+    }),
+  );
+  link.download = "mingju-tracks.jsonl";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+
+const drawOrder = () =>
+  result.tiles
+    .map((t, i) => [t, i])
+    .filter(([t]) => $(kind(t)).checked && (!scope || groupKey(t) === scope));
+function paint() {
+  if (!result) return;
+  ctx.drawImage(clean, 0, 0);
+  for (const [t, i] of drawOrder()) {
+    const active = i === selected;
+    const color = active
+      ? "#fff"
+      : ["#34ecc2", "#83baff", "#ffc256"][
+          ["faces", "backs", "review"].indexOf(kind(t))
+        ];
+    ctx.strokeStyle = color;
+    ctx.lineWidth = ((active ? 4 : 1.8) * canvas.width) / 1152;
+    ctx.beginPath();
+    t.quad.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.closePath();
+    ctx.stroke();
+    if (active && paths.has(t.id)) {
+      const trail = paths.get(t.id);
+      ctx.strokeStyle = "#ffe381";
+      ctx.lineWidth = (3 * canvas.width) / 1152;
+      ctx.beginPath();
+      trail.forEach(({ p, time }, idx) => {
+        if (idx === 0 || time - trail[idx - 1].time > 300) ctx.moveTo(...p);
+        else ctx.lineTo(...p);
+      });
+      ctx.stroke();
+    }
+    if (active || t.code || $("ids").checked) {
+      const [x, y] = point(t);
+      const text = $("ids").checked ? "#" + trackLabel(t.id) : nameOf(t),
+        size = canvas.width / 86;
+      ctx.font = "bold " + size + "px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const w = ctx.measureText(text).width + size * 0.5;
+      ctx.fillStyle = active ? "#fff" : "#00362eeb";
+      ctx.fillRect(x - w / 2, y - size * 0.65, w, size * 1.3);
+      ctx.fillStyle = active ? "#0d4438" : "#fff";
+      ctx.fillText(text, x, y);
+    }
+  }
+}
+function select(index) {
+  selected = selected === index ? -1 : index;
+  for (const b of $("results").children)
+    b.setAttribute("aria-pressed", String(+b.dataset.id === selected));
+  const t = result?.tiles[selected];
+  focusId = t?.id ?? null;
+  $("crop").hidden = !t;
+  if (t) {
+    const [x, y] = point(t);
+    const d =
+      2.6 *
+      Math.max(
+        ...t.quad.map(([a, b]) => Math.max(Math.abs(a - x), Math.abs(b - y))),
+      );
+    const local = $("crop").getContext("2d");
+    local.clearRect(0, 0, 168, 168);
+    local.drawImage(clean, x - d / 2, y - d / 2, d, d, 0, 0, 168, 168);
+  }
+  $("detail").textContent = t
+    ? "#" +
+      trackLabel(t.id) +
+      " · " +
+      groupName(t) +
+      " · " +
+      nameOf(t) +
+      " · " +
+      t.seen +
+      " 帧" +
+      (uncertainDraws.has(t.id)
+        ? " · 牌墙来源未核实"
+        : ["river_gap", "slot_swap", "restored_slot"].includes(t.link_reason)
+          ? " · 原编号 #" + t.old_id + "，换号待核对"
+          : t.inferred_link
+            ? " · 推测续接"
+            : "") +
+      (t.zoom_read
+        ? " · 副露局部复查"
+        : t.consistent_reads
+          ? " · " + t.consistent_reads + " 次读数支持"
+          : "") +
+      (t.seat_rechecked ? " · 已复核弃牌座位" : "") +
+      (t.seat_pending ? " · 座位待复核" : "") +
+      (t.pending_landing ? " · 疑似弃牌，等待后续画面" : "") +
+      (t.event_uncertain ? " · 动作待核对，未记入弃牌" : "") +
+      (t.region_conflict ? " · 区域与历史冲突，已跳过该变化" : "") +
+      " · " +
+      (t.multi_frame
+        ? "远端小牌，多帧读数一致"
+        : t.border && t.state === "clear"
+          ? "边缘入画，请核对"
+          : reasons[t.state]) +
+      " · 检测分数 " +
+      pct(t.score) +
+      (t.confidence === null ? "" : " · 分类分数 " + pct(t.confidence)) +
+      "。分数不代表实际正确率。"
+    : help;
+  paint();
+}
+function display() {
+  filterGroups();
+  $("results").replaceChildren();
+  $("save").disabled = !result;
+  $("crop").hidden = true;
+  $("crop").getContext("2d").clearRect(0, 0, 168, 168);
+  $("detail").textContent = help;
+  selected = -1;
+  $("counts")
+    .querySelectorAll("b")
+    .forEach((b, i) => {
+      b.textContent = result
+        ? result.tiles.filter(
+            (t) => kind(t) === ["faces", "backs", "review"][i],
+          ).length
+        : "—";
+    });
+  if (!result) return;
+  const items = drawOrder().sort(
+    ([a], [b]) =>
+      Number(!!b.code) - Number(!!a.code) || point(a)[0] - point(b)[0],
+  );
+  for (const [t, i] of items) {
+    const b = document.createElement("button");
+    b.textContent = nameOf(t);
+    b.title = groupName(t) + " · #" + trackLabel(t.id);
+    b.dataset.id = i;
+    b.onclick = () => select(i);
+    if (kind(t) === "review") b.className = "warn";
+    $("results").append(b);
+  }
+  if (!items.length)
+    $("results").textContent = result.tiles.length
+      ? "当前筛选没有结果"
+      : "未找到牌面，请换个角度或时刻。";
+  if (focusId !== null) {
+    const index = items.find(([t]) => t.id === focusId);
+    if (index) {
+      select(index[1]);
+      return;
+    }
+    $("detail").textContent =
+      "#" + trackLabel(focusId) + " 当前不可见或已被筛选。";
+  }
+  paint();
+}
+canvas.onclick = (e) => {
+  if (!result) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) * canvas.width) / rect.width,
+    y = ((e.clientY - rect.top) * canvas.height) / rect.height;
+  const found = drawOrder().find(([t]) => {
+    const poly = new Path2D();
+    t.quad.forEach(([a, b], j) => (j ? poly.lineTo(a, b) : poly.moveTo(a, b)));
+    poly.closePath();
+    return ctx.isPointInPath(poly, x, y);
+  });
+  if (found) select(found[1]);
+};
+function pause() {
+  running = false;
+  video.pause();
+  clearTimeout(timer);
+  $("play").textContent = "连续识别";
+}
+function cancel() {
+  revision++;
+  task?.abort();
+  task = null;
+  result = null;
+  display();
+}
+function reset() {
+  forget();
+  pause();
+  cancel();
+  video.onloadeddata = video.onseeked = video.onerror = video.onended = null;
+  video.removeAttribute("src");
+  video.load();
+  if (objectURL) URL.revokeObjectURL(objectURL);
+  objectURL = null;
+  $("controls").hidden = true;
+  $("file").value = "";
+  $("name").textContent = "尚未载入";
+  $("status").textContent = "已清空";
+  canvas.width = 1152;
+  canvas.height = 648;
+  clean.width = clean.height = 0;
+}
+function fail(msg) {
+  forget();
+  pause();
+  cancel();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  $("status").textContent = msg;
+}
+async function infer(source) {
+  const version = ++revision;
+  const started = performance.now();
+  task?.abort();
+  const controller = (task = new AbortController());
+  const w = source.videoWidth || source.width,
+    h = source.videoHeight || source.height;
+  const factor = Math.min(1, 1920 / Math.max(w, h));
+  const time = source === video ? source.currentTime : null;
+  if (time !== null) {
+    $("time").value = time;
+    $("clock").textContent =
+      time.toFixed(2) + " / " + video.duration.toFixed(2) + " s";
+  }
+  const capture = document.createElement("canvas");
+  capture.width = Math.round(w * factor);
+  capture.height = Math.round(h * factor);
+  capture
+    .getContext("2d")
+    .drawImage(source, 0, 0, capture.width, capture.height);
+  if (!running) {
+    result = null;
+    display();
+    canvas.width = capture.width;
+    canvas.height = capture.height;
+    ctx.drawImage(capture, 0, 0);
+    $("status").textContent = "识别中…";
+  }
+  try {
+    const jpeg = await new Promise((resolve) =>
+      capture.toBlob(resolve, "image/jpeg", 0.97),
+    );
+    if (version !== revision) return;
+    const response = await fetch("/read", {
+      method: "POST",
+      body: jpeg,
+      headers:
+        time === null
+          ? {}
+          : {
+              "X-Time": String(Math.round(time * 1000)),
+              "X-Session": session ?? (session = crypto.randomUUID()),
+            },
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (version !== revision) return;
+    if (time !== null) record(data);
+    result = { ...data, time };
+    clean.width = canvas.width = capture.width;
+    clean.height = canvas.height = capture.height;
+    clean.getContext("2d").drawImage(capture, 0, 0);
+    display();
+    $("version").textContent =
+      data.profile === "v11"
+        ? "V11 · 本机识别"
+        : data.profile === "v10"
+          ? "V10 · 本机识别"
+          : data.profile === "v09"
+            ? "V09 · 本机识别"
+            : data.profile === "v08"
+              ? "V08 · 本机识别"
+              : data.profile === "v07"
+                ? "V07 · 本机双模型"
+                : "V06 · 本机识别";
+    $("status").textContent = data.ms + " ms · 本机推理";
+    if (running) {
+      if (nextSample() >= video.duration - 0.0005) pause();
+      else
+        timer = setTimeout(
+          advance,
+          Math.max(
+            0,
+            Number($("sampling").value) - (performance.now() - started),
+          ),
+        );
+    }
+  } catch {
+    if (version === revision) fail("读取失败，请检查本机服务或重新选取文件。");
+  }
+}
+async function imageInput(blob, version) {
+  const img = await createImageBitmap(blob);
+  if (version === revision) await infer(img);
+  img.close();
+}
+async function demo(blue = false) {
+  reset();
+  const version = revision;
+  $("name").textContent = blue ? "蓝背样例 · 佩戴视角" : "绿背样例 · 佩戴视角";
+  if (blue) $("backs").checked = true;
+  try {
+    await imageInput(
+      await (await fetch(blue ? "/blue.jpg" : "/example.jpg")).blob(),
+      version,
+    );
+  } catch {
+    if (version === revision) fail("样例读取失败");
+  }
+}
+$("demo").onclick = () => demo();
+$("blue").onclick = () => demo(true);
+$("choose").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const f = $("file").files[0];
+  if (!f) return;
+  reset();
+  const version = revision;
+  $("name").textContent = f.name;
+  $("status").textContent = "正在解码…";
+  if (f.type.startsWith("video/")) {
+    video.onerror = () => fail("录像无法解码，请换用 MP4。");
+    video.onloadeddata = () => {
+      if (!Number.isFinite(video.duration)) return fail("无法获取录像时长");
+      $("controls").hidden = false;
+      $("time").max = video.duration;
+      infer(video);
+    };
+    video.onseeked = () => infer(video);
+    video.src = objectURL = URL.createObjectURL(f);
+  } else {
+    try {
+      await imageInput(f, version);
+    } catch {
+      if (version === revision) fail("请选择可读取的图片或录像。");
+    }
+  }
+};
+// Advance by video time only after the previous observation has arrived.
+// Busy hosts can slow down playback without dropping the middle of a transfer.
+function nextSample() {
+  return (
+    Math.round(video.currentTime * 1000 + Number($("sampling").value)) / 1000
+  );
+}
+function advance() {
+  if (!running) return;
+  // The end timestamp is exclusive. Seeking exactly there decodes the
+  // final picture again and gives it a second observation time.
+  const next = nextSample();
+  if (next >= video.duration - 0.0005) pause();
+  else video.currentTime = next;
+}
+$("play").onclick = () => {
+  if (running) {
+    pause();
+    return;
+  }
+  clearSource();
+  running = true;
+  $("play").textContent = "暂停识别";
+  if (nextSample() >= video.duration - 0.0005) {
+    forget();
+    video.currentTime = 0;
+  } else if (!video.seeking) advance();
+};
+$("time").oninput = () => {
+  forget();
+  pause();
+  cancel();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  $("status").textContent = "定位画面…";
+  video.currentTime = +$("time").value;
+};
+for (const id of ["faces", "backs", "review"]) $(id).onchange = display;
+$("save").onclick = () => {
+  if (!result) return;
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(
+    new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }),
+  );
+  link.download = "mingju-tiles.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+$("clear").onclick = reset;
+window.addEventListener("pagehide", reset);
+demo();

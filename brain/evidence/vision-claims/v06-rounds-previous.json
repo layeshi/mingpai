@@ -1,0 +1,80 @@
+[
+  {
+    "seed": 89728,
+    "rule": "sc",
+    "counts": {
+      "calls": 2,
+      "source_visible": 2,
+      "no_extra": 1,
+      "complete": 0,
+      "both": 0,
+      "exchanges": 1,
+      "hand_exact": 0,
+      "hand_excess": 3,
+      "hand_missing": 3
+    },
+    "claims": [
+      {
+        "source": 1,
+        "seat": 2,
+        "code": "B7",
+        "action": "PENG",
+        "meld_complete": false,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 376
+      },
+      {
+        "source": 0,
+        "seat": 2,
+        "code": "W9",
+        "action": "PENG",
+        "meld_complete": false,
+        "extra_in_river": 1,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 459
+      }
+    ],
+    "exchange": {
+      "end": 28.30782,
+      "until": 34.83101,
+      "first_exact": {
+        "frame": 152,
+        "time": 30.4,
+        "lag_ms": 2092
+      },
+      "updates": []
+    },
+    "transfers": [],
+    "readings": {}
+  },
+  {
+    "seed": 88774,
+    "rule": "cs",
+    "counts": {
+      "calls": 1,
+      "source_visible": 1,
+      "no_extra": 0,
+      "complete": 0,
+      "both": 0
+    },
+    "claims": [
+      {
+        "source": 2,
+        "seat": 3,
+        "code": "W6",
+        "action": "CHI",
+        "meld_complete": false,
+        "extra_in_river": 1,
+        "source_observed": true,
+        "identity_linked": false,
+        "frame": 375
+      }
+    ],
+    "exchange": null,
+    "transfers": [],
+    "readings": {}
+  }
+]

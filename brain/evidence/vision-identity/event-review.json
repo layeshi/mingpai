@@ -1,0 +1,332 @@
+[
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 387,
+    "id": 475,
+    "code": "B9",
+    "zone": "river",
+    "seat": 1,
+    "river_scores": [
+      0.000115,
+      0.968401,
+      0.0,
+      5.5e-05
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 388,
+    "id": 475,
+    "code": "B9",
+    "zone": "river",
+    "seat": 1,
+    "river_scores": [
+      3.3e-05,
+      0.97776,
+      0.0,
+      3.3e-05
+    ],
+    "baseline": {
+      "pending": true,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": true
+    }
+  },
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 389,
+    "id": 475,
+    "code": "B9",
+    "zone": "river",
+    "seat": 1,
+    "river_scores": [
+      0.0,
+      0.001207,
+      1e-06,
+      0.997937
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": true
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 390,
+    "id": 475,
+    "code": "B9",
+    "zone": "river",
+    "seat": null,
+    "river_scores": [
+      2e-06,
+      0.001135,
+      4e-06,
+      0.997905
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 527,
+    "id": 645,
+    "code": "B9",
+    "zone": "river",
+    "seat": 2,
+    "river_scores": [
+      0.039681,
+      1e-06,
+      0.947601,
+      0.002965
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 528,
+    "id": 645,
+    "code": "B9",
+    "zone": "river",
+    "seat": 2,
+    "river_scores": [
+      0.98614,
+      3e-06,
+      0.007126,
+      0.001108
+    ],
+    "baseline": {
+      "pending": true,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 529,
+    "id": 645,
+    "code": "B9",
+    "zone": "river",
+    "seat": 2,
+    "river_scores": [
+      0.032393,
+      1e-06,
+      0.955001,
+      0.001848
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": true
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 530,
+    "id": 645,
+    "code": "B9",
+    "zone": "river",
+    "seat": 2,
+    "river_scores": [
+      0.424278,
+      0.0,
+      0.5498,
+      0.005343
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 531,
+    "id": 645,
+    "code": "B9",
+    "zone": "river",
+    "seat": 2,
+    "river_scores": [
+      0.007217,
+      0.0,
+      0.991692,
+      8.9e-05
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 532,
+    "id": 645,
+    "code": "B9",
+    "zone": "river",
+    "seat": 2,
+    "river_scores": [
+      0.012491,
+      0.0,
+      0.986117,
+      9.8e-05
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "c2941e958bb84d89",
+    "frame": 533,
+    "id": 645,
+    "code": "B9",
+    "zone": "river",
+    "seat": 2,
+    "river_scores": [
+      0.01458,
+      0.0,
+      0.98377,
+      0.000102
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "cdfc1bd21ada4316",
+    "frame": 371,
+    "id": 449,
+    "code": "W6",
+    "zone": "moving",
+    "seat": null,
+    "river_scores": [
+      0.999239,
+      5e-06,
+      5e-06,
+      1e-06
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "cdfc1bd21ada4316",
+    "frame": 372,
+    "id": 449,
+    "code": "W6",
+    "zone": "river",
+    "seat": 0,
+    "river_scores": [
+      0.998832,
+      6e-06,
+      1e-06,
+      0.0
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  },
+  {
+    "clip": "cdfc1bd21ada4316",
+    "frame": 373,
+    "id": 449,
+    "code": "W6",
+    "zone": "river",
+    "seat": 0,
+    "river_scores": [
+      0.995551,
+      5.7e-05,
+      1e-06,
+      6e-06
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": true
+    }
+  },
+  {
+    "clip": "cdfc1bd21ada4316",
+    "frame": 374,
+    "id": 449,
+    "code": "W6",
+    "zone": "river",
+    "seat": 0,
+    "river_scores": [
+      0.996532,
+      6.8e-05,
+      2e-06,
+      3e-06
+    ],
+    "baseline": {
+      "pending": false,
+      "reported": false
+    },
+    "current": {
+      "pending": false,
+      "reported": false
+    }
+  }
+]

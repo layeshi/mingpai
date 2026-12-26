@@ -1,0 +1,23 @@
+[
+  {
+    "backs": 49217,
+    "visible_before": 0,
+    "visible_after": 29679,
+    "frames": 589,
+    "unchanged": 14395
+  },
+  {
+    "unchanged": 3215,
+    "backs": 7585,
+    "visible_before": 0,
+    "visible_after": 4106,
+    "frames": 100
+  },
+  {
+    "backs": 8399,
+    "visible_before": 0,
+    "visible_after": 4489,
+    "unchanged": 2401,
+    "frames": 100
+  }
+]

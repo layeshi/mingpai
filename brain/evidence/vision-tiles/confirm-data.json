@@ -1,0 +1,104 @@
+{
+  "train": {
+    "walls": 0,
+    "coverage": {
+      "style": [],
+      "light": [],
+      "seat": [],
+      "room": [],
+      "cast": [],
+      "rule": [],
+      "layout": []
+    },
+    "classes": {}
+  },
+  "validation": {
+    "walls": 0,
+    "coverage": {
+      "style": [],
+      "light": [],
+      "seat": [],
+      "room": [],
+      "cast": [],
+      "rule": [],
+      "layout": []
+    },
+    "classes": {}
+  },
+  "test": {
+    "walls": 12,
+    "frames": 192,
+    "face": 5333,
+    "back": 3452,
+    "clear_back": 2446,
+    "occluded": 941,
+    "clear_face": 4597,
+    "coverage": {
+      "style": [
+        "jade",
+        "ocean"
+      ],
+      "light": [
+        "day",
+        "glare",
+        "warm"
+      ],
+      "seat": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "room": [
+        "club",
+        "home"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rule": [
+        "cs",
+        "sc"
+      ],
+      "layout": [
+        "crowded",
+        "natural",
+        "tidy"
+      ]
+    },
+    "classes": {
+      "B1": 196,
+      "B2": 157,
+      "B3": 143,
+      "B4": 140,
+      "B5": 103,
+      "B6": 132,
+      "B7": 174,
+      "B8": 204,
+      "B9": 201,
+      "T1": 237,
+      "T2": 193,
+      "T3": 155,
+      "T4": 104,
+      "T5": 156,
+      "T6": 174,
+      "T7": 141,
+      "T8": 161,
+      "T9": 238,
+      "W1": 163,
+      "W2": 179,
+      "W3": 172,
+      "W4": 127,
+      "W5": 184,
+      "W6": 156,
+      "W7": 162,
+      "W8": 174,
+      "W9": 271
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "prior": 61,
+  "new_stills": [
+    "1b928aade6836b50731ba5f553f3ba656b3d01e8615f37d2a00b748a5b998df3",
+    "4a1ec0ad4de9378bdf67e267ac7f9ad0ed1e2d0a17a5d0509782b36dc906b4a5",
+    "5eec6f8f307693ae4dec8f4b053f84a6217a903b77a91c5af190fd9a4fa63609",
+    "6ff429f382fd74a567098ae0bc989b75c58d6dab1039f787428800b05a965466",
+    "76eb0821606ffa8414dcc8e5831ba6391cb983e34894886aa344acd37dedaa27",
+    "8b2d0dbbfeac30a1dac149dd7a56a2f0a31868ea9ad2ee1f89d31c52775d81c3",
+    "c8087ecdf16cb4b2995fc2085590151b57f7f5881a150dad3be4ebe20ef3a641",
+    "d4265c9d4a5be7d761cf2d2d70943103254bc671100e178423d68f3eea4e32bb",
+    "d66b3f69f4a46c541e6ef84d8c4f03f8490aeaea72e13562ae464104120a95fe",
+    "f031a3f7662d85ce22a86369d18abb29e3f387c41c8878e6df361b996471e867",
+    "f3af11315f733e9eaac7cab87a439540376dcd80578a46223135532e1368c1c4",
+    "fbc83339cb1920b55914f63237105e745ea158c0e3a4c19072b08cc992c30c03"
+  ],
+  "new_games": [
+    "18b1a93bee34cf98108322eaa2a08030855839f1322e6378b79209d530a2b3b9",
+    "a8acc02f52c3372e23ce465aa351ba0790741edf48f2c0576d0595bb38ea47b0"
+  ],
+  "overlap": 0,
+  "audit": {
+    "train": {
+      "walls": 0,
+      "coverage": {
+        "style": [],
+        "light": [],
+        "seat": [],
+        "room": [],
+        "cast": [],
+        "rule": [],
+        "layout": []
+      },
+      "classes": {}
+    },
+    "validation": {
+      "walls": 0,
+      "coverage": {
+        "style": [],
+        "light": [],
+        "seat": [],
+        "room": [],
+        "cast": [],
+        "rule": [],
+        "layout": []
+      },
+      "classes": {}
+    },
+    "test": {
+      "walls": 12,
+      "frames": 120,
+      "face": 3207,
+      "clear_face": 2643,
+      "occluded": 852,
+      "back": 4966,
+      "clear_back": 3530,
+      "coverage": {
+        "style": [
+          "jade",
+          "ocean"
+        ],
+        "light": [
+          "day",
+          "glare",
+          "warm"
+        ],
+        "seat": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "room": [
+          "club",
+          "home"
+        ],
+        "cast": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "rule": [
+          "cs",
+          "sc"
+        ],
+        "layout": [
+          "crowded",
+          "natural",
+          "tidy"
+        ]
+      },
+      "classes": {
+        "B1": 129,
+        "B2": 112,
+        "B3": 96,
+        "B4": 95,
+        "B5": 91,
+        "B6": 76,
+        "B7": 78,
+        "B8": 137,
+        "B9": 110,
+        "T1": 111,
+        "T2": 86,
+        "T3": 85,
+        "T4": 97,
+        "T5": 112,
+        "T6": 66,
+        "T7": 65,
+        "T8": 108,
+        "T9": 131,
+        "W1": 102,
+        "W2": 104,
+        "W3": 63,
+        "W4": 74,
+        "W5": 87,
+        "W6": 100,
+        "W7": 111,
+        "W8": 96,
+        "W9": 121
+      }
+    }
+  }
+}

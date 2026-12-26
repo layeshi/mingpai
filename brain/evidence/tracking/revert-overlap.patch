@@ -1,0 +1,51 @@
+--- a/brain/vision/tiles/tracking.py
++++ b/brain/vision/tiles/tracking.py
+@@ -12,31 +12,6 @@
+ MAX_INTERVAL = 700
+ 
+ 
+-def visible_tiles(tiles):
+-    """Collapse competing occluded boxes only in the visible snapshot.
+-
+-    Keep the old hypotheses internally: a hand may later reveal two separate
+-    backs. Two adjacent copies of the same face are independent observations.
+-    """
+-    ambiguous = [
+-        t for t in tiles if t["state"] == "occluded" and t["surface"] == "back"
+-    ]
+-    taken = []
+-    hidden = set()
+-    for t in sorted(ambiguous, key=lambda o: (o["seen"], o["score"]), reverse=True):
+-        q = np.float32(t["quad"])
+-        area = cv2.contourArea(q)
+-        key = (t["zone"], t["seat"])
+-        if any(
+-            other == key and cv2.intersectConvexConvex(q, p)[0] > 0.45 * min(area, b)
+-            for other, p, b in taken
+-        ):
+-            hidden.add(t["id"])
+-        else:
+-            taken.append((key, q, area))
+-    return [t for t in tiles if t["id"] not in hidden], hidden
+-
+-
+ def snapshot(tiles):
+     """Only current observations contribute. Never add a hidden track or sum consecutive frames."""
+     groups = {}
+@@ -477,7 +452,6 @@
+         self.history.append(
+             (ms, np.eye(3), centres[[d["state"] != "carried" for d in det]])
+         )
+-        tiles, hidden = visible_tiles(tiles)
+         self.previous = {
+             "frame": row["frame"],
+             "t_ms": ms,
+@@ -486,7 +460,6 @@
+             "reset": reset,
+             "tiles": tiles,
+             "groups": snapshot(tiles),
+-            "overlap_suppressed": len(hidden),
+-            "changes": [c for c in changes if c["id"] not in hidden],
++            "changes": changes,
+         }
+         return self.previous

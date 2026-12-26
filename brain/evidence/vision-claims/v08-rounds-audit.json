@@ -1,0 +1,158 @@
+[
+  {
+    "seed": 173923,
+    "profile": "v09",
+    "at_report": {
+      "total": 23,
+      "reported": 21,
+      "visible": 22,
+      "review": 1,
+      "unseen": 0,
+      "visible_correct": 19,
+      "visible_missed": 2,
+      "visible_wrong_code": 0,
+      "visible_wrong_seat": 1,
+      "visible_wrong_both": 0,
+      "visible_unknown": 0,
+      "duplicate": 0,
+      "extra": 0,
+      "out_of_order": 0,
+      "unverified_reports": 1,
+      "review_correct": 1
+    },
+    "held": {
+      "count": 21,
+      "median_ms": 200.0,
+      "max_ms": 1000.0,
+      "values_ms": [
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        1000.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        800.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0
+      ]
+    },
+    "since_landing": {
+      "count": 19,
+      "median_ms": 652.78,
+      "max_ms": 1488.16,
+      "values_ms": [
+        922.22,
+        646.45,
+        553.46,
+        583.22,
+        799.56,
+        665.29,
+        666.59,
+        515.97,
+        763.05,
+        1488.16,
+        547.24,
+        652.78,
+        576.26,
+        547.1,
+        693.65,
+        651.17,
+        517.54,
+        1029.74,
+        692.9
+      ]
+    },
+    "outside_window": [],
+    "sources": {
+      "frames": 716,
+      "reviews": 3,
+      "hand": 7344,
+      "hand_stale": 5791,
+      "hand_max_ms": 20000.0,
+      "public": 7096,
+      "public_stale": 892,
+      "public_max_ms": 8600.0,
+      "reveal": 3,
+      "transfers": 2,
+      "carried_faces": 13
+    }
+  },
+  {
+    "seed": 171912,
+    "profile": "v09",
+    "at_report": {
+      "total": 9,
+      "reported": 9,
+      "visible": 9,
+      "review": 0,
+      "unseen": 0,
+      "visible_correct": 8,
+      "visible_missed": 1,
+      "visible_wrong_code": 0,
+      "visible_wrong_seat": 0,
+      "visible_wrong_both": 0,
+      "visible_unknown": 0,
+      "duplicate": 0,
+      "extra": 1,
+      "out_of_order": 0,
+      "unverified_reports": 0
+    },
+    "held": {
+      "count": 9,
+      "median_ms": 200.0,
+      "max_ms": 200.0,
+      "values_ms": [
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0,
+        200.0
+      ]
+    },
+    "since_landing": {
+      "count": 8,
+      "median_ms": 602.69,
+      "max_ms": 666.11,
+      "values_ms": [
+        641.3,
+        560.26,
+        504.76,
+        617.0,
+        588.38,
+        551.3,
+        666.11,
+        663.99
+      ]
+    },
+    "outside_window": [],
+    "sources": {
+      "frames": 377,
+      "reviews": 3,
+      "hand": 3612,
+      "hand_stale": 3016,
+      "hand_max_ms": 19800.0,
+      "public": 1538,
+      "public_stale": 424,
+      "public_max_ms": 18600.0,
+      "transfers": 1,
+      "carried_faces": 79,
+      "reveal": 3
+    }
+  }
+]

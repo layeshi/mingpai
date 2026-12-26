@@ -1,0 +1,18 @@
+{
+  "walls": {
+    "main": 30,
+    "stills": 12,
+    "pilot": 6,
+    "development": 3,
+    "replay": 4,
+    "final": 4
+  },
+  "disjoint": true,
+  "sample": {
+    "overlap_duplicates": 2,
+    "frames": 400,
+    "additional_unnamed": 524,
+    "unused_boxes": 543,
+    "history_conflicts": 6
+  }
+}

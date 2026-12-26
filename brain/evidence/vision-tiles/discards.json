@@ -1,0 +1,105 @@
+{
+  "windows": 9,
+  "at_least_two_correct_frames": 9,
+  "items": [
+    {
+      "clip": "09be7ef31a774677",
+      "time": 2.08365,
+      "until": 3.00211,
+      "code": "B2",
+      "tile": 23,
+      "expected": 10,
+      "frames": 10,
+      "right": 10,
+      "wrong": 0
+    },
+    {
+      "clip": "09be7ef31a774677",
+      "time": 8.06066,
+      "until": 9.56066,
+      "code": "B3",
+      "tile": 5,
+      "expected": 20,
+      "frames": 20,
+      "right": 20,
+      "wrong": 0
+    },
+    {
+      "clip": "09be7ef31a774677",
+      "time": 11.86857,
+      "until": 13.36857,
+      "code": "B4",
+      "tile": 57,
+      "expected": 22,
+      "frames": 22,
+      "right": 21,
+      "wrong": 0
+    },
+    {
+      "clip": "0f5ba52814084baa",
+      "time": 3.53993,
+      "until": 4.217,
+      "code": "B8",
+      "tile": 59,
+      "expected": 7,
+      "frames": 7,
+      "right": 7,
+      "wrong": 0
+    },
+    {
+      "clip": "8362dd6cac954e53",
+      "time": 2.2136,
+      "until": 2.9973,
+      "code": "W9",
+      "tile": 46,
+      "expected": 16,
+      "frames": 16,
+      "right": 16,
+      "wrong": 0
+    },
+    {
+      "clip": "8362dd6cac954e53",
+      "time": 8.26289,
+      "until": 9.76289,
+      "code": "T9",
+      "tile": 7,
+      "expected": 39,
+      "frames": 39,
+      "right": 39,
+      "wrong": 0
+    },
+    {
+      "clip": "8362dd6cac954e53",
+      "time": 11.91702,
+      "until": 13.41702,
+      "code": "W9",
+      "tile": 21,
+      "expected": 43,
+      "frames": 43,
+      "right": 43,
+      "wrong": 0
+    },
+    {
+      "clip": "ff36f3f638704de1",
+      "time": 1.99587,
+      "until": 2.70987,
+      "code": "W6",
+      "tile": 40,
+      "expected": 7,
+      "frames": 7,
+      "right": 6,
+      "wrong": 0
+    },
+    {
+      "clip": "ff36f3f638704de1",
+      "time": 7.265,
+      "until": 8.765,
+      "code": "W7",
+      "tile": 0,
+      "expected": 19,
+      "frames": 19,
+      "right": 19,
+      "wrong": 0
+    }
+  ]
+}

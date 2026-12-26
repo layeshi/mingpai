@@ -1,0 +1,179 @@
+--- a/brain/vision/tiles/tracking.py
++++ b/brain/vision/tiles/tracking.py
+@@ -58,9 +58,6 @@
+     played: bool = False
+     origin: str | None = None
+     origin_seat: int | None = None
+-    last_grip: float = -1e6
+-    last_play: float = -1e6
+-    inferred: bool = False
+ 
+     def update(self, obs, p, xy, scale, ms):
+         dt = max(10, ms - self.t)
+@@ -72,8 +69,6 @@
+         reacquired = self.gap > 0
+         before_held = self.held
+         self.held = obs["state"] == "carried"
+-        if self.held:
+-            self.last_grip = ms
+         self.velocity = delta / dt if motion else np.zeros(2)
+         if motion or dist > 0.6 or self.surface != obs["surface"] or before_held:
+             self.prob = p
+@@ -106,7 +101,6 @@
+             obs,
+             **label,
+             id=self.id,
+-            inferred_link=self.inferred,
+             code=code,
+             seen=self.hits,
+             status="new"
+@@ -191,82 +185,37 @@
+             continue
+         z = region(np.asarray(o["prob"]))
+         group = z["zone"]
+-        if group not in ("meld", "river", "hand"):
++        if group not in ("meld", "river"):
+             continue
+-        recent = [
+-            tr
+-            for tr in available
+-            if -30 < tr.centre[0] < 670
+-            and (ms - tr.t >= 135 or tr.held)
+-            and (not tr.name or not o["code"] or tr.name == o["code"])
+-        ]
+-        # A disappearing public discard has priority over the claimant's hand.
+-        # A recent, named discard can first look upright while it is being turned.
+-        claimed = [
+-            tr
+-            for tr in recent
+-            if tr.last_zone == "river"
+-            and ms - tr.last_play <= 2800
+-            and (
++        offers = []
++        for tr in available:
++            if ms - tr.t < 135 and not tr.held:
++                continue
++            if not -30 < tr.centre[0] < 670:
++                continue
++            if (
+                 group == "meld"
+-                or (
+-                    group == "hand"
+-                    and ms - tr.t >= 540
+-                    and o["code"]
+-                    and tr.name == o["code"]
++                and tr.last_zone in ("hand", "river")
++                and tr.name
++                and (
++                    tr.name == o["code"]
++                    or (not o["code"] and tr.last_zone == "river" and tr.played)
+                 )
+-            )
+-        ]
+-        if group == "river" and z["seat"] is not None:
+-            offers = [
+-                tr
+-                for tr in recent
+-                if tr.last_zone == "hand"
++            ) or (
++                group == "river"
++                and tr.last_zone == "hand"
+                 and tr.last_seat == z["seat"]
+                 and (tr.name == o["code"] or tr.surface == "back")
+-            ]
+-        elif claimed:
+-            offers = claimed
+-        elif group != "hand" and z["seat"] is not None:
+-            offers = [
+-                tr
+-                for tr in recent
+-                if tr.last_zone == "hand"
+-                and tr.last_seat == z["seat"]
+-                and (
+-                    (tr.name and tr.name == o["code"])
+-                    or (
+-                        tr.hits >= 4
+-                        and (tr.surface == "back" or ms - tr.last_grip < 950)
+-                        and ms - tr.t < 1250
+-                    )
+-                )
+-            ]
+-            held = [tr for tr in offers if ms - tr.last_grip <= 900]
+-            if len(held) == 1:
+-                offers = held
+-            # Stable appearances of another exposed group preclude a new handoff.
+-            if provisional and provisional.last_zone == "meld":
+-                continue
+-        else:
+-            continue
+-        # A transfer without a readable code requires one source and one
+-        # destination in that area, not a guess between newly visible rows.
+-        competing = sum(
+-            k not in pairs
+-            and (
+-                (o["code"] and t["code"] == o["code"])
+-                or (
+-                    not o["code"]
+-                    and t["surface"] == "face"
+-                    and region(np.asarray(t["prob"]))["zone"] == group
+-                )
++            ):
++                offers.append(tr)
++        if (
++            len(offers) == 1
++            and sum(
++                t["code"] == o["code"] and k not in pairs for k, t in enumerate(obs)
+             )
+-            for k, t in enumerate(obs)
+-        )
+-        if len(offers) == 1 and competing <= 1:
++            <= 1
++        ):
+             source = offers[0]
+-            source.inferred = True
+             if provisional:
+                 source.candidate = source.candidate or provisional.candidate
+                 provisional.retired = True
+@@ -386,7 +335,6 @@
+             if tr.held and o["surface"] == "face" and p[4:8].sum() > 0.5:
+                 tr.candidate = tr.candidate or self.previously_empty(pos, scale, ms)
+             value = tr.update(o, p, pos, scale, ms)
+-            tr.inferred = False
+             tiles.append(value)
+             zone = value["zone"]
+             seat = value["seat"]
+@@ -439,7 +387,6 @@
+                     }
+                 )
+                 tr.played = True
+-                tr.last_play = ms
+         self.tracks = [tr for tr in self.tracks if not tr.retired]
+         self.history.append(
+             (ms, np.eye(3), centres[[d["state"] != "carried" for d in det]])
+--- a/brain/vision/tiles/make_tracking_clips.py
++++ b/brain/vision/tiles/make_tracking_clips.py
+@@ -11,8 +11,8 @@
+ from plan import build, wall
+ 
+ 
+-def batches(seeds=None):
+-    for i, seed in enumerate(seeds or [30417, 30419, 30430, 30433]):
++def batches():
++    for i, seed in enumerate([30417, 30419, 30430, 30433]):
+         assert split(wall_id(wall(seed))) == "test"
+         cfg = {
+             "seed": seed,
+@@ -51,11 +51,11 @@
+         yield plan, e["time"] - 1.45
+ 
+ 
+-def main(root, seeds=None):
++def main(root):
+     generate.JOBS = root.resolve()
+     generate.JOBS.mkdir(parents=True, exist_ok=True)
+     generate.FORMATS["tracking"] = [1024, 576, 10]
+-    for plan, start in batches(seeds):
++    for plan, start in batches():
+         job = next(
+             (
+                 j.parent

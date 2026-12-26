@@ -2,7 +2,7 @@
 
 import json, unittest
 import numpy as np
-from audit import score
+from audit import check_back_visibility, score
 from plan import ROOT, build
 from generate import window
 from trajectory import Performance
@@ -55,6 +55,16 @@ class GeneratorTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(dict(self.opts, rule=rule), record)
 
+    def test_robbed_upgrade_then_normal_draw(self):
+        p = build(dict(self.opts, rule="sc", seed=42134))
+        events = p["events"]
+        i = next(i for i, e in enumerate(events) if e["action"] == "ROB")
+        self.assertEqual(
+            [e["action"] for e in events[i - 1 : i + 3]], ["OFFER", "ROB", "HU", "DRAW"]
+        )
+        self.assertEqual(events[i - 1]["tiles"], events[i]["tiles"])
+        self.assertFalse(events[i + 2]["tail"])
+
     def test_validation(self):
         with self.assertRaises(ValueError):
             build(dict(self.opts, cast=[1, 1, 2, 3]))
@@ -62,6 +72,12 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(window({"duration": 60}, "full", 0, 0)["frames"], 1800)
         with self.assertRaises(ValueError):
             window({"duration": 60}, "proof", 60, 1)
+
+    def test_whole_game_missing_backs(self):
+        check_back_visibility(0, 0)
+        check_back_visibility(112, 9)
+        with self.assertRaisesRegex(ValueError, "牌背"):
+            check_back_visibility(112, 0)
 
     def test_scoring(self):
         ref = [

@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "seed": 60813,
+      "wall": "e12a883d029f494ed80e7acdafb714e26ffe8e54a5f91836e0ae1c8d66097219",
+      "rule": "sc",
+      "input": "68231fb20c4779498b3b2ad2af2d688e69b6730be7b07f2aa52a543952719026",
+      "output": "9f78dd3132738da4a746bc09286efbb40e3150ac3c03eb609a1ec1f76e279a82",
+      "scores": "6b93932f55a647cc1f56741e089348c0fd1150c067d5126eb2598df8709e71eb",
+      "frames": 100,
+      "cases": 365,
+      "compared_with_v05": true
+    },
+    {
+      "seed": 60802,
+      "wall": "923989b33c587f1e497221a2e40025c6fe7e15a399133cc5f8827260f8179cc9",
+      "rule": "cs",
+      "input": "073c673fd613c95f12f7b9ed22c51919e150cc813a6cf7df5656c276406f6595",
+      "output": "32ec91c3353e1157454c313903e48dc9227a504d3695ddd77daed326119d715d",
+      "scores": "bf24f664893f7e0166c1e162d6ffd4ca79bb23ccfc5d0d858cc013d5dbef3cc3",
+      "frames": 100,
+      "cases": 93,
+      "compared_with_v05": true
+    },
+    {
+      "seed": 60825,
+      "wall": "e156fb6b982fce722f0ae7ac572dab5e1417d65cc0cdec7e75a4446e0133f560",
+      "rule": "sc",
+      "input": "717c290614cdeac7e45737dad6fc110dc555f596ef69fdd4d27166a1d60aaca4",
+      "output": "7c66e48bb16cd652fbd5d1efea7ae65e49f22dcf3136a1fb7d05a5ea7ed7b6d5",
+      "scores": "9d7553c88438f053ae517507d2ac004e08e2fa2b740449371a9704265dec6667",
+      "frames": 100,
+      "cases": 201,
+      "compared_with_v05": true
+    },
+    {
+      "seed": 60820,
+      "wall": "76cb8091ac42f3620c6be2d4d2bee8d9664ff91dee8ed5576c24a677c3e6207e",
+      "rule": "cs",
+      "input": "c170f37eda42dde3b185ba2d7a994cb803228b1bd6bd7ab12d0e28af8fa78fa0",
+      "output": "acf1b1556c9a6ea38b67817834cf1b01d967c65b0a11be533bf532d5220a4dd8",
+      "scores": "570752388a0138102d59c57d371e699c19f3d585189ebe1ed1577e4170477591",
+      "frames": 100,
+      "cases": 213,
+      "compared_with_v05": true
+    }
+  ],
+  "prior_walls": 53,
+  "overlap": 4,
+  "archive_sha256": "88ef7c5a373b6f57528b6b0a45de128a7aaee07ad0e53a6c58ac2dad75cc3422",
+  "index_sha256": "0851509a675a027401186c5e31d225f3cf42d799c951efed8af8207448a5be49"
+}

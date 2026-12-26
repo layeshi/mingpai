@@ -1,0 +1,363 @@
+--- a/brain/vision/tiles/blind.py
++++ b/brain/vision/tiles/blind.py
+@@ -47,6 +47,12 @@
+ )
+ 
+ 
++PROFILES["v09"] = (
++    "v09.py",
++    PROFILES["v08"][1] + ("melds.py", "opening.py", "meld_focus.py", "v09.py"),
++)
++
++
+ def digest(path):
+     with path.open("rb") as fp:
+         return hashlib.file_digest(fp, "sha256").hexdigest()
+--- a/brain/vision/tiles/ledger.py
++++ b/brain/vision/tiles/ledger.py
+@@ -105,7 +105,11 @@
+ 
+ 
+ def replay(tracks: Path, dest: Path, profile="v06"):
+-    if profile == "v08":
++    if profile == "v09":
++        from melds import ClaimInventory
++
++        state = ClaimInventory()
++    elif profile == "v08":
+         from action_memory import Inventory
+ 
+         state = Inventory()
+@@ -120,7 +124,7 @@
+             r = json.loads(line)
+             validate_row(r, i, ms, segment)
+             ms, segment = r["t_ms"], r["segment"]
+-            if profile == "v08":
++            if profile in ("v08", "v09"):
+                 memory = state.step(r)
+                 items = memory["items"]
+                 if (
+--- a/brain/vision/tiles/action_audit.py
++++ b/brain/vision/tiles/action_audit.py
+@@ -1,4 +1,4 @@
+-"""Re-score on delivery time and independently trace each V08 item to a named source."""
++"""Re-score on delivery time and independently trace each inventory item to a named source."""
+ 
+ import argparse
+ import json
+@@ -65,6 +65,9 @@
+     evidence = set()
+     frames = deque()
+     counts = Counter()
++    crossings = {}
++    previous = {}
++    last_discard = None
+     for line, entry in zip(tracks, ledger, strict=True):
+         r = json.loads(line)
+         if (entry["frame"], entry["segment"], entry["t_ms"]) != (
+@@ -76,6 +79,9 @@
+         if r["reset"]:
+             evidence.clear()
+             frames.clear()
++            crossings.clear()
++            previous.clear()
++            last_discard = None
+         while frames and r["t_ms"] - frames[0][0] > 30000:
+             evidence.difference_update(frames.popleft()[1])
+         fresh = {
+@@ -92,13 +98,84 @@
+         }
+         frames.append((r["t_ms"], fresh))
+         evidence.update(fresh)
++        # An observed face may have moved to a new location. Check both
++        # destination observations and the earlier named river evidence.
++        meld = {
++            t["id"]: t
++            for t in r["tiles"]
++            if t["surface"] == "face"
++            and t["zone"] == "meld"
++            and t["seat"] is not None
++            and not t.get("event_uncertain")
++            and not t.get("region_conflict")
++            and not t.get("border")
++            and t.get("state") not in ("private", "truncated", "carried")
++        }
++        for c in r.get("changes", []):
++            if c["kind"] == "discard":
++                last_discard = (c["id"], c["seat"], c["code"], r["t_ms"])
++        for u in entry.get("updates", []):
++            if u["kind"] != "river_to_meld":
++                continue
++            i = u["id"]
++            if (
++                not last_discard
++                or last_discard[:3] != (i, u["source"], u["code"])
++                or r["t_ms"] - last_discard[3] > 3000
++                or (u["frame"], u["ms"]) != (r["frame"], r["t_ms"])
++                or u["seat"] == u["source"]
++                or any(
++                    i not in frame
++                    or frame[i]["seat"] != u["seat"]
++                    or frame[i]["code"] not in (None, u["code"])
++                    or frame[i]["zone_score"] < 0.78
++                    or frame[i]["seat_score"] < 0.85
++                    for frame in (previous, meld)
++                )
++                or not any(
++                    a[0] == u["origin_frame"]
++                    and a[2:] == (i, "river", u["source"], u["code"])
++                    for a in evidence
++                )
++            ):
++                raise ValueError("副露转移的弃牌、来源或连续落点不符")
++            crossings[i] = u
++            last_discard = None
++            counts["transfers"] += 1
++        previous = meld
+         for t in entry["items"]:
+             zone = "hand" if t["zone"] == "hand" else "public"
+             age = r["t_ms"] - t["ms"]
++            origin = t["zone"], t["seat"]
++            if "move" in t:
++                m = t["move"]
++                u = crossings.get(t["id"])
++                if (
++                    not u
++                    or t["zone"] != "meld"
++                    or (
++                        t["code"],
++                        t["seat"],
++                        t["frame"],
++                        m["source"],
++                        m["frame"],
++                        m["ms"],
++                    )
++                    != (
++                        u["code"],
++                        u["seat"],
++                        u["origin_frame"],
++                        u["source"],
++                        u["frame"],
++                        u["ms"],
++                    )
++                ):
++                    raise ValueError("副露记录缺少对应的转移证据")
++                origin = "river", m["source"]
++                counts["carried_faces"] += 1
+             if (
+                 not 0 <= age <= (20000 if zone == "hand" else 30000)
+-                or (t["frame"], t["ms"], t["id"], t["zone"], t["seat"], t["code"])
+-                not in evidence
++                or (t["frame"], t["ms"], t["id"], *origin, t["code"]) not in evidence
+             ):
+                 raise ValueError(f"无可核对的观测来源 #{r['frame']}")
+             counts[zone] += 1
+@@ -131,7 +208,7 @@
+             "profile": receipt.get("profile", "v06"),
+             **delivery(report, rows),
+         }
+-        if result["profile"] == "v08":
++        if result["profile"] in ("v08", "v09"):
+             with track.open() as fp:
+                 result["sources"] = provenance(fp, rows)
+         results.append(result)
+--- a/brain/vision/tiles/version_report.py
++++ b/brain/vision/tiles/version_report.py
+@@ -8,6 +8,7 @@
+ from action_audit import delivery
+ from assessment import combine, read
+ from blind import digest
++from claim_audit import scores
+ 
+ METRICS = (
+     ("清晰牌背识别", "vision", "back_detected", "backs"),
+@@ -28,7 +29,15 @@
+ DELIVERY = ("实际报出时仍在窗口内且记对", "at_report", "visible_correct", "visible")
+ 
+ 
+-def extract(root, profile, timing=False):
++CLAIMS = (
++    ("吃碰杠后原牌河未多留该牌", "claims", "no_extra", "calls"),
++    ("吃碰杠后该组副露齐全", "claims", "complete", "calls"),
++    ("原牌河未多留且副露齐全", "claims", "both", "calls"),
++    ("换三张后本人手牌全对", "claims", "hand_exact", "exchanges"),
++)
++
++
++def extract(root, profile, timing=False, claims=False):
+     total = read(root / "summary.json")
+     games = {}
+     reports = []
+@@ -66,6 +75,8 @@
+                 for group in ("vision", "discards", "state")
+             },
+         }
++        if claims:
++            games[key]["metrics"]["claims"] = scores(report)
+         if timing:
+             with (path / "ledger.jsonl").open() as fp:
+                 games[key]["metrics"]["at_report"] = delivery(
+@@ -78,13 +89,19 @@
+         for game in games.values():
+             actual.update(game["metrics"]["at_report"])
+         total["at_report"] = actual
++    if claims:
++        aggregate = Counter()
++        for game in games.values():
++            aggregate.update(game["metrics"]["claims"])
++        total["claims"] = aggregate
+     return total, games
+ 
+ 
+ def pair(root, profiles=("v06", "v07")):
+-    timing = profiles[1] == "v08"
+-    a, old = extract(root / "baseline", profiles[0], timing)
+-    b, new = extract(root / "current", profiles[1], timing)
++    timing = profiles[1] in ("v08", "v09")
++    claims = profiles[1] == "v09"
++    a, old = extract(root / "baseline", profiles[0], timing, claims)
++    b, new = extract(root / "current", profiles[1], timing, claims)
+     if old.keys() != new.keys():
+         raise ValueError("牌墙不对应")
+     out = [
+@@ -108,25 +125,38 @@
+ def render(root, profiles=("v06", "v07")):
+     data = pair(root, profiles)
+     metrics = list(METRICS)
+-    if profiles[1] == "v08":
++    if profiles[1] in ("v08", "v09"):
+         metrics.insert(6, DELIVERY)
++    if profiles[1] == "v09":
++        metrics.extend(CLAIMS)
+     payload = json.dumps(
+         {"metrics": metrics, "runs": data}, ensure_ascii=False, separators=(",", ":")
+     ).replace("<", "\\u003c")
+     page = Path(__file__).with_name("compare.html").read_text()
+     page = page.replace("V07", profiles[1].upper()).replace("V06", profiles[0].upper())
+-    if profiles[1] == "v08":
++    if profiles[1] in ("v08", "v09"):
+         page = page.replace(
+             "<footer>",
+             """<footer>
+         <p>可见弃牌按首次判断时刻计分。下一行改用实际报出帧的录像时间，两行都要求座位和牌名正确，时间与落牌相差不超过 1.5 秒。等待确认会带来延迟。</p>""",
+         )
++    if profiles[1] == "v09":
++        page = page.replace(
++            "<footer>",
++            """<footer>
++        <p>末四行只核对动作落定后的第一个检查点。原牌河未多留也可能是之前没看到这张牌。副露齐全按本次涉及的牌种逐一核对累计张数。没有对应动作时显示横线。</p>""",
++        )
+     (root / "index.html").write_text(page.replace("PAIRED_DATA", payload))
+ 
+ 
+ if __name__ == "__main__":
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument("folder", type=Path)
+-    p.add_argument("--v08", action="store_true")
++    versions = p.add_mutually_exclusive_group()
++    versions.add_argument("--v08", action="store_true")
++    versions.add_argument("--v09", action="store_true")
+     args = p.parse_args()
+-    render(args.folder, ("v07", "v08") if args.v08 else ("v06", "v07"))
++    render(
++        args.folder,
++        ("v08", "v09") if args.v09 else ("v07", "v08") if args.v08 else ("v06", "v07"),
++    )
+--- a/brain/vision/tiles/transition_pairs.py
++++ b/brain/vision/tiles/transition_pairs.py
+@@ -84,7 +84,7 @@
+         "seed": read(job / "events.json")["config"]["seed"],
+         "areas": counts,
+         "small": small,
+-        **({"links": links} if profiles[1] == "v08" else {}),
++        **({"links": links} if profiles[1] in ("v08", "v09") else {}),
+     }
+ 
+ 
+@@ -92,7 +92,9 @@
+     cli = argparse.ArgumentParser(description=__doc__)
+     cli.add_argument("root", type=Path)
+     cli.add_argument("output", type=Path)
+-    cli.add_argument("--v08", action="store_true")
++    versions = cli.add_mutually_exclusive_group()
++    versions.add_argument("--v08", action="store_true")
++    versions.add_argument("--v09", action="store_true")
+     args = cli.parse_args()
+     root = args.root
+     saved(
+@@ -102,7 +104,11 @@
+                 path.parent,
+                 root / "baseline" / path.parent.name,
+                 root / "current" / path.parent.name,
+-                ("v07", "v08") if args.v08 else ("v06", "v07"),
++                ("v08", "v09")
++                if args.v09
++                else ("v07", "v08")
++                if args.v08
++                else ("v06", "v07"),
+             )
+             for path in sorted((root / "rounds").glob("*/video.mp4"))
+         ],
+--- a/brain/vision/tiles/web.py
++++ b/brain/vision/tiles/web.py
+@@ -22,6 +22,7 @@
+ from regions import Regions
+ from tracking import Tracker
+ from v08 import Observer
++from v09 import Observer as ClaimObserver
+ 
+ WEB = Path(__file__).resolve().parent / "web"
+ TYPES = {
+@@ -56,7 +57,11 @@
+         preview, row = observe(
+             self.reader, self.regions, thumb, image, ms, index, self.grip
+         )
+-        result = tracker.step(row)
++        result = (
++            tracker.step(row, image, self.reader)
++            if self.profile == "v09"
++            else tracker.step(row)
++        )
+         if key:
+             if previous is None and ms > 0:
+                 result = dict(result, reset=True)
+@@ -146,12 +151,17 @@
+ 
+ 
+ def serve(port, finder, faces, profile):
+-    current = profile in ("v07", "v08")
++    current = profile in ("v07", "v08", "v09")
+     cv2.setNumThreads(3 if current else 4)
+     with Viewer(("127.0.0.1", port), Handler) as server:
+         server.profile = profile
+         server.regions = layout() if current else Regions()
+-        server.tracker_type = {"v06": Tracker, "v07": Flow, "v08": Observer}[profile]
++        server.tracker_type = {
++            "v06": Tracker,
++            "v07": Flow,
++            "v08": Observer,
++            "v09": ClaimObserver,
++        }[profile]
+         server.grip = Moving()
+         server.sessions = {}
+         server.lock = threading.Lock()
+@@ -163,16 +173,16 @@
+ if __name__ == "__main__":
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument("--port", type=int, default=8779)
+-    p.add_argument("--profile", choices=("v06", "v07", "v08"))
++    p.add_argument("--profile", choices=("v06", "v07", "v08", "v09"))
+     p.add_argument("--finder", type=Path)
+     p.add_argument("--faces", type=Path)
+     args = p.parse_args()
+     custom = args.finder or args.faces
+-    if custom and args.profile in ("v07", "v08"):
++    if custom and args.profile in ("v07", "v08", "v09"):
+         p.error("自定义模型参数仅适用于单检测器模式")
+     serve(
+         args.port,
+         args.finder or WEIGHTS / "finder.onnx",
+         args.faces or WEIGHTS / "faces.onnx",
+-        args.profile or ("v06" if custom else "v08"),
++        args.profile or ("v06" if custom else "v09"),
+     )

@@ -73,7 +73,10 @@ def present(prev, frame):
         if action.startswith("HU ") and prev["phase"] == "DRAW":
             action = action.replace("HU ", "SELF ")
         events.append([s, action, *acts[s][1:]])
-    if prev and prev["phase"] == "ROB" and phase == "DRAW":
+    # Blood battle can continue with a normal draw after another player robs
+    # the kong. The offered tile then leaves the hand without upgrading the pung.
+    if (prev and prev["phase"] == "ROB" and phase == "DRAW"
+            and not any(e[1].startswith("HU ") for e in events)):
         events.append([prev["actor"], "UPGRADE " + CODES[prev["tile"]], "", 0])
     if phase == "ROB":
         events[-1][1] = "OFFER " + CODES[seats[actor]["tile"]]

@@ -1,0 +1,255 @@
+--- a/brain/vision/tiles/blind.py
++++ b/brain/vision/tiles/blind.py
+@@ -41,6 +41,12 @@
+ }
+ 
+ 
++PROFILES["v08"] = (
++    "v08.py",
++    PROFILES["v07"][1] + ("action_memory.py", "landings.py", "handoff.py", "v08.py"),
++)
++
++
+ def digest(path):
+     with path.open("rb") as fp:
+         return hashlib.file_digest(fp, "sha256").hexdigest()
+--- a/brain/vision/tiles/ledger.py
++++ b/brain/vision/tiles/ledger.py
+@@ -104,8 +104,15 @@
+         return list(self.stable.values())
+ 
+ 
+-def replay(tracks: Path, dest: Path):
+-    state = Ledger()
++def replay(tracks: Path, dest: Path, profile="v06"):
++    if profile == "v08":
++        from action_memory import Inventory
++
++        state = Inventory()
++    elif profile in ("v06", "v07"):
++        state = Ledger()
++    else:
++        raise ValueError("未知回放版本")
+     ms = -1
+     segment = 1
+     with tracks.open() as src, dest.open("x") as fp:
+@@ -113,6 +120,36 @@
+             r = json.loads(line)
+             validate_row(r, i, ms, segment)
+             ms, segment = r["t_ms"], r["segment"]
++            if profile == "v08":
++                memory = state.step(r)
++                items = memory["items"]
++                if (
++                    memory != r.get("memory")
++                    or len({t["id"] for t in items}) != len(items)
++                    or any(
++                        not t["code"]
++                        or t["ms"] > ms
++                        or t["frame"] > i
++                        or (t["zone"] == "hand" and t["seat"] != 0)
++                        for t in items
++                    )
++                    or any(
++                        c.get("reported_ms") != ms
++                        for c in r["changes"]
++                        if c["kind"] == "discard"
++                    )
++                ):
++                    raise ValueError(f"记忆来源或动作报出时间不符 #{i}")
++                record = {
++                    k: r[k] for k in ("frame", "t_ms", "segment", "reset", "changes")
++                }
++                record.update(memory)
++                print(
++                    json.dumps(record, separators=(",", ":"), allow_nan=False), file=fp
++                )
++                continue
++            if "memory" in r:
++                raise ValueError("观测与回放版本不符")
+             items = state.step(r)
+             stale = sum(t["ms"] < ms for t in items)
+             pending = sum(
+--- a/brain/vision/tiles/assessment.py
++++ b/brain/vision/tiles/assessment.py
+@@ -194,11 +194,11 @@
+ 
+ 
+ def assess(job, pred, folder, require_full=False, development=False):
+-    verify(job / "video.mp4", pred)
++    receipt = verify(job / "video.mp4", pred)
+     folder.mkdir()
+     tracks = pred / "tracks.jsonl"
+     ledger = folder / "ledger.jsonl"
+-    replay(tracks, ledger)
++    replay(tracks, ledger, receipt.get("profile", "v06"))
+     plan, spec, events, key, full = check_meta(job, development)
+     if require_full and not full:
+         raise ValueError("整盘评测拒收截取片段")
+--- a/brain/vision/tiles/version_report.py
++++ b/brain/vision/tiles/version_report.py
+@@ -2,8 +2,10 @@
+ 
+ import argparse
+ import json
++from collections import Counter
+ from pathlib import Path
+ 
++from action_audit import delivery
+ from assessment import combine, read
+ from blind import digest
+ 
+@@ -23,7 +25,10 @@
+ )
+ 
+ 
+-def extract(root, profile):
++DELIVERY = ("实际报出时仍在窗口内且记对", "at_report", "visible_correct", "visible")
++
++
++def extract(root, profile, timing=False):
+     total = read(root / "summary.json")
+     games = {}
+     reports = []
+@@ -61,14 +66,25 @@
+                 for group in ("vision", "discards", "state")
+             },
+         }
++        if timing:
++            with (path / "ledger.jsonl").open() as fp:
++                games[key]["metrics"]["at_report"] = delivery(
++                    report, map(json.loads, fp)
++                )["at_report"]
+     if total != combine(reports):
+         raise ValueError("汇总与逐盘结果不符")
++    if timing:
++        actual = Counter()
++        for game in games.values():
++            actual.update(game["metrics"]["at_report"])
++        total["at_report"] = actual
+     return total, games
+ 
+ 
+-def pair(root):
+-    a, old = extract(root / "baseline", "v06")
+-    b, new = extract(root / "current", "v07")
++def pair(root, profiles=("v06", "v07")):
++    timing = profiles[1] == "v08"
++    a, old = extract(root / "baseline", profiles[0], timing)
++    b, new = extract(root / "current", profiles[1], timing)
+     if old.keys() != new.keys():
+         raise ValueError("牌墙不对应")
+     out = [
+@@ -89,16 +105,28 @@
+     return out
+ 
+ 
+-def render(root):
+-    data = pair(root)
++def render(root, profiles=("v06", "v07")):
++    data = pair(root, profiles)
++    metrics = list(METRICS)
++    if profiles[1] == "v08":
++        metrics.insert(6, DELIVERY)
+     payload = json.dumps(
+-        {"metrics": METRICS, "runs": data}, ensure_ascii=False, separators=(",", ":")
++        {"metrics": metrics, "runs": data}, ensure_ascii=False, separators=(",", ":")
+     ).replace("<", "\\u003c")
+     page = Path(__file__).with_name("compare.html").read_text()
++    page = page.replace("V07", profiles[1].upper()).replace("V06", profiles[0].upper())
++    if profiles[1] == "v08":
++        page = page.replace(
++            "<footer>",
++            """<footer>
++        <p>可见弃牌按首次判断时刻计分。下一行改用实际报出帧的录像时间，两行都要求座位和牌名正确，时间与落牌相差不超过 1.5 秒。等待确认会带来延迟。</p>""",
++        )
+     (root / "index.html").write_text(page.replace("PAIRED_DATA", payload))
+ 
+ 
+ if __name__ == "__main__":
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument("folder", type=Path)
+-    render(p.parse_args().folder)
++    p.add_argument("--v08", action="store_true")
++    args = p.parse_args()
++    render(args.folder, ("v07", "v08") if args.v08 else ("v06", "v07"))
+--- a/brain/vision/tiles/transition_pairs.py
++++ b/brain/vision/tiles/transition_pairs.py
+@@ -10,13 +10,15 @@
+ from evaluate import match
+ 
+ 
+-def paired(job, original, current):
+-    for p, version in ((original, "v06"), (current, "v07")):
++def paired(job, original, current, profiles=("v06", "v07")):
++    for p, version in zip((original, current), profiles, strict=True):
+         if verify(job / "video.mp4", p).get("profile", "v06") != version:
+             raise ValueError("版本顺序不正确")
+     last = {}
+     counts = defaultdict(Counter)
+     small = Counter()
++    sources = {}
++    links = defaultdict(Counter)
+     with (
+         (job / "frames.jsonl").open() as truth,
+         (original / "tracks.jsonl").open() as a,
+@@ -34,6 +36,17 @@
+             pairs = [match(refs, z["tiles"]) for z in (x, y)]
+             matched = {j: refs[i] for i, j in pairs[1].items()}
+             for j, t in enumerate(y["tiles"]):
++                reason = t.get("link_reason")
++                if reason in ("wall_gap", "hand_gap"):
++                    before = sources.get((y["segment"], t["id"]))
++                    after = matched.get(j)
++                    if not before or not after or after["visible"] < 24:
++                        outcome = "unverified"
++                    elif before["id"] != after["id"]:
++                        outcome = "wrong"
++                    else:
++                        outcome = "same"
++                    links[reason][outcome] += 1
+                 if not t.get("multi_frame"):
+                     continue
+                 small["total"] += 1
+@@ -53,6 +66,8 @@
+                     (z["segment"], z["tiles"][m[i]]["id"]) if i in m else None
+                     for z, m in zip((x, y), pairs, strict=True)
+                 ]
++                if ids[1] is not None:
++                    sources[ids[1]] = t
+                 previous = last.get(t["id"])
+                 last[t["id"]] = (zone, ids)
+                 if previous is None or previous[0] == zone:
+@@ -60,7 +75,7 @@
+                 c = counts[previous[0] + "_to_" + zone]
+                 c["total"] += 1
+                 for profile, before, after in zip(
+-                    ("v06", "v07"), previous[1], ids, strict=True
++                    profiles, previous[1], ids, strict=True
+                 ):
+                     if before is not None and after is not None:
+                         c[profile + "_paired"] += 1
+@@ -69,6 +84,7 @@
+         "seed": read(job / "events.json")["config"]["seed"],
+         "areas": counts,
+         "small": small,
++        **({"links": links} if profiles[1] == "v08" else {}),
+     }
+ 
+ 
+@@ -76,6 +92,7 @@
+     cli = argparse.ArgumentParser(description=__doc__)
+     cli.add_argument("root", type=Path)
+     cli.add_argument("output", type=Path)
++    cli.add_argument("--v08", action="store_true")
+     args = cli.parse_args()
+     root = args.root
+     saved(
+@@ -85,6 +102,7 @@
+                 path.parent,
+                 root / "baseline" / path.parent.name,
+                 root / "current" / path.parent.name,
++                ("v07", "v08") if args.v08 else ("v06", "v07"),
+             )
+             for path in sorted((root / "rounds").glob("*/video.mp4"))
+         ],

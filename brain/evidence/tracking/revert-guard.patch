@@ -1,0 +1,17 @@
+--- a/brain/vision/tiles/tracking.py
++++ b/brain/vision/tiles/tracking.py
+@@ -400,14 +400,6 @@
+                 and ms - tr.born <= 1500
+             ):
+                 tr.candidate = tr.candidate or self.previously_empty(pos, scale, ms)
+-            # An exposed tile cannot return to the concealed hand. In particular,
+-            # a brief area misclassification must not create a second discard.
+-            # Leave the raw region in the observation for manual review.
+-            if (tr.last_zone == "river" and zone not in ("river", "meld")) or (
+-                tr.last_zone == "meld" and zone != "meld"
+-            ):
+-                value["region_conflict"] = True
+-                continue
+             if tr.last_zone != zone:
+                 if tr.last_zone:
+                     tr.origin = tr.last_zone

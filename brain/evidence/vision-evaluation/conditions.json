@@ -1,0 +1,174 @@
+[
+  {
+    "seed": 60813,
+    "light": "warm",
+    "wall": "e12a883d029f494ed80e7acdafb714e26ffe8e54a5f91836e0ae1c8d66097219",
+    "groups": {
+      "still_encoded": {
+        "frames": 34,
+        "clear": 149,
+        "miss": 0,
+        "wrong": 0,
+        "right": 144,
+        "rejected": 5,
+        "unmatched_named": 0
+      },
+      "affected_encoded": {
+        "frames": 66,
+        "clear": 322,
+        "miss": 0,
+        "wrong": 0,
+        "right": 310,
+        "rejected": 12,
+        "unmatched_named": 0
+      },
+      "still_motion_blur": {
+        "frames": 34,
+        "clear": 149,
+        "miss": 0,
+        "wrong": 0,
+        "right": 146,
+        "rejected": 3,
+        "unmatched_named": 0
+      },
+      "affected_motion_blur": {
+        "frames": 66,
+        "clear": 322,
+        "miss": 39,
+        "wrong": 7,
+        "right": 197,
+        "rejected": 79,
+        "unmatched_named": 0
+      }
+    }
+  },
+  {
+    "seed": 60802,
+    "light": "day",
+    "wall": "923989b33c587f1e497221a2e40025c6fe7e15a399133cc5f8827260f8179cc9",
+    "groups": {
+      "still_encoded": {
+        "frames": 38,
+        "clear": 759,
+        "miss": 0,
+        "wrong": 1,
+        "right": 752,
+        "rejected": 6,
+        "unmatched_named": 3
+      },
+      "affected_encoded": {
+        "frames": 62,
+        "clear": 1178,
+        "miss": 2,
+        "wrong": 0,
+        "right": 1172,
+        "rejected": 4,
+        "unmatched_named": 12
+      },
+      "still_motion_blur": {
+        "frames": 38,
+        "clear": 759,
+        "miss": 0,
+        "wrong": 0,
+        "right": 755,
+        "rejected": 4,
+        "unmatched_named": 3
+      },
+      "affected_motion_blur": {
+        "frames": 62,
+        "clear": 1178,
+        "miss": 302,
+        "wrong": 20,
+        "right": 712,
+        "rejected": 144,
+        "unmatched_named": 11
+      }
+    }
+  },
+  {
+    "seed": 60825,
+    "light": "day",
+    "wall": "e156fb6b982fce722f0ae7ac572dab5e1417d65cc0cdec7e75a4446e0133f560",
+    "groups": {
+      "still_encoded": {
+        "frames": 37,
+        "clear": 470,
+        "miss": 0,
+        "wrong": 0,
+        "right": 469,
+        "rejected": 1,
+        "unmatched_named": 0
+      },
+      "affected_encoded": {
+        "frames": 63,
+        "clear": 761,
+        "miss": 1,
+        "wrong": 0,
+        "right": 753,
+        "rejected": 7,
+        "unmatched_named": 0
+      },
+      "still_motion_blur": {
+        "frames": 37,
+        "clear": 470,
+        "miss": 0,
+        "wrong": 0,
+        "right": 468,
+        "rejected": 2,
+        "unmatched_named": 0
+      },
+      "affected_motion_blur": {
+        "frames": 63,
+        "clear": 761,
+        "miss": 120,
+        "wrong": 3,
+        "right": 567,
+        "rejected": 71,
+        "unmatched_named": 4
+      }
+    }
+  },
+  {
+    "seed": 60820,
+    "light": "glare",
+    "wall": "76cb8091ac42f3620c6be2d4d2bee8d9664ff91dee8ed5576c24a677c3e6207e",
+    "groups": {
+      "still_encoded": {
+        "frames": 38,
+        "clear": 933,
+        "miss": 4,
+        "wrong": 0,
+        "right": 925,
+        "rejected": 4,
+        "unmatched_named": 3
+      },
+      "affected_encoded": {
+        "frames": 62,
+        "clear": 1469,
+        "miss": 4,
+        "wrong": 0,
+        "right": 1458,
+        "rejected": 7,
+        "unmatched_named": 4
+      },
+      "still_motion_blur": {
+        "frames": 38,
+        "clear": 933,
+        "miss": 4,
+        "wrong": 2,
+        "right": 920,
+        "rejected": 7,
+        "unmatched_named": 4
+      },
+      "affected_motion_blur": {
+        "frames": 62,
+        "clear": 1469,
+        "miss": 286,
+        "wrong": 4,
+        "right": 1030,
+        "rejected": 149,
+        "unmatched_named": 13
+      }
+    }
+  }
+]

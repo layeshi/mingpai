@@ -1,0 +1,326 @@
+{
+  "counts": {
+    "frames": 90,
+    "outputs": 4239,
+    "matched": 4164,
+    "unmatched": 75,
+    "unmatched_named": 6,
+    "clear": 1898,
+    "detected": 1882,
+    "right": 1857,
+    "clear_back": 1490,
+    "back_detected": 1473,
+    "back_right": 1473,
+    "occluded": 453,
+    "occluded_found": 283,
+    "occluded_flagged": 255,
+    "rejected": 25,
+    "miss": 16,
+    "occluded_named": 4
+  },
+  "recall": 0.99157,
+  "classified_per_match": 0.986716,
+  "accuracy_when_named": 1.0,
+  "end_to_end": 0.978398,
+  "matched_per_prediction": 0.982307,
+  "back_recall": 0.988591,
+  "occlusion_recall": 0.562914,
+  "ms_p95": 51.92,
+  "classes": {
+    "W1": {
+      "clear": 84,
+      "detected": 84,
+      "right": 84
+    },
+    "W2": {
+      "clear": 105,
+      "detected": 105,
+      "right": 105
+    },
+    "W3": {
+      "clear": 54,
+      "detected": 54,
+      "right": 54
+    },
+    "W4": {
+      "clear": 50,
+      "detected": 50,
+      "right": 48,
+      "rejected": 2
+    },
+    "W5": {
+      "clear": 56,
+      "detected": 56,
+      "right": 55,
+      "rejected": 1
+    },
+    "W6": {
+      "clear": 31,
+      "detected": 29,
+      "right": 29,
+      "miss": 2
+    },
+    "W7": {
+      "clear": 85,
+      "detected": 85,
+      "right": 85
+    },
+    "W8": {
+      "clear": 70,
+      "detected": 70,
+      "right": 70
+    },
+    "W9": {
+      "clear": 145,
+      "detected": 145,
+      "right": 144,
+      "rejected": 1
+    },
+    "B1": {
+      "clear": 111,
+      "detected": 111,
+      "right": 111
+    },
+    "B2": {
+      "clear": 102,
+      "detected": 102,
+      "right": 102
+    },
+    "B3": {
+      "clear": 80,
+      "detected": 77,
+      "right": 76,
+      "rejected": 1,
+      "miss": 3
+    },
+    "B4": {
+      "clear": 32,
+      "detected": 31,
+      "right": 31,
+      "miss": 1
+    },
+    "B5": {
+      "clear": 21,
+      "detected": 20,
+      "right": 20,
+      "miss": 1
+    },
+    "B6": {
+      "clear": 34,
+      "detected": 34,
+      "right": 33,
+      "rejected": 1
+    },
+    "B7": {
+      "clear": 90,
+      "detected": 90,
+      "right": 88,
+      "rejected": 2
+    },
+    "B8": {
+      "clear": 72,
+      "detected": 70,
+      "rejected": 3,
+      "right": 67,
+      "miss": 2
+    },
+    "B9": {
+      "clear": 99,
+      "detected": 99,
+      "right": 97,
+      "rejected": 2
+    },
+    "T1": {
+      "clear": 57,
+      "detected": 56,
+      "right": 56,
+      "miss": 1
+    },
+    "T2": {
+      "clear": 100,
+      "detected": 100,
+      "right": 98,
+      "rejected": 2
+    },
+    "T3": {
+      "clear": 80,
+      "detected": 80,
+      "right": 79,
+      "rejected": 1
+    },
+    "T4": {
+      "clear": 70,
+      "detected": 69,
+      "right": 67,
+      "rejected": 2,
+      "miss": 1
+    },
+    "T5": {
+      "clear": 46,
+      "detected": 46,
+      "right": 45,
+      "rejected": 1
+    },
+    "T6": {
+      "clear": 45,
+      "detected": 45,
+      "rejected": 3,
+      "right": 42
+    },
+    "T7": {
+      "clear": 40,
+      "detected": 40,
+      "rejected": 2,
+      "right": 38
+    },
+    "T8": {
+      "clear": 72,
+      "detected": 72,
+      "right": 72
+    },
+    "T9": {
+      "clear": 67,
+      "detected": 62,
+      "right": 61,
+      "miss": 5,
+      "rejected": 1
+    }
+  },
+  "walls": {
+    "fa92c0975d7771e3031d2f0f7ceedda6564ef07e687b02ccc33d2da94eab7451": {
+      "counts": {
+        "frames": 18,
+        "outputs": 1038,
+        "matched": 1024,
+        "unmatched": 14,
+        "unmatched_named": 1,
+        "clear": 249,
+        "detected": 247,
+        "right": 242,
+        "clear_back": 574,
+        "back_detected": 568,
+        "back_right": 568,
+        "occluded": 159,
+        "occluded_found": 102,
+        "occluded_flagged": 91,
+        "rejected": 5,
+        "miss": 2
+      },
+      "recall": 0.991968,
+      "classified_per_match": 0.979757,
+      "accuracy_when_named": 1.0,
+      "end_to_end": 0.971888,
+      "matched_per_prediction": 0.986513,
+      "back_recall": 0.989547,
+      "occlusion_recall": 0.572327
+    },
+    "01651245fe8033d746349b4fc2dbfcd0c6a71489732d8be8e5f38262a119e348": {
+      "counts": {
+        "frames": 18,
+        "outputs": 1198,
+        "matched": 1176,
+        "unmatched": 22,
+        "unmatched_named": 2,
+        "clear_back": 377,
+        "back_detected": 372,
+        "back_right": 372,
+        "occluded": 126,
+        "occluded_found": 76,
+        "occluded_flagged": 68,
+        "clear": 620,
+        "detected": 613,
+        "right": 603,
+        "miss": 7,
+        "rejected": 10,
+        "occluded_named": 1
+      },
+      "recall": 0.98871,
+      "classified_per_match": 0.983687,
+      "accuracy_when_named": 1.0,
+      "end_to_end": 0.972581,
+      "matched_per_prediction": 0.981636,
+      "back_recall": 0.986737,
+      "occlusion_recall": 0.539683
+    },
+    "7703f39fe67f72979085972f5169d4c9461e3b5e91d3a78ef0ca8018cd73ba8a": {
+      "counts": {
+        "frames": 18,
+        "outputs": 203,
+        "matched": 187,
+        "unmatched": 16,
+        "unmatched_named": 1,
+        "clear": 185,
+        "detected": 181,
+        "right": 179,
+        "occluded": 2,
+        "miss": 4,
+        "rejected": 2
+      },
+      "recall": 0.978378,
+      "classified_per_match": 0.98895,
+      "accuracy_when_named": 1.0,
+      "end_to_end": 0.967568,
+      "matched_per_prediction": 0.921182,
+      "back_recall": null,
+      "occlusion_recall": 0.0
+    },
+    "6da2fb9d0a6331f7d3c2f0fc32cb4e6a795b7e8dc0bfbb3271f328656a828504": {
+      "counts": {
+        "frames": 18,
+        "outputs": 639,
+        "matched": 628,
+        "unmatched": 11,
+        "unmatched_named": 1,
+        "clear": 478,
+        "detected": 477,
+        "right": 471,
+        "rejected": 6,
+        "occluded": 12,
+        "occluded_found": 2,
+        "occluded_named": 1,
+        "miss": 1
+      },
+      "recall": 0.997908,
+      "classified_per_match": 0.987421,
+      "accuracy_when_named": 1.0,
+      "end_to_end": 0.985356,
+      "matched_per_prediction": 0.982786,
+      "back_recall": null,
+      "occlusion_recall": 0.0
+    },
+    "9183a85ff06f02aebeead889f8f6293770dc596106213edf59781a8e98671560": {
+      "counts": {
+        "frames": 18,
+        "outputs": 1161,
+        "matched": 1149,
+        "unmatched": 12,
+        "unmatched_named": 1,
+        "clear_back": 539,
+        "back_detected": 533,
+        "back_right": 533,
+        "clear": 366,
+        "detected": 364,
+        "right": 362,
+        "occluded": 154,
+        "occluded_found": 103,
+        "occluded_flagged": 96,
+        "miss": 2,
+        "occluded_named": 2,
+        "rejected": 2
+      },
+      "recall": 0.994536,
+      "classified_per_match": 0.994505,
+      "accuracy_when_named": 1.0,
+      "end_to_end": 0.989071,
+      "matched_per_prediction": 0.989664,
+      "back_recall": 0.988868,
+      "occlusion_recall": 0.623377
+    }
+  },
+  "models": {
+    "finder.onnx": "0620cbf2f17762626eb2f5b5381a6f71fd07c606ded4715310f288e3b1a46119",
+    "faces.onnx": "955f52f390c519d406091e58d23c1e053f87b460fbdba0cf4e312cc9b545419f"
+  },
+  "source": "test",
+  "stress": "rotate"
+}

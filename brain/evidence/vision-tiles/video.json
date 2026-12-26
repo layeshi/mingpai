@@ -1,0 +1,287 @@
+{
+  "counts": {
+    "frames": 975,
+    "outputs": 35216,
+    "matched": 34711,
+    "unmatched": 505,
+    "unmatched_named": 26,
+    "border_named": 46,
+    "border_unmatched_named": 0,
+    "clear_back": 12195,
+    "back_detected": 11884,
+    "back_right": 11884,
+    "clear": 19803,
+    "detected": 19535,
+    "right": 19359,
+    "occluded": 1876,
+    "occluded_found": 1529,
+    "occluded_flagged": 1327,
+    "border_correct": 43,
+    "no_clear_truth_named": 62,
+    "occluded_named": 58,
+    "rejected": 168,
+    "wrong": 8,
+    "miss": 268,
+    "border_unverified": 3
+  },
+  "recall": 0.986467,
+  "classified_per_match": 0.990991,
+  "accuracy_when_named": 0.999587,
+  "end_to_end": 0.977579,
+  "matched_per_prediction": 0.98566,
+  "back_recall": 0.974498,
+  "occlusion_recall": 0.707356,
+  "ms_p95": 96.52,
+  "classes": {
+    "W1": {
+      "clear": 129,
+      "detected": 129,
+      "right": 128,
+      "rejected": 1
+    },
+    "W2": {
+      "clear": 1365,
+      "detected": 1365,
+      "right": 1323,
+      "rejected": 42
+    },
+    "W3": {
+      "clear": 215,
+      "detected": 215,
+      "right": 215
+    },
+    "W4": {
+      "clear": 243,
+      "detected": 243,
+      "right": 240,
+      "rejected": 3
+    },
+    "W5": {
+      "clear": 783,
+      "detected": 783,
+      "right": 771,
+      "rejected": 12
+    },
+    "W6": {
+      "clear": 776,
+      "detected": 658,
+      "right": 610,
+      "miss": 118,
+      "rejected": 44,
+      "wrong": 4
+    },
+    "W7": {
+      "clear": 708,
+      "detected": 624,
+      "right": 622,
+      "miss": 84,
+      "rejected": 2
+    },
+    "W8": {
+      "clear": 507,
+      "detected": 444,
+      "right": 392,
+      "miss": 63,
+      "rejected": 52
+    },
+    "W9": {
+      "clear": 1452,
+      "detected": 1450,
+      "right": 1449,
+      "rejected": 1,
+      "miss": 2
+    },
+    "B1": {
+      "clear": 984,
+      "detected": 984,
+      "right": 984
+    },
+    "B2": {
+      "clear": 2795,
+      "detected": 2795,
+      "right": 2795
+    },
+    "B3": {
+      "clear": 798,
+      "detected": 798,
+      "right": 798
+    },
+    "B4": {
+      "clear": 52,
+      "miss": 1,
+      "detected": 51,
+      "rejected": 4,
+      "wrong": 2,
+      "right": 45
+    },
+    "B5": {
+      "clear": 440,
+      "detected": 440,
+      "right": 439,
+      "rejected": 1
+    },
+    "B6": {
+      "clear": 844,
+      "detected": 844,
+      "right": 844
+    },
+    "B7": {
+      "clear": 717,
+      "detected": 717,
+      "right": 717
+    },
+    "B8": {
+      "clear": 1696,
+      "detected": 1696,
+      "right": 1692,
+      "wrong": 2,
+      "rejected": 2
+    },
+    "B9": {
+      "clear": 1750,
+      "detected": 1750,
+      "right": 1749,
+      "rejected": 1
+    },
+    "T1": {
+      "clear": 1238,
+      "detected": 1238,
+      "right": 1238
+    },
+    "T2": {
+      "clear": 298,
+      "detected": 298,
+      "right": 298
+    },
+    "T3": {
+      "clear": 450,
+      "detected": 450,
+      "right": 450
+    },
+    "T4": {},
+    "T5": {
+      "clear": 485,
+      "detected": 485,
+      "right": 485
+    },
+    "T6": {},
+    "T7": {
+      "clear": 238,
+      "detected": 238,
+      "right": 238
+    },
+    "T8": {
+      "clear": 299,
+      "detected": 299,
+      "right": 299
+    },
+    "T9": {
+      "clear": 541,
+      "detected": 541,
+      "right": 538,
+      "rejected": 3
+    }
+  },
+  "walls": {
+    "80164ef34f9006bfe756e0a85b063098667cfa2b18bde833fcd2ce93fea523a2": {
+      "counts": {
+        "frames": 675,
+        "outputs": 22173,
+        "matched": 21803,
+        "unmatched": 370,
+        "unmatched_named": 25,
+        "border_named": 20,
+        "border_unmatched_named": 0,
+        "clear_back": 8371,
+        "back_detected": 8076,
+        "back_right": 8076,
+        "clear": 11452,
+        "detected": 11184,
+        "right": 11061,
+        "occluded": 1587,
+        "occluded_found": 1385,
+        "occluded_flagged": 1261,
+        "border_correct": 19,
+        "no_clear_truth_named": 33,
+        "occluded_named": 31,
+        "rejected": 115,
+        "wrong": 8,
+        "miss": 268,
+        "border_unverified": 1
+      },
+      "recall": 0.976598,
+      "classified_per_match": 0.989002,
+      "accuracy_when_named": 0.999277,
+      "end_to_end": 0.965857,
+      "matched_per_prediction": 0.983313,
+      "back_recall": 0.964759,
+      "occlusion_recall": 0.794581
+    },
+    "2b25373c5766609282a05612d89c94716b05c628f6f2acf3e2357a0b66f6a9d3": {
+      "counts": {
+        "frames": 150,
+        "outputs": 3027,
+        "matched": 3019,
+        "unmatched": 8,
+        "unmatched_named": 0,
+        "border_named": 13,
+        "border_unmatched_named": 0,
+        "clear": 2879,
+        "detected": 2879,
+        "right": 2868,
+        "rejected": 11,
+        "border_correct": 13,
+        "occluded": 94,
+        "no_clear_truth_named": 14,
+        "occluded_found": 52,
+        "occluded_named": 14,
+        "occluded_flagged": 32
+      },
+      "recall": 1.0,
+      "classified_per_match": 0.996179,
+      "accuracy_when_named": 1.0,
+      "end_to_end": 0.996179,
+      "matched_per_prediction": 0.997357,
+      "back_recall": null,
+      "occlusion_recall": 0.340426
+    },
+    "db411eab81d1cbdade7281d609f9750b7d07386ef20cb24e4407066c37c5bb14": {
+      "counts": {
+        "frames": 150,
+        "outputs": 10016,
+        "matched": 9889,
+        "unmatched": 127,
+        "unmatched_named": 1,
+        "border_named": 13,
+        "border_unmatched_named": 0,
+        "clear": 5472,
+        "detected": 5472,
+        "right": 5430,
+        "clear_back": 3824,
+        "back_detected": 3808,
+        "back_right": 3808,
+        "rejected": 42,
+        "occluded": 195,
+        "occluded_found": 92,
+        "occluded_flagged": 34,
+        "border_correct": 11,
+        "no_clear_truth_named": 15,
+        "occluded_named": 13,
+        "border_unverified": 2
+      },
+      "recall": 1.0,
+      "classified_per_match": 0.992325,
+      "accuracy_when_named": 1.0,
+      "end_to_end": 0.992325,
+      "matched_per_prediction": 0.98732,
+      "back_recall": 0.995816,
+      "occlusion_recall": 0.174359
+    }
+  },
+  "models": {
+    "finder.onnx": "0620cbf2f17762626eb2f5b5381a6f71fd07c606ded4715310f288e3b1a46119",
+    "faces.onnx": "955f52f390c519d406091e58d23c1e053f87b460fbdba0cf4e312cc9b545419f"
+  },
+  "source": "clips",
+  "stress": "none"
+}

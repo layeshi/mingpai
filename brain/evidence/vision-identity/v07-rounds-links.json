@@ -1,0 +1,84 @@
+[
+  {
+    "seed": 128425,
+    "areas": {
+      "wall_to_hand": {
+        "total": 51,
+        "v09_paired": 40,
+        "v09_kept": 0,
+        "v10_paired": 40,
+        "v10_kept": 0
+      },
+      "hand_to_river": {
+        "total": 16,
+        "v09_paired": 15,
+        "v09_kept": 8,
+        "v10_paired": 15,
+        "v10_kept": 8
+      },
+      "river_to_meld": {
+        "total": 1,
+        "v09_paired": 1,
+        "v09_kept": 1,
+        "v10_paired": 1,
+        "v10_kept": 1
+      },
+      "hand_to_meld": {
+        "total": 3,
+        "v09_paired": 3,
+        "v09_kept": 0,
+        "v10_paired": 3,
+        "v10_kept": 0
+      }
+    },
+    "small": {},
+    "links": {
+      "hand_gap": {
+        "same": 5
+      }
+    }
+  },
+  {
+    "seed": 121416,
+    "areas": {
+      "wall_to_hand": {
+        "total": 41,
+        "v09_paired": 36,
+        "v09_kept": 0,
+        "v10_paired": 36,
+        "v10_kept": 0
+      },
+      "hand_to_river": {
+        "total": 11,
+        "v09_paired": 11,
+        "v09_kept": 6,
+        "v10_paired": 11,
+        "v10_kept": 6
+      },
+      "river_to_meld": {
+        "total": 2,
+        "v09_paired": 2,
+        "v09_kept": 2,
+        "v10_paired": 2,
+        "v10_kept": 2
+      },
+      "hand_to_meld": {
+        "total": 4,
+        "v09_paired": 3,
+        "v09_kept": 3,
+        "v10_paired": 3,
+        "v10_kept": 3
+      }
+    },
+    "small": {
+      "total": 44,
+      "correct_meld_name": 44
+    },
+    "links": {
+      "hand_gap": {
+        "same": 3,
+        "unverified": 1
+      }
+    }
+  }
+]

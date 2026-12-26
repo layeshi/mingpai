@@ -1,0 +1,692 @@
+{
+  "metrics": {
+    "frames": 975,
+    "resets": 0,
+    "boxes": 35416,
+    "named_on_back": 0,
+    "held_candidates": 200,
+    "unmatched_boxes": 621,
+    "observable": 36401,
+    "visible_matches": 34742,
+    "in_motion": 161,
+    "adjacent": 33706,
+    "kept": 33642,
+    "equal_pairs": 12752,
+    "equal_kept": 12736,
+    "held_on_flight": 57,
+    "in_motion_matches": 94,
+    "flight_pairs": 70,
+    "flight_kept": 57,
+    "reappeared": 756,
+    "reconnected": 686,
+    "transfers": 21,
+    "transfer_kept": 12,
+    "clear_discards": 9,
+    "discard_candidates": 9,
+    "correct_discards": 9
+  },
+  "zones": {
+    "other_hand": {
+      "truth": 6968,
+      "matched": 6958,
+      "zone": 6928,
+      "zone_and_seat": 6928
+    },
+    "own": {
+      "truth": 6550,
+      "matched": 6550,
+      "zone": 6479,
+      "zone_and_seat": 6479
+    },
+    "river0": {
+      "truth": 3301,
+      "matched": 3301,
+      "zone_and_seat": 3298
+    },
+    "river": {
+      "truth": 11403,
+      "matched": 11403,
+      "zone": 11402,
+      "zone_and_seat": 11207
+    },
+    "river1": {
+      "truth": 3363,
+      "matched": 3363,
+      "zone_and_seat": 3363
+    },
+    "river2": {
+      "truth": 2590,
+      "matched": 2590,
+      "zone_and_seat": 2401
+    },
+    "river3": {
+      "truth": 2149,
+      "matched": 2149,
+      "zone_and_seat": 2145
+    },
+    "wall": {
+      "truth": 5207,
+      "matched": 4919,
+      "zone": 4899,
+      "zone_and_seat": 4899
+    },
+    "meld": {
+      "truth": 1844,
+      "matched": 1577,
+      "zone": 1555,
+      "zone_and_seat": 1555
+    }
+  },
+  "clips": {
+    "09be7ef31a774677": {
+      "wall": "80164ef34f9006bfe756e0a85b063098667cfa2b18bde833fcd2ce93fea523a2",
+      "rule": "sc",
+      "viewer": 0,
+      "metrics": {
+        "frames": 225,
+        "resets": 0,
+        "boxes": 13756,
+        "named_on_back": 0,
+        "held_candidates": 52,
+        "unmatched_boxes": 201,
+        "observable": 14333,
+        "visible_matches": 13523,
+        "in_motion": 62,
+        "adjacent": 13040,
+        "kept": 13016,
+        "equal_pairs": 1657,
+        "equal_kept": 1656,
+        "held_on_flight": 20,
+        "in_motion_matches": 35,
+        "flight_pairs": 27,
+        "flight_kept": 21,
+        "reappeared": 382,
+        "reconnected": 358,
+        "transfers": 7,
+        "transfer_kept": 3,
+        "clear_discards": 3,
+        "discard_candidates": 3,
+        "correct_discards": 3
+      },
+      "zones": {
+        "other_hand": {
+          "truth": 4502,
+          "matched": 4499,
+          "zone": 4496,
+          "zone_and_seat": 4496
+        },
+        "own": {
+          "truth": 1600,
+          "matched": 1600,
+          "zone": 1576,
+          "zone_and_seat": 1576
+        },
+        "river0": {
+          "truth": 531,
+          "matched": 531,
+          "zone_and_seat": 528
+        },
+        "river": {
+          "truth": 1206,
+          "matched": 1206,
+          "zone": 1206,
+          "zone_and_seat": 1203
+        },
+        "river1": {
+          "truth": 273,
+          "matched": 273,
+          "zone_and_seat": 273
+        },
+        "river2": {
+          "truth": 195,
+          "matched": 195,
+          "zone_and_seat": 195
+        },
+        "river3": {
+          "truth": 207,
+          "matched": 207,
+          "zone_and_seat": 207
+        },
+        "wall": {
+          "truth": 3859,
+          "matched": 3577,
+          "zone": 3562,
+          "zone_and_seat": 3562
+        },
+        "meld": {
+          "truth": 310,
+          "matched": 310,
+          "zone": 310,
+          "zone_and_seat": 310
+        }
+      },
+      "transitions": [
+        {
+          "before": "hand",
+          "after": "river",
+          "entity": 23,
+          "start": 15,
+          "end": 33,
+          "id_before": 14,
+          "id_after": 13,
+          "kept": false
+        },
+        {
+          "before": "river",
+          "after": "meld",
+          "entity": 23,
+          "start": 42,
+          "end": 58,
+          "id_before": 13,
+          "id_after": 13,
+          "kept": true
+        },
+        {
+          "before": "hand",
+          "after": "meld",
+          "entity": 51,
+          "start": 60,
+          "end": 75,
+          "id_before": 87,
+          "id_after": 87,
+          "kept": true
+        },
+        {
+          "before": "hand",
+          "after": "meld",
+          "entity": 2,
+          "start": 76,
+          "end": 88,
+          "id_before": 88,
+          "id_after": 109,
+          "kept": false
+        },
+        {
+          "before": "hand",
+          "after": "river",
+          "entity": 5,
+          "start": 103,
+          "end": 124,
+          "id_before": 55,
+          "id_after": 55,
+          "kept": true
+        },
+        {
+          "before": "wall",
+          "after": "hand",
+          "entity": 58,
+          "start": 129,
+          "end": 150,
+          "id_before": 63,
+          "id_after": 144,
+          "kept": false
+        },
+        {
+          "before": "hand",
+          "after": "river",
+          "entity": 57,
+          "start": 162,
+          "end": 179,
+          "id_before": 61,
+          "id_after": 150,
+          "kept": false
+        }
+      ],
+      "discards": [
+        {
+          "kind": "discard",
+          "id": 13,
+          "seat": 1,
+          "code": "B2",
+          "t_ms": 2266.667,
+          "matched": true
+        },
+        {
+          "kind": "discard",
+          "id": 55,
+          "seat": 0,
+          "code": "B3",
+          "t_ms": 8266.667,
+          "matched": true
+        },
+        {
+          "kind": "discard",
+          "id": 151,
+          "seat": 1,
+          "code": "B4",
+          "t_ms": 12066.667,
+          "matched": true
+        }
+      ],
+      "missed": []
+    },
+    "0f5ba52814084baa": {
+      "wall": "2b25373c5766609282a05612d89c94716b05c628f6f2acf3e2357a0b66f6a9d3",
+      "rule": "sc",
+      "viewer": 0,
+      "metrics": {
+        "frames": 150,
+        "resets": 0,
+        "boxes": 3059,
+        "named_on_back": 0,
+        "held_candidates": 32,
+        "unmatched_boxes": 33,
+        "observable": 3075,
+        "visible_matches": 3024,
+        "adjacent": 2912,
+        "kept": 2906,
+        "equal_pairs": 1880,
+        "equal_kept": 1877,
+        "in_motion": 26,
+        "reappeared": 86,
+        "reconnected": 79,
+        "held_on_flight": 4,
+        "in_motion_matches": 12,
+        "flight_pairs": 6,
+        "flight_kept": 2,
+        "transfers": 4,
+        "transfer_kept": 3,
+        "clear_discards": 1,
+        "discard_candidates": 1,
+        "correct_discards": 1
+      },
+      "zones": {
+        "river0": {
+          "truth": 444,
+          "matched": 444,
+          "zone_and_seat": 444
+        },
+        "river": {
+          "truth": 1635,
+          "matched": 1635,
+          "zone": 1635,
+          "zone_and_seat": 1634
+        },
+        "river1": {
+          "truth": 450,
+          "matched": 450,
+          "zone_and_seat": 450
+        },
+        "river2": {
+          "truth": 450,
+          "matched": 450,
+          "zone_and_seat": 450
+        },
+        "river3": {
+          "truth": 291,
+          "matched": 291,
+          "zone_and_seat": 290
+        },
+        "own": {
+          "truth": 1088,
+          "matched": 1088,
+          "zone": 1046,
+          "zone_and_seat": 1046
+        },
+        "meld": {
+          "truth": 156,
+          "matched": 156,
+          "zone": 156,
+          "zone_and_seat": 156
+        }
+      },
+      "transitions": [
+        {
+          "before": "river",
+          "after": "meld",
+          "entity": 59,
+          "start": 61,
+          "end": 73,
+          "id_before": 23,
+          "id_after": 23,
+          "kept": true
+        },
+        {
+          "before": "hand",
+          "after": "meld",
+          "entity": 52,
+          "start": 78,
+          "end": 91,
+          "id_before": 29,
+          "id_after": 29,
+          "kept": true
+        },
+        {
+          "before": "hand",
+          "after": "meld",
+          "entity": 41,
+          "start": 92,
+          "end": 107,
+          "id_before": 27,
+          "id_after": 27,
+          "kept": true
+        },
+        {
+          "before": "hand",
+          "after": "meld",
+          "entity": 6,
+          "start": 109,
+          "end": 121,
+          "id_before": 26,
+          "id_after": 27,
+          "kept": false
+        }
+      ],
+      "discards": [
+        {
+          "kind": "discard",
+          "id": 23,
+          "seat": 3,
+          "code": "B8",
+          "t_ms": 3733.333,
+          "matched": true
+        }
+      ],
+      "missed": []
+    },
+    "8362dd6cac954e53": {
+      "wall": "80164ef34f9006bfe756e0a85b063098667cfa2b18bde833fcd2ce93fea523a2",
+      "rule": "cs",
+      "viewer": 0,
+      "metrics": {
+        "frames": 450,
+        "resets": 0,
+        "boxes": 8552,
+        "named_on_back": 0,
+        "held_candidates": 83,
+        "unmatched_boxes": 247,
+        "observable": 8823,
+        "visible_matches": 8292,
+        "adjacent": 8126,
+        "kept": 8100,
+        "equal_pairs": 4660,
+        "equal_kept": 4649,
+        "reappeared": 135,
+        "reconnected": 107,
+        "in_motion": 34,
+        "held_on_flight": 18,
+        "in_motion_matches": 19,
+        "flight_pairs": 15,
+        "flight_kept": 15,
+        "transfers": 4,
+        "transfer_kept": 3,
+        "clear_discards": 3,
+        "discard_candidates": 3,
+        "correct_discards": 3
+      },
+      "zones": {
+        "own": {
+          "truth": 2708,
+          "matched": 2708,
+          "zone": 2708,
+          "zone_and_seat": 2708
+        },
+        "river0": {
+          "truth": 1541,
+          "matched": 1541,
+          "zone_and_seat": 1541
+        },
+        "river": {
+          "truth": 4780,
+          "matched": 4780,
+          "zone": 4779,
+          "zone_and_seat": 4617
+        },
+        "river1": {
+          "truth": 1440,
+          "matched": 1440,
+          "zone_and_seat": 1440
+        },
+        "river2": {
+          "truth": 900,
+          "matched": 900,
+          "zone_and_seat": 738
+        },
+        "meld": {
+          "truth": 842,
+          "matched": 575,
+          "zone": 564,
+          "zone_and_seat": 564
+        },
+        "river3": {
+          "truth": 899,
+          "matched": 899,
+          "zone_and_seat": 898
+        }
+      },
+      "transitions": [
+        {
+          "before": "river",
+          "after": "meld",
+          "entity": 46,
+          "start": 85,
+          "end": 119,
+          "id_before": 32,
+          "id_after": 32,
+          "kept": true
+        },
+        {
+          "before": "hand",
+          "after": "meld",
+          "entity": 10,
+          "start": 122,
+          "end": 155,
+          "id_before": 21,
+          "id_after": 21,
+          "kept": true
+        },
+        {
+          "before": "hand",
+          "after": "meld",
+          "entity": 6,
+          "start": 157,
+          "end": 185,
+          "id_before": 20,
+          "id_after": 37,
+          "kept": false
+        },
+        {
+          "before": "hand",
+          "after": "river",
+          "entity": 7,
+          "start": 213,
+          "end": 253,
+          "id_before": 27,
+          "id_after": 27,
+          "kept": true
+        }
+      ],
+      "discards": [
+        {
+          "kind": "discard",
+          "id": 32,
+          "seat": 3,
+          "code": "W9",
+          "t_ms": 2333.333,
+          "matched": true
+        },
+        {
+          "kind": "discard",
+          "id": 27,
+          "seat": 0,
+          "code": "T9",
+          "t_ms": 8433.333,
+          "matched": true
+        },
+        {
+          "kind": "discard",
+          "id": 53,
+          "seat": 1,
+          "code": "W9",
+          "t_ms": 12033.333,
+          "matched": true
+        }
+      ],
+      "missed": []
+    },
+    "ff36f3f638704de1": {
+      "wall": "db411eab81d1cbdade7281d609f9750b7d07386ef20cb24e4407066c37c5bb14",
+      "rule": "cs",
+      "viewer": 0,
+      "metrics": {
+        "frames": 150,
+        "resets": 0,
+        "boxes": 10049,
+        "named_on_back": 0,
+        "held_candidates": 33,
+        "unmatched_boxes": 140,
+        "observable": 10170,
+        "visible_matches": 9903,
+        "adjacent": 9628,
+        "kept": 9620,
+        "equal_pairs": 4555,
+        "equal_kept": 4554,
+        "reappeared": 153,
+        "reconnected": 142,
+        "in_motion": 39,
+        "in_motion_matches": 28,
+        "held_on_flight": 15,
+        "flight_pairs": 22,
+        "flight_kept": 19,
+        "transfers": 6,
+        "transfer_kept": 3,
+        "clear_discards": 2,
+        "discard_candidates": 2,
+        "correct_discards": 2
+      },
+      "zones": {
+        "own": {
+          "truth": 1154,
+          "matched": 1154,
+          "zone": 1149,
+          "zone_and_seat": 1149
+        },
+        "river0": {
+          "truth": 785,
+          "matched": 785,
+          "zone_and_seat": 785
+        },
+        "river": {
+          "truth": 3782,
+          "matched": 3782,
+          "zone": 3782,
+          "zone_and_seat": 3753
+        },
+        "meld": {
+          "truth": 536,
+          "matched": 536,
+          "zone": 525,
+          "zone_and_seat": 525
+        },
+        "river1": {
+          "truth": 1200,
+          "matched": 1200,
+          "zone_and_seat": 1200
+        },
+        "other_hand": {
+          "truth": 2466,
+          "matched": 2459,
+          "zone": 2432,
+          "zone_and_seat": 2432
+        },
+        "river2": {
+          "truth": 1045,
+          "matched": 1045,
+          "zone_and_seat": 1018
+        },
+        "river3": {
+          "truth": 752,
+          "matched": 752,
+          "zone_and_seat": 750
+        },
+        "wall": {
+          "truth": 1348,
+          "matched": 1342,
+          "zone": 1337,
+          "zone_and_seat": 1337
+        }
+      },
+      "transitions": [
+        {
+          "before": "hand",
+          "after": "river",
+          "entity": 40,
+          "start": 14,
+          "end": 31,
+          "id_before": 35,
+          "id_after": 12,
+          "kept": false
+        },
+        {
+          "before": "river",
+          "after": "meld",
+          "entity": 40,
+          "start": 38,
+          "end": 54,
+          "id_before": 12,
+          "id_after": 12,
+          "kept": true
+        },
+        {
+          "before": "hand",
+          "after": "meld",
+          "entity": 9,
+          "start": 54,
+          "end": 68,
+          "id_before": 65,
+          "id_after": 65,
+          "kept": true
+        },
+        {
+          "before": "hand",
+          "after": "meld",
+          "entity": 3,
+          "start": 68,
+          "end": 79,
+          "id_before": 27,
+          "id_after": 114,
+          "kept": false
+        },
+        {
+          "before": "hand",
+          "after": "river",
+          "entity": 0,
+          "start": 93,
+          "end": 112,
+          "id_before": 27,
+          "id_after": 123,
+          "kept": false
+        },
+        {
+          "before": "wall",
+          "after": "hand",
+          "entity": 78,
+          "start": 121,
+          "end": 139,
+          "id_before": 136,
+          "id_after": 136,
+          "kept": true
+        }
+      ],
+      "discards": [
+        {
+          "kind": "discard",
+          "id": 12,
+          "seat": 3,
+          "code": "W6",
+          "t_ms": 2200.0,
+          "matched": true
+        },
+        {
+          "kind": "discard",
+          "id": 27,
+          "seat": 0,
+          "code": "W7",
+          "t_ms": 7533.333,
+          "matched": true
+        }
+      ],
+      "missed": []
+    }
+  }
+}

@@ -16,7 +16,13 @@ local.properties
 /明局-AI智能眼镜-产品概念片.mp4
 /明局-封面.jpg
 *.npz
+!/brain/vision/tiles/weights/regions.npz
+!/brain/vision/tiles/weights/v07/regions.npz
 *.onnx
+!/brain/vision/tiles/weights/finder.onnx
+!/brain/vision/tiles/weights/v07/finder.onnx
+!/brain/vision/tiles/weights/motion.onnx
+!/brain/vision/tiles/weights/faces.onnx
 *.safetensors
 *.pt
 *.pth

@@ -1,0 +1,261 @@
+--- a/brain/vision/tiles/blind.py
++++ b/brain/vision/tiles/blind.py
+@@ -53,6 +53,12 @@
+ )
+ 
+ 
++PROFILES["v10"] = (
++    "v10.py",
++    PROFILES["v09"][1] + ("v10.py", "continuity.py", "river.py", "river_links.py"),
++)
++
++
+ def digest(path):
+     with path.open("rb") as fp:
+         return hashlib.file_digest(fp, "sha256").hexdigest()
+--- a/brain/vision/tiles/ledger.py
++++ b/brain/vision/tiles/ledger.py
+@@ -105,7 +105,11 @@
+ 
+ 
+ def replay(tracks: Path, dest: Path, profile="v06"):
+-    if profile == "v09":
++    if profile == "v10":
++        from continuity import Continuity
++
++        state = Continuity()
++    elif profile == "v09":
+         from melds import ClaimInventory
+ 
+         state = ClaimInventory()
+@@ -124,7 +128,7 @@
+             r = json.loads(line)
+             validate_row(r, i, ms, segment)
+             ms, segment = r["t_ms"], r["segment"]
+-            if profile in ("v08", "v09"):
++            if profile in ("v08", "v09", "v10"):
+                 memory = state.step(r)
+                 items = memory["items"]
+                 if (
+--- a/brain/vision/tiles/action_audit.py
++++ b/brain/vision/tiles/action_audit.py
+@@ -208,7 +208,7 @@
+             "profile": receipt.get("profile", "v06"),
+             **delivery(report, rows),
+         }
+-        if result["profile"] in ("v08", "v09"):
++        if result["profile"] in ("v08", "v09", "v10"):
+             with track.open() as fp:
+                 result["sources"] = provenance(fp, rows)
+         results.append(result)
+--- a/brain/vision/tiles/claim_audit.py
++++ b/brain/vision/tiles/claim_audit.py
+@@ -94,7 +94,7 @@
+                 swap["updates"].extend(
+                     u for u in updates if u["kind"].startswith("hand_")
+                 )
+-            if receipt.get("profile") != "v09":
++            if receipt.get("profile") not in ("v09", "v10"):
+                 continue
+             refs = [
+                 dict(t, quad=t["quad_px"])
+--- a/brain/vision/tiles/version_report.py
++++ b/brain/vision/tiles/version_report.py
+@@ -29,6 +29,12 @@
+ DELIVERY = ("实际报出时仍在窗口内且记对", "at_report", "visible_correct", "visible")
+ 
+ 
++IDENTITY = (
++    ("被吃碰的牌在两区保持原编号", "claims", "linked", "calls"),
++    ("记忆中各牌种均未超过四张", "claims", "consistent", "frames"),
++)
++
++
+ CLAIMS = (
+     ("吃碰杠后原牌河未多留该牌", "claims", "no_extra", "calls"),
+     ("吃碰杠后该组副露齐全", "claims", "complete", "calls"),
+@@ -37,7 +43,7 @@
+ )
+ 
+ 
+-def extract(root, profile, timing=False, claims=False):
++def extract(root, profile, timing=False, claims=False, identity=False):
+     total = read(root / "summary.json")
+     games = {}
+     reports = []
+@@ -77,6 +83,13 @@
+         }
+         if claims:
+             games[key]["metrics"]["claims"] = scores(report)
++            if identity:
++                games[key]["metrics"]["claims"].update(
++                    linked=sum(c["identity_linked"] for c in report["state"]["claims"]),
++                    consistent=report["frames"]
++                    - report["state"]["counts"].get("conflict_frames", 0),
++                    frames=report["frames"],
++                )
+         if timing:
+             with (path / "ledger.jsonl").open() as fp:
+                 games[key]["metrics"]["at_report"] = delivery(
+@@ -98,10 +111,14 @@
+ 
+ 
+ def pair(root, profiles=("v06", "v07")):
+-    timing = profiles[1] in ("v08", "v09")
+-    claims = profiles[1] == "v09"
+-    a, old = extract(root / "baseline", profiles[0], timing, claims)
+-    b, new = extract(root / "current", profiles[1], timing, claims)
++    timing = profiles[1] in ("v08", "v09", "v10")
++    claims = profiles[1] in ("v09", "v10")
++    a, old = extract(
++        root / "baseline", profiles[0], timing, claims, profiles[1] == "v10"
++    )
++    b, new = extract(
++        root / "current", profiles[1], timing, claims, profiles[1] == "v10"
++    )
+     if old.keys() != new.keys():
+         raise ValueError("牌墙不对应")
+     out = [
+@@ -125,27 +142,35 @@
+ def render(root, profiles=("v06", "v07")):
+     data = pair(root, profiles)
+     metrics = list(METRICS)
+-    if profiles[1] in ("v08", "v09"):
++    if profiles[1] in ("v08", "v09", "v10"):
+         metrics.insert(6, DELIVERY)
+-    if profiles[1] == "v09":
++    if profiles[1] in ("v09", "v10"):
++        if profiles[1] == "v10":
++            metrics.extend(IDENTITY)
+         metrics.extend(CLAIMS)
+     payload = json.dumps(
+         {"metrics": metrics, "runs": data}, ensure_ascii=False, separators=(",", ":")
+     ).replace("<", "\\u003c")
+     page = Path(__file__).with_name("compare.html").read_text()
+     page = page.replace("V07", profiles[1].upper()).replace("V06", profiles[0].upper())
+-    if profiles[1] in ("v08", "v09"):
++    if profiles[1] in ("v08", "v09", "v10"):
+         page = page.replace(
+             "<footer>",
+             """<footer>
+         <p>可见弃牌按首次判断时刻计分。下一行改用实际报出帧的录像时间，两行都要求座位和牌名正确，时间与落牌相差不超过 1.5 秒。等待确认会带来延迟。</p>""",
+         )
+-    if profiles[1] == "v09":
++    if profiles[1] in ("v09", "v10"):
+         page = page.replace(
+             "<footer>",
+             """<footer>
+         <p>末四行只核对动作落定后的第一个检查点。原牌河未多留也可能是之前没看到这张牌。副露齐全按本次涉及的牌种逐一核对累计张数。没有对应动作时显示横线。</p>""",
+         )
++    if profiles[1] == "v10":
++        page = page.replace(
++            "<footer>",
++            """<footer>
++        <p>两区编号按同一实体在牌河、副露中最近一次匹配的记录核对。未超量按帧统计，少记也可能符合这一条件，请结合局面全对率查看。</p>""",
++        )
+     (root / "index.html").write_text(page.replace("PAIRED_DATA", payload))
+ 
+ 
+@@ -155,8 +180,15 @@
+     versions = p.add_mutually_exclusive_group()
+     versions.add_argument("--v08", action="store_true")
+     versions.add_argument("--v09", action="store_true")
++    versions.add_argument("--v10", action="store_true")
+     args = p.parse_args()
+     render(
+         args.folder,
+-        ("v08", "v09") if args.v09 else ("v07", "v08") if args.v08 else ("v06", "v07"),
++        ("v09", "v10")
++        if args.v10
++        else ("v08", "v09")
++        if args.v09
++        else ("v07", "v08")
++        if args.v08
++        else ("v06", "v07"),
+     )
+--- a/brain/vision/tiles/transition_pairs.py
++++ b/brain/vision/tiles/transition_pairs.py
+@@ -84,7 +84,7 @@
+         "seed": read(job / "events.json")["config"]["seed"],
+         "areas": counts,
+         "small": small,
+-        **({"links": links} if profiles[1] in ("v08", "v09") else {}),
++        **({"links": links} if profiles[1] in ("v08", "v09", "v10") else {}),
+     }
+ 
+ 
+@@ -95,6 +95,7 @@
+     versions = cli.add_mutually_exclusive_group()
+     versions.add_argument("--v08", action="store_true")
+     versions.add_argument("--v09", action="store_true")
++    versions.add_argument("--v10", action="store_true")
+     args = cli.parse_args()
+     root = args.root
+     saved(
+@@ -104,7 +105,9 @@
+                 path.parent,
+                 root / "baseline" / path.parent.name,
+                 root / "current" / path.parent.name,
+-                ("v08", "v09")
++                ("v09", "v10")
++                if args.v10
++                else ("v08", "v09")
+                 if args.v09
+                 else ("v07", "v08")
+                 if args.v08
+--- a/brain/vision/tiles/web.py
++++ b/brain/vision/tiles/web.py
+@@ -23,6 +23,7 @@
+ from tracking import Tracker
+ from v08 import Observer
+ from v09 import Observer as ClaimObserver
++from v10 import Observer as RiverObserver
+ 
+ WEB = Path(__file__).resolve().parent / "web"
+ TYPES = {
+@@ -59,7 +60,7 @@
+         )
+         result = (
+             tracker.step(row, image, self.reader)
+-            if self.profile == "v09"
++            if self.profile in ("v09", "v10")
+             else tracker.step(row)
+         )
+         if key:
+@@ -151,7 +152,7 @@
+ 
+ 
+ def serve(port, finder, faces, profile):
+-    current = profile in ("v07", "v08", "v09")
++    current = profile in ("v07", "v08", "v09", "v10")
+     cv2.setNumThreads(3 if current else 4)
+     with Viewer(("127.0.0.1", port), Handler) as server:
+         server.profile = profile
+@@ -161,6 +162,7 @@
+             "v07": Flow,
+             "v08": Observer,
+             "v09": ClaimObserver,
++            "v10": RiverObserver,
+         }[profile]
+         server.grip = Moving()
+         server.sessions = {}
+@@ -173,16 +175,16 @@
+ if __name__ == "__main__":
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument("--port", type=int, default=8779)
+-    p.add_argument("--profile", choices=("v06", "v07", "v08", "v09"))
++    p.add_argument("--profile", choices=("v06", "v07", "v08", "v09", "v10"))
+     p.add_argument("--finder", type=Path)
+     p.add_argument("--faces", type=Path)
+     args = p.parse_args()
+     custom = args.finder or args.faces
+-    if custom and args.profile in ("v07", "v08", "v09"):
++    if custom and args.profile in ("v07", "v08", "v09", "v10"):
+         p.error("自定义模型参数仅适用于单检测器模式")
+     serve(
+         args.port,
+         args.finder or WEIGHTS / "finder.onnx",
+         args.faces or WEIGHTS / "faces.onnx",
+-        args.profile or ("v06" if custom else "v09"),
++        args.profile or ("v06" if custom else "v10"),
+     )

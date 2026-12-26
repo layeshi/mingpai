@@ -1,0 +1,119 @@
+--- a/brain/vision/tiles/region_data.py
++++ b/brain/vision/tiles/region_data.py
+@@ -9,7 +9,7 @@
+ import numpy as np
+ from dataset import ROOT, pixels, rows, wall_id
+ from evaluate import match
+-from predict import Reader
++from predict import WEIGHTS, Reader
+ 
+ sys.path.insert(0, str(ROOT / "brain/virtual"))
+ from plan import build
+@@ -48,7 +48,9 @@
+     y = np.cross(z, x)
+     pos = states[:, :, :3]
+     back = ((eye[:, None] - pos) * y).sum(-1) > 0
+-    face = pos + y * (2 * back - 1)[:, :, None] * 1.11 * scale[:, None, None]
++    # Both sets use the same cap depth. Only the front follows the body scale.
++    depth = np.where(back, 1.11, -1.11 * scale[:, None])
++    face = pos + y * depth[:, :, None]
+     corners = (
+         face[:, :, None]
+         + (
+@@ -64,9 +66,9 @@
+     return projected * 1152, back
+ 
+ 
+-def prepare(root, group, output):
++def prepare(root, group, output, finder=WEIGHTS / "finder.onnx"):
+     cv2.setNumThreads(4)
+-    reader = Reader()
++    reader = Reader(finder=finder)
+     meta = json.loads((root / "manifest.json").read_text())
+     scene = {w["wall"]: w for w in meta["walls"]}
+     state = []
+@@ -132,5 +134,6 @@
+     p.add_argument("root", type=Path)
+     p.add_argument("group", choices=["train", "validation", "test"])
+     p.add_argument("output", type=Path)
++    p.add_argument("--finder", type=Path, default=WEIGHTS / "finder.onnx")
+     args = p.parse_args()
+-    prepare(args.root, args.group, args.output)
++    prepare(**vars(args))
+--- a/brain/vision/tiles/blind.py
++++ b/brain/vision/tiles/blind.py
+@@ -25,28 +25,52 @@
+ )
+ 
+ 
++PROFILES = {
++    "v06": ("track.py", RUNTIME),
++    "v07": (
++        "v07.py",
++        RUNTIME
++        + (
++            "dual_reader.py",
++            "flow.py",
++            "v07.py",
++            "weights/v07/finder.onnx",
++            "weights/v07/regions.npz",
++        ),
++    ),
++}
++
++
+ def digest(path):
+     with path.open("rb") as fp:
+         return hashlib.file_digest(fp, "sha256").hexdigest()
+ 
+ 
+-def fingerprint(base=HOME):
+-    return {name: digest(base / name) for name in RUNTIME}
++def fingerprint(base=HOME, profile="v06"):
++    if profile not in PROFILES:
++        raise ValueError("未知观察版本")
++    return {name: digest(base / name) for name in PROFILES[profile][1]}
+ 
+ 
+-def predict(video, out):
++def predict(video, out, profile="v06"):
++    entry, runtime = PROFILES[profile]
+     if not video.is_file():
+         raise FileNotFoundError(video)
+     out.mkdir(parents=True, exist_ok=False)
+     with tempfile.TemporaryDirectory() as tmp:
+         root = Path(tmp)
+-        (root / "weights").mkdir()
+-        for name in RUNTIME:
++        for name in runtime:
++            (root / name).parent.mkdir(parents=True, exist_ok=True)
+             shutil.copyfile(HOME / name, root / name)
+         shutil.copyfile(video, root / "clip.mp4")
+-        receipt = {"input": digest(root / "clip.mp4"), "observer": fingerprint(root)}
++        receipt = {
++            "input": digest(root / "clip.mp4"),
++            "observer": fingerprint(root, profile),
++        }
++        if profile != "v06":
++            receipt["profile"] = profile
+         subprocess.run(
+-            [sys.executable, "-E", "-B", "track.py", "clip.mp4", "-o", "tracks.jsonl"],
++            [sys.executable, "-E", "-B", entry, "clip.mp4", "-o", "tracks.jsonl"],
+             cwd=root,
+             check=True,
+         )
+@@ -63,7 +87,7 @@
+         out / "tracks.jsonl"
+     ):
+         raise ValueError("录像与预测校验值不符")
+-    if receipt["observer"] != fingerprint():
++    if receipt["observer"] != fingerprint(profile=receipt.get("profile", "v06")):
+         raise ValueError("观察程序或权重版本不符")
+     return receipt
+ 
+@@ -72,4 +96,5 @@
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument("video", type=Path)
+     p.add_argument("out", type=Path)
++    p.add_argument("--profile", choices=PROFILES, default="v06")
+     predict(**vars(p.parse_args()))

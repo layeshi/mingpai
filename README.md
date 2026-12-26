@@ -10,6 +10,14 @@ P4–P7 已开发国标模型对照、离线安卓练习、长沙经典和四川
 
 三种玩法均可在对局或复盘的「策略」中选择「增强试验版」。[无人对战报告](brain/evidence/strength/README.md)列出同墙得分、和牌率、放铳率和安卓模拟器验证结果。
 
+## 自由牌桌识别
+
+在 Mac 上双击 [打开牌面识别.command](打开牌面识别.command)，或访问[已启动的本机识别页](http://127.0.0.1:8779/)。V11 支持绿背、蓝背样例和本地图片与录像，按相对座位筛选手牌、牌河、副露和牌墙。点选检测框查看编号与局部，连续识别时可区分当帧所见与记忆局面。点「复核座位」或「比较候选」查看有争议的弃牌，展开「查看整桌位置」核对两帧中牌的位置。在「局面变化」可对照取牌前的牌河和转入副露后的画面。跨区换号会标明原编号，换牌期间会提示手牌待确认。支持导出单帧或追踪记录。
+
+[数据集、模型及命令行说明](brain/vision/tiles/README.md) · [单帧测试](brain/evidence/vision-tiles/README.md) · [分座、连续追踪及限制](brain/evidence/tracking/README.md)。跨区域搬动和遮挡后仍可能换号，候选弃牌需人工核对。尚未建立完整牌谱或接入安卓与实物眼镜。
+
+双击 [打开记牌评测.command](打开记牌评测.command) 比较 V10 和 V11 在相同录像上的结果，按弃牌、局面、追踪或牌面定位错例。[V11 测试与限制](brain/evidence/vision-settling/README.md) · [运行与复算](brain/vision/tiles/V11.md) · [V10 记录](brain/evidence/vision-identity/README.md) · [V09 记录](brain/evidence/vision-claims/README.md) · [V08 记录](brain/evidence/vision-actions/README.md) · [V07 记录](brain/evidence/vision-retrain/README.md) · [此前 V06 记录](brain/evidence/vision-evaluation/README.md)。评测只在预测结束后核对答案。
+
 ## 四川 B15 攻防兼备
 
 在桌面竞技场选择「四川血战到底」后，可为机器人选择「B15 · 攻防兼备」。独立主测每版 20 万盘，B15 每盘净得 0.94558 分，比同批 B14 提高 17.21%，放铳率 31.48%，低于同批 B13 的 33.28%。长沙的 762 和 794 仅作为实验参数保存，未通过正式验收。默认策略保持不变。

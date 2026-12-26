@@ -1,0 +1,80 @@
+[
+  {
+    "seed": 128425,
+    "rule": "sc",
+    "counts": {
+      "calls": 1,
+      "source_visible": 1,
+      "no_extra": 1,
+      "complete": 1,
+      "both": 1,
+      "exchanges": 1,
+      "hand_exact": 0,
+      "hand_excess": 3,
+      "hand_missing": 3
+    },
+    "claims": [
+      {
+        "source": 3,
+        "seat": 0,
+        "code": "T1",
+        "action": "GANG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 358
+      }
+    ],
+    "exchange": {
+      "end": 27.65572,
+      "until": 34.14898,
+      "first_exact": {
+        "frame": 152,
+        "time": 30.4,
+        "lag_ms": 2744
+      },
+      "updates": []
+    },
+    "transfers": [],
+    "readings": {}
+  },
+  {
+    "seed": 121416,
+    "rule": "cs",
+    "counts": {
+      "calls": 2,
+      "source_visible": 2,
+      "no_extra": 2,
+      "complete": 1,
+      "both": 1
+    },
+    "claims": [
+      {
+        "source": 0,
+        "seat": 1,
+        "code": "W9",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 204
+      },
+      {
+        "source": 1,
+        "seat": 3,
+        "code": "B3",
+        "action": "PENG",
+        "meld_complete": false,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 233
+      }
+    ],
+    "exchange": null,
+    "transfers": [],
+    "readings": {}
+  }
+]

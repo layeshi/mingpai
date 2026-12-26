@@ -9,6 +9,12 @@ from trajectory import Performance
 from generate import read, check
 
 
+def check_back_visibility(candidates, visible):
+    """Fail closed on old renders where a whole game has self-occluded backs."""
+    if candidates and not visible:
+        raise ValueError("整盘牌背均不可见，请检查标注。旧蓝背录像可用 relabel_backs.py 在新目录重新标注")
+
+
 def validate(job):
     settings = read(job / "settings.json")
     plan = read(job / "plan.json")
@@ -40,6 +46,7 @@ def validate(job):
     )
     reader = cv2.VideoCapture(str(video))
     hidden = 0
+    back_candidates = visible_backs = 0
     cnt = 0
     med = []
     events = read(job / "events.json")["events"]
@@ -57,6 +64,9 @@ def validate(job):
                 kind = plan["record"]["wall"][k]
                 assert q["code"] == "WBT"[kind // 9] + str(kind % 9 + 1)
                 assert 0 <= q["visible"] <= q["in_frame"] <= 80
+                if q["surface"] == "back":
+                    back_candidates += int(q["in_frame"] == 80)
+                    visible_backs += int(q["visible"] > 0)
                 if q["zone"] == "wall" and q["surface"] == "face" and q["visible"]:
                     hidden += 1
                 if q["surface"] == "face" and q["visible"] == 80:
@@ -83,6 +93,8 @@ def validate(job):
             cnt += 1
     reader.release()
     assert cnt == total and hidden == 0
+    if settings["start"] == 0 and total == round(plan["duration"] * fps):
+        check_back_visibility(back_candidates, visible_backs)
     return dict(
         frames=total,
         tiles=108 * cnt,

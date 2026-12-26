@@ -1,0 +1,202 @@
+[
+  {
+    "seed": 60813,
+    "profile": "v08",
+    "at_report": {
+      "total": 2,
+      "reported": 2,
+      "visible": 2,
+      "review": 0,
+      "unseen": 0,
+      "visible_correct": 2,
+      "visible_missed": 0,
+      "visible_wrong_code": 0,
+      "visible_wrong_seat": 0,
+      "visible_wrong_both": 0,
+      "visible_unknown": 0,
+      "duplicate": 0,
+      "extra": 0,
+      "out_of_order": 0,
+      "unverified_reports": 0
+    },
+    "held": {
+      "count": 2,
+      "median_ms": 200.0,
+      "max_ms": 200.0,
+      "values_ms": [
+        200.0,
+        200.0
+      ]
+    },
+    "since_landing": {
+      "count": 2,
+      "median_ms": 479.225,
+      "max_ms": 488.84,
+      "values_ms": [
+        469.61,
+        488.84
+      ]
+    },
+    "outside_window": [],
+    "sources": {
+      "frames": 100,
+      "reviews": 0,
+      "public": 375,
+      "public_stale": 85,
+      "public_max_ms": 1000.0,
+      "hand": 230,
+      "hand_stale": 0,
+      "hand_max_ms": 0
+    }
+  },
+  {
+    "seed": 60802,
+    "profile": "v08",
+    "at_report": {
+      "total": 2,
+      "reported": 2,
+      "visible": 2,
+      "review": 0,
+      "unseen": 0,
+      "visible_correct": 2,
+      "visible_missed": 0,
+      "visible_wrong_code": 0,
+      "visible_wrong_seat": 0,
+      "visible_wrong_both": 0,
+      "visible_unknown": 0,
+      "duplicate": 0,
+      "extra": 0,
+      "out_of_order": 0,
+      "unverified_reports": 0
+    },
+    "held": {
+      "count": 2,
+      "median_ms": 200.0,
+      "max_ms": 200.0,
+      "values_ms": [
+        200.0,
+        200.0
+      ]
+    },
+    "since_landing": {
+      "count": 2,
+      "median_ms": 483.39,
+      "max_ms": 493.79,
+      "values_ms": [
+        472.99,
+        493.79
+      ]
+    },
+    "outside_window": [],
+    "sources": {
+      "frames": 100,
+      "reviews": 0,
+      "public": 1944,
+      "public_stale": 469,
+      "public_max_ms": 6600.0,
+      "hand": 1002,
+      "hand_stale": 703,
+      "hand_max_ms": 6400.0
+    }
+  },
+  {
+    "seed": 60825,
+    "profile": "v08",
+    "at_report": {
+      "total": 2,
+      "reported": 2,
+      "visible": 2,
+      "review": 0,
+      "unseen": 0,
+      "visible_correct": 2,
+      "visible_missed": 0,
+      "visible_wrong_code": 0,
+      "visible_wrong_seat": 0,
+      "visible_wrong_both": 0,
+      "visible_unknown": 0,
+      "duplicate": 0,
+      "extra": 0,
+      "out_of_order": 0,
+      "unverified_reports": 0
+    },
+    "held": {
+      "count": 2,
+      "median_ms": 200.0,
+      "max_ms": 200.0,
+      "values_ms": [
+        200.0,
+        200.0
+      ]
+    },
+    "since_landing": {
+      "count": 2,
+      "median_ms": 356.0,
+      "max_ms": 393.91,
+      "values_ms": [
+        393.91,
+        318.09
+      ]
+    },
+    "outside_window": [],
+    "sources": {
+      "frames": 100,
+      "reviews": 0,
+      "public": 1365,
+      "public_stale": 299,
+      "public_max_ms": 6600.0,
+      "hand": 115,
+      "hand_stale": 0,
+      "hand_max_ms": 0
+    }
+  },
+  {
+    "seed": 60820,
+    "profile": "v08",
+    "at_report": {
+      "total": 2,
+      "reported": 2,
+      "visible": 2,
+      "review": 0,
+      "unseen": 0,
+      "visible_correct": 2,
+      "visible_missed": 0,
+      "visible_wrong_code": 0,
+      "visible_wrong_seat": 0,
+      "visible_wrong_both": 0,
+      "visible_unknown": 0,
+      "duplicate": 0,
+      "extra": 0,
+      "out_of_order": 0,
+      "unverified_reports": 0
+    },
+    "held": {
+      "count": 2,
+      "median_ms": 200.0,
+      "max_ms": 200.0,
+      "values_ms": [
+        200.0,
+        200.0
+      ]
+    },
+    "since_landing": {
+      "count": 2,
+      "median_ms": 472.055,
+      "max_ms": 474.16,
+      "values_ms": [
+        474.16,
+        469.95
+      ]
+    },
+    "outside_window": [],
+    "sources": {
+      "frames": 100,
+      "reviews": 0,
+      "public": 3242,
+      "public_stale": 818,
+      "public_max_ms": 8400.0,
+      "hand": 82,
+      "hand_stale": 10,
+      "hand_max_ms": 100.0
+    }
+  }
+]

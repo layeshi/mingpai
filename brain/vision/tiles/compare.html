@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>明局 · 同盘记牌对照</title>
+    <style>
+      :root {
+        --ink: #183d36;
+        --mute: #536b63;
+        --line: #dce1d8;
+        --sand: #f6f5ef;
+        --green: #096353;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          sans-serif;
+        background: var(--sand);
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: #133e38;
+        color: white;
+        padding: 17px 0;
+      }
+      main,
+      .band {
+        width: min(1080px, 94%);
+        margin: auto;
+      }
+      .band,
+      .top,
+      nav,
+      .links {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .band b {
+        letter-spacing: 2px;
+      }
+      .band span {
+        font-size: 13px;
+        color: #d3e6de;
+      }
+      h1 {
+        margin: 0;
+        font:
+          650 32px/1.4 "Songti SC",
+          serif;
+      }
+      .top {
+        padding: 24px 0 20px;
+      }
+      p {
+        color: var(--mute);
+        margin: 6px 0 0;
+      }
+      nav {
+        justify-content: flex-start;
+        margin-bottom: 14px;
+      }
+      button,
+      a {
+        font: inherit;
+        border-radius: 8px;
+        color: var(--green);
+        background: white;
+        border: 1px solid #bccdc3;
+        padding: 8px 14px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      a {
+        font-weight: 600;
+      }
+      button[aria-pressed="true"],
+      a.primary {
+        background: var(--green);
+        border-color: var(--green);
+        color: white;
+      }
+      a:hover,
+      button:hover {
+        box-shadow: 0 0 0 2px #608d7a;
+      }
+      :focus-visible {
+        outline: 3px solid #ae632d;
+        outline-offset: 2px;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 10px 22px;
+      }
+      th:first-child {
+        text-align: left;
+      }
+      thead {
+        background: #e8eee7;
+      }
+      tbody th {
+        font-weight: 500;
+      }
+      tr + tr {
+        border-top: 1px solid #e5eae2;
+      }
+      td b {
+        min-width: 65px;
+        display: inline-block;
+      }
+      td small {
+        color: var(--mute);
+        margin-right: 14px;
+        white-space: nowrap;
+      }
+      tbody tr:nth-child(6),
+      tbody tr:last-child {
+        background: #f1f8f3;
+      }
+      .up {
+        color: var(--green);
+      }
+      .down {
+        color: #a54417;
+      }
+      #errors {
+        font-size: 14px;
+        padding: 14px 22px;
+        border-top: 1px solid var(--line);
+      }
+      footer {
+        margin: 16px auto 30px;
+        font-size: 14px;
+      }
+      @media (max-width: 740px) {
+        td,
+        th {
+          padding: 9px 7px;
+        }
+        td small {
+          display: block;
+          margin: 0;
+          font-size: 11px;
+        }
+        td b {
+          min-width: 0;
+        }
+        table {
+          font-size: 13px;
+        }
+        th:first-child {
+          width: 32%;
+        }
+        .top {
+          padding: 16px 0;
+        }
+        button,
+        a {
+          font-size: 13px;
+          padding: 7px 10px;
+        }
+        h1 {
+          font-size: 26px;
+        }
+        nav {
+          gap: 6px;
+        }
+        #errors {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="band"><b>明局　视觉评测</b><span id="sample"></span></div>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <h1>同盘记牌对照</h1>
+          <p>选一盘看各项变化，打开回看可定位到具体画面。</p>
+        </div>
+        <div class="links">
+          <a href="baseline/index.html">回看 V06</a
+          ><a class="primary" href="current/index.html">回看 V07</a>
+        </div>
+      </div>
+      <nav id="games" aria-label="选择牌局"></nav>
+      <section class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>核对项目</th>
+              <th>V06</th>
+              <th>V07</th>
+              <th>变化<br /><small>百分点</small></th>
+            </tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+        <div id="errors" aria-live="polite"></div>
+      </section>
+      <footer>
+        <p>
+          每一行都用同一段合成录像核对两个版本，比例按各自分母计算。正面、牌背按张次统计，弃牌按动作统计，局面按动作落定后的检查点统计。公开局面含四家牌河与副露，按座位逐种核对，包含画面以外的牌。
+        </p>
+        <p>
+          跨区项只比较起点和终点都能匹配的实体。检测范围改变时，分母也会变。样本不含真人实拍，无法代表真实眼镜的识别效果。
+        </p>
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      PAIRED_DATA
+    </script>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const { metrics, runs } = JSON.parse(el("data").textContent);
+      const make = (tag, text) => {
+        const n = document.createElement(tag);
+        n.textContent = text;
+        return n;
+      };
+      const count = (obj, key) => obj[key] ?? 0;
+      function select(i) {
+        const r = runs[i];
+        el("results").replaceChildren(
+          ...metrics.map(([name, group, num, den]) => {
+            const row = make("tr", "");
+            row.append(make("th", name));
+            const rates = [r.older, r.newer].map((m) => {
+              const n = count(m[group], num),
+                d = count(m[group], den);
+              const cell = make("td", "");
+              const v = d ? (100 * n) / d : null;
+              cell.append(
+                make("small", n.toLocaleString() + " / " + d.toLocaleString()),
+                make("b", v === null ? "—" : v.toFixed(1) + "%"),
+              );
+              row.append(cell);
+              return v;
+            });
+            const diff = rates.includes(null) ? null : rates[1] - rates[0];
+            const change = make(
+              "td",
+              diff === null
+                ? "—"
+                : Math.abs(diff) < 0.05
+                  ? "0.0"
+                  : (diff > 0 ? "+" : "") + diff.toFixed(1),
+            );
+            if (diff !== null && Math.abs(diff) >= 0.05)
+              change.className = diff > 0 ? "up" : "down";
+            row.append(change);
+            return row;
+          }),
+        );
+        el("errors").replaceChildren(
+          ...[r.older, r.newer].map((m, j) => {
+            const d = m.discards;
+            return make(
+              "div",
+              (j ? "V07" : "V06") +
+                "　漏记 " +
+                d.visible_missed +
+                " 次，错座 " +
+                (d.visible_wrong_seat + d.visible_wrong_both) +
+                " 次，错牌 " +
+                (d.visible_wrong_code + d.visible_wrong_both) +
+                " 次，重复 " +
+                d.duplicate +
+                " 次，多报 " +
+                d.extra +
+                " 次，错序 " +
+                d.out_of_order +
+                " 次。",
+            );
+          }),
+        );
+        Array.from(el("games").children).forEach((n, k) =>
+          n.setAttribute("aria-pressed", i === k),
+        );
+      }
+      el("sample").textContent =
+        runs[0].newer.games +
+        " 盘 · " +
+        runs[0].newer.frames.toLocaleString() +
+        " 帧";
+      runs.forEach((r, i) => {
+        const b = make("button", r.title);
+        b.onclick = () => select(i);
+        el("games").append(b);
+      });
+      select(0);
+    </script>
+  </body>
+</html>

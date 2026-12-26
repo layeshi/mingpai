@@ -1,0 +1,192 @@
+"""Loopback-only, in-memory playground. No access to game files or uploaded filenames."""
+
+import argparse
+import json
+import math
+import os
+import re
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+os.environ.setdefault("OPENCV_IO_MAX_IMAGE_PIXELS", str(2560 * 2560))
+
+import cv2
+import numpy as np
+from dual_reader import DualReader, layout
+from flow import Flow
+from live_review import LiveObserver
+from moving import Moving
+from observe import observe
+from predict import WEIGHTS, Reader
+from regions import Regions
+from tracking import Tracker
+from v08 import Observer
+from v09 import Observer as ClaimObserver
+from v10 import Observer as RiverObserver
+
+WEB = Path(__file__).resolve().parent / "web"
+TYPES = {
+    "index.html": "text/html; charset=utf-8",
+    "tiles.css": "text/css",
+    "tiles.js": "text/javascript",
+    "example.jpg": "image/jpeg",
+    "blue.jpg": "image/jpeg",
+}
+
+
+class Viewer(ThreadingHTTPServer):
+    # Never share tracking history between tabs. Discard thumbnails on clear/expiry.
+    def service_actions(self):
+        if self.lock.acquire(False):
+            try:
+                now = time.monotonic()
+                self.sessions = {
+                    k: v for k, v in self.sessions.items() if now - v[0] <= 90
+                }
+            finally:
+                self.lock.release()
+
+    def analyse(self, key, ms, image):
+        previous = self.sessions.pop(key, None) if key else None
+        if previous is None:
+            tracker = self.tracker_type()
+            thumb = None
+            index = 0
+        else:
+            _, thumb, tracker, index = previous
+        preview, row = observe(
+            self.reader, self.regions, thumb, image, ms, index, self.grip
+        )
+        result = (
+            tracker.step(row, image, self.reader)
+            if self.profile in ("v09", "v10", "v11")
+            else tracker.step(row)
+        )
+        if key:
+            if previous is None and ms > 0:
+                result = dict(result, reset=True)
+            if len(self.sessions) >= 8:
+                self.sessions.pop(next(iter(self.sessions)))
+            self.sessions[key] = (time.monotonic(), preview, tracker, index + 1)
+        return result
+
+
+class Handler(BaseHTTPRequestHandler):
+    def allowed(self):
+        return self.headers.get("Host") in (
+            f"127.0.0.1:{self.server.server_port}",
+            f"localhost:{self.server.server_port}",
+        )
+
+    def reply(self, value, mime="application/json", status=200):
+        data = value if isinstance(value, bytes) else json.dumps(value).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", mime)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; media-src blob:; frame-ancestors 'none'; object-src 'none'",
+        )
+        self.end_headers()
+        try:
+            self.wfile.write(data)
+        except (ConnectionResetError, BrokenPipeError):
+            pass
+
+    def do_GET(self):
+        if not self.allowed():
+            return self.send_error(403)
+        if self.path == "/health":
+            return self.reply(
+                {"service": "mingju-tiles-v1", "profile": self.server.profile}
+            )
+        name = "index.html" if self.path == "/" else self.path[1:]
+        if name not in TYPES:
+            return self.send_error(404)
+        self.reply((WEB / name).read_bytes(), TYPES[name])
+
+    def do_POST(self):
+        if (
+            not self.allowed()
+            or self.path not in ("/read", "/forget")
+            or self.headers.get("Origin") != "http://" + self.headers["Host"]
+            or self.headers.get("Content-Type") != "image/jpeg"
+        ):
+            return self.send_error(403)
+        try:
+            key = self.headers.get("X-Session", "")
+            if key and not re.fullmatch("[a-zA-Z0-9-]{24,64}", key):
+                raise ValueError
+            if self.path == "/forget":
+                with self.server.lock:
+                    self.server.sessions.pop(key, None)
+                return self.reply({"cleared": True})
+            at = float(self.headers.get("X-Time", "0"))
+            if not math.isfinite(at) or at < 0:
+                raise ValueError
+            n = int(self.headers.get("Content-Length", "0"))
+            if not 0 < n <= 6 * 1024 * 1024:
+                raise ValueError
+            data = self.rfile.read(n)
+            if not data.startswith(b"\xff\xd8"):
+                raise ValueError
+            with self.server.lock:
+                image = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+                if (
+                    image is None
+                    or max(image.shape) > 2560
+                    or min(image.shape[:2]) < 32
+                ):
+                    raise ValueError
+                start = time.monotonic()
+                result = self.server.analyse(key, at, image)
+                ms = round((time.monotonic() - start) * 1000)
+            self.reply(dict(result, ms=ms, profile=self.server.profile))
+        except (ValueError, cv2.error, OverflowError):
+            self.reply(
+                {"error": "无法读取这一帧，请换一张图片或调整时间。"}, status=400
+            )
+
+
+def serve(port, finder, faces, profile):
+    current = profile in ("v07", "v08", "v09", "v10", "v11")
+    cv2.setNumThreads(3 if current else 4)
+    with Viewer(("127.0.0.1", port), Handler) as server:
+        server.profile = profile
+        server.regions = layout() if current else Regions()
+        server.tracker_type = {
+            "v06": Tracker,
+            "v07": Flow,
+            "v08": Observer,
+            "v09": ClaimObserver,
+            "v10": RiverObserver,
+            "v11": LiveObserver,
+        }[profile]
+        server.grip = Moving()
+        server.sessions = {}
+        server.lock = threading.Lock()
+        server.reader = DualReader() if current else Reader(finder, faces)
+        print(f"http://127.0.0.1:{server.server_port}/", flush=True)
+        server.serve_forever()
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--port", type=int, default=8779)
+    p.add_argument("--profile", choices=("v06", "v07", "v08", "v09", "v10", "v11"))
+    p.add_argument("--finder", type=Path)
+    p.add_argument("--faces", type=Path)
+    args = p.parse_args()
+    custom = args.finder or args.faces
+    if custom and args.profile in ("v07", "v08", "v09", "v10", "v11"):
+        p.error("自定义模型参数仅适用于单检测器模式")
+    serve(
+        args.port,
+        args.finder or WEIGHTS / "finder.onnx",
+        args.faces or WEIGHTS / "faces.onnx",
+        args.profile or ("v06" if custom else "v11"),
+    )

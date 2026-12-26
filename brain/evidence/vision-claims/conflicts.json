@@ -1,0 +1,175 @@
+[
+  {
+    "seed": 185586,
+    "periods": {
+      "baseline": [],
+      "current": [
+        {
+          "first": 551,
+          "last": 575,
+          "code": "T8",
+          "first_items": [
+            {
+              "id": 638,
+              "code": "T8",
+              "zone": "river",
+              "seat": 1,
+              "ms": 110200.0,
+              "frame": 551,
+              "matched_entity": 64
+            },
+            {
+              "id": 473,
+              "code": "T8",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 106000.0,
+              "frame": 530,
+              "matched_entity": 44
+            },
+            {
+              "id": 569,
+              "code": "T8",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 106000.0,
+              "frame": 530,
+              "matched_entity": 60
+            },
+            {
+              "id": 504,
+              "code": "T8",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 98400.0,
+              "frame": 492,
+              "matched_entity": 45
+            },
+            {
+              "id": 493,
+              "code": "T8",
+              "zone": "river",
+              "seat": 2,
+              "ms": 85000.0,
+              "frame": 425,
+              "matched_entity": 60
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seed": 182128,
+    "periods": {
+      "baseline": [
+        {
+          "first": 387,
+          "last": 443,
+          "code": "B6",
+          "first_items": [
+            {
+              "id": 385,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 77400.0,
+              "frame": 387,
+              "matched_entity": 15
+            },
+            {
+              "id": 434,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 77400.0,
+              "frame": 387,
+              "matched_entity": 31
+            },
+            {
+              "id": 432,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 77400.0,
+              "frame": 387,
+              "matched_entity": 16
+            },
+            {
+              "id": 415,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 1,
+              "ms": 77200.0,
+              "frame": 386,
+              "matched_entity": 49
+            },
+            {
+              "id": 334,
+              "code": "B6",
+              "zone": "river",
+              "seat": 0,
+              "ms": 66600.0,
+              "frame": 333,
+              "matched_entity": 31
+            }
+          ]
+        }
+      ],
+      "current": [
+        {
+          "first": 356,
+          "last": 443,
+          "code": "B6",
+          "first_items": [
+            {
+              "id": 385,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 71200.0,
+              "frame": 356,
+              "matched_entity": 15
+            },
+            {
+              "id": 386,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 71200.0,
+              "frame": 356,
+              "matched_entity": 16
+            },
+            {
+              "id": 372,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 3,
+              "ms": 71000.0,
+              "frame": 355,
+              "matched_entity": 31
+            },
+            {
+              "id": 334,
+              "code": "B6",
+              "zone": "river",
+              "seat": 0,
+              "ms": 66600.0,
+              "frame": 333,
+              "matched_entity": 31
+            },
+            {
+              "id": 300,
+              "code": "B6",
+              "zone": "meld",
+              "seat": 1,
+              "ms": 60200.0,
+              "frame": 301,
+              "matched_entity": 49
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

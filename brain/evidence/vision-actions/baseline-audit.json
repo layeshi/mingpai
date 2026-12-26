@@ -1,0 +1,135 @@
+[
+  {
+    "seed": 173923,
+    "profile": "v07",
+    "at_report": {
+      "total": 23,
+      "reported": 22,
+      "visible": 22,
+      "review": 1,
+      "unseen": 0,
+      "visible_correct": 19,
+      "visible_missed": 1,
+      "visible_wrong_code": 0,
+      "visible_wrong_seat": 2,
+      "visible_wrong_both": 0,
+      "visible_unknown": 0,
+      "duplicate": 0,
+      "extra": 0,
+      "out_of_order": 0,
+      "unverified_reports": 1,
+      "review_correct": 1
+    },
+    "held": {
+      "count": 22,
+      "median_ms": 0.0,
+      "max_ms": 0.0,
+      "values_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "since_landing": {
+      "count": 19,
+      "median_ms": 452.78,
+      "max_ms": 829.74,
+      "values_ms": [
+        722.22,
+        446.45,
+        353.46,
+        383.22,
+        599.56,
+        465.29,
+        466.59,
+        315.97,
+        563.05,
+        488.16,
+        347.24,
+        452.78,
+        376.26,
+        347.1,
+        493.65,
+        451.17,
+        317.54,
+        829.74,
+        492.9
+      ]
+    },
+    "outside_window": []
+  },
+  {
+    "seed": 171912,
+    "profile": "v07",
+    "at_report": {
+      "total": 9,
+      "reported": 11,
+      "visible": 9,
+      "review": 0,
+      "unseen": 0,
+      "visible_correct": 8,
+      "visible_missed": 1,
+      "visible_wrong_code": 0,
+      "visible_wrong_seat": 0,
+      "visible_wrong_both": 0,
+      "visible_unknown": 0,
+      "duplicate": 0,
+      "extra": 3,
+      "out_of_order": 0,
+      "unverified_reports": 0
+    },
+    "held": {
+      "count": 11,
+      "median_ms": 0.0,
+      "max_ms": 0.0,
+      "values_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "since_landing": {
+      "count": 8,
+      "median_ms": 402.69,
+      "max_ms": 466.11,
+      "values_ms": [
+        441.3,
+        360.26,
+        304.76,
+        417.0,
+        388.38,
+        351.3,
+        466.11,
+        463.99
+      ]
+    },
+    "outside_window": []
+  }
+]
