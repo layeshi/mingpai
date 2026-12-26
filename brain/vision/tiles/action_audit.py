@@ -60,7 +60,52 @@ def delivery(report, rows):
     }
 
 
-def provenance(tracks, ledger):
+def pack_members(entry, registered):
+    """Allow long retention only for an uninterrupted, registered exposed set."""
+    for u in entry["updates"]:
+        if u["kind"] not in ("pack_confirmed", "pack_upgraded", "pack_corrected"):
+            continue
+        n = u["pack"]
+        prev = registered.get(n)
+        if (
+            u["frame"] != entry["frame"]
+            or u["ms"] != entry["t_ms"]
+            or (prev is None) != (u["kind"] == "pack_confirmed")
+            or (prev and prev != (u["seat"], u["previous"]))
+        ):
+            raise ValueError("副露登记历史不连续")
+        registered[n] = (u["seat"], u["codes"])
+    groups = {g["pack"]: g for g in entry["packs"]}
+    if len(groups) != len(entry["packs"]) or groups.keys() != registered.keys():
+        raise ValueError("副露编号丢失或重复")
+    members = {}
+    for n, g in groups.items():
+        if (
+            registered[n] != (g["seat"], g["codes"])
+            or len(g["codes"]) not in (3, 4)
+            or not g["first_frame"] < g["frame"] <= entry["frame"]
+            or g["ms"] > entry["t_ms"]
+        ):
+            raise ValueError("副露的座位、牌面或时间不符")
+        for i, c in zip(g["ids"], g["codes"], strict=True):
+            if i in members:
+                raise ValueError("同一张牌进入两组副露")
+            members[i] = (n, g["seat"], c)
+    actual = {
+        t["id"]: (t["pack"], t["seat"], t["code"])
+        for t in entry["items"]
+        if "pack" in t and t["zone"] == "meld"
+    }
+    if (
+        members != actual
+        or len({t["id"] for t in entry["items"]}) != len(entry["items"])
+        or any("pack" in t and t["zone"] != "meld" for t in entry["items"])
+    ):
+        raise ValueError("副露与逐张来源不符")
+    return members
+
+
+def provenance(tracks, ledger, extended=False):
     # Check source existence directly, independently of the inventory algorithm.
     evidence = set()
     frames = deque()
@@ -68,6 +113,8 @@ def provenance(tracks, ledger):
     crossings = {}
     previous = {}
     last_discard = None
+    registered = {}
+    retained = set()
     for line, entry in zip(tracks, ledger, strict=True):
         r = json.loads(line)
         if (entry["frame"], entry["segment"], entry["t_ms"]) != (
@@ -81,6 +128,8 @@ def provenance(tracks, ledger):
             frames.clear()
             crossings.clear()
             previous.clear()
+            registered.clear()
+            retained.clear()
             last_discard = None
         while frames and r["t_ms"] - frames[0][0] > 30000:
             evidence.difference_update(frames.popleft()[1])
@@ -143,6 +192,8 @@ def provenance(tracks, ledger):
             last_discard = None
             counts["transfers"] += 1
         previous = meld
+        persistent = pack_members(entry, registered) if extended else {}
+        current = set()
         for t in entry["items"]:
             zone = "hand" if t["zone"] == "hand" else "public"
             age = r["t_ms"] - t["ms"]
@@ -173,14 +224,21 @@ def provenance(tracks, ledger):
                     raise ValueError("副露记录缺少对应的转移证据")
                 origin = "river", m["source"]
                 counts["carried_faces"] += 1
-            if (
+            source = (t["frame"], t["ms"], t["id"], *origin, t["code"])
+            witness = (t.get("pack"), source)
+            if t["id"] in persistent:
+                current.add(witness)
+            if age > 30000 and witness in retained and witness in current:
+                counts["pack_over_30s"] += 1
+            elif (
                 not 0 <= age <= (20000 if zone == "hand" else 30000)
-                or (t["frame"], t["ms"], t["id"], *origin, t["code"]) not in evidence
+                or source not in evidence
             ):
                 raise ValueError(f"无可核对的观测来源 #{r['frame']}")
             counts[zone] += 1
             counts[zone + "_stale"] += int(age > 0)
             counts[zone + "_max_ms"] = max(counts[zone + "_max_ms"], age)
+        retained = current
         counts["frames"] += 1
         counts["reviews"] += len(r["reviews"])
         for note in r["reviews"]:
@@ -208,9 +266,9 @@ def audit(root, predictions):
             "profile": receipt.get("profile", "v06"),
             **delivery(report, rows),
         }
-        if result["profile"] in ("v08", "v09", "v10", "v11"):
+        if result["profile"] in ("v08", "v09", "v10", "v11", "v12"):
             with track.open() as fp:
-                result["sources"] = provenance(fp, rows)
+                result["sources"] = provenance(fp, rows, result["profile"] == "v12")
         results.append(result)
     return results
 

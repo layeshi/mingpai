@@ -2,15 +2,16 @@
 # Open the offline comparison. Keep the original V06 report and evaluation available.
 set -eu
 cd "${0:A:h}"
-profile=v11
-root="$PWD/outputs/vision-settling"
+profile=v12
+root="$PWD/outputs/vision-packs"
 case "${1:-}" in
   --v06) profile=v06; shift ;;
   --v07) profile=v07; root="$PWD/outputs/vision-retrain"; shift ;;
   --v08) profile=v08; root="$PWD/outputs/vision-actions"; shift ;;
   --v09) profile=v09; root="$PWD/outputs/vision-claims"; shift ;;
   --v10) profile=v10; root="$PWD/outputs/vision-identity"; shift ;;
-  --v11) shift ;;
+  --v11) profile=v11; root="$PWD/outputs/vision-settling"; shift ;;
+  --v12) shift ;;
 esac
 target="$root/index.html"
 if [[ "$profile" == v06 ]]; then
@@ -21,8 +22,13 @@ if [[ "$#" -gt 0 ]]; then
   if [[ "$1" == "--check" ]]; then
     test -s "$target"
     if [[ "$profile" != v06 ]]; then
+      games=2
+      if [[ "$profile" == v12 ]]; then games=8; fi
       for version in baseline current; do
-        [[ -s "$root/$version/index.html" && -s "$root/$version/1/video.mp4" && -s "$root/$version/2/video.mp4" ]]
+        test -s "$root/$version/index.html"
+        for ((i=1; i<=games; i++)); do
+          [[ -s "$root/$version/$i/video.mp4" && -s "$root/$version/$i/report.json" ]]
+        done
       done
     else
       [[ -s "$root/rounds/1/video.mp4" && -s "$root/rounds/2/video.mp4" ]]
@@ -44,8 +50,8 @@ if [[ "$#" -gt 0 ]]; then
   target="$output/report/index.html"
 fi
 if [[ ! -s "$target" ]]; then
-  echo "本机尚未生成整盘报告。可把摄影台录像目录作为参数传入，或按操作说明重建两盘测试。"
-  open "$PWD/brain/vision/tiles/V11.md"
+  echo "本机尚未生成整盘报告。可把摄影台录像目录作为参数传入，或按操作说明重建整盘测试。"
+  open "$PWD/brain/vision/tiles/${(U)profile}.md"
   exit 1
 fi
 open "$target"

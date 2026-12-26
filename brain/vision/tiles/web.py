@@ -25,6 +25,7 @@ from tracking import Tracker
 from v08 import Observer
 from v09 import Observer as ClaimObserver
 from v10 import Observer as RiverObserver
+from v12 import Observer as PackObserver
 
 WEB = Path(__file__).resolve().parent / "web"
 TYPES = {
@@ -61,7 +62,7 @@ class Viewer(ThreadingHTTPServer):
         )
         result = (
             tracker.step(row, image, self.reader)
-            if self.profile in ("v09", "v10", "v11")
+            if self.profile in ("v09", "v10", "v11", "v12")
             else tracker.step(row)
         )
         if key:
@@ -153,7 +154,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(port, finder, faces, profile):
-    current = profile in ("v07", "v08", "v09", "v10", "v11")
+    current = profile in ("v07", "v08", "v09", "v10", "v11", "v12")
     cv2.setNumThreads(3 if current else 4)
     with Viewer(("127.0.0.1", port), Handler) as server:
         server.profile = profile
@@ -165,6 +166,7 @@ def serve(port, finder, faces, profile):
             "v09": ClaimObserver,
             "v10": RiverObserver,
             "v11": LiveObserver,
+            "v12": PackObserver,
         }[profile]
         server.grip = Moving()
         server.sessions = {}
@@ -177,16 +179,18 @@ def serve(port, finder, faces, profile):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--port", type=int, default=8779)
-    p.add_argument("--profile", choices=("v06", "v07", "v08", "v09", "v10", "v11"))
+    p.add_argument(
+        "--profile", choices=("v06", "v07", "v08", "v09", "v10", "v11", "v12")
+    )
     p.add_argument("--finder", type=Path)
     p.add_argument("--faces", type=Path)
     args = p.parse_args()
     custom = args.finder or args.faces
-    if custom and args.profile in ("v07", "v08", "v09", "v10", "v11"):
+    if custom and args.profile in ("v07", "v08", "v09", "v10", "v11", "v12"):
         p.error("自定义模型参数仅适用于单检测器模式")
     serve(
         args.port,
         args.finder or WEIGHTS / "finder.onnx",
         args.faces or WEIGHTS / "faces.onnx",
-        args.profile or ("v06" if custom else "v11"),
+        args.profile or ("v06" if custom else "v12"),
     )

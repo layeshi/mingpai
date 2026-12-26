@@ -1,0 +1,282 @@
+{
+  "v11": [
+    {
+      "seed": 60813,
+      "rule": "sc",
+      "rapid": [
+        {
+          "kind": "discard",
+          "id": 70,
+          "seat": 1,
+          "code": "W4",
+          "t_ms": 2600.0,
+          "reported_ms": 2600.0,
+          "basis": "short_landing",
+          "support_frame": 25,
+          "frame": 26,
+          "support_ms": 2500.0,
+          "support_entity": 54,
+          "reported_entity": 54
+        },
+        {
+          "kind": "discard",
+          "id": 105,
+          "seat": 2,
+          "code": "T1",
+          "t_ms": 8400.0,
+          "reported_ms": 8400.0,
+          "basis": "short_landing",
+          "support_frame": 83,
+          "frame": 84,
+          "support_ms": 8300.0,
+          "support_entity": 39,
+          "reported_entity": 39
+        }
+      ],
+      "links": [],
+      "count_adjustments": [],
+      "conflict_frames": 0,
+      "conflict_runs": []
+    },
+    {
+      "seed": 60802,
+      "rule": "cs",
+      "rapid": [
+        {
+          "kind": "discard",
+          "id": 146,
+          "seat": 1,
+          "code": "T2",
+          "t_ms": 8800.0,
+          "reported_ms": 8800.0,
+          "basis": "short_landing",
+          "support_frame": 87,
+          "frame": 88,
+          "support_ms": 8700.0,
+          "support_entity": 56,
+          "reported_entity": 56
+        }
+      ],
+      "links": [],
+      "count_adjustments": [],
+      "conflict_frames": 0,
+      "conflict_runs": []
+    },
+    {
+      "seed": 60825,
+      "rule": "sc",
+      "rapid": [
+        {
+          "kind": "discard",
+          "id": 71,
+          "seat": 3,
+          "code": "B8",
+          "t_ms": 2700.0,
+          "reported_ms": 2700.0,
+          "basis": "short_landing",
+          "support_frame": 26,
+          "frame": 27,
+          "support_ms": 2600.0,
+          "support_entity": 54,
+          "reported_entity": 54
+        },
+        {
+          "kind": "discard",
+          "id": 107,
+          "seat": 1,
+          "code": "B9",
+          "t_ms": 8100.0,
+          "reported_ms": 8100.0,
+          "basis": "short_landing",
+          "support_frame": 80,
+          "frame": 81,
+          "support_ms": 8000.0,
+          "support_entity": 6,
+          "reported_entity": 6
+        }
+      ],
+      "links": [],
+      "count_adjustments": [],
+      "conflict_frames": 0,
+      "conflict_runs": []
+    },
+    {
+      "seed": 60820,
+      "rule": "cs",
+      "rapid": [
+        {
+          "kind": "discard",
+          "id": 88,
+          "seat": 2,
+          "code": "W6",
+          "t_ms": 2500.0,
+          "reported_ms": 2500.0,
+          "basis": "short_landing",
+          "support_frame": 24,
+          "frame": 25,
+          "support_ms": 2400.0,
+          "support_entity": 0,
+          "reported_entity": 0
+        },
+        {
+          "kind": "discard",
+          "id": 38,
+          "seat": 3,
+          "code": "T6",
+          "t_ms": 8600.0,
+          "reported_ms": 8600.0,
+          "basis": "short_landing",
+          "support_frame": 85,
+          "frame": 86,
+          "support_ms": 8500.0,
+          "support_entity": 69,
+          "reported_entity": 69
+        }
+      ],
+      "links": [],
+      "count_adjustments": [],
+      "conflict_frames": 0,
+      "conflict_runs": []
+    }
+  ],
+  "v12": [
+    {
+      "seed": 60813,
+      "rule": "sc",
+      "rapid": [
+        {
+          "kind": "discard",
+          "id": 70,
+          "seat": 1,
+          "code": "W4",
+          "t_ms": 2600.0,
+          "reported_ms": 2600.0,
+          "basis": "short_landing",
+          "support_frame": 25,
+          "frame": 26,
+          "support_ms": 2500.0,
+          "support_entity": 54,
+          "reported_entity": 54
+        },
+        {
+          "kind": "discard",
+          "id": 105,
+          "seat": 2,
+          "code": "T1",
+          "t_ms": 8400.0,
+          "reported_ms": 8400.0,
+          "basis": "short_landing",
+          "support_frame": 83,
+          "frame": 84,
+          "support_ms": 8300.0,
+          "support_entity": 39,
+          "reported_entity": 39
+        }
+      ],
+      "links": [],
+      "count_adjustments": [],
+      "conflict_frames": 0,
+      "conflict_runs": []
+    },
+    {
+      "seed": 60802,
+      "rule": "cs",
+      "rapid": [
+        {
+          "kind": "discard",
+          "id": 146,
+          "seat": 1,
+          "code": "T2",
+          "t_ms": 8800.0,
+          "reported_ms": 8800.0,
+          "basis": "short_landing",
+          "support_frame": 87,
+          "frame": 88,
+          "support_ms": 8700.0,
+          "support_entity": 56,
+          "reported_entity": 56
+        }
+      ],
+      "links": [],
+      "count_adjustments": [],
+      "conflict_frames": 0,
+      "conflict_runs": []
+    },
+    {
+      "seed": 60825,
+      "rule": "sc",
+      "rapid": [
+        {
+          "kind": "discard",
+          "id": 71,
+          "seat": 3,
+          "code": "B8",
+          "t_ms": 2700.0,
+          "reported_ms": 2700.0,
+          "basis": "short_landing",
+          "support_frame": 26,
+          "frame": 27,
+          "support_ms": 2600.0,
+          "support_entity": 54,
+          "reported_entity": 54
+        },
+        {
+          "kind": "discard",
+          "id": 107,
+          "seat": 1,
+          "code": "B9",
+          "t_ms": 8100.0,
+          "reported_ms": 8100.0,
+          "basis": "short_landing",
+          "support_frame": 80,
+          "frame": 81,
+          "support_ms": 8000.0,
+          "support_entity": 6,
+          "reported_entity": 6
+        }
+      ],
+      "links": [],
+      "count_adjustments": [],
+      "conflict_frames": 0,
+      "conflict_runs": []
+    },
+    {
+      "seed": 60820,
+      "rule": "cs",
+      "rapid": [
+        {
+          "kind": "discard",
+          "id": 88,
+          "seat": 2,
+          "code": "W6",
+          "t_ms": 2500.0,
+          "reported_ms": 2500.0,
+          "basis": "short_landing",
+          "support_frame": 24,
+          "frame": 25,
+          "support_ms": 2400.0,
+          "support_entity": 0,
+          "reported_entity": 0
+        },
+        {
+          "kind": "discard",
+          "id": 38,
+          "seat": 3,
+          "code": "T6",
+          "t_ms": 8600.0,
+          "reported_ms": 8600.0,
+          "basis": "short_landing",
+          "support_frame": 85,
+          "frame": 86,
+          "support_ms": 8500.0,
+          "support_entity": 69,
+          "reported_entity": 69
+        }
+      ],
+      "links": [],
+      "count_adjustments": [],
+      "conflict_frames": 0,
+      "conflict_runs": []
+    }
+  ]
+}

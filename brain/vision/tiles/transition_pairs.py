@@ -84,7 +84,11 @@ def paired(job, original, current, profiles=("v06", "v07")):
         "seed": read(job / "events.json")["config"]["seed"],
         "areas": counts,
         "small": small,
-        **({"links": links} if profiles[1] in ("v08", "v09", "v10", "v11") else {}),
+        **(
+            {"links": links}
+            if profiles[1] in ("v08", "v09", "v10", "v11", "v12")
+            else {}
+        ),
     }
 
 
@@ -95,6 +99,7 @@ if __name__ == "__main__":
     versions = cli.add_mutually_exclusive_group()
     versions.add_argument("--v08", action="store_true")
     versions.add_argument("--v09", action="store_true")
+    versions.add_argument("--v12", action="store_true")
     versions.add_argument("--v11", action="store_true")
     versions.add_argument("--v10", action="store_true")
     args = cli.parse_args()
@@ -106,7 +111,9 @@ if __name__ == "__main__":
                 path.parent,
                 root / "baseline" / path.parent.name,
                 root / "current" / path.parent.name,
-                ("v10", "v11")
+                ("v11", "v12")
+                if args.v12
+                else ("v10", "v11")
                 if args.v11
                 else ("v09", "v10")
                 if args.v10

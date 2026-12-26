@@ -1,0 +1,908 @@
+[
+  {
+    "seed": 220704,
+    "runs": [],
+    "lost": [],
+    "updates": [
+      [
+        181,
+        "river_to_meld",
+        0,
+        "T9"
+      ],
+      [
+        192,
+        "pack_confirmed",
+        0,
+        [
+          "T9",
+          "T9",
+          "T9"
+        ]
+      ],
+      [
+        242,
+        "pack_confirmed",
+        2,
+        [
+          "T6",
+          "T7",
+          "T8"
+        ]
+      ]
+    ]
+  },
+  {
+    "seed": 241012,
+    "runs": [],
+    "lost": [],
+    "updates": [
+      [
+        152,
+        "river_to_meld",
+        0,
+        "B7"
+      ],
+      [
+        165,
+        "pack_confirmed",
+        0,
+        [
+          "B7",
+          "B8",
+          "B9"
+        ]
+      ],
+      [
+        223,
+        "river_to_meld",
+        1,
+        "B4"
+      ],
+      [
+        236,
+        "pack_confirmed",
+        1,
+        [
+          "B4",
+          "B4",
+          "B4"
+        ]
+      ]
+    ]
+  },
+  {
+    "seed": 260178,
+    "runs": [],
+    "lost": [],
+    "updates": [
+      [
+        153,
+        "river_to_meld",
+        3,
+        "T4"
+      ],
+      [
+        169,
+        "pack_confirmed",
+        3,
+        [
+          "T2",
+          "T3",
+          "T4"
+        ]
+      ],
+      [
+        247,
+        "river_to_meld",
+        3,
+        "T1"
+      ],
+      [
+        248,
+        "pack_disputed",
+        3,
+        [
+          "T1",
+          "T2",
+          "T3"
+        ]
+      ],
+      [
+        259,
+        "pack_confirmed",
+        3,
+        [
+          "T1",
+          "T1",
+          "T1"
+        ]
+      ]
+    ]
+  },
+  {
+    "seed": 280214,
+    "runs": [],
+    "lost": [],
+    "updates": [
+      [
+        172,
+        "river_to_meld",
+        3,
+        "T5"
+      ],
+      [
+        200,
+        "pack_confirmed",
+        3,
+        [
+          "T4",
+          "T5",
+          "T6"
+        ]
+      ],
+      [
+        217,
+        "river_to_meld",
+        1,
+        "B1"
+      ],
+      [
+        228,
+        "pack_confirmed",
+        1,
+        [
+          "B1",
+          "B1",
+          "B1"
+        ]
+      ],
+      [
+        351,
+        "river_to_meld",
+        3,
+        "W9"
+      ],
+      [
+        358,
+        "pack_confirmed",
+        3,
+        [
+          "W9",
+          "W9",
+          "W9"
+        ]
+      ]
+    ]
+  },
+  {
+    "seed": 230118,
+    "runs": [
+      {
+        "first": 408,
+        "positions": [
+          [
+            "B2",
+            0,
+            "meld"
+          ],
+          [
+            "B2",
+            0,
+            "meld"
+          ],
+          [
+            "B2",
+            0,
+            "meld"
+          ],
+          [
+            "B2",
+            0,
+            "meld"
+          ],
+          [
+            "B2",
+            0,
+            "meld"
+          ],
+          [
+            "B2",
+            0,
+            "meld"
+          ]
+        ],
+        "first_members": [
+          {
+            "id": 568,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 81600.0,
+            "frame": 408,
+            "pack": 3
+          },
+          {
+            "id": 569,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 81600.0,
+            "frame": 408,
+            "pack": 3
+          },
+          {
+            "id": 571,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 81600.0,
+            "frame": 408,
+            "pack": 3
+          },
+          {
+            "id": 462,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 77000.0,
+            "frame": 385
+          },
+          {
+            "id": 461,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 77000.0,
+            "frame": 385
+          },
+          {
+            "id": 464,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 77000.0,
+            "frame": 385
+          }
+        ],
+        "last": 408
+      },
+      {
+        "first": 468,
+        "positions": [
+          [
+            "B2",
+            0,
+            "meld"
+          ],
+          [
+            "B2",
+            0,
+            "meld"
+          ],
+          [
+            "B2",
+            0,
+            "meld"
+          ],
+          [
+            "B2",
+            0,
+            "meld"
+          ],
+          [
+            "B2",
+            0,
+            "meld"
+          ],
+          [
+            "B2",
+            0,
+            "meld"
+          ]
+        ],
+        "first_members": [
+          {
+            "id": 653,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 93600.0,
+            "frame": 468,
+            "pack": 3
+          },
+          {
+            "id": 654,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 93600.0,
+            "frame": 468,
+            "pack": 3
+          },
+          {
+            "id": 655,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 93600.0,
+            "frame": 468,
+            "pack": 3
+          },
+          {
+            "id": 568,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 89400.0,
+            "frame": 447
+          },
+          {
+            "id": 571,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 89400.0,
+            "frame": 447
+          },
+          {
+            "id": 569,
+            "code": "B2",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 89400.0,
+            "frame": 447
+          }
+        ],
+        "last": 468
+      }
+    ],
+    "lost": [],
+    "updates": [
+      [
+        226,
+        "pack_confirmed",
+        1,
+        [
+          "T8",
+          "T8",
+          "T8"
+        ]
+      ],
+      [
+        239,
+        "pack_upgraded",
+        1,
+        [
+          "T8",
+          "T8",
+          "T8",
+          "T8"
+        ]
+      ],
+      [
+        259,
+        "river_to_meld",
+        2,
+        "B8"
+      ],
+      [
+        269,
+        "pack_confirmed",
+        2,
+        [
+          "B8",
+          "B8",
+          "B8"
+        ]
+      ],
+      [
+        287,
+        "river_to_meld",
+        0,
+        "B2"
+      ],
+      [
+        299,
+        "pack_confirmed",
+        0,
+        [
+          "B2",
+          "B2",
+          "B2"
+        ]
+      ],
+      [
+        364,
+        "river_to_meld",
+        0,
+        "B1"
+      ]
+    ]
+  },
+  {
+    "seed": 251461,
+    "runs": [],
+    "lost": [
+      {
+        "frame": 664,
+        "action": "PENG",
+        "lost": [
+          "meld_exact"
+        ],
+        "missing": "本人副露5条×3",
+        "excess": "本人手牌5条×2、对家牌河5条"
+      },
+      {
+        "frame": 674,
+        "action": "PLAY",
+        "lost": [
+          "meld_exact"
+        ],
+        "missing": "本人副露5条×3",
+        "excess": "本人手牌5条×2、本人手牌9条、对家牌河5条"
+      },
+      {
+        "frame": 683,
+        "action": "DRAW",
+        "lost": [
+          "meld_exact"
+        ],
+        "missing": "本人副露5条×3",
+        "excess": "本人手牌5条×2、本人手牌9条、对家牌河5条"
+      },
+      {
+        "frame": 703,
+        "action": "END",
+        "lost": [
+          "hand_exact"
+        ],
+        "missing": "本人手牌4万、本人副露5条×3",
+        "excess": "对家牌河5条"
+      }
+    ],
+    "updates": [
+      [
+        201,
+        "river_to_meld",
+        1,
+        "W3"
+      ],
+      [
+        213,
+        "pack_confirmed",
+        1,
+        [
+          "W3",
+          "W3",
+          "W3"
+        ]
+      ],
+      [
+        219,
+        "pack_upgraded",
+        1,
+        [
+          "W3",
+          "W3",
+          "W3",
+          "W3"
+        ]
+      ],
+      [
+        368,
+        "river_to_meld",
+        2,
+        "B7"
+      ],
+      [
+        381,
+        "pack_confirmed",
+        2,
+        [
+          "B7",
+          "B7",
+          "B7"
+        ]
+      ],
+      [
+        578,
+        "pack_upgraded",
+        2,
+        [
+          "B7",
+          "B7",
+          "B7",
+          "B7"
+        ]
+      ],
+      [
+        640,
+        "pack_confirmed",
+        2,
+        [
+          "T2",
+          "T2",
+          "T2"
+        ]
+      ]
+    ]
+  },
+  {
+    "seed": 270067,
+    "runs": [
+      {
+        "first": 486,
+        "positions": [
+          [
+            "B9",
+            0,
+            "hand"
+          ],
+          [
+            "B9",
+            0,
+            "meld"
+          ],
+          [
+            "B9",
+            0,
+            "meld"
+          ],
+          [
+            "B9",
+            0,
+            "meld"
+          ],
+          [
+            "B9",
+            0,
+            "meld"
+          ],
+          [
+            "B9",
+            3,
+            "river"
+          ]
+        ],
+        "first_members": [
+          {
+            "id": 412,
+            "code": "B9",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 97200.0,
+            "frame": 486,
+            "pack": 2
+          },
+          {
+            "id": 424,
+            "code": "B9",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 97200.0,
+            "frame": 486,
+            "pack": 2
+          },
+          {
+            "id": 432,
+            "code": "B9",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 97200.0,
+            "frame": 486,
+            "pack": 2
+          },
+          {
+            "id": 496,
+            "code": "B9",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 97200.0,
+            "frame": 486,
+            "pack": 2
+          },
+          {
+            "id": 401,
+            "code": "B9",
+            "zone": "river",
+            "seat": 3,
+            "ms": 78000.0,
+            "frame": 390
+          },
+          {
+            "id": 413,
+            "code": "B9",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 79000.0,
+            "frame": 395
+          }
+        ],
+        "last": 486
+      },
+      {
+        "first": 487,
+        "positions": [
+          [
+            "B9",
+            0,
+            "meld"
+          ],
+          [
+            "B9",
+            0,
+            "meld"
+          ],
+          [
+            "B9",
+            0,
+            "meld"
+          ],
+          [
+            "B9",
+            0,
+            "meld"
+          ],
+          [
+            "B9",
+            3,
+            "river"
+          ]
+        ],
+        "first_members": [
+          {
+            "id": 412,
+            "code": "B9",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 97400.0,
+            "frame": 487,
+            "pack": 2
+          },
+          {
+            "id": 424,
+            "code": "B9",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 97400.0,
+            "frame": 487,
+            "pack": 2
+          },
+          {
+            "id": 432,
+            "code": "B9",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 97400.0,
+            "frame": 487,
+            "pack": 2
+          },
+          {
+            "id": 496,
+            "code": "B9",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 97400.0,
+            "frame": 487,
+            "pack": 2
+          },
+          {
+            "id": 401,
+            "code": "B9",
+            "zone": "river",
+            "seat": 3,
+            "ms": 78000.0,
+            "frame": 390
+          }
+        ],
+        "last": 540
+      }
+    ],
+    "lost": [
+      {
+        "frame": 411,
+        "action": "PENG",
+        "lost": [
+          "hand_exact"
+        ],
+        "missing": "本人副露9筒×3、左家副露6万",
+        "excess": "本人手牌9筒×2、左家牌河9筒"
+      },
+      {
+        "frame": 429,
+        "action": "DRAW",
+        "lost": [
+          "hand_exact"
+        ],
+        "missing": "本人副露9筒×3",
+        "excess": "本人手牌9筒×2、本人手牌8条、左家牌河9筒"
+      },
+      {
+        "frame": 440,
+        "action": "PLAY",
+        "lost": [
+          "hand_exact"
+        ],
+        "missing": "本人副露9筒×3",
+        "excess": "本人手牌9筒×2、本人手牌8条、左家牌河9筒"
+      },
+      {
+        "frame": 448,
+        "action": "DRAW",
+        "lost": [
+          "hand_exact"
+        ],
+        "missing": "本人副露9筒×3",
+        "excess": "本人手牌9筒×2、本人手牌8条、左家牌河9筒"
+      },
+      {
+        "frame": 459,
+        "action": "PLAY",
+        "lost": [
+          "hand_exact"
+        ],
+        "missing": "本人副露9筒×3",
+        "excess": "本人手牌9筒×2、本人手牌8条、左家牌河9筒"
+      },
+      {
+        "frame": 468,
+        "action": "DRAW",
+        "lost": [
+          "hand_exact"
+        ],
+        "missing": "本人副露9筒×3",
+        "excess": "本人手牌9筒、本人手牌8条、左家牌河9筒"
+      },
+      {
+        "frame": 477,
+        "action": "OFFER",
+        "lost": [
+          "hand_exact"
+        ],
+        "missing": "本人副露9筒×3",
+        "excess": "本人手牌9筒、本人手牌8条、左家牌河9筒"
+      },
+      {
+        "frame": 486,
+        "action": "UPGRADE",
+        "lost": [
+          "hand_exact"
+        ],
+        "missing": "无",
+        "excess": "本人手牌9筒、本人手牌8条、左家牌河9筒"
+      }
+    ],
+    "updates": [
+      [
+        332,
+        "pack_confirmed",
+        3,
+        [
+          "W6",
+          "W6",
+          "W6"
+        ]
+      ],
+      [
+        428,
+        "pack_upgraded",
+        3,
+        [
+          "W6",
+          "W6",
+          "W6",
+          "W6"
+        ]
+      ],
+      [
+        486,
+        "pack_confirmed",
+        0,
+        [
+          "B9",
+          "B9",
+          "B9",
+          "B9"
+        ]
+      ],
+      [
+        570,
+        "river_to_meld",
+        2,
+        "W5"
+      ],
+      [
+        583,
+        "pack_confirmed",
+        2,
+        [
+          "W5",
+          "W5",
+          "W5"
+        ]
+      ],
+      [
+        687,
+        "river_to_meld",
+        3,
+        "B5"
+      ],
+      [
+        699,
+        "pack_confirmed",
+        3,
+        [
+          "B5",
+          "B5",
+          "B5"
+        ]
+      ]
+    ]
+  },
+  {
+    "seed": 290991,
+    "runs": [],
+    "lost": [],
+    "updates": [
+      [
+        240,
+        "pack_confirmed",
+        3,
+        [
+          "T9",
+          "T9",
+          "T9"
+        ]
+      ],
+      [
+        307,
+        "river_to_meld",
+        2,
+        "W9"
+      ],
+      [
+        320,
+        "pack_confirmed",
+        2,
+        [
+          "W9",
+          "W9",
+          "W9"
+        ]
+      ],
+      [
+        404,
+        "river_to_meld",
+        3,
+        "B9"
+      ],
+      [
+        417,
+        "pack_confirmed",
+        3,
+        [
+          "B9",
+          "B9",
+          "B9"
+        ]
+      ],
+      [
+        537,
+        "river_to_meld",
+        1,
+        "T6"
+      ],
+      [
+        550,
+        "pack_confirmed",
+        1,
+        [
+          "T6",
+          "T6",
+          "T6"
+        ]
+      ]
+    ]
+  }
+]

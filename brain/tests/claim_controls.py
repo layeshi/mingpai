@@ -143,6 +143,55 @@ class ReviewControls(IdentityControls):
         }
 
 
+class PackControls(IdentityControls):
+    """Run all arms on the same MP4 frames, checking the full arm against blind inference."""
+
+    def __init__(self):
+        from continuity import Continuity
+        from live_review import StreamSettling
+        from packs import PackInventory
+        from v12 import Observer as PackObserver
+
+        class NoPacks(PackInventory):
+            _public = Continuity._public
+
+        class NoHandRecovery(PackInventory):
+            _own = Continuity._own
+
+        class PreviousGate(StreamSettling):
+            remember = staticmethod(skip)
+
+        class Control(PackObserver):
+            def __init__(self, mode):
+                self.mode = mode
+                super().__init__()
+
+            def reset(self):
+                super().reset()
+                if self.mode == "no_packs":
+                    self.inventory = NoPacks()
+                if self.mode == "no_hand_recovery":
+                    self.inventory = NoHandRecovery()
+                if self.mode == "no_strip":
+                    self.strips.step = skip
+                if self.mode == "no_distant":
+                    self.reread.step = skip
+                if self.mode == "prior_landings":
+                    self.gate = PreviousGate()
+
+        self.arms = {
+            key: Control(key)
+            for key in (
+                "full",
+                "no_packs",
+                "no_hand_recovery",
+                "no_strip",
+                "no_distant",
+                "prior_landings",
+            )
+        }
+
+
 def predictions(job, source, caches, version="v09", plays=None):
     video = job / "video.mp4"
     if verify(video, source).get("profile") != version:
@@ -155,9 +204,12 @@ def predictions(job, source, caches, version="v09", plays=None):
         ),
         None,
     )
-    frontend = {"v09": Shared, "v10": IdentityControls, "v11": ReviewControls}[
-        version
-    ]()
+    frontend = {
+        "v09": Shared,
+        "v10": IdentityControls,
+        "v11": ReviewControls,
+        "v12": PackControls,
+    }[version]()
     history = {k: [] for k in frontend.arms}
     reader = DualReader()
     prev = None
@@ -248,17 +300,17 @@ def main(args):
     walls = set()
     total = {}
     for job in args.jobs:
-        plays = {} if args.v11 else None
+        plays = {} if args.v12 or args.v11 else None
         history = predictions(
             job,
             args.predictions / job.name,
             args.observations,
-            "v11" if args.v11 else "v10" if args.v10 else "v09",
+            "v12" if args.v12 else "v11" if args.v11 else "v10" if args.v10 else "v09",
             plays,
         )
         for key in history:
             total.setdefault(key, Counter())
-            if args.v10 or args.v11:
+            if args.v10 or args.v11 or args.v12:
                 total[key]["conflict_frames"] += sum(
                     max(Counter(t["code"] for t in items).values(), default=0) > 4
                     for items in history[key]
@@ -275,6 +327,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--v10", action="store_true")
+    group.add_argument("--v12", action="store_true")
     group.add_argument("--v11", action="store_true")
     parser.add_argument("jobs", type=Path, nargs="+")
     parser.add_argument("--predictions", type=Path, required=True)

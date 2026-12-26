@@ -640,3 +640,20 @@ footer {
   text-align: center;
   margin-top: 4px;
 }
+
+#memoryRows .pack {
+  padding: 6px 8px;
+  border-left: 3px solid #40836b;
+  background: #f2f7f3;
+  border-radius: 4px;
+}
+#memoryRows .pack small {
+  flex: 0 0 100%;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#memoryRows .pack.disputed {
+  color: #823312;
+  background: #fff1d7;
+  border-left-color: #b64d26;
+}

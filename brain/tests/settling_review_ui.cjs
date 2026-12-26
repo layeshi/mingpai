@@ -16,7 +16,10 @@ const path = require("node:path");
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(base);
-    await page.locator("#version").filter({ hasText: "V11" }).waitFor();
+    await page
+      .locator("#version")
+      .filter({ hasText: /V11|V12/ })
+      .waitFor();
     const checks = new Set();
     for (const clip of fs
       .readdirSync(jobs)

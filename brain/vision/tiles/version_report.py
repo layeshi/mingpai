@@ -62,7 +62,8 @@ def paired_times(old, new):
     return [(ms, new[key]) for key, ms in old.items() if key in new]
 
 
-def timing_note(pairs):
+def timing_note(pairs, profiles=("v10", "v11")):
+    older, newer = map(str.upper, profiles)
     if not pairs:
         return "两版没有共同记对的清晰弃牌，无法对照报出时间。"
     a, b = zip(*pairs, strict=True)
@@ -70,8 +71,8 @@ def timing_note(pairs):
     same = sum(y == x for x, y in pairs)
     return (
         f"两版共同记对 {len(pairs)} 次清晰弃牌。报出与落牌的录像时间差中位数为 "
-        f"V10 {median(a):.0f} 毫秒、V11 {median(b):.0f} 毫秒。"
-        f"V11 提前 {earlier} 次，持平 {same} 次，推迟 {len(pairs) - earlier - same} 次。"
+        f"{older} {median(a):.0f} 毫秒、{newer} {median(b):.0f} 毫秒。"
+        f"{newer} 提前 {earlier} 次，持平 {same} 次，推迟 {len(pairs) - earlier - same} 次。"
     )
 
 
@@ -123,7 +124,7 @@ def extract(root, profile, timing=False, claims=False, identity=False):
                     frames=report["frames"],
                 )
         if timing:
-            if profile in ("v10", "v11"):
+            if profile in ("v10", "v11", "v12"):
                 games[key]["times"] = report_times(report)
             with (path / "ledger.jsonl").open() as fp:
                 games[key]["metrics"]["at_report"] = delivery(
@@ -145,13 +146,21 @@ def extract(root, profile, timing=False, claims=False, identity=False):
 
 
 def pair(root, profiles=("v06", "v07")):
-    timing = profiles[1] in ("v08", "v09", "v10", "v11")
-    claims = profiles[1] in ("v09", "v10", "v11")
+    timing = profiles[1] in ("v08", "v09", "v10", "v11", "v12")
+    claims = profiles[1] in ("v09", "v10", "v11", "v12")
     a, old = extract(
-        root / "baseline", profiles[0], timing, claims, profiles[1] in ("v10", "v11")
+        root / "baseline",
+        profiles[0],
+        timing,
+        claims,
+        profiles[1] in ("v10", "v11", "v12"),
     )
     b, new = extract(
-        root / "current", profiles[1], timing, claims, profiles[1] in ("v10", "v11")
+        root / "current",
+        profiles[1],
+        timing,
+        claims,
+        profiles[1] in ("v10", "v11", "v12"),
     )
     if old.keys() != new.keys():
         raise ValueError("牌墙不对应")
@@ -171,22 +180,22 @@ def pair(root, profiles=("v06", "v07")):
                 "newer": r["metrics"],
             }
         )
-        if profiles[1] == "v11":
+        if profiles[1] in ("v11", "v12"):
             pairs = paired_times(s["times"], r["times"])
-            out[-1]["timing"] = timing_note(pairs)
+            out[-1]["timing"] = timing_note(pairs, profiles)
             comparisons.extend(pairs)
-    if profiles[1] == "v11":
-        out[0]["timing"] = timing_note(comparisons)
+    if profiles[1] in ("v11", "v12"):
+        out[0]["timing"] = timing_note(comparisons, profiles)
     return out
 
 
 def render(root, profiles=("v06", "v07")):
     data = pair(root, profiles)
     metrics = list(METRICS)
-    if profiles[1] in ("v08", "v09", "v10", "v11"):
+    if profiles[1] in ("v08", "v09", "v10", "v11", "v12"):
         metrics.insert(6, DELIVERY)
-    if profiles[1] in ("v09", "v10", "v11"):
-        if profiles[1] in ("v10", "v11"):
+    if profiles[1] in ("v09", "v10", "v11", "v12"):
+        if profiles[1] in ("v10", "v11", "v12"):
             metrics.extend(IDENTITY)
         metrics.extend(CLAIMS)
     payload = json.dumps(
@@ -194,25 +203,25 @@ def render(root, profiles=("v06", "v07")):
     ).replace("<", "\\u003c")
     page = Path(__file__).with_name("compare.html").read_text()
     page = page.replace("V07", profiles[1].upper()).replace("V06", profiles[0].upper())
-    if profiles[1] in ("v08", "v09", "v10", "v11"):
+    if profiles[1] in ("v08", "v09", "v10", "v11", "v12"):
         page = page.replace(
             "<footer>",
             """<footer>
         <p>可见弃牌按首次判断时刻计分。下一行改用实际报出帧的录像时间，两行都要求座位和牌名正确，时间与落牌相差不超过 1.5 秒。等待确认会带来延迟。</p>""",
         )
-    if profiles[1] in ("v09", "v10", "v11"):
+    if profiles[1] in ("v09", "v10", "v11", "v12"):
         page = page.replace(
             "<footer>",
             """<footer>
         <p>末四行只核对动作落定后的第一个检查点。原牌河未多留也可能是之前没看到这张牌。副露齐全按本次涉及的牌种逐一核对累计张数。没有对应动作时显示横线。</p>""",
         )
-    if profiles[1] in ("v10", "v11"):
+    if profiles[1] in ("v10", "v11", "v12"):
         page = page.replace(
             "<footer>",
             """<footer>
         <p>两区编号按同一实体在牌河、副露中最近一次匹配的记录核对。未超量按帧统计，少记也可能符合这一条件，请结合局面全对率查看。</p>""",
         )
-    if profiles[1] == "v11":
+    if profiles[1] in ("v11", "v12"):
         page = page.replace(
             'el("errors").replaceChildren(',
             'el("errors").replaceChildren(make("strong",r.timing),',
@@ -226,12 +235,15 @@ if __name__ == "__main__":
     versions = p.add_mutually_exclusive_group()
     versions.add_argument("--v08", action="store_true")
     versions.add_argument("--v09", action="store_true")
+    versions.add_argument("--v12", action="store_true")
     versions.add_argument("--v11", action="store_true")
     versions.add_argument("--v10", action="store_true")
     args = p.parse_args()
     render(
         args.folder,
-        ("v10", "v11")
+        ("v11", "v12")
+        if args.v12
+        else ("v10", "v11")
         if args.v11
         else ("v09", "v10")
         if args.v10

@@ -166,7 +166,12 @@ def verify_round(job, pred, folder):
                 if t.get("link_reason") in ("river_gap", "slot_swap"):
                     links.append(link(row, t, witnesses, target, report["viewer"]))
             for e in row["changes"]:
-                if e.get("basis") in ("short_landing", "observed_vacancy"):
+                if e.get("basis") in (
+                    "short_landing",
+                    "observed_vacancy",
+                    "after_claim",
+                    "interrupted_landing",
+                ):
                     fast.append(rapid(row, e, witnesses))
             counts.extend(
                 u for u in row["memory"]["updates"] if u["kind"] == "hand_to_meld_count"

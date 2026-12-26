@@ -65,6 +65,21 @@ PROFILES["v11"] = (
 )
 
 
+PROFILES["v12"] = (
+    "v12.py",
+    PROFILES["v11"][1]
+    + (
+        "live_review.py",
+        "claim_landings.py",
+        "packs.py",
+        "distant.py",
+        "meld_strip.py",
+        "weights/distant.onnx",
+        "v12.py",
+    ),
+)
+
+
 def digest(path):
     with path.open("rb") as fp:
         return hashlib.file_digest(fp, "sha256").hexdigest()

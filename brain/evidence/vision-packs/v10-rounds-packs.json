@@ -1,0 +1,153 @@
+[
+  {
+    "seed": 195147,
+    "counts": {
+      "frames": 642,
+      "hand_confirmed": 4,
+      "pack_frames": 377,
+      "pack_observations": 801,
+      "max_age_ms": 14800.0,
+      "disputed_frames": 0,
+      "pack_confirmed": 3
+    },
+    "reads": {
+      "distant_read": {
+        "correct": 376,
+        "wrong": 3,
+        "unmatched": 10
+      },
+      "strip_read": {
+        "correct": 1
+      },
+      "replacement": {
+        "correct": 8,
+        "unmatched": 1
+      }
+    },
+    "events": [
+      {
+        "pack": 1,
+        "seat": 2,
+        "kind": "pack_confirmed",
+        "codes": [
+          "W6",
+          "W6",
+          "W6"
+        ],
+        "ids": [
+          235,
+          328,
+          345
+        ],
+        "first_frame": 264,
+        "frame": 265,
+        "ms": 53000.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      },
+      {
+        "pack": 2,
+        "seat": 2,
+        "kind": "pack_confirmed",
+        "codes": [
+          "T2",
+          "T2",
+          "T2"
+        ],
+        "ids": [
+          410,
+          424,
+          431
+        ],
+        "first_frame": 352,
+        "frame": 353,
+        "ms": 70600.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      },
+      {
+        "pack": 3,
+        "seat": 3,
+        "kind": "pack_confirmed",
+        "codes": [
+          "T8",
+          "T8",
+          "T8"
+        ],
+        "ids": [
+          628,
+          629,
+          633
+        ],
+        "first_frame": 505,
+        "frame": 507,
+        "ms": 101400.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      }
+    ],
+    "errors": [],
+    "landings": []
+  },
+  {
+    "seed": 191763,
+    "counts": {
+      "frames": 402,
+      "hand_confirmed": 5,
+      "pack_frames": 215,
+      "pack_observations": 325,
+      "max_age_ms": 12000.0,
+      "disputed_frames": 0,
+      "pack_confirmed": 2
+    },
+    "reads": {
+      "distant_read": {},
+      "strip_read": {},
+      "replacement": {}
+    },
+    "events": [
+      {
+        "pack": 1,
+        "seat": 0,
+        "kind": "pack_confirmed",
+        "codes": [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        "ids": [
+          181,
+          211,
+          240
+        ],
+        "first_frame": 186,
+        "frame": 187,
+        "ms": 37400.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      },
+      {
+        "pack": 2,
+        "seat": 1,
+        "kind": "pack_confirmed",
+        "codes": [
+          "T7",
+          "T8",
+          "T9"
+        ],
+        "ids": [
+          360,
+          328,
+          341
+        ],
+        "first_frame": 291,
+        "frame": 292,
+        "ms": 58400.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      }
+    ],
+    "errors": [],
+    "landings": []
+  }
+]

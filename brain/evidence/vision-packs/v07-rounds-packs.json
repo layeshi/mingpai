@@ -1,0 +1,136 @@
+[
+  {
+    "seed": 128425,
+    "counts": {
+      "frames": 567,
+      "hand_confirmed": 7,
+      "pack_frames": 217,
+      "pack_observations": 217,
+      "max_age_ms": 10800.0,
+      "disputed_frames": 0,
+      "pack_confirmed": 1,
+      "pack_upgraded": 1
+    },
+    "reads": {
+      "distant_read": {
+        "unmatched": 1
+      },
+      "strip_read": {},
+      "replacement": {}
+    },
+    "events": [
+      {
+        "pack": 1,
+        "seat": 0,
+        "kind": "pack_confirmed",
+        "codes": [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        "ids": [
+          388,
+          430,
+          431
+        ],
+        "first_frame": 349,
+        "frame": 350,
+        "ms": 70000.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      },
+      {
+        "pack": 1,
+        "seat": 0,
+        "kind": "pack_upgraded",
+        "codes": [
+          "T1",
+          "T1",
+          "T1",
+          "T1"
+        ],
+        "ids": [
+          388,
+          417,
+          430,
+          431
+        ],
+        "first_frame": 355,
+        "frame": 356,
+        "ms": 71200.0,
+        "previous": [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        "within_visible_and_hidden_truth": true
+      }
+    ],
+    "errors": [],
+    "landings": []
+  },
+  {
+    "seed": 121416,
+    "counts": {
+      "frames": 400,
+      "hand_confirmed": 4,
+      "pack_frames": 199,
+      "pack_observations": 368,
+      "max_age_ms": 11000.0,
+      "disputed_frames": 0,
+      "pack_confirmed": 2
+    },
+    "reads": {
+      "distant_read": {
+        "correct": 16,
+        "unmatched": 18
+      },
+      "strip_read": {},
+      "replacement": {}
+    },
+    "events": [
+      {
+        "pack": 1,
+        "seat": 1,
+        "kind": "pack_confirmed",
+        "codes": [
+          "W7",
+          "W8",
+          "W9"
+        ],
+        "ids": [
+          237,
+          119,
+          245
+        ],
+        "first_frame": 200,
+        "frame": 201,
+        "ms": 40200.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      },
+      {
+        "pack": 2,
+        "seat": 3,
+        "kind": "pack_confirmed",
+        "codes": [
+          "B3",
+          "B3",
+          "B3"
+        ],
+        "ids": [
+          122,
+          283,
+          2000000001
+        ],
+        "first_frame": 230,
+        "frame": 231,
+        "ms": 46200.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      }
+    ],
+    "errors": [],
+    "landings": []
+  }
+]

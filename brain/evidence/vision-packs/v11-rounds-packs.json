@@ -1,0 +1,205 @@
+[
+  {
+    "seed": 203074,
+    "counts": {
+      "frames": 409,
+      "hand_confirmed": 6,
+      "pack_frames": 225,
+      "pack_observations": 444,
+      "max_age_ms": 9000.0,
+      "disputed_frames": 0,
+      "pack_confirmed": 3
+    },
+    "reads": {
+      "distant_read": {
+        "unmatched": 16,
+        "correct": 26
+      },
+      "strip_read": {
+        "correct": 1
+      },
+      "replacement": {}
+    },
+    "events": [
+      {
+        "pack": 1,
+        "seat": 1,
+        "kind": "pack_confirmed",
+        "codes": [
+          "W1",
+          "W2",
+          "W3"
+        ],
+        "ids": [
+          68,
+          83,
+          81
+        ],
+        "first_frame": 183,
+        "frame": 184,
+        "ms": 36800.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      },
+      {
+        "pack": 2,
+        "seat": 3,
+        "kind": "pack_confirmed",
+        "codes": [
+          "B3",
+          "B3",
+          "B3"
+        ],
+        "ids": [
+          256,
+          329,
+          2000000001
+        ],
+        "first_frame": 273,
+        "frame": 276,
+        "ms": 55200.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      },
+      {
+        "pack": 3,
+        "seat": 2,
+        "kind": "pack_confirmed",
+        "codes": [
+          "B1",
+          "B1",
+          "B1"
+        ],
+        "ids": [
+          381,
+          387,
+          401
+        ],
+        "first_frame": 322,
+        "frame": 323,
+        "ms": 64600.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      }
+    ],
+    "errors": [],
+    "landings": []
+  },
+  {
+    "seed": 205539,
+    "counts": {
+      "frames": 679,
+      "pack_frames": 467,
+      "pack_observations": 987,
+      "max_age_ms": 41000.0,
+      "disputed_frames": 0,
+      "pack_confirmed": 3,
+      "hand_confirmed": 11
+    },
+    "reads": {
+      "distant_read": {
+        "unmatched": 15,
+        "correct": 103
+      },
+      "strip_read": {
+        "correct": 2
+      },
+      "replacement": {
+        "unmatched": 2,
+        "correct": 1
+      }
+    },
+    "events": [
+      {
+        "pack": 1,
+        "seat": 1,
+        "kind": "pack_confirmed",
+        "codes": [
+          "W1",
+          "W1",
+          "W1"
+        ],
+        "ids": [
+          254,
+          263,
+          264
+        ],
+        "first_frame": 211,
+        "frame": 212,
+        "ms": 42400.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      },
+      {
+        "pack": 2,
+        "seat": 3,
+        "kind": "pack_confirmed",
+        "codes": [
+          "T8",
+          "T8",
+          "T8"
+        ],
+        "ids": [
+          273,
+          351,
+          4000000001
+        ],
+        "first_frame": 321,
+        "frame": 322,
+        "ms": 64400.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      },
+      {
+        "pack": 3,
+        "seat": 2,
+        "kind": "pack_confirmed",
+        "codes": [
+          "T9",
+          "T9",
+          "T9"
+        ],
+        "ids": [
+          503,
+          571,
+          591
+        ],
+        "first_frame": 515,
+        "frame": 516,
+        "ms": 103200.0,
+        "previous": [],
+        "within_visible_and_hidden_truth": true
+      }
+    ],
+    "errors": [],
+    "landings": [
+      {
+        "kind": "discard",
+        "id": 283,
+        "seat": 1,
+        "code": "W8",
+        "t_ms": 45000.0,
+        "reported_ms": 45000.0,
+        "basis": "after_claim",
+        "support_frame": 224,
+        "claim_frame": 200,
+        "claim_id": 254,
+        "frame": 225,
+        "outcome": "correct"
+      },
+      {
+        "kind": "discard",
+        "id": 523,
+        "seat": 1,
+        "code": "W5",
+        "t_ms": 90400.0,
+        "reported_ms": 90400.0,
+        "basis": "interrupted_landing",
+        "support_frame": 450,
+        "prior_id": 521,
+        "frame": 452,
+        "outcome": "correct"
+      }
+    ]
+  }
+]

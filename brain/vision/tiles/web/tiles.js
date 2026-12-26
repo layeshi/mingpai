@@ -147,6 +147,10 @@ function loadCrop(t, box, info) {
   const unavailable = () => {
     $("source").textContent = info + " · 来源画面暂时无法读取";
   };
+  if (!row && log.length && t.frame < log[0].frame) {
+    $("source").textContent = info + " · 来源已超出最近 1200 帧的回看范围";
+    return;
+  }
   if (!tile || !objectURL) return unavailable();
   const player = document.createElement("video");
   previews.add(player);
@@ -229,7 +233,33 @@ function showUpdates(m) {
       for (const update of log[i].memory.updates) {
         if (update.kind === "hand_unsettled") continue;
         const li = document.createElement("li");
-        if (update.kind === "hand_replaced") {
+        if (update.kind === "hand_confirmed") {
+          li.textContent =
+            seconds(update.ms) +
+            "　本人手牌复核为 " +
+            update.count +
+            " 张" +
+            (update.retained.length ? "，其中一张沿用同一编号的近期读数" : "");
+        } else if (update.kind?.startsWith("pack_")) {
+          const verb = {
+            pack_confirmed: "确认副露",
+            pack_upgraded: "看清第四张，记为杠",
+            pack_corrected: "更正副露",
+            pack_disputed: "副露读数不一致，保留原记录",
+          }[update.kind];
+          if (!verb) continue;
+          li.textContent =
+            seconds(update.ms) +
+            "　" +
+            sides[update.seat] +
+            verb +
+            " · " +
+            (update.previous.length
+              ? showCodes(update.previous) +
+                (update.kind === "pack_disputed" ? "，新读数为 " : " → ")
+              : "") +
+            showCodes(update.codes);
+        } else if (update.kind === "hand_replaced") {
           li.textContent =
             seconds(update.ms) +
             "　手牌变化 · 少了 " +
@@ -439,43 +469,74 @@ function showInventory(data) {
     rows.textContent = "还没有连续确认的牌，请继续识别。";
     return;
   }
+  function addRow(title, items, pack) {
+    if (!items.length) return;
+    const label = document.createElement("span");
+    label.textContent = title;
+    const list = document.createElement("div");
+    if (pack) {
+      list.dataset.pack = pack.pack;
+      list.classList.add("pack");
+      if (pack.disputed) list.classList.add("disputed");
+    }
+    for (const t of items.sort(
+      (a, b) => a.code.localeCompare(b.code) || a.id - b.id,
+    )) {
+      const button = document.createElement("button");
+      button.textContent = nameOf(t);
+      const old = t.ms < data.t_ms;
+      button.classList.toggle("past", old);
+      button.classList.toggle("conflict", conflicts.has(t.code));
+      const info = t.move
+        ? nameOf(t) + "　" + transferText(t)
+        : label.textContent +
+          " · " +
+          nameOf(t) +
+          "　#" +
+          trackLabel(t.id) +
+          "　记录于 " +
+          (t.ms / 1000).toFixed(2) +
+          " 秒" +
+          (old
+            ? " · 距当前 " + ((data.t_ms - t.ms) / 1000).toFixed(1) + " 秒"
+            : " · 当前帧");
+      button.title = info;
+      button.setAttribute(
+        "aria-label",
+        (conflicts.has(t.code) ? "张数冲突 · " : "") + info,
+      );
+      button.onclick = () => inspectSource(t, info);
+      list.append(button);
+    }
+    if (pack) {
+      const note = document.createElement("small");
+      note.textContent = pack.disputed
+        ? "读数有分歧 · 保留原记录，请核对"
+        : pack.ms === data.t_ms
+          ? "本帧已核对 · 点牌看来源"
+          : "上次核对距今 " + ((data.t_ms - pack.ms) / 1000).toFixed(1) + " 秒";
+      list.append(note);
+    }
+    rows.append(label, list);
+  }
   for (const zone of ["hand", "river", "meld"]) {
     for (const [seat, side] of sides.entries()) {
       const items = m.items.filter((t) => t.zone === zone && t.seat === seat);
       if (!items.length) continue;
-      const label = document.createElement("span");
-      label.textContent = side + zones[zone];
-      const list = document.createElement("div");
-      for (const t of items.sort(
-        (a, b) => a.code.localeCompare(b.code) || a.id - b.id,
-      )) {
-        const button = document.createElement("button");
-        button.textContent = nameOf(t);
-        const old = t.ms < data.t_ms;
-        button.classList.toggle("past", old);
-        button.classList.toggle("conflict", conflicts.has(t.code));
-        const info = t.move
-          ? nameOf(t) + "　" + transferText(t)
-          : label.textContent +
-            " · " +
-            nameOf(t) +
-            "　#" +
-            trackLabel(t.id) +
-            "　记录于 " +
-            (t.ms / 1000).toFixed(2) +
-            " 秒" +
-            (old
-              ? " · 距当前 " + ((data.t_ms - t.ms) / 1000).toFixed(1) + " 秒"
-              : " · 当前帧");
-        button.title = info;
-        button.setAttribute(
-          "aria-label",
-          (conflicts.has(t.code) ? "张数冲突 · " : "") + info,
+      const sets =
+        zone === "meld" ? (m.packs || []).filter((g) => g.seat === seat) : [];
+      for (const pack of sets) {
+        const kind = { pung: "碰", chow: "吃", kong: "杠" }[pack.kind];
+        addRow(
+          side + " · " + kind,
+          items.filter((t) => t.pack === pack.pack),
+          pack,
         );
-        button.onclick = () => inspectSource(t, info);
-        list.append(button);
       }
-      rows.append(label, list);
+      addRow(
+        side + zones[zone] + (sets.length ? "散牌" : ""),
+        items.filter((t) => t.pack == null),
+      );
     }
   }
 }
@@ -597,6 +658,9 @@ function record(data) {
               e.id,
           );
         }
+        if (e.basis === "after_claim") li.append("　移牌后连续读到");
+        if (e.basis === "interrupted_landing")
+          li.append("　遮挡后换号 · 原编号 #" + e.prior_id);
         if (e.support_frame != null) {
           const before = log.findLast((f) => f.frame === e.support_frame);
           const after = log.findLast((f) => f.t_ms === e.reported_ms);
@@ -775,11 +839,18 @@ function select(index) {
           : t.inferred_link
             ? " · 推测续接"
             : "") +
-      (t.zoom_read
-        ? " · 副露局部复查"
-        : t.consistent_reads
-          ? " · " + t.consistent_reads + " 次读数支持"
-          : "") +
+      (t.distant_read
+        ? " · 远端小牌复读" +
+          (t.previous_code
+            ? "，此前为" + nameOf({ code: t.previous_code })
+            : "")
+        : t.strip_read
+          ? " · 副露中间位置放大复查"
+          : t.zoom_read
+            ? " · 副露局部复查"
+            : t.consistent_reads
+              ? " · " + t.consistent_reads + " 次读数支持"
+              : "") +
       (t.seat_rechecked ? " · 已复核弃牌座位" : "") +
       (t.seat_pending ? " · 座位待复核" : "") +
       (t.pending_landing ? " · 疑似弃牌，等待后续画面" : "") +
@@ -949,17 +1020,19 @@ async function infer(source) {
     clean.getContext("2d").drawImage(capture, 0, 0);
     display();
     $("version").textContent =
-      data.profile === "v11"
-        ? "V11 · 本机识别"
-        : data.profile === "v10"
-          ? "V10 · 本机识别"
-          : data.profile === "v09"
-            ? "V09 · 本机识别"
-            : data.profile === "v08"
-              ? "V08 · 本机识别"
-              : data.profile === "v07"
-                ? "V07 · 本机双模型"
-                : "V06 · 本机识别";
+      data.profile === "v12"
+        ? "V12 · 本机识别"
+        : data.profile === "v11"
+          ? "V11 · 本机识别"
+          : data.profile === "v10"
+            ? "V10 · 本机识别"
+            : data.profile === "v09"
+              ? "V09 · 本机识别"
+              : data.profile === "v08"
+                ? "V08 · 本机识别"
+                : data.profile === "v07"
+                  ? "V07 · 本机双模型"
+                  : "V06 · 本机识别";
     $("status").textContent = data.ms + " ms · 本机推理";
     if (running) {
       if (nextSample() >= video.duration - 0.0005) pause();

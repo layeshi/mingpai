@@ -1,0 +1,688 @@
+{
+  "counts": {
+    "exact": {
+      "1to1": 147,
+      "0to0": 104,
+      "0to1": 88
+    },
+    "hand_exact": {
+      "1to1": 274,
+      "1to0": 9,
+      "0to0": 30,
+      "0to1": 26
+    },
+    "river_exact": {
+      "1to1": 231,
+      "0to0": 63
+    },
+    "public_exact": {
+      "1to1": 136,
+      "0to0": 83,
+      "0to1": 80
+    },
+    "meld_exact": {
+      "0to0": 34,
+      "0to1": 98,
+      "1to1": 142,
+      "1to0": 3
+    }
+  },
+  "games": [
+    {
+      "seed": 270067,
+      "changes": [
+        {
+          "frame": 545,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露6万×2",
+          "excess": "左家副露9万"
+        },
+        {
+          "frame": 564,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "左家副露9万"
+        },
+        {
+          "frame": 584,
+          "action": "PENG",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 602,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 612,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 620,
+          "action": "HU",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 628,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 648,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 659,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 668,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 680,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 700,
+          "action": "PENG",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 709,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 718,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 728,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 736,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "无"
+        },
+        {
+          "frame": 746,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "本人手牌6筒、左家副露6万",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 754,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 765,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 773,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 784,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 793,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 804,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 813,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 825,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 834,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 845,
+          "action": "SELF",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "本人副露6筒"
+        },
+        {
+          "frame": 855,
+          "action": "END",
+          "was_correct": false,
+          "missing": "左家副露6万",
+          "excess": "本人副露6筒"
+        }
+      ]
+    },
+    {
+      "seed": 260178,
+      "changes": [
+        {
+          "frame": 175,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露2条",
+          "excess": "无"
+        },
+        {
+          "frame": 185,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露2条",
+          "excess": "无"
+        },
+        {
+          "frame": 197,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露2条",
+          "excess": "无"
+        },
+        {
+          "frame": 278,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌7筒",
+          "excess": "无"
+        },
+        {
+          "frame": 310,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "左家副露2条"
+        },
+        {
+          "frame": 319,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "左家副露2条"
+        },
+        {
+          "frame": 330,
+          "action": "BIRD",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "左家副露2条"
+        },
+        {
+          "frame": 339,
+          "action": "SELF",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "左家副露2条"
+        },
+        {
+          "frame": 348,
+          "action": "END",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "左家副露2条"
+        }
+      ]
+    },
+    {
+      "seed": 241012,
+      "changes": [
+        {
+          "frame": 299,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌8万",
+          "excess": "无"
+        },
+        {
+          "frame": 309,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "本人手牌8万",
+          "excess": "无"
+        },
+        {
+          "frame": 319,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌8万",
+          "excess": "无"
+        },
+        {
+          "frame": 328,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "本人手牌8万",
+          "excess": "无"
+        },
+        {
+          "frame": 337,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌8万",
+          "excess": "无"
+        },
+        {
+          "frame": 349,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "本人手牌8万",
+          "excess": "无"
+        },
+        {
+          "frame": 359,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌8万",
+          "excess": "无"
+        },
+        {
+          "frame": 371,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "本人手牌8万",
+          "excess": "无"
+        }
+      ]
+    },
+    {
+      "seed": 220704,
+      "changes": [
+        {
+          "frame": 153,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "本人手牌3筒",
+          "excess": "无"
+        },
+        {
+          "frame": 204,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "本人手牌3筒",
+          "excess": "无"
+        },
+        {
+          "frame": 214,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌3筒",
+          "excess": "无"
+        },
+        {
+          "frame": 223,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "本人手牌3筒",
+          "excess": "无"
+        }
+      ]
+    },
+    {
+      "seed": 280214,
+      "changes": [
+        {
+          "frame": 201,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌7万",
+          "excess": "无"
+        },
+        {
+          "frame": 261,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露4条",
+          "excess": "无"
+        },
+        {
+          "frame": 269,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "左家副露5条",
+          "excess": "无"
+        },
+        {
+          "frame": 289,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌8筒",
+          "excess": "无"
+        },
+        {
+          "frame": 360,
+          "action": "PENG",
+          "was_correct": false,
+          "missing": "左家副露9万",
+          "excess": "无"
+        },
+        {
+          "frame": 369,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "左家副露9万",
+          "excess": "无"
+        },
+        {
+          "frame": 379,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌5筒、左家副露9万",
+          "excess": "无"
+        }
+      ]
+    },
+    {
+      "seed": 230118,
+      "changes": [
+        {
+          "frame": 272,
+          "action": "PENG",
+          "was_correct": false,
+          "missing": "对家副露8筒",
+          "excess": "无"
+        },
+        {
+          "frame": 279,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "对家副露8筒",
+          "excess": "无"
+        },
+        {
+          "frame": 301,
+          "action": "PENG",
+          "was_correct": false,
+          "missing": "对家副露8筒",
+          "excess": "无"
+        },
+        {
+          "frame": 309,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "对家副露8筒",
+          "excess": "无"
+        },
+        {
+          "frame": 456,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "对家副露8筒",
+          "excess": "无"
+        },
+        {
+          "frame": 466,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "对家副露8筒×3",
+          "excess": "无"
+        },
+        {
+          "frame": 476,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "对家副露8筒×3",
+          "excess": "无"
+        },
+        {
+          "frame": 488,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "对家副露8筒×3",
+          "excess": "无"
+        },
+        {
+          "frame": 497,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "对家副露8筒×3",
+          "excess": "无"
+        },
+        {
+          "frame": 507,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "对家副露8筒×3",
+          "excess": "无"
+        }
+      ]
+    },
+    {
+      "seed": 251461,
+      "changes": [
+        {
+          "frame": 290,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌6筒",
+          "excess": "无"
+        },
+        {
+          "frame": 582,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "对家副露7筒",
+          "excess": "无"
+        },
+        {
+          "frame": 602,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "本人手牌1条",
+          "excess": "无"
+        },
+        {
+          "frame": 613,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "本人手牌1条",
+          "excess": "无"
+        },
+        {
+          "frame": 641,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "本人手牌1条",
+          "excess": "无"
+        }
+      ]
+    },
+    {
+      "seed": 290991,
+      "changes": [
+        {
+          "frame": 418,
+          "action": "PENG",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "左家副露7筒"
+        },
+        {
+          "frame": 437,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒"
+        },
+        {
+          "frame": 448,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒"
+        },
+        {
+          "frame": 457,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒"
+        },
+        {
+          "frame": 467,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒"
+        },
+        {
+          "frame": 476,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒"
+        },
+        {
+          "frame": 487,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万"
+        },
+        {
+          "frame": 507,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万"
+        },
+        {
+          "frame": 517,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万"
+        },
+        {
+          "frame": 681,
+          "action": "HU",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒、左家副露6条"
+        },
+        {
+          "frame": 690,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒、左家副露6条"
+        },
+        {
+          "frame": 711,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒、左家副露6条"
+        },
+        {
+          "frame": 722,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒、左家副露6条"
+        },
+        {
+          "frame": 731,
+          "action": "DRAW",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒、左家副露6条"
+        },
+        {
+          "frame": 741,
+          "action": "PLAY",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒、左家副露6条"
+        },
+        {
+          "frame": 749,
+          "action": "HU",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露7筒、左家副露6条"
+        },
+        {
+          "frame": 759,
+          "action": "END",
+          "was_correct": false,
+          "missing": "无",
+          "excess": "对家副露8万、左家副露6条"
+        }
+      ]
+    }
+  ]
+}

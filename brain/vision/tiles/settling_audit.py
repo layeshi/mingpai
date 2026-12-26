@@ -93,7 +93,7 @@ def verify_round(job, pred, folder):
     receipt = verify(job / "video.mp4", pred)
     checks = read(folder / "checksums.json")
     if (
-        receipt.get("profile") != "v11"
+        receipt.get("profile") not in ("v11", "v12")
         or receipt != read(folder / "receipt.json")
         or digest(folder / "report.json") != checks["results"]["report.json"]
         or any(digest(job / name) != sha for name, sha in checks["source"].items())

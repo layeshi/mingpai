@@ -30,7 +30,10 @@ const path = require("node:path");
         errors.push(r.url());
     });
     await p.goto(base);
-    await p.locator("#version").filter({ hasText: "V11" }).waitFor();
+    await p
+      .locator("#version")
+      .filter({ hasText: /V11|V12/ })
+      .waitFor();
     await p.setInputFiles("#file", video);
     await p.locator("#continuity").filter({ hasText: "已跟踪 1 帧" }).waitFor();
     await p.selectOption("#sampling", "200");
@@ -79,7 +82,7 @@ const path = require("node:path");
       samples.slice(first),
     );
     for (const f of records) {
-      assert.equal(f.profile, "v11");
+      assert.equal(f.profile, process.argv.includes("--v12") ? "v12" : "v11");
       for (const e of f.changes.filter((c) => c.kind === "discard"))
         assert.equal(e.reported_ms, f.t_ms);
     }
