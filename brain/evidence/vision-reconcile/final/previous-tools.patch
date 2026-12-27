@@ -1,0 +1,177 @@
+--- a/brain/vision/tiles/assessment.py
++++ b/brain/vision/tiles/assessment.py
+@@ -4,7 +4,6 @@
+ import json
+ import math
+ import shutil
+-import subprocess
+ import sys
+ import tempfile
+ from collections import Counter
+@@ -192,18 +191,6 @@
+                 )
+             else:
+                 cases.add(category, f, before, after, t, b)
+-
+-
+-def copy_video(src, dst):
+-    # On APFS each offline report can keep its own file without allocating
+-    # another copy of the entire video. Ordinary copies work on other volumes.
+-    if sys.platform == "darwin":
+-        result = subprocess.run(
+-            ["/bin/cp", "-c", src.resolve(), dst.resolve()], check=False
+-        )
+-        if result.returncode == 0 and digest(src) == digest(dst):
+-            return
+-    shutil.copyfile(src, dst)
+
+
+ def assess(job, pred, folder, require_full=False, development=False):
+@@ -373,7 +360,7 @@
+                 ),
+                 file=fp,
+             )
+-    copy_video(job / "video.mp4", folder / "video.mp4")
++    shutil.copyfile(job / "video.mp4", folder / "video.mp4")
+     shutil.copyfile(pred / "receipt.json", folder / "receipt.json")
+     saved(
+         folder / "checksums.json",
+--- a/brain/vision/tiles/blind.py
++++ b/brain/vision/tiles/blind.py
+@@ -113,19 +113,6 @@
+ )
+
+
+-PROFILES["v16"] = (
+-    "v16.py",
+-    PROFILES["v15c"][1]
+-    + (
+-        "recovery.py",
+-        "recovery_hand.py",
+-        "recovery_packs.py",
+-        "recovery_river.py",
+-        "v16.py",
+-    ),
+-)
+-
+-
+ @cache
+ def profiles_from(earliest):
+     """The profile registry follows release order. Each observer extends its predecessor."""
+--- a/brain/vision/tiles/ledger.py
++++ b/brain/vision/tiles/ledger.py
+@@ -106,11 +106,7 @@
+
+
+ def replay(tracks: Path, dest: Path, profile="v06"):
+-    if profile == "v16":
+-        from recovery import RecoveryInventory
+-
+-        state = RecoveryInventory()
+-    elif profile == "v15c":
++    if profile == "v15c":
+         from position_check import PositionInventory
+
+         state = PositionInventory()
+--- a/brain/vision/tiles/pack_audit.py
++++ b/brain/vision/tiles/pack_audit.py
+@@ -21,7 +21,7 @@
+         or digest(folder / "report.json") != checks["results"]["report.json"]
+         or any(digest(job / name) != sha for name, sha in checks["source"].items())
+     ):
+-        raise ValueError("副露复核需要配套的 V12 至 V16 录像、预测和评分")
++        raise ValueError("副露复核需要配套的 V12 至 V15C 录像、预测和评分")
+     marks = {
+         (x["pred"]["frame"], x["pred"]["id"]): x["outcome"]
+         for x in report["discards"]["rows"]
+--- a/brain/vision/tiles/settling_audit.py
++++ b/brain/vision/tiles/settling_audit.py
+@@ -98,7 +98,7 @@
+         or digest(folder / "report.json") != checks["results"]["report.json"]
+         or any(digest(job / name) != sha for name, sha in checks["source"].items())
+     ):
+-        raise ValueError("复核需要配套的 V11 至 V16 录像、预测和评分")
++        raise ValueError("复核需要配套的 V11 至 V15C 录像、预测和评分")
+     marks = {
+         (x["pred"]["frame"], x["pred"]["id"]): x["outcome"]
+         for x in report["discards"]["rows"]
+--- a/brain/vision/tiles/transition_pairs.py
++++ b/brain/vision/tiles/transition_pairs.py
+@@ -95,7 +95,6 @@
+     versions = cli.add_mutually_exclusive_group()
+     versions.add_argument("--v08", action="store_true")
+     versions.add_argument("--v09", action="store_true")
+-    versions.add_argument("--v16", action="store_true")
+     versions.add_argument("--v15c", action="store_true")
+     versions.add_argument("--v15b", action="store_true")
+     versions.add_argument("--v15", action="store_true")
+@@ -113,9 +112,7 @@
+                 path.parent,
+                 root / "baseline" / path.parent.name,
+                 root / "current" / path.parent.name,
+-                ("v14", "v16")
+-                if args.v16
+-                else ("v14", "v15c")
++                ("v14", "v15c")
+                 if args.v15c
+                 else ("v14", "v15b")
+                 if args.v15b
+--- a/brain/vision/tiles/version_report.py
++++ b/brain/vision/tiles/version_report.py
+@@ -145,11 +145,11 @@
+     return total, games
+
+
+-def pair(root, profiles=("v06", "v07"), baseline="baseline"):
++def pair(root, profiles=("v06", "v07")):
+     timing = profiles[1] in profiles_from("v08")
+     claims = profiles[1] in profiles_from("v09")
+     a, old = extract(
+-        root / baseline,
++        root / "baseline",
+         profiles[0],
+         timing,
+         claims,
+@@ -189,9 +189,8 @@
+     return out
+
+
+-def render(root, profiles=("v06", "v07"), *, previous=False):
+-    baseline = "previous" if previous else "baseline"
+-    data = pair(root, profiles, baseline)
++def render(root, profiles=("v06", "v07")):
++    data = pair(root, profiles)
+     metrics = list(METRICS)
+     if profiles[1] in profiles_from("v08"):
+         metrics.insert(6, DELIVERY)
+@@ -227,10 +226,7 @@
+             'el("errors").replaceChildren(',
+             'el("errors").replaceChildren(make("strong",r.timing),',
+         )
+-    if previous:
+-        page = page.replace('href="baseline/index.html"', 'href="previous/index.html"')
+-    target = "previous.html" if previous else "index.html"
+-    (root / target).write_text(page.replace("PAIRED_DATA", payload))
++    (root / "index.html").write_text(page.replace("PAIRED_DATA", payload))
+
+
+ if __name__ == "__main__":
+@@ -239,7 +235,6 @@
+     versions = p.add_mutually_exclusive_group()
+     versions.add_argument("--v08", action="store_true")
+     versions.add_argument("--v09", action="store_true")
+-    versions.add_argument("--v16", action="store_true")
+     versions.add_argument("--v15c", action="store_true")
+     versions.add_argument("--v15b", action="store_true")
+     versions.add_argument("--v15", action="store_true")
+@@ -251,9 +246,7 @@
+     args = p.parse_args()
+     render(
+         args.folder,
+-        ("v14", "v16")
+-        if args.v16
+-        else ("v14", "v15c")
++        ("v14", "v15c")
+         if args.v15c
+         else ("v14", "v15b")
+         if args.v15b

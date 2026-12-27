@@ -18,7 +18,7 @@ const path = require("node:path");
     await page.goto(base);
     await page
       .locator("#version")
-      .filter({ hasText: /V12|V13|V14|V15/ })
+      .filter({ hasText: /V12|V13|V14|V15|V16/ })
       .waitFor();
     let inspected = 0;
     const decisions = new Set();

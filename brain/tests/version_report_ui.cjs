@@ -13,8 +13,14 @@ const { pathToFileURL } = require("node:url");
     p.on("request", (r) => {
       if (!r.url().startsWith("file:")) errors.push(r.url());
     });
+    const recovery = process.argv.includes("--v16");
+    const previous = process.argv.includes("--previous");
     const open = () =>
-      p.goto(pathToFileURL(path.join(root, "index.html")).href);
+      p.goto(
+        pathToFileURL(
+          path.join(root, previous ? "previous.html" : "index.html"),
+        ).href,
+      );
     await open();
     const summary = JSON.parse(
       fs.readFileSync(path.join(root, "current/summary.json"), "utf8"),
@@ -22,7 +28,7 @@ const { pathToFileURL } = require("node:url");
     const buttons = p.locator("nav button");
     assert.equal(await buttons.count(), summary.games + 1);
     const rows = p.locator("tbody tr");
-    const final = process.argv.includes("--v15c");
+    const final = recovery || process.argv.includes("--v15c");
     const recheck = final || process.argv.includes("--v15b");
     const reconciled = recheck || process.argv.includes("--v15");
     const stays = reconciled || process.argv.includes("--v14");
@@ -81,7 +87,7 @@ const { pathToFileURL } = require("node:url");
         assert.match(paired, /共同记对/);
         const label = await buttons.nth(i).textContent();
         const counts = new Map();
-        for (const version of ["baseline", "current"]) {
+        for (const version of [previous ? "previous" : "baseline", "current"]) {
           for (let n = 1; n <= summary.games; n++) {
             const r = JSON.parse(
               fs.readFileSync(
@@ -121,23 +127,25 @@ const { pathToFileURL } = require("node:url");
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
-    const versions = reconciled
-      ? ["V14", final ? "V15C" : recheck ? "V15B" : "V15"]
-      : stays
-        ? ["V13", "V14"]
-        : moves
-          ? ["V12", "V13"]
-          : packs
-            ? ["V11", "V12"]
-            : settling
-              ? ["V10", "V11"]
-              : identity
-                ? ["V09", "V10"]
-                : claims
-                  ? ["V08", "V09"]
-                  : timing
-                    ? ["V07", "V08"]
-                    : ["V06", "V07"];
+    const versions = recovery
+      ? [previous ? "V15C" : "V14", "V16"]
+      : reconciled
+        ? ["V14", final ? "V15C" : recheck ? "V15B" : "V15"]
+        : stays
+          ? ["V13", "V14"]
+          : moves
+            ? ["V12", "V13"]
+            : packs
+              ? ["V11", "V12"]
+              : settling
+                ? ["V10", "V11"]
+                : identity
+                  ? ["V09", "V10"]
+                  : claims
+                    ? ["V08", "V09"]
+                    : timing
+                      ? ["V07", "V08"]
+                      : ["V06", "V07"];
     for (const label of versions) {
       await p.getByRole("link", { name: "回看 " + label }).click();
       await p.waitForFunction(

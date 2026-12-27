@@ -32,6 +32,7 @@ from v14 import Observer as RiverStayObserver
 from v15 import Observer as ReconcileObserver
 from v15b import Observer as RecheckedObserver
 from v15c import Observer as PositionObserver
+from v16 import Observer as RecoveryObserver
 
 WEB = Path(__file__).resolve().parent / "web"
 TYPES = {
@@ -178,6 +179,7 @@ def serve(port, finder, faces, profile):
             "v15": ReconcileObserver,
             "v15b": RecheckedObserver,
             "v15c": PositionObserver,
+            "v16": RecoveryObserver,
         }[profile]
         server.grip = Moving()
         server.sessions = {}

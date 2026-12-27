@@ -106,7 +106,11 @@ class Ledger:
 
 
 def replay(tracks: Path, dest: Path, profile="v06"):
-    if profile == "v15c":
+    if profile == "v16":
+        from recovery import RecoveryInventory
+
+        state = RecoveryInventory()
+    elif profile == "v15c":
         from position_check import PositionInventory
 
         state = PositionInventory()

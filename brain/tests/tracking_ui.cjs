@@ -70,6 +70,7 @@ const path = require("node:path");
         "v15",
         "v15b",
         "v15c",
+        "v16",
       ].includes(frames[0].profile)
     ) {
       for (const r of frames) {
@@ -149,6 +150,7 @@ const path = require("node:path");
         "v15",
         "v15b",
         "v15c",
+        "v16",
       ].includes(reset[0].profile)
     ) {
       assert.deepEqual(reset[0].memory.items, []);

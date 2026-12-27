@@ -98,7 +98,7 @@ def verify_round(job, pred, folder):
         or digest(folder / "report.json") != checks["results"]["report.json"]
         or any(digest(job / name) != sha for name, sha in checks["source"].items())
     ):
-        raise ValueError("复核需要配套的 V11 至 V15C 录像、预测和评分")
+        raise ValueError("复核需要配套的 V11 至 V16 录像、预测和评分")
     marks = {
         (x["pred"]["frame"], x["pred"]["id"]): x["outcome"]
         for x in report["discards"]["rows"]

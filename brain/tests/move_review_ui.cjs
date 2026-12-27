@@ -6,20 +6,23 @@ const { chromium } = require("playwright");
 
 (async () => {
   const [base, jobs, predictions] = process.argv.slice(2);
+  const recovery = process.argv.includes("--v16");
   const final = process.argv.includes("--v15c");
   const recheck = process.argv.includes("--v15b");
   const stress = process.argv.includes("--stress");
   const reconcile = process.argv.includes("--v15");
   const stays = process.argv.includes("--v14");
-  const profile = final
-    ? "v15c"
-    : recheck
-      ? "v15b"
-      : reconcile
-        ? "v15"
-        : stays
-          ? "v14"
-          : "v13";
+  const profile = recovery
+    ? "v16"
+    : final
+      ? "v15c"
+      : recheck
+        ? "v15b"
+        : reconcile
+          ? "v15"
+          : stays
+            ? "v14"
+            : "v13";
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,
   });
@@ -32,71 +35,83 @@ const { chromium } = require("playwright");
     await page.goto(base);
     await page
       .locator("#version")
-      .filter({ hasText: /V13|V14|V15/ })
+      .filter({ hasText: /V13|V14|V15|V16/ })
       .waitFor();
     const cases = new Map(
-      final
-        ? stress
-          ? [["separate_groups", ["分开核对两组", /六张牌分别可见/]]]
-          : [
-              ["separate_row", ["比对两排位置", /明显间隔/]],
-              ["brief_arrival", ["核对短暂停留", /未补报弃牌/]],
-              ["edge_read", ["查看组外读数", /未补猜第四张/]],
-              ["pending_hand_edge", ["看原手牌", /沿用先前读数/]],
-              ["moving_seat", ["核对转头前位置", /画面转动前/]],
-              ["returning_neighbour", ["核对相邻新牌", /同时可见/]],
-            ]
-        : recheck
+      recovery
+        ? [
+            ["fourth_checked", ["对照第四张", /第四个位置/]],
+            ["kong_pending", ["比较碰牌和候选", /第四张待核对/]],
+            ["additional_set", ["核对两组位置", /没有共用/]],
+            ["staggered_set", ["同框", /三个位置/]],
+            ["chow_taken", ["查看原位和顺子", /吃进/]],
+            ["paired_landing", ["区分两张同名牌", /以原位置/]],
+            ["exchange_row", ["换牌前后", /整排手牌/]],
+            ["edge_return", ["核对重新入镜", /重新看清/]],
+            ["held_departure", ["查看离手和落点", /移入本人牌河/]],
+          ]
+        : final
           ? stress
-            ? [
-                ["possible_take", ["对照前次弃牌", /正在被取走/]],
-                ["changed_read", ["核对遮挡后读数", /解除遮挡/]],
-                ["seat_after_turn", ["核对转头后落点", /连续两帧支持/]],
-              ]
+            ? [["separate_groups", ["分开核对两组", /六张牌分别可见/]]]
             : [
-                ["river_reaffirmed", ["复核原落点", /帧确认原座位/]],
-                ["group_arrival", ["查看接收方", /仅核对张数/]],
-                ["hand_arrival", ["复核手牌", /手牌数量/]],
-                ["count_increase", ["查看新增同名牌", /原牌与新增同名牌/]],
-                ["released_copy", ["对照手牌和落点", /手牌离开/]],
-                ["hand_pan", ["对照手牌和落点", /转头前手内/]],
-                ["old_pair", ["对照两张旧牌", /转头后未重复/]],
-                ["simultaneous_faces", ["核对翻牌", /两张牌先后翻开/]],
-                ["renewed_read", ["复核", /重现读数/]],
+                ["separate_row", ["比对两排位置", /明显间隔/]],
+                ["brief_arrival", ["核对短暂停留", /未补报弃牌/]],
+                ["edge_read", ["查看组外读数", /未补猜第四张/]],
+                ["pending_hand_edge", ["看原手牌", /沿用先前读数/]],
+                ["moving_seat", ["核对转头前位置", /画面转动前/]],
+                ["returning_neighbour", ["核对相邻新牌", /同时可见/]],
               ]
-          : reconcile
-            ? [
-                ["pack_overlap", ["比对副露与手牌", /排列重合/]],
-                ["source_vacated", ["查看取牌依据", /仅核对张数/]],
-                ["isolated_meld", ["查看同席位置", /距离和大小/]],
-                ["occupied_river", ["核对冲突读数", /原读数/]],
-                ["claim_seat", ["比对报出座位", /初始候选/]],
-                ["interrupted_read", ["核对两帧", /读到牌面/]],
-                ["carried_copy", ["核对两帧", /读到牌面/]],
-                ["simultaneous_faces", ["核对翻牌", /两张牌先后翻开/]],
-              ]
-            : stays
+          : recheck
+            ? stress
               ? [
-                  ["river_retained", ["核对保留依据", /最后一次看清/]],
-                  ["river_split", ["核对两张同名牌", /同一画面/]],
-                  ["retry", ["核对手牌移出", /从手牌移动到牌河/]],
-                  ["covered_arrival", ["查看遮挡", /未从牌背推断/]],
-                  ["edge_landing", ["核对离手落点", /本人手牌与牌河/]],
-                  ["separate_copies", ["核对离手落点", /本人手牌与牌河/]],
-                  ["clear_spot", ["回看原桌面", /参照牌/]],
+                  ["possible_take", ["对照前次弃牌", /正在被取走/]],
+                  ["changed_read", ["核对遮挡后读数", /解除遮挡/]],
+                  ["seat_after_turn", ["核对转头后落点", /连续两帧支持/]],
                 ]
               : [
-                  ["river_taken", ["核对移牌", /未确认同一张实体牌/]],
-                  ["hand_to_pack", ["手牌来源", /仅核对数量/]],
-                  ["pack_reacquired", ["核对换号", /同组同名牌/]],
-                  ["river_seat_kept", ["复核原座位", /沿用/]],
-                  ["same_spot", ["对照原位置", /重新入镜/]],
-                  ["paired_flips", ["核对翻牌", /相邻翻牌/]],
-                  ["successive_flips", ["核对翻牌", /接连翻牌/]],
-                  ["pan_landing", ["核对两帧", /读到牌面/]],
-                  ["masked_landing", ["核对两帧", /读到牌面/]],
-                  ["hand_reappeared", ["核对手牌移出", /从手牌移动到牌河/]],
-                ],
+                  ["river_reaffirmed", ["复核原落点", /帧确认原座位/]],
+                  ["group_arrival", ["查看接收方", /仅核对张数/]],
+                  ["hand_arrival", ["复核手牌", /手牌数量/]],
+                  ["count_increase", ["查看新增同名牌", /原牌与新增同名牌/]],
+                  ["released_copy", ["对照手牌和落点", /手牌离开/]],
+                  ["hand_pan", ["对照手牌和落点", /转头前手内/]],
+                  ["old_pair", ["对照两张旧牌", /转头后未重复/]],
+                  ["simultaneous_faces", ["核对翻牌", /两张牌先后翻开/]],
+                  ["renewed_read", ["复核", /重现读数/]],
+                ]
+            : reconcile
+              ? [
+                  ["pack_overlap", ["比对副露与手牌", /排列重合/]],
+                  ["source_vacated", ["查看取牌依据", /仅核对张数/]],
+                  ["isolated_meld", ["查看同席位置", /距离和大小/]],
+                  ["occupied_river", ["核对冲突读数", /原读数/]],
+                  ["claim_seat", ["比对报出座位", /初始候选/]],
+                  ["interrupted_read", ["核对两帧", /读到牌面/]],
+                  ["carried_copy", ["核对两帧", /读到牌面/]],
+                  ["simultaneous_faces", ["核对翻牌", /两张牌先后翻开/]],
+                ]
+              : stays
+                ? [
+                    ["river_retained", ["核对保留依据", /最后一次看清/]],
+                    ["river_split", ["核对两张同名牌", /同一画面/]],
+                    ["retry", ["核对手牌移出", /从手牌移动到牌河/]],
+                    ["covered_arrival", ["查看遮挡", /未从牌背推断/]],
+                    ["edge_landing", ["核对离手落点", /本人手牌与牌河/]],
+                    ["separate_copies", ["核对离手落点", /本人手牌与牌河/]],
+                    ["clear_spot", ["回看原桌面", /参照牌/]],
+                  ]
+                : [
+                    ["river_taken", ["核对移牌", /未确认同一张实体牌/]],
+                    ["hand_to_pack", ["手牌来源", /仅核对数量/]],
+                    ["pack_reacquired", ["核对换号", /同组同名牌/]],
+                    ["river_seat_kept", ["复核原座位", /沿用/]],
+                    ["same_spot", ["对照原位置", /重新入镜/]],
+                    ["paired_flips", ["核对翻牌", /相邻翻牌/]],
+                    ["successive_flips", ["核对翻牌", /接连翻牌/]],
+                    ["pan_landing", ["核对两帧", /读到牌面/]],
+                    ["masked_landing", ["核对两帧", /读到牌面/]],
+                    ["hand_reappeared", ["核对手牌移出", /从手牌移动到牌河/]],
+                  ],
     );
     const done = new Set();
     let inspected = 0;
@@ -104,6 +119,7 @@ const { chromium } = require("playwright");
       .readdirSync(jobs)
       .filter((k) => /^[0-9a-f]{16}$/.test(k))) {
       const dir = path.join(predictions, clip);
+      if (recovery && !fs.existsSync(path.join(dir, "receipt.json"))) continue;
       assert.equal(
         JSON.parse(fs.readFileSync(path.join(dir, "receipt.json"))).profile,
         profile,
@@ -175,7 +191,14 @@ const { chromium } = require("playwright");
           ]) {
             if (f != null) selected.add(f);
           }
-          for (const ref of [u.removed || []].flat()) selected.add(ref.frame);
+          for (const ref of [
+            u.removed || [],
+            u.prior || [],
+            u.occupied || [],
+            u.pairs || [],
+            u.proof?.origin || [],
+          ].flat(2))
+            if (ref.frame != null) selected.add(ref.frame);
           if (u.pack)
             for (const t of row.memory.items.filter((t) => t.pack === u.pack))
               selected.add(t.frame);
@@ -185,6 +208,9 @@ const { chromium } = require("playwright");
             const r = rows[n];
             for (const update of r.memory.updates) {
               for (const extra of [
+                update.prior,
+                ...(update.occupied || []),
+                ...(update.pairs || []).flat(),
                 update.source,
                 update.sibling,
                 update.current,
@@ -217,6 +243,7 @@ const { chromium } = require("playwright");
                 event.departure?.held_frame,
                 event.departure?.frame,
                 event.origin?.frame,
+                event.proof?.origin?.frame,
                 event.existing?.frame,
                 event.proposal_frame,
                 event.prior_frame,

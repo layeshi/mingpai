@@ -17,12 +17,25 @@ case "${1:-}" in
   --v15) profile=v15; root="$PWD/outputs/vision-reconcile"; shift ;;
   --v15b) profile=v15b; root="$PWD/outputs/vision-reconcile/recheck"; shift ;;
   --v15c) shift ;;
+  --v16)
+    profile=v16
+    shift
+    batch=rounds
+    case "${1:-}" in
+      --stress|--repeat) batch=${1#--}; shift ;;
+    esac
+    root="$PWD/outputs/vision-recovery/$batch"
+    ;;
 esac
 if [[ "${1:-}" == "--stress" && ( "$profile" == v15 || "$profile" == v15b || "$profile" == v15c ) ]]; then
   root="$root/stress"
   shift
 fi
 target="$root/index.html"
+if [[ "$profile" == v16 && "${1:-}" == "--previous" ]]; then
+  target="$root/previous.html"
+  shift
+fi
 if [[ "$profile" == v06 ]]; then
   root="$PWD/outputs/vision-evaluation"
   target="$root/rounds/index.html"
@@ -32,8 +45,13 @@ if [[ "$#" -gt 0 ]]; then
     test -s "$target"
     if [[ "$profile" != v06 ]]; then
       games=2
-      if [[ "$profile" == v12 || "$profile" == v13 || "$profile" == v14 || "$profile" == v15 || "$profile" == v15b || "$profile" == v15c ]]; then games=8; fi
-      for version in baseline current; do
+      if [[ "$profile" == v12 || "$profile" == v13 || "$profile" == v14 || "$profile" == v15 || "$profile" == v15b || "$profile" == v15c || "$profile" == v16 ]]; then games=8; fi
+      versions=(baseline current)
+      if [[ "$profile" == v16 ]]; then
+        versions+=(previous)
+        test -s "$root/previous.html"
+      fi
+      for version in ${versions[@]}; do
         test -s "$root/$version/index.html"
         for ((i=1; i<=games; i++)); do
           [[ -s "$root/$version/$i/video.mp4" && -s "$root/$version/$i/report.json" ]]
@@ -47,6 +65,10 @@ if [[ "$#" -gt 0 ]]; then
   fi
   job="${1:A}"
   if [[ "${job:t}" == "video.mp4" ]]; then job="${job:h}"; fi
+  if [[ "$profile" == v16 && "${job:h:h}" == "$PWD/build/v16" && ! -f "$job/frames.jsonl" && -s "$job/frames.jsonl.gz" ]]; then
+    echo "正在核对三版预测并恢复本轮标注。"
+    .venv/bin/python -B -c 'import sys; from pathlib import Path; sys.path.insert(0,"brain/vision/tiles"); from recovery_report import restore_labels; restore_labels(Path("build/v16"))'
+  fi
   if [[ ! -s "$job/video.mp4" || ! -s "$job/frames.jsonl" || ! -s "$job/plan.json" ]]; then
     echo "请指定已完成的虚拟摄影台录像目录，保留视频和对应标注。"
     exit 1

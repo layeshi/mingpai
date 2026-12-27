@@ -3,7 +3,7 @@ set -eu
 cd "${0:A:h}"
 profile=v14
 case "${1:-}" in
-  --v14|--v15|--v15b|--v15c) profile=${1#--}; shift ;;
+  --v14|--v15|--v15b|--v15c|--v16) profile=${1#--}; shift ;;
 esac
 name="local.mingju.tiles.$profile.$UID"
 if [[ "$profile" == v14 ]]; then name="local.mingju.tiles.$UID"; fi
@@ -14,7 +14,7 @@ check_mingju_tiles() {
 }
 # Prefer the running version even if an earlier port has since become free.
 available=""
-for port in 8779 8780 8781 8782; do
+for port in 8779 8780 8781 8782 8783; do
   if check_mingju_tiles; then break; fi
   if [[ -z "$available" ]] && ! lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
     available="$port"
@@ -22,7 +22,7 @@ for port in 8779 8780 8781 8782; do
 done
 if ! check_mingju_tiles; then
   if [[ -z "$available" ]]; then
-    echo "本机 8779 至 8782 端口已占用，旧会话仍可继续使用。"
+    echo "本机 8779 至 8783 端口已占用，旧会话仍可继续使用。"
     exit 1
   fi
   port="$available"

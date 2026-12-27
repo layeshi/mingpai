@@ -1,0 +1,702 @@
+[
+  {
+    "case": "adjacent_pung",
+    "seed": 1320342,
+    "wall": "0456c8b3f501a826db5015f26935a045d81cd1f6849d86af50889fc5b623bab2",
+    "glances": [],
+    "trigger_counts": {},
+    "first": {
+      "time": 37.59767,
+      "end": 40.80551,
+      "seat": 1,
+      "action": "PENG",
+      "tiles": [
+        10,
+        18,
+        21
+      ],
+      "code": "W1",
+      "source": 0
+    },
+    "event": {
+      "time": 47.52364,
+      "end": 51.01104,
+      "seat": 1,
+      "action": "PENG",
+      "tiles": [
+        29,
+        22,
+        13
+      ],
+      "code": "W2",
+      "source": 2
+    },
+    "visibility": [
+      {
+        "id": 29,
+        "samples": 25,
+        "clear": 22,
+        "offscreen": 0,
+        "longest_s": 0.0
+      },
+      {
+        "id": 22,
+        "samples": 25,
+        "clear": 25,
+        "offscreen": 0,
+        "longest_s": 0.0
+      },
+      {
+        "id": 13,
+        "samples": 25,
+        "clear": 22,
+        "offscreen": 0,
+        "longest_s": 0.0
+      }
+    ],
+    "checkpoint": 258,
+    "nearby": [],
+    "v14": {
+      "missing": "无",
+      "extra": "无",
+      "exact": 1
+    },
+    "v15c": {
+      "missing": "无",
+      "extra": "无",
+      "exact": 1
+    },
+    "v16": {
+      "missing": "无",
+      "extra": "无",
+      "exact": 1
+    }
+  },
+  {
+    "case": "upgrade",
+    "seed": 1330494,
+    "wall": "9c36a3e730ebb0786c652722fbf96ca9cb62eb478100d58c91db9d4d44718521",
+    "glances": [],
+    "trigger_counts": {
+      "held_departure": 1,
+      "kong_pending": 1,
+      "fourth_checked": 1
+    },
+    "event": {
+      "time": 153.86525,
+      "end": 154.73999,
+      "seat": 0,
+      "action": "UPGRADE",
+      "tiles": [
+        77
+      ],
+      "code": "T5"
+    },
+    "visibility": [
+      {
+        "id": 77,
+        "samples": 25,
+        "clear": 16,
+        "offscreen": 0,
+        "longest_s": 0.0
+      }
+    ],
+    "checkpoint": 776,
+    "nearby": [
+      [
+        775,
+        "kong_pending"
+      ],
+      [
+        776,
+        "fourth_checked"
+      ]
+    ],
+    "v14": {
+      "missing": "无",
+      "extra": "左家牌河4筒",
+      "exact": 0
+    },
+    "v15c": {
+      "missing": "无",
+      "extra": "左家牌河4筒",
+      "exact": 0
+    },
+    "v16": {
+      "missing": "无",
+      "extra": "左家牌河4筒",
+      "exact": 0
+    }
+  },
+  {
+    "case": "second_set",
+    "seed": 1340711,
+    "wall": "7cc5863bf90af66bc79502d9bf29c17aa8359d2c1042c1b45d4effa83a548704",
+    "glances": [],
+    "trigger_counts": {
+      "held_departure": 1,
+      "additional_set": 1
+    },
+    "first": {
+      "time": 47.57733,
+      "end": 51.01222,
+      "seat": 1,
+      "action": "CHI",
+      "tiles": [
+        4,
+        21,
+        53
+      ],
+      "code": "T4",
+      "source": 0
+    },
+    "event": {
+      "time": 66.30439,
+      "end": 69.71947,
+      "seat": 1,
+      "action": "CHI",
+      "tiles": [
+        55,
+        15,
+        23
+      ],
+      "code": "W2",
+      "source": 0
+    },
+    "visibility": [
+      {
+        "id": 55,
+        "samples": 25,
+        "clear": 14,
+        "offscreen": 0,
+        "longest_s": 0.0
+      },
+      {
+        "id": 15,
+        "samples": 25,
+        "clear": 14,
+        "offscreen": 0,
+        "longest_s": 0.0
+      },
+      {
+        "id": 23,
+        "samples": 25,
+        "clear": 15,
+        "offscreen": 0,
+        "longest_s": 0.0
+      }
+    ],
+    "checkpoint": 351,
+    "nearby": [],
+    "v14": {
+      "missing": "本人副露1万、本人副露2万、本人副露3万",
+      "extra": "本人手牌1万、本人手牌2万、左家牌河3万",
+      "exact": 0
+    },
+    "v15c": {
+      "missing": "本人副露1万、本人副露2万、本人副露3万",
+      "extra": "本人手牌1万、本人手牌2万、左家牌河3万",
+      "exact": 0
+    },
+    "v16": {
+      "missing": "本人副露1万、本人副露2万、本人副露3万",
+      "extra": "本人手牌1万、本人手牌2万、左家牌河3万",
+      "exact": 0
+    }
+  },
+  {
+    "case": "copy_in_hand",
+    "seed": 1350134,
+    "wall": "0454db5767a7ee43c68ae04cc9fccf0b76a0e27c50e2d0af970e8c4bf54ae32d",
+    "glances": [],
+    "trigger_counts": {
+      "held_departure": 1,
+      "edge_return": 1,
+      "row_evidence": 22
+    },
+    "copy": {
+      "id": 16,
+      "samples": 20,
+      "clear": 0,
+      "offscreen": 20,
+      "longest_s": 4.0
+    },
+    "event": {
+      "time": 131.79119,
+      "end": 134.79175,
+      "seat": 3,
+      "action": "PENG",
+      "tiles": [
+        72,
+        48,
+        46
+      ],
+      "code": "B8",
+      "source": 0
+    },
+    "visibility": [
+      {
+        "id": 72,
+        "samples": 25,
+        "clear": 24,
+        "offscreen": 0,
+        "longest_s": 0.0
+      },
+      {
+        "id": 48,
+        "samples": 25,
+        "clear": 24,
+        "offscreen": 0,
+        "longest_s": 0.0
+      },
+      {
+        "id": 46,
+        "samples": 25,
+        "clear": 21,
+        "offscreen": 0,
+        "longest_s": 0.0
+      }
+    ],
+    "checkpoint": 676,
+    "nearby": [],
+    "v14": {
+      "missing": "对家副露8筒",
+      "extra": "对家副露2条、左家牌河8筒",
+      "exact": 0,
+      "copies": {
+        "position": [
+          "hand",
+          0,
+          "B8"
+        ],
+        "expected": 1,
+        "observed": 1
+      }
+    },
+    "v15c": {
+      "missing": "对家副露8筒",
+      "extra": "对家副露2条",
+      "exact": 0,
+      "copies": {
+        "position": [
+          "hand",
+          0,
+          "B8"
+        ],
+        "expected": 1,
+        "observed": 1
+      }
+    },
+    "v16": {
+      "missing": "对家副露8筒",
+      "extra": "对家副露2条",
+      "exact": 0,
+      "copies": {
+        "position": [
+          "hand",
+          0,
+          "B8"
+        ],
+        "expected": 1,
+        "observed": 1
+      }
+    }
+  },
+  {
+    "case": "chow_turn",
+    "seed": 1361016,
+    "wall": "39d3d2fbcea3b49877bdc4aa3f5b560363f551e2556772a9409d30274b6487eb",
+    "glances": [
+      [
+        51.86519,
+        54.56519,
+        18,
+        55
+      ]
+    ],
+    "trigger_counts": {
+      "row_evidence": 28
+    },
+    "before": {
+      "id": 36,
+      "samples": 5,
+      "clear": 0,
+      "offscreen": 4,
+      "longest_s": 0.8
+    },
+    "event": {
+      "time": 51.96519,
+      "end": 55.42782,
+      "seat": 3,
+      "action": "CHI",
+      "tiles": [
+        36,
+        47,
+        49
+      ],
+      "code": "W2",
+      "source": 2
+    },
+    "visibility": [
+      {
+        "id": 36,
+        "samples": 25,
+        "clear": 18,
+        "offscreen": 6,
+        "longest_s": 1.2
+      },
+      {
+        "id": 47,
+        "samples": 25,
+        "clear": 19,
+        "offscreen": 0,
+        "longest_s": 0.0
+      },
+      {
+        "id": 49,
+        "samples": 25,
+        "clear": 23,
+        "offscreen": 0,
+        "longest_s": 0.0
+      }
+    ],
+    "checkpoint": 280,
+    "nearby": [],
+    "v14": {
+      "missing": "无",
+      "extra": "本人手牌2万",
+      "exact": 0
+    },
+    "v15c": {
+      "missing": "无",
+      "extra": "本人手牌2万",
+      "exact": 0
+    },
+    "v16": {
+      "missing": "无",
+      "extra": "本人手牌2万",
+      "exact": 0
+    }
+  },
+  {
+    "case": "copy_in_river",
+    "seed": 1370363,
+    "wall": "c937bf07c02840281891f597452c0ef658af67ebb32dff7dbf201d112ed4a0e8",
+    "glances": [],
+    "trigger_counts": {},
+    "copy": {
+      "id": 53,
+      "samples": 20,
+      "clear": 20,
+      "offscreen": 0,
+      "longest_s": 0.0
+    },
+    "event": {
+      "time": 95.59189,
+      "end": 98.96395,
+      "seat": 3,
+      "action": "PENG",
+      "tiles": [
+        28,
+        39,
+        55
+      ],
+      "code": "B1",
+      "source": 2
+    },
+    "visibility": [
+      {
+        "id": 28,
+        "samples": 25,
+        "clear": 19,
+        "offscreen": 6,
+        "longest_s": 1.2
+      },
+      {
+        "id": 39,
+        "samples": 25,
+        "clear": 19,
+        "offscreen": 5,
+        "longest_s": 1.0
+      },
+      {
+        "id": 55,
+        "samples": 25,
+        "clear": 16,
+        "offscreen": 5,
+        "longest_s": 1.0
+      }
+    ],
+    "checkpoint": 497,
+    "nearby": [],
+    "v14": {
+      "missing": "无",
+      "extra": "无",
+      "exact": 1,
+      "copies": {
+        "position": [
+          "river",
+          3,
+          "B1"
+        ],
+        "expected": 1,
+        "observed": 1
+      }
+    },
+    "v15c": {
+      "missing": "无",
+      "extra": "无",
+      "exact": 1,
+      "copies": {
+        "position": [
+          "river",
+          3,
+          "B1"
+        ],
+        "expected": 1,
+        "observed": 1
+      }
+    },
+    "v16": {
+      "missing": "无",
+      "extra": "无",
+      "exact": 1,
+      "copies": {
+        "position": [
+          "river",
+          3,
+          "B1"
+        ],
+        "expected": 1,
+        "observed": 1
+      }
+    }
+  },
+  {
+    "case": "long_turn",
+    "seed": 1380286,
+    "wall": "aeeb711179299e20ad1b06a94d4506e972dd898e8f02817a3705cd7df63b1605",
+    "glances": [
+      [
+        34.34784,
+        67.34783999999999,
+        20,
+        -55
+      ]
+    ],
+    "trigger_counts": {
+      "row_evidence": 13
+    },
+    "absence": {
+      "id": 12,
+      "samples": 165,
+      "clear": 3,
+      "offscreen": 161,
+      "longest_s": 32.2
+    },
+    "event": {
+      "time": 28.09217,
+      "end": 28.98612,
+      "seat": 0,
+      "action": "PLAY",
+      "tiles": [
+        12
+      ],
+      "code": "W2"
+    },
+    "visibility": [
+      {
+        "id": 12,
+        "samples": 25,
+        "clear": 20,
+        "offscreen": 0,
+        "longest_s": 0.0
+      }
+    ],
+    "checkpoint": 147,
+    "nearby": [],
+    "v14": {
+      "missing": "无",
+      "extra": "无",
+      "exact": 1
+    },
+    "v15c": {
+      "missing": "无",
+      "extra": "无",
+      "exact": 1
+    },
+    "v16": {
+      "missing": "无",
+      "extra": "无",
+      "exact": 1
+    }
+  },
+  {
+    "case": "swap",
+    "seed": 1391077,
+    "wall": "73694d0737e0a690a03c0351567a58884f7b391d33c9cbf18bb2b129252412ef",
+    "glances": [
+      [
+        26.55109,
+        29.45109,
+        22,
+        -29
+      ],
+      [
+        29.45109,
+        32.55109,
+        54,
+        0
+      ]
+    ],
+    "trigger_counts": {
+      "edge_return": 1,
+      "row_evidence": 4
+    },
+    "event": {
+      "time": 25.65936,
+      "end": 28.35109,
+      "seat": -1,
+      "action": "SWAP",
+      "tiles": [
+        4,
+        10,
+        5,
+        17,
+        21,
+        14,
+        28,
+        38,
+        35,
+        47,
+        40,
+        43
+      ],
+      "by_seat": [
+        [
+          4,
+          10,
+          5
+        ],
+        [
+          17,
+          21,
+          14
+        ],
+        [
+          28,
+          38,
+          35
+        ],
+        [
+          47,
+          40,
+          43
+        ]
+      ]
+    },
+    "visibility": [
+      {
+        "id": 4,
+        "samples": 25,
+        "clear": 12,
+        "offscreen": 9,
+        "longest_s": 1.8
+      },
+      {
+        "id": 10,
+        "samples": 25,
+        "clear": 10,
+        "offscreen": 9,
+        "longest_s": 1.8
+      },
+      {
+        "id": 5,
+        "samples": 25,
+        "clear": 12,
+        "offscreen": 10,
+        "longest_s": 2.0
+      },
+      {
+        "id": 17,
+        "samples": 25,
+        "clear": 19,
+        "offscreen": 0,
+        "longest_s": 0.0
+      },
+      {
+        "id": 21,
+        "samples": 25,
+        "clear": 19,
+        "offscreen": 0,
+        "longest_s": 0.0
+      },
+      {
+        "id": 14,
+        "samples": 25,
+        "clear": 21,
+        "offscreen": 0,
+        "longest_s": 0.0
+      },
+      {
+        "id": 28,
+        "samples": 25,
+        "clear": 15,
+        "offscreen": 7,
+        "longest_s": 1.4
+      },
+      {
+        "id": 38,
+        "samples": 25,
+        "clear": 15,
+        "offscreen": 7,
+        "longest_s": 1.4
+      },
+      {
+        "id": 35,
+        "samples": 25,
+        "clear": 14,
+        "offscreen": 7,
+        "longest_s": 1.4
+      },
+      {
+        "id": 47,
+        "samples": 25,
+        "clear": 19,
+        "offscreen": 5,
+        "longest_s": 1.0
+      },
+      {
+        "id": 40,
+        "samples": 25,
+        "clear": 13,
+        "offscreen": 5,
+        "longest_s": 1.0
+      },
+      {
+        "id": 43,
+        "samples": 25,
+        "clear": 11,
+        "offscreen": 5,
+        "longest_s": 1.0
+      }
+    ],
+    "checkpoint": 144,
+    "nearby": [],
+    "v14": {
+      "missing": "本人手牌1筒、本人手牌3筒、本人手牌4筒×2、本人手牌5筒、本人手牌8筒、本人手牌9筒、本人手牌2万、本人手牌5万、本人手牌6万、本人手牌8万×2、本人手牌9万",
+      "extra": "无",
+      "exact": 0
+    },
+    "v15c": {
+      "missing": "本人手牌1筒、本人手牌3筒、本人手牌4筒×2、本人手牌5筒、本人手牌8筒、本人手牌9筒、本人手牌2万、本人手牌5万、本人手牌6万、本人手牌8万×2、本人手牌9万",
+      "extra": "无",
+      "exact": 0
+    },
+    "v16": {
+      "missing": "本人手牌1筒、本人手牌3筒、本人手牌4筒×2、本人手牌5筒、本人手牌8筒、本人手牌9筒、本人手牌2万、本人手牌5万、本人手牌6万、本人手牌8万×2、本人手牌9万",
+      "extra": "无",
+      "exact": 0
+    }
+  }
+]

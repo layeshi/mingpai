@@ -113,6 +113,19 @@ PROFILES["v15c"] = (
 )
 
 
+PROFILES["v16"] = (
+    "v16.py",
+    PROFILES["v15c"][1]
+    + (
+        "recovery.py",
+        "recovery_hand.py",
+        "recovery_packs.py",
+        "recovery_river.py",
+        "v16.py",
+    ),
+)
+
+
 @cache
 def profiles_from(earliest):
     """The profile registry follows release order. Each observer extends its predecessor."""

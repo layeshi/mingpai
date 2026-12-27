@@ -145,11 +145,11 @@ def extract(root, profile, timing=False, claims=False, identity=False):
     return total, games
 
 
-def pair(root, profiles=("v06", "v07")):
+def pair(root, profiles=("v06", "v07"), baseline="baseline"):
     timing = profiles[1] in profiles_from("v08")
     claims = profiles[1] in profiles_from("v09")
     a, old = extract(
-        root / "baseline",
+        root / baseline,
         profiles[0],
         timing,
         claims,
@@ -189,8 +189,9 @@ def pair(root, profiles=("v06", "v07")):
     return out
 
 
-def render(root, profiles=("v06", "v07")):
-    data = pair(root, profiles)
+def render(root, profiles=("v06", "v07"), *, previous=False):
+    baseline = "previous" if previous else "baseline"
+    data = pair(root, profiles, baseline)
     metrics = list(METRICS)
     if profiles[1] in profiles_from("v08"):
         metrics.insert(6, DELIVERY)
@@ -226,7 +227,10 @@ def render(root, profiles=("v06", "v07")):
             'el("errors").replaceChildren(',
             'el("errors").replaceChildren(make("strong",r.timing),',
         )
-    (root / "index.html").write_text(page.replace("PAIRED_DATA", payload))
+    if previous:
+        page = page.replace('href="baseline/index.html"', 'href="previous/index.html"')
+    target = "previous.html" if previous else "index.html"
+    (root / target).write_text(page.replace("PAIRED_DATA", payload))
 
 
 if __name__ == "__main__":
@@ -235,6 +239,7 @@ if __name__ == "__main__":
     versions = p.add_mutually_exclusive_group()
     versions.add_argument("--v08", action="store_true")
     versions.add_argument("--v09", action="store_true")
+    versions.add_argument("--v16", action="store_true")
     versions.add_argument("--v15c", action="store_true")
     versions.add_argument("--v15b", action="store_true")
     versions.add_argument("--v15", action="store_true")
@@ -246,7 +251,9 @@ if __name__ == "__main__":
     args = p.parse_args()
     render(
         args.folder,
-        ("v14", "v15c")
+        ("v14", "v16")
+        if args.v16
+        else ("v14", "v15c")
         if args.v15c
         else ("v14", "v15b")
         if args.v15b

@@ -1,0 +1,1132 @@
+[
+  {
+    "seed": 1290158,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "0to0": 8,
+          "1to1": 50
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 47,
+          "0to0": 3
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 47
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "0to0": 5,
+          "1to1": 53
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 47,
+          "0to0": 3
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1280169,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 26
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 24
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 19
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 26
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 24
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1230318,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 28,
+          "0to0": 9,
+          "0to1": 4
+        },
+        "changed": [
+          {
+            "frame": 481,
+            "now_correct": true
+          },
+          {
+            "frame": 492,
+            "now_correct": true
+          },
+          {
+            "frame": 518,
+            "now_correct": true
+          },
+          {
+            "frame": 529,
+            "now_correct": true
+          }
+        ]
+      },
+      "river_exact": {
+        "totals": {
+          "0to0": 2,
+          "1to1": 31
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 27,
+          "0to0": 3
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 29,
+          "0to0": 5,
+          "0to1": 7
+        },
+        "changed": [
+          {
+            "frame": 464,
+            "now_correct": true
+          },
+          {
+            "frame": 472,
+            "now_correct": true
+          },
+          {
+            "frame": 481,
+            "now_correct": true
+          },
+          {
+            "frame": 492,
+            "now_correct": true
+          },
+          {
+            "frame": 510,
+            "now_correct": true
+          },
+          {
+            "frame": 518,
+            "now_correct": true
+          },
+          {
+            "frame": 529,
+            "now_correct": true
+          }
+        ]
+      },
+      "public_exact": {
+        "totals": {
+          "0to0": 5,
+          "1to1": 28
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1241471,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 23,
+          "0to0": 3
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 20,
+          "0to0": 3
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 23
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 26
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 21,
+          "0to0": 3
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1251793,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 34,
+          "0to0": 25
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 49,
+          "0to0": 2
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 9,
+          "0to0": 23
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 57,
+          "0to0": 2
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 26,
+          "0to0": 25
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1261183,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 24,
+          "0to0": 4
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 23,
+          "0to0": 3
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 23
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 27,
+          "0to0": 1
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 23,
+          "0to0": 3
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1271355,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 30,
+          "0to0": 21,
+          "0to1": 28
+        },
+        "changed": [
+          {
+            "frame": 492,
+            "now_correct": true
+          },
+          {
+            "frame": 500,
+            "now_correct": true
+          },
+          {
+            "frame": 511,
+            "now_correct": true
+          },
+          {
+            "frame": 521,
+            "now_correct": true
+          },
+          {
+            "frame": 529,
+            "now_correct": true
+          },
+          {
+            "frame": 540,
+            "now_correct": true
+          },
+          {
+            "frame": 549,
+            "now_correct": true
+          },
+          {
+            "frame": 558,
+            "now_correct": true
+          },
+          {
+            "frame": 566,
+            "now_correct": true
+          },
+          {
+            "frame": 575,
+            "now_correct": true
+          },
+          {
+            "frame": 640,
+            "now_correct": true
+          },
+          {
+            "frame": 649,
+            "now_correct": true
+          },
+          {
+            "frame": 658,
+            "now_correct": true
+          },
+          {
+            "frame": 666,
+            "now_correct": true
+          },
+          {
+            "frame": 675,
+            "now_correct": true
+          },
+          {
+            "frame": 685,
+            "now_correct": true
+          },
+          {
+            "frame": 696,
+            "now_correct": true
+          },
+          {
+            "frame": 705,
+            "now_correct": true
+          },
+          {
+            "frame": 715,
+            "now_correct": true
+          },
+          {
+            "frame": 724,
+            "now_correct": true
+          },
+          {
+            "frame": 734,
+            "now_correct": true
+          },
+          {
+            "frame": 744,
+            "now_correct": true
+          },
+          {
+            "frame": 764,
+            "now_correct": true
+          },
+          {
+            "frame": 774,
+            "now_correct": true
+          },
+          {
+            "frame": 783,
+            "now_correct": true
+          },
+          {
+            "frame": 793,
+            "now_correct": true
+          },
+          {
+            "frame": 803,
+            "now_correct": true
+          },
+          {
+            "frame": 812,
+            "now_correct": true
+          }
+        ]
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 59,
+          "0to0": 12
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 8,
+          "0to0": 5,
+          "0to1": 39
+        },
+        "changed": [
+          {
+            "frame": 492,
+            "now_correct": true
+          },
+          {
+            "frame": 500,
+            "now_correct": true
+          },
+          {
+            "frame": 511,
+            "now_correct": true
+          },
+          {
+            "frame": 521,
+            "now_correct": true
+          },
+          {
+            "frame": 529,
+            "now_correct": true
+          },
+          {
+            "frame": 540,
+            "now_correct": true
+          },
+          {
+            "frame": 549,
+            "now_correct": true
+          },
+          {
+            "frame": 558,
+            "now_correct": true
+          },
+          {
+            "frame": 566,
+            "now_correct": true
+          },
+          {
+            "frame": 575,
+            "now_correct": true
+          },
+          {
+            "frame": 640,
+            "now_correct": true
+          },
+          {
+            "frame": 649,
+            "now_correct": true
+          },
+          {
+            "frame": 658,
+            "now_correct": true
+          },
+          {
+            "frame": 666,
+            "now_correct": true
+          },
+          {
+            "frame": 675,
+            "now_correct": true
+          },
+          {
+            "frame": 685,
+            "now_correct": true
+          },
+          {
+            "frame": 696,
+            "now_correct": true
+          },
+          {
+            "frame": 705,
+            "now_correct": true
+          },
+          {
+            "frame": 715,
+            "now_correct": true
+          },
+          {
+            "frame": 724,
+            "now_correct": true
+          },
+          {
+            "frame": 734,
+            "now_correct": true
+          },
+          {
+            "frame": 744,
+            "now_correct": true
+          },
+          {
+            "frame": 756,
+            "now_correct": true
+          },
+          {
+            "frame": 764,
+            "now_correct": true
+          },
+          {
+            "frame": 774,
+            "now_correct": true
+          },
+          {
+            "frame": 783,
+            "now_correct": true
+          },
+          {
+            "frame": 793,
+            "now_correct": true
+          },
+          {
+            "frame": 803,
+            "now_correct": true
+          },
+          {
+            "frame": 812,
+            "now_correct": true
+          },
+          {
+            "frame": 821,
+            "now_correct": true
+          },
+          {
+            "frame": 833,
+            "now_correct": true
+          },
+          {
+            "frame": 842,
+            "now_correct": true
+          },
+          {
+            "frame": 851,
+            "now_correct": true
+          },
+          {
+            "frame": 861,
+            "now_correct": true
+          },
+          {
+            "frame": 872,
+            "now_correct": true
+          },
+          {
+            "frame": 881,
+            "now_correct": true
+          },
+          {
+            "frame": 890,
+            "now_correct": true
+          },
+          {
+            "frame": 901,
+            "now_correct": true
+          },
+          {
+            "frame": 912,
+            "now_correct": true
+          }
+        ]
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 40,
+          "0to0": 4,
+          "0to1": 35
+        },
+        "changed": [
+          {
+            "frame": 492,
+            "now_correct": true
+          },
+          {
+            "frame": 500,
+            "now_correct": true
+          },
+          {
+            "frame": 511,
+            "now_correct": true
+          },
+          {
+            "frame": 521,
+            "now_correct": true
+          },
+          {
+            "frame": 529,
+            "now_correct": true
+          },
+          {
+            "frame": 540,
+            "now_correct": true
+          },
+          {
+            "frame": 549,
+            "now_correct": true
+          },
+          {
+            "frame": 558,
+            "now_correct": true
+          },
+          {
+            "frame": 566,
+            "now_correct": true
+          },
+          {
+            "frame": 575,
+            "now_correct": true
+          },
+          {
+            "frame": 594,
+            "now_correct": true
+          },
+          {
+            "frame": 601,
+            "now_correct": true
+          },
+          {
+            "frame": 610,
+            "now_correct": true
+          },
+          {
+            "frame": 620,
+            "now_correct": true
+          },
+          {
+            "frame": 640,
+            "now_correct": true
+          },
+          {
+            "frame": 649,
+            "now_correct": true
+          },
+          {
+            "frame": 658,
+            "now_correct": true
+          },
+          {
+            "frame": 675,
+            "now_correct": true
+          },
+          {
+            "frame": 685,
+            "now_correct": true
+          },
+          {
+            "frame": 705,
+            "now_correct": true
+          },
+          {
+            "frame": 715,
+            "now_correct": true
+          },
+          {
+            "frame": 734,
+            "now_correct": true
+          },
+          {
+            "frame": 744,
+            "now_correct": true
+          },
+          {
+            "frame": 764,
+            "now_correct": true
+          },
+          {
+            "frame": 774,
+            "now_correct": true
+          },
+          {
+            "frame": 803,
+            "now_correct": true
+          },
+          {
+            "frame": 821,
+            "now_correct": true
+          },
+          {
+            "frame": 833,
+            "now_correct": true
+          },
+          {
+            "frame": 842,
+            "now_correct": true
+          },
+          {
+            "frame": 851,
+            "now_correct": true
+          },
+          {
+            "frame": 861,
+            "now_correct": true
+          },
+          {
+            "frame": 872,
+            "now_correct": true
+          },
+          {
+            "frame": 890,
+            "now_correct": true
+          },
+          {
+            "frame": 901,
+            "now_correct": true
+          },
+          {
+            "frame": 912,
+            "now_correct": true
+          }
+        ]
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 26,
+          "0to0": 17,
+          "0to1": 28
+        },
+        "changed": [
+          {
+            "frame": 492,
+            "now_correct": true
+          },
+          {
+            "frame": 500,
+            "now_correct": true
+          },
+          {
+            "frame": 511,
+            "now_correct": true
+          },
+          {
+            "frame": 521,
+            "now_correct": true
+          },
+          {
+            "frame": 529,
+            "now_correct": true
+          },
+          {
+            "frame": 540,
+            "now_correct": true
+          },
+          {
+            "frame": 549,
+            "now_correct": true
+          },
+          {
+            "frame": 558,
+            "now_correct": true
+          },
+          {
+            "frame": 566,
+            "now_correct": true
+          },
+          {
+            "frame": 575,
+            "now_correct": true
+          },
+          {
+            "frame": 640,
+            "now_correct": true
+          },
+          {
+            "frame": 649,
+            "now_correct": true
+          },
+          {
+            "frame": 658,
+            "now_correct": true
+          },
+          {
+            "frame": 666,
+            "now_correct": true
+          },
+          {
+            "frame": 675,
+            "now_correct": true
+          },
+          {
+            "frame": 685,
+            "now_correct": true
+          },
+          {
+            "frame": 696,
+            "now_correct": true
+          },
+          {
+            "frame": 705,
+            "now_correct": true
+          },
+          {
+            "frame": 715,
+            "now_correct": true
+          },
+          {
+            "frame": 724,
+            "now_correct": true
+          },
+          {
+            "frame": 734,
+            "now_correct": true
+          },
+          {
+            "frame": 744,
+            "now_correct": true
+          },
+          {
+            "frame": 764,
+            "now_correct": true
+          },
+          {
+            "frame": 774,
+            "now_correct": true
+          },
+          {
+            "frame": 783,
+            "now_correct": true
+          },
+          {
+            "frame": 793,
+            "now_correct": true
+          },
+          {
+            "frame": 803,
+            "now_correct": true
+          },
+          {
+            "frame": 812,
+            "now_correct": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 1220189,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 4,
+          "0to0": 12,
+          "0to1": 10
+        },
+        "changed": [
+          {
+            "frame": 185,
+            "now_correct": true
+          },
+          {
+            "frame": 265,
+            "now_correct": true
+          },
+          {
+            "frame": 275,
+            "now_correct": true
+          },
+          {
+            "frame": 285,
+            "now_correct": true
+          },
+          {
+            "frame": 295,
+            "now_correct": true
+          },
+          {
+            "frame": 304,
+            "now_correct": true
+          },
+          {
+            "frame": 315,
+            "now_correct": true
+          },
+          {
+            "frame": 343,
+            "now_correct": true
+          },
+          {
+            "frame": 366,
+            "now_correct": true
+          },
+          {
+            "frame": 375,
+            "now_correct": true
+          }
+        ]
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 18,
+          "0to0": 6
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "0to1": 20,
+          "0to0": 1
+        },
+        "changed": [
+          {
+            "frame": 185,
+            "now_correct": true
+          },
+          {
+            "frame": 193,
+            "now_correct": true
+          },
+          {
+            "frame": 202,
+            "now_correct": true
+          },
+          {
+            "frame": 213,
+            "now_correct": true
+          },
+          {
+            "frame": 222,
+            "now_correct": true
+          },
+          {
+            "frame": 235,
+            "now_correct": true
+          },
+          {
+            "frame": 245,
+            "now_correct": true
+          },
+          {
+            "frame": 257,
+            "now_correct": true
+          },
+          {
+            "frame": 265,
+            "now_correct": true
+          },
+          {
+            "frame": 275,
+            "now_correct": true
+          },
+          {
+            "frame": 285,
+            "now_correct": true
+          },
+          {
+            "frame": 295,
+            "now_correct": true
+          },
+          {
+            "frame": 304,
+            "now_correct": true
+          },
+          {
+            "frame": 315,
+            "now_correct": true
+          },
+          {
+            "frame": 343,
+            "now_correct": true
+          },
+          {
+            "frame": 366,
+            "now_correct": true
+          },
+          {
+            "frame": 375,
+            "now_correct": true
+          },
+          {
+            "frame": 385,
+            "now_correct": true
+          },
+          {
+            "frame": 393,
+            "now_correct": true
+          },
+          {
+            "frame": 403,
+            "now_correct": true
+          }
+        ]
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 7,
+          "0to1": 12,
+          "0to0": 7
+        },
+        "changed": [
+          {
+            "frame": 185,
+            "now_correct": true
+          },
+          {
+            "frame": 265,
+            "now_correct": true
+          },
+          {
+            "frame": 275,
+            "now_correct": true
+          },
+          {
+            "frame": 295,
+            "now_correct": true
+          },
+          {
+            "frame": 304,
+            "now_correct": true
+          },
+          {
+            "frame": 315,
+            "now_correct": true
+          },
+          {
+            "frame": 336,
+            "now_correct": true
+          },
+          {
+            "frame": 343,
+            "now_correct": true
+          },
+          {
+            "frame": 366,
+            "now_correct": true
+          },
+          {
+            "frame": 375,
+            "now_correct": true
+          },
+          {
+            "frame": 393,
+            "now_correct": true
+          },
+          {
+            "frame": 403,
+            "now_correct": true
+          }
+        ]
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 2,
+          "0to0": 7,
+          "0to1": 15
+        },
+        "changed": [
+          {
+            "frame": 185,
+            "now_correct": true
+          },
+          {
+            "frame": 213,
+            "now_correct": true
+          },
+          {
+            "frame": 222,
+            "now_correct": true
+          },
+          {
+            "frame": 235,
+            "now_correct": true
+          },
+          {
+            "frame": 245,
+            "now_correct": true
+          },
+          {
+            "frame": 257,
+            "now_correct": true
+          },
+          {
+            "frame": 265,
+            "now_correct": true
+          },
+          {
+            "frame": 275,
+            "now_correct": true
+          },
+          {
+            "frame": 285,
+            "now_correct": true
+          },
+          {
+            "frame": 295,
+            "now_correct": true
+          },
+          {
+            "frame": 304,
+            "now_correct": true
+          },
+          {
+            "frame": 315,
+            "now_correct": true
+          },
+          {
+            "frame": 343,
+            "now_correct": true
+          },
+          {
+            "frame": 366,
+            "now_correct": true
+          },
+          {
+            "frame": 375,
+            "now_correct": true
+          }
+        ]
+      }
+    }
+  }
+]

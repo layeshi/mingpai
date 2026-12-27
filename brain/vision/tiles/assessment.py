@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import shutil
+import subprocess
 import sys
 import tempfile
 from collections import Counter
@@ -193,6 +194,18 @@ def discard_cases(rows, cases, examples, boxes, fps):
                 cases.add(category, f, before, after, t, b)
 
 
+def copy_video(src, dst):
+    # On APFS each offline report can keep its own file without allocating
+    # another copy of the entire video. Ordinary copies work on other volumes.
+    if sys.platform == "darwin":
+        result = subprocess.run(
+            ["/bin/cp", "-c", src.resolve(), dst.resolve()], check=False
+        )
+        if result.returncode == 0 and digest(src) == digest(dst):
+            return
+    shutil.copyfile(src, dst)
+
+
 def assess(job, pred, folder, require_full=False, development=False):
     receipt = verify(job / "video.mp4", pred)
     folder.mkdir()
@@ -360,7 +373,7 @@ def assess(job, pred, folder, require_full=False, development=False):
                 ),
                 file=fp,
             )
-    shutil.copyfile(job / "video.mp4", folder / "video.mp4")
+    copy_video(job / "video.mp4", folder / "video.mp4")
     shutil.copyfile(pred / "receipt.json", folder / "receipt.json")
     saved(
         folder / "checksums.json",

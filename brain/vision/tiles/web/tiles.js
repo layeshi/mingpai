@@ -242,7 +242,105 @@ function compareMove(parent, label, origin, dest, note) {
 
 function moveUpdate(li, u, row) {
   const at = seconds(u.ms) + "　";
-  if (u.kind === "separate_groups") {
+  if (u.kind === "kong_pending") {
+    const extra = u.arrivals.find((t) => !u.previous_set.ids.includes(t.id));
+    const info =
+      sides[u.previous_set.seat] +
+      nameOf(u.arrivals[0]) +
+      "的第四张待核对，暂时保留碰牌";
+    li.textContent = at + info;
+    if (extra) compareMove(li, "比较碰牌和候选", u.prior[0], extra, info);
+  } else if (u.kind === "fourth_checked") {
+    const info =
+      sides[u.observation.seat] + nameOf(u.observation) + "的第四个位置已确认";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "对照第四张",
+      { frame: u.first_frame, id: u.observation.id },
+      { frame: u.frame, id: u.observation.id },
+      info +
+        (u.mode === "positions"
+          ? " · 两次看到四个位置，遮挡时保留原读数"
+          : " · 分别读到同一张牌"),
+    );
+  } else if (u.kind === "kong_reverted") {
+    const info =
+      sides[u.removed.seat] +
+      nameOf(u.removed) +
+      "恢复为碰，第四张连续读为" +
+      nameOf(u.contrary.at(-1));
+    li.textContent = at + info;
+    compareMove(li, "核对撤销依据", u.removed, u.contrary.at(-1), info);
+  } else if (u.kind === "additional_set") {
+    const other = u.occupied.at(-1);
+    const info =
+      "本人另有一组副露 " +
+      showCodes(u.arrivals.map((t) => t.code)) +
+      "，原组保留";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "核对两组位置",
+      { frame: other.frame, id: other.ids[0] },
+      u.arrivals[0],
+      info + " · 两组没有共用同一位置，来源单独核对",
+    );
+  } else if (u.kind === "staggered_set") {
+    const info =
+      sides[u.seat] + "的" + nameOf(u.arrivals[0]) + "分次看清三个位置";
+    li.textContent = at + info;
+    u.pairs.forEach(([a, b], i) =>
+      compareMove(
+        li,
+        "同框 " + (i + 1),
+        a,
+        b,
+        info + " · 三对同框位置相互核对",
+      ),
+    );
+  } else if (u.kind === "chow_taken") {
+    const info =
+      sides[u.seat] +
+      "吃进" +
+      sides[u.origin.seat] +
+      "的" +
+      nameOf(u.origin) +
+      "，原牌河扣除一张";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "查看原位和顺子",
+      u.removed,
+      u.arrivals.find((t) => t.code === u.origin.code),
+      info + " · 原位有遮挡和移动，另两张从手牌区移入",
+    );
+  } else if (u.kind === "exchange_row") {
+    const info = "重新看清换牌后的整排手牌";
+    li.textContent =
+      at + info + " · " + showCodes(u.removed) + " 换入 " + showCodes(u.added);
+    compareMove(
+      li,
+      "换牌前后",
+      u.prior.find((t) => u.removed.includes(t.code)),
+      u.arrivals.find((t) => u.added.includes(t.code)),
+      info + " · 只核对两次牌面，未判断是哪张实体牌换入",
+    );
+  } else if (u.kind === "edge_return" || u.kind === "held_departure") {
+    const info =
+      nameOf(u.origin) +
+      (u.kind === "edge_return"
+        ? "在手牌中重新看清，同名牌分别保留"
+        : "从手牌移入本人牌河");
+    li.textContent = at + info;
+    compareMove(
+      li,
+      u.kind === "edge_return" ? "核对重新入镜" : "查看离手和落点",
+      u.origin,
+      u.observation,
+      info,
+    );
+  } else if (u.kind === "separate_groups") {
     const info = sides[u.seat] + "的顺子与刻子各有" + nameOf(u) + "，保留两组";
     li.textContent = at + info;
     compareMove(
@@ -761,6 +859,11 @@ function showInventory(data) {
     .map((r) => {
       if (reviewLabels[r.reason]) return "";
       switch (r.reason) {
+        case "continuous_hand":
+          return "连续两帧看清完整手牌，已核对边缘的 " + r.ids.length + " 张";
+        case "paired_landing":
+        case "same_seat_landing":
+          return "已区分两张同名牌，可在弃牌记录中查看原位置";
         case "unconfirmed_source":
           return "";
         case "seat_unseen":
@@ -1032,6 +1135,8 @@ function record(data) {
             ? "　" + (e.reported_ms / 1000).toFixed(2) + " 秒报出"
             : "");
         const basis = {
+          paired_landing: "两张同名牌分开后，以原位置核对座位",
+          same_seat_landing: "同座同名牌连续同框，新牌来自手牌方向",
           moving_seat: "画面转动前有两帧落点支持",
           returning_neighbour: "相邻旧牌重新入镜，旁边另有新弃牌",
           pair_checked: "已等待一帧核对旁边的候选",
@@ -1057,6 +1162,16 @@ function record(data) {
         const atReport = log.findLast((f) => f.t_ms === e.reported_ms);
         if (atReport) {
           const dest = { frame: atReport.frame, id: e.id };
+          if (["paired_landing", "same_seat_landing"].includes(e.basis)) {
+            compareMove(li, "区分两张同名牌", e.companion, dest, basis);
+            compareMove(
+              li,
+              "回看原位置",
+              e.proof.origin,
+              e.basis === "paired_landing" ? e.companion : dest,
+              basis,
+            );
+          }
           if (e.basis === "moving_seat")
             compareMove(
               li,
