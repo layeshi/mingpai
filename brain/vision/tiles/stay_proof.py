@@ -88,10 +88,15 @@ class RiverProof:
                     src,
                     {k: note[k] for k in ("play_frame", "reads", "next_frame")},
                 )
-            if note["kind"] in ("river_to_meld", "river_taken"):
+            if note["kind"] in (
+                "river_to_meld",
+                "river_taken",
+                "source_vacated",
+                "group_arrival",
+            ):
                 i = (
                     note["removed"]["id"]
-                    if note["kind"] == "river_taken"
+                    if note["kind"] != "river_to_meld"
                     else note["id"]
                 )
                 self.moves.update(

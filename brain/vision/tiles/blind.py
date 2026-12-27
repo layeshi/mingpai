@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from functools import cache
 from pathlib import Path
 
 HOME = Path(__file__).resolve().parent
@@ -91,6 +92,32 @@ PROFILES["v14"] = (
     PROFILES["v13"][1]
     + ("landing_review.py", "river_stay.py", "clear_spot.py", "v14.py"),
 )
+
+
+PROFILES["v15"] = (
+    "v15.py",
+    PROFILES["v14"][1] + ("reconcile.py", "reconcile_review.py", "taken.py", "v15.py"),
+)
+
+
+PROFILES["v15b"] = (
+    "v15b.py",
+    PROFILES["v15"][1]
+    + ("transfer_window.py", "returning.py", "rechecked.py", "v15b.py"),
+)
+
+
+PROFILES["v15c"] = (
+    "v15c.py",
+    PROFILES["v15b"][1] + ("position_check.py", "position_review.py", "v15c.py"),
+)
+
+
+@cache
+def profiles_from(earliest):
+    """The profile registry follows release order. Each observer extends its predecessor."""
+    versions = tuple(PROFILES)
+    return versions[versions.index(earliest) :]
 
 
 def digest(path):

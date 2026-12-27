@@ -1,0 +1,384 @@
+[
+  {
+    "seed": 1061505,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 9,
+          "0to0": 13
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 15,
+          "0to0": 5
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 9
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 13,
+          "0to0": 9
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 15,
+          "0to0": 5
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1090840,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 50,
+          "0to0": 5
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 45,
+          "0to0": 2
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 42
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 52,
+          "0to0": 3
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 45,
+          "0to0": 2
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1081286,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 5,
+          "0to0": 15
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 3,
+          "0to0": 15
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "0to0": 15
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 9,
+          "0to0": 11
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 3,
+          "0to0": 15
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1050778,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 32,
+          "0to0": 17
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 31,
+          "0to0": 10
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 29,
+          "0to0": 1
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 40,
+          "0to0": 9
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 31,
+          "0to0": 10
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1020972,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 22,
+          "0to0": 4,
+          "0to1": 1
+        },
+        "changed": [
+          {
+            "frame": 207,
+            "now_correct": true
+          }
+        ]
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 21,
+          "0to0": 4
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "0to1": 1,
+          "1to1": 19
+        },
+        "changed": [
+          {
+            "frame": 207,
+            "now_correct": true
+          }
+        ]
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 25,
+          "0to1": 1,
+          "0to0": 1
+        },
+        "changed": [
+          {
+            "frame": 207,
+            "now_correct": true
+          }
+        ]
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 20,
+          "0to0": 4,
+          "0to1": 1
+        },
+        "changed": [
+          {
+            "frame": 207,
+            "now_correct": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 1031302,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 47,
+          "0to0": 11,
+          "0to1": 1
+        },
+        "changed": [
+          {
+            "frame": 548,
+            "now_correct": true
+          }
+        ]
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 48,
+          "0to0": 2
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "0to0": 7,
+          "1to1": 42,
+          "0to1": 1
+        },
+        "changed": [
+          {
+            "frame": 548,
+            "now_correct": true
+          }
+        ]
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 56,
+          "0to0": 2,
+          "0to1": 1
+        },
+        "changed": [
+          {
+            "frame": 548,
+            "now_correct": true
+          }
+        ]
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 41,
+          "0to0": 9,
+          "0to1": 1
+        },
+        "changed": [
+          {
+            "frame": 548,
+            "now_correct": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 1070601,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 41,
+          "0to0": 6
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 34,
+          "0to0": 3,
+          "0to1": 2
+        },
+        "changed": [
+          {
+            "frame": 271,
+            "now_correct": true
+          },
+          {
+            "frame": 280,
+            "now_correct": true
+          }
+        ]
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 33,
+          "0to0": 3
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 45,
+          "0to0": 2
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 34,
+          "0to0": 5
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1040192,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 16,
+          "0to0": 10
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 21,
+          "0to0": 3
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 13,
+          "0to0": 8
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 24,
+          "0to0": 2
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 15,
+          "0to0": 9
+        },
+        "changed": []
+      }
+    }
+  }
+]

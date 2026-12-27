@@ -1,0 +1,316 @@
+[
+  {
+    "seed": 1061505,
+    "frames": 353,
+    "counts": {
+      "different_frames": 4,
+      "removed": 4,
+      "filled": 0,
+      "fixed_excess": 4,
+      "lost": 0,
+      "wrong": 0,
+      "group_arrival": 1,
+      "river_reaffirmed": 1
+    },
+    "events": [
+      {
+        "frame": 254,
+        "kind": "group_arrival",
+        "id": 325,
+        "origin": {
+          "id": 312,
+          "code": "W9",
+          "zone": "river",
+          "seat": 3,
+          "ms": 48400.0,
+          "frame": 242
+        },
+        "basis": "group_arrival",
+        "excess_after": 0,
+        "entity": 24,
+        "zone": "meld",
+        "seat": 1
+      },
+      {
+        "frame": 266,
+        "kind": "river_reaffirmed",
+        "id": 220,
+        "entity": 13,
+        "zone": "river",
+        "seat": 3
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 1090840,
+    "frames": 695,
+    "counts": {
+      "river_reaffirmed": 1
+    },
+    "events": [
+      {
+        "frame": 400,
+        "kind": "river_reaffirmed",
+        "id": 444,
+        "entity": 28,
+        "zone": "river",
+        "seat": 3
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 1081286,
+    "frames": 365,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 1050778,
+    "frames": 614,
+    "counts": {
+      "river_reaffirmed": 5
+    },
+    "events": [
+      {
+        "frame": 360,
+        "kind": "river_reaffirmed",
+        "id": 463,
+        "entity": 48,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 433,
+        "kind": "river_reaffirmed",
+        "id": 463,
+        "entity": 48,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 509,
+        "kind": "river_reaffirmed",
+        "id": 463,
+        "entity": 48,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 558,
+        "kind": "river_reaffirmed",
+        "id": 463,
+        "entity": 48,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 608,
+        "kind": "river_reaffirmed",
+        "id": 463,
+        "entity": 48,
+        "zone": "river",
+        "seat": 2
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 1020972,
+    "frames": 411,
+    "counts": {
+      "called_peers": 3,
+      "different_frames": 3,
+      "removed": 3,
+      "filled": 3,
+      "fixed_excess": 3,
+      "lost": 0,
+      "wrong": 0
+    },
+    "events": [
+      {
+        "frame": 205,
+        "kind": "called_peers",
+        "id": 220,
+        "entity": 7,
+        "zone": "meld",
+        "seat": 0
+      },
+      {
+        "frame": 206,
+        "kind": "called_peers",
+        "id": 220,
+        "entity": 7,
+        "zone": "meld",
+        "seat": 0
+      },
+      {
+        "frame": 207,
+        "kind": "called_peers",
+        "id": 220,
+        "entity": 7,
+        "zone": "meld",
+        "seat": 0
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 1031302,
+    "frames": 734,
+    "counts": {
+      "occupied_river": 3,
+      "called_peers": 5,
+      "different_frames": 6,
+      "removed": 6,
+      "filled": 5,
+      "fixed_excess": 6,
+      "lost": 0,
+      "wrong": 0,
+      "pack_overlap": 1
+    },
+    "events": [
+      {
+        "frame": 531,
+        "kind": "occupied_river",
+        "id": 629,
+        "entity": 2,
+        "zone": "river",
+        "seat": 0
+      },
+      {
+        "frame": 546,
+        "kind": "called_peers",
+        "id": 631,
+        "entity": 7,
+        "zone": "meld",
+        "seat": 0
+      },
+      {
+        "frame": 547,
+        "kind": "called_peers",
+        "id": 631,
+        "entity": 7,
+        "zone": "meld",
+        "seat": 0
+      },
+      {
+        "frame": 548,
+        "kind": "called_peers",
+        "id": 631,
+        "entity": 7,
+        "zone": "meld",
+        "seat": 0
+      },
+      {
+        "frame": 549,
+        "kind": "called_peers",
+        "id": 631,
+        "entity": 7,
+        "zone": "meld",
+        "seat": 0
+      },
+      {
+        "frame": 550,
+        "kind": "called_peers",
+        "id": 631,
+        "entity": 7,
+        "zone": "meld",
+        "seat": 0
+      },
+      {
+        "frame": 578,
+        "kind": "pack_overlap",
+        "id": 688,
+        "entity": 7,
+        "zone": "meld",
+        "seat": 0
+      },
+      {
+        "frame": 597,
+        "kind": "occupied_river",
+        "id": 704,
+        "entity": 45,
+        "zone": "river",
+        "seat": 0
+      },
+      {
+        "frame": 629,
+        "kind": "occupied_river",
+        "id": 751,
+        "entity": 45,
+        "zone": "river",
+        "seat": 0
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 1070601,
+    "frames": 592,
+    "counts": {
+      "different_frames": 30,
+      "removed": 30,
+      "filled": 0,
+      "fixed_excess": 30,
+      "lost": 0,
+      "wrong": 0,
+      "source_vacated": 1,
+      "group_arrival": 1,
+      "river_reaffirmed": 1
+    },
+    "events": [
+      {
+        "frame": 227,
+        "kind": "source_vacated",
+        "id": 385,
+        "origin": {
+          "id": 258,
+          "code": "W8",
+          "zone": "river",
+          "seat": 3,
+          "ms": 42400.0,
+          "frame": 212
+        },
+        "basis": "exposed_pair",
+        "excess_after": 0,
+        "entity": 30,
+        "zone": "meld",
+        "seat": 1
+      },
+      {
+        "frame": 265,
+        "kind": "group_arrival",
+        "id": 418,
+        "origin": {
+          "id": 399,
+          "code": "T8",
+          "zone": "river",
+          "seat": 1,
+          "ms": 49000.0,
+          "frame": 245
+        },
+        "basis": "group_arrival",
+        "excess_after": 0
+      },
+      {
+        "frame": 562,
+        "kind": "river_reaffirmed",
+        "id": 571,
+        "entity": 46,
+        "zone": "river",
+        "seat": 1
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 1040192,
+    "frames": 406,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  }
+]

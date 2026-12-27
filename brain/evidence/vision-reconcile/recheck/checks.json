@@ -1,0 +1,845 @@
+[
+  {
+    "seed": 730082,
+    "frames": 682,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 790008,
+    "frames": 591,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 750342,
+    "frames": 774,
+    "counts": {
+      "occupied_river": 2,
+      "river_reaffirmed": 4
+    },
+    "events": [
+      {
+        "frame": 454,
+        "kind": "occupied_river",
+        "id": 608,
+        "entity": 46,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 527,
+        "kind": "river_reaffirmed",
+        "id": 606,
+        "entity": 59,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 640,
+        "kind": "occupied_river",
+        "id": 812,
+        "entity": 31,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 724,
+        "kind": "river_reaffirmed",
+        "id": 606,
+        "entity": 59,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 727,
+        "kind": "river_reaffirmed",
+        "id": 673,
+        "entity": 31,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 754,
+        "kind": "river_reaffirmed",
+        "id": 786,
+        "entity": 41,
+        "zone": "river",
+        "seat": 2
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 781521,
+    "frames": 416,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 761392,
+    "frames": 428,
+    "counts": {
+      "renewed_read": 62,
+      "different_frames": 13,
+      "removed": 13,
+      "filled": 0,
+      "fixed_excess": 0,
+      "lost": 13,
+      "wrong": 0
+    },
+    "events": [
+      {
+        "frame": 347,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 348,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 349,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 350,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 351,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 352,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 353,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 354,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 355,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 356,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 357,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 358,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 359,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 360,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 361,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 362,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 363,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 364,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 365,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 366,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 367,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 368,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 369,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 370,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 371,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 372,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 373,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 374,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 375,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 376,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 377,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 378,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 379,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 380,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 381,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 382,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 383,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 384,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 385,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 386,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 387,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 388,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 389,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 390,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 391,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 392,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 393,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 394,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 395,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 396,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 397,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 398,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 399,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 400,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 401,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 402,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 403,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 410,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 411,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 412,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 413,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 414,
+        "kind": "renewed_read",
+        "id": 431,
+        "origin": 339,
+        "entity": 20,
+        "zone": "river",
+        "seat": 3
+      }
+    ],
+    "new_errors": [
+      [
+        415,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        416,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        417,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        418,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        419,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        420,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        421,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        422,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        423,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        424,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        425,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        426,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ],
+      [
+        427,
+        [
+          [
+            "river",
+            3,
+            "W9",
+            1
+          ]
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "seed": 741847,
+    "frames": 403,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 770633,
+    "frames": 903,
+    "counts": {
+      "occupied_river": 1
+    },
+    "events": [
+      {
+        "frame": 451,
+        "kind": "occupied_river",
+        "id": 495,
+        "entity": 4,
+        "zone": "river",
+        "seat": 2
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 721484,
+    "frames": 399,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  }
+]

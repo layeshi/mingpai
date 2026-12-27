@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 
 from assessment import read, saved
-from blind import digest
+from blind import digest, profiles_from
 from discards import WINDOW, score_discards
 
 
@@ -275,13 +275,13 @@ def audit(root, predictions):
             "profile": receipt.get("profile", "v06"),
             **delivery(report, rows),
         }
-        if result["profile"] in ("v08", "v09", "v10", "v11", "v12", "v13", "v14"):
+        if result["profile"] in profiles_from("v08"):
             with track.open() as fp:
                 result["sources"] = provenance(
                     fp,
                     rows,
-                    result["profile"] in ("v12", "v13", "v14"),
-                    result["profile"] == "v14",
+                    result["profile"] in profiles_from("v12"),
+                    result["profile"] in profiles_from("v14"),
                 )
         results.append(result)
     return results

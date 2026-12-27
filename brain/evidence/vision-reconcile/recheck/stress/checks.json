@@ -1,0 +1,189 @@
+[
+  {
+    "seed": 890265,
+    "frames": 599,
+    "counts": {
+      "river_reaffirmed": 2
+    },
+    "events": [
+      {
+        "frame": 348,
+        "kind": "river_reaffirmed",
+        "id": 331,
+        "entity": 54,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 403,
+        "kind": "river_reaffirmed",
+        "id": 358,
+        "entity": 55,
+        "zone": "river",
+        "seat": 3
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 820543,
+    "frames": 381,
+    "counts": {
+      "river_reaffirmed": 2
+    },
+    "events": [
+      {
+        "frame": 327,
+        "kind": "river_reaffirmed",
+        "id": 336,
+        "entity": 33,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 379,
+        "kind": "river_reaffirmed",
+        "id": 336,
+        "entity": 33,
+        "zone": "river",
+        "seat": 2
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 830927,
+    "frames": 635,
+    "counts": {
+      "occupied_river": 2,
+      "river_reaffirmed": 1
+    },
+    "events": [
+      {
+        "frame": 452,
+        "kind": "occupied_river",
+        "id": 549,
+        "entity": 37,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 487,
+        "kind": "river_reaffirmed",
+        "id": 503,
+        "entity": 42,
+        "zone": "river",
+        "seat": 3
+      },
+      {
+        "frame": 550,
+        "kind": "occupied_river",
+        "id": 529,
+        "entity": 37,
+        "zone": "river",
+        "seat": 2
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 860788,
+    "frames": 365,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 881360,
+    "frames": 379,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 841062,
+    "frames": 503,
+    "counts": {
+      "pack_overlap": 2
+    },
+    "events": [
+      {
+        "frame": 275,
+        "kind": "pack_overlap",
+        "id": 320,
+        "entity": 24,
+        "zone": "meld",
+        "seat": 0
+      },
+      {
+        "frame": 275,
+        "kind": "pack_overlap",
+        "id": 321,
+        "entity": 25,
+        "zone": "meld",
+        "seat": 0
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 851643,
+    "frames": 764,
+    "counts": {
+      "occupied_river": 1
+    },
+    "events": [
+      {
+        "frame": 502,
+        "kind": "occupied_river",
+        "id": 592,
+        "entity": 13,
+        "zone": "river",
+        "seat": 0
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 871932,
+    "frames": 610,
+    "counts": {
+      "river_reaffirmed": 4
+    },
+    "events": [
+      {
+        "frame": 369,
+        "kind": "river_reaffirmed",
+        "id": 284,
+        "entity": 4,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 425,
+        "kind": "river_reaffirmed",
+        "id": 284,
+        "entity": 4,
+        "zone": "river",
+        "seat": 2
+      },
+      {
+        "frame": 590,
+        "kind": "river_reaffirmed",
+        "id": 512,
+        "entity": 65,
+        "zone": "river",
+        "seat": 1
+      },
+      {
+        "frame": 591,
+        "kind": "river_reaffirmed",
+        "id": 284,
+        "entity": 4,
+        "zone": "river",
+        "seat": 2
+      }
+    ],
+    "new_errors": []
+  }
+]

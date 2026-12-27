@@ -7,7 +7,7 @@ from pathlib import Path
 
 from action_memory import key
 from assessment import read, saved
-from blind import digest, verify
+from blind import digest, profiles_from, verify
 from clear_spot import plane, vacant
 from evaluate import match
 from move_audit import witness
@@ -119,7 +119,7 @@ def verify_round(job, pred, folder):
     receipt = verify(job / "video.mp4", pred)
     hashes = read(folder / "checksums.json")
     if (
-        receipt.get("profile") != "v14"
+        receipt.get("profile") not in profiles_from("v14")
         or receipt != read(folder / "receipt.json")
         or digest(folder / "report.json") != hashes["results"]["report.json"]
         or any(digest(job / n) != v for n, v in hashes["source"].items())

@@ -108,7 +108,10 @@ function compareButton(
         ms: earlier.t_ms,
         move: { id: lastId, frame: later.frame, ms: later.t_ms },
       },
-      explanation + " · " + seconds(earlier.t_ms) + " → " + seconds(later.t_ms),
+      explanation +
+        (earlier.frame === later.frame
+          ? " · 同帧不同位置 · " + seconds(earlier.t_ms)
+          : " · " + seconds(earlier.t_ms) + " → " + seconds(later.t_ms)),
     );
   parent.append(button);
 }
@@ -239,7 +242,166 @@ function compareMove(parent, label, origin, dest, note) {
 
 function moveUpdate(li, u, row) {
   const at = seconds(u.ms) + "　";
-  if (u.kind === "river_retained") {
+  if (u.kind === "separate_groups") {
+    const info = sides[u.seat] + "的顺子与刻子各有" + nameOf(u) + "，保留两组";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "分开核对两组",
+      u.chow.find((t) => t.code === u.code),
+      u.pung[0],
+      info + " · 六张牌分别可见，没有把顺子中的同名牌计为杠",
+    );
+  } else if (u.kind === "separate_row") {
+    const info =
+      "本人副露 " +
+      showCodes(u.arrivals.map((t) => t.code)) +
+      " · 与手牌之间有明显间隔";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "比对两排位置",
+      u.arrivals[0],
+      { frame: u.frame, id: u.hand },
+      info + "。连续看清整组，未据此认定取自哪家",
+    );
+  } else if (u.kind === "brief_arrival") {
+    const info =
+      sides[u.removed.seat] +
+      "牌河移出 " +
+      nameOf(u.removed) +
+      " · " +
+      sides[u.seat] +
+      "已看到整组";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "核对短暂停留",
+      u.removed,
+      u.arrivals[0],
+      info + "。原位置有两次读数，未补报弃牌，单张去向待确认",
+    );
+  } else if (u.kind === "edge_read") {
+    const info =
+      sides[u.observation.seat] +
+      "副露旁的小牌读成" +
+      nameOf(u.observation) +
+      "，暂不计入";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "查看组外读数",
+      u.support[0],
+      u.observation,
+      info + " · 与刚确认的同组牌面不一致，未补猜第四张",
+    );
+  } else if (u.kind === "pending_hand_edge") {
+    const info =
+      "本人手牌短暂少见一张" + nameOf(u.observation) + "，沿用先前读数";
+    li.textContent = at + info;
+    const button = document.createElement("button");
+    button.textContent = "看原手牌";
+    button.onclick = () => inspectSource(u.observation, info);
+    li.append(button);
+  } else if (u.kind === "group_arrival") {
+    const src = u.removed;
+    const info =
+      sides[src.seat] +
+      "牌河移出 " +
+      nameOf(src) +
+      " · " +
+      sides[u.seat] +
+      "同时看清两张同名副露";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "查看接收方",
+      src,
+      u.arrivals.at(-1),
+      info + "。原牌不再可见，仅核对张数，尚未确认单张去向",
+    );
+  } else if (u.kind === "hand_arrival") {
+    const info = "本人副露看清三张" + nameOf(u.arrivals[0]) + "，手牌移出两张";
+    li.textContent = at + info;
+    u.removed.forEach((src, index) =>
+      compareMove(
+        li,
+        "复核手牌 " + (index + 1),
+        src,
+        u.arrivals[index],
+        info + " · 仅核对手牌数量，未确认单张去向",
+      ),
+    );
+  } else if (u.kind === "river_reaffirmed") {
+    const info =
+      sides[u.origin.seat] +
+      "牌河 " +
+      nameOf(u.origin) +
+      " · 连续 " +
+      u.frames.length +
+      " 帧确认原座位";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "复核原落点",
+      u.origin,
+      u.observation,
+      info + "，未重复报出",
+    );
+  } else if (u.kind === "source_vacated") {
+    const src = u.removed;
+    const label = sides[src.seat] + "牌河移出 " + nameOf(src);
+    const why =
+      u.vacancy.length >= 2
+        ? u.vacancy.length + " 帧显示原位置已空"
+        : "原牌被遮挡，随后同时看清两张同名副露";
+    li.textContent = at + label + " · " + sides[u.seat] + "副露可见";
+    compareMove(
+      li,
+      "查看取牌依据",
+      src,
+      u.arrivals.at(-1),
+      label + " · " + why + "。仅核对张数，单张去向待确认",
+    );
+  } else if (u.kind === "source_restored") {
+    const info = nameOf(u.observation) + " · 在原牌河再次看清，恢复计数";
+    li.textContent = at + info;
+    compareMove(li, "查看恢复依据", u.removed, u.observation, info);
+  } else if (u.kind === "pack_overlap") {
+    const t = u.observation;
+    const info = nameOf(t) + " · 与本人已确认副露的排列重合，未再计入手牌";
+    li.textContent = at + info;
+    const pack = { frame: u.reference_frame, id: u.reference_id };
+    compareMove(
+      li,
+      "比对副露与手牌",
+      pack,
+      t,
+      info + "。对照同组牌，不推断实体编号",
+    );
+  } else if (u.kind === "isolated_meld") {
+    const t = u.observation;
+    const info =
+      sides[t.seat] + " " + nameOf(t) + " · 与同席副露距离和大小不符，暂不计入";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "查看同席位置",
+      { frame: u.frame, id: u.support[0] },
+      t,
+      info,
+    );
+  } else if (u.kind === "occupied_river") {
+    const info =
+      sides[u.origin.seat] +
+      "牌河 " +
+      nameOf(u.origin) +
+      " · 同一位置又读到" +
+      nameOf(u.observation) +
+      "，暂沿用原读数";
+    li.textContent = at + info;
+    compareMove(li, "核对冲突读数", u.origin, u.observation, info);
+  } else if (u.kind === "river_retained") {
     const src = u.source;
     const where = sides[src.seat] + "牌河 " + nameOf(src);
     li.textContent =
@@ -371,6 +533,9 @@ function moveUpdate(li, u, row) {
 }
 
 const reviewLabels = {
+  possible_take: "与上一家弃牌同名，可能正在被取走，暂缓报出",
+  old_pair: "此前已经看清两张同名牌，转头后未重复报出",
+  simultaneous_faces: "两张牌先后翻开，暂不计入弃牌",
   same_spot: "旧牌重新入镜，未重复报出",
   paired_flips: "相邻翻牌，未确认是弃牌",
   successive_flips: "同一座位接连翻牌，暂不计入弃牌",
@@ -389,9 +554,31 @@ function showRiverReview() {
     prior = note.prior;
   const names = notes.map(nameOf).join("、");
   const message =
-    sides[note.seat] + " · " + names + " · " + reviewLabels[note.reason];
+    (sides[note.seat] || "座位待核") +
+    " · " +
+    names +
+    " · " +
+    reviewLabels[note.reason];
   box.textContent = seconds(row.t_ms) + "　" + message;
-  if (note.reason === "same_spot") {
+  if (note.reason === "possible_take") {
+    compareMove(box, "对照前次弃牌", prior, note, message);
+  } else if (note.reason === "old_pair") {
+    const earlier = frameAt(note.prior_frames.at(-1));
+    const seen = earlier?.tiles.find(
+      (t) => t.zone === "river" && t.seat === note.seat && t.code === note.code,
+    );
+    if (seen)
+      compareButton(
+        box,
+        "对照两张旧牌",
+        earlier,
+        seen.id,
+        row,
+        note.id,
+        message + " · 请展开整桌位置核对",
+      );
+    else box.append(" · 来源超出当前回看范围");
+  } else if (note.reason === "same_spot") {
     compareMove(
       box,
       "对照原位置",
@@ -712,7 +899,21 @@ function showInventory(data) {
         "aria-label",
         (conflicts.has(t.code) ? "张数冲突 · " : "") + info,
       );
-      button.onclick = () => inspectSource(t, info);
+      const renewed =
+        t.zone === "river" &&
+        frameAt(t.frame)?.tiles.find((a) => a.id === t.id)?.renewed_read;
+      if (renewed) {
+        button.classList.add("renewed");
+        button.textContent += " · 复核";
+        const note = info + " · 重现读数与原座位一致，未重复报出";
+        button.title = note;
+        button.setAttribute(
+          "aria-label",
+          (conflicts.has(t.code) ? "张数冲突 · " : "") + note,
+        );
+        button.onclick = () =>
+          inspectSource({ ...renewed.origin, move: t }, note);
+      } else button.onclick = () => inspectSource(t, info);
       list.append(button);
     }
     if (pack) {
@@ -831,6 +1032,17 @@ function record(data) {
             ? "　" + (e.reported_ms / 1000).toFixed(2) + " 秒报出"
             : "");
         const basis = {
+          moving_seat: "画面转动前有两帧落点支持",
+          returning_neighbour: "相邻旧牌重新入镜，旁边另有新弃牌",
+          pair_checked: "已等待一帧核对旁边的候选",
+          seat_after_turn: "转头后连续两帧确认落座",
+          count_increase: "两次同时看清原牌与新增同名牌",
+          hand_pan: "转头前手内有两张同名牌，随后看清新落点",
+          changed_read: "解除遮挡后两帧读数一致，已更正牌面",
+          released_copy: "核对了手牌离开和此前两帧空位",
+          claim_seat: "根据副露接收座位和多帧落点复核",
+          interrupted_read: "前后两次读数一致，并核对了原空位",
+          carried_copy: "看清移动牌，落位时另有一张同名牌",
           retried_landing: "手牌离手后换号，连续两帧确认落位",
           edge_landing: "从画面边缘入镜，连续两帧确认",
           covered_arrival: "遮挡解除后连续两帧看清牌面",
@@ -843,6 +1055,83 @@ function record(data) {
         }[e.basis];
         if (basis) li.append("　" + basis);
         const atReport = log.findLast((f) => f.t_ms === e.reported_ms);
+        if (atReport) {
+          const dest = { frame: atReport.frame, id: e.id };
+          if (e.basis === "moving_seat")
+            compareMove(
+              li,
+              "核对转头前位置",
+              { frame: e.vote_frames[0], id: e.id },
+              dest,
+              basis + sides[e.seat] + "，按当前时间报出",
+            );
+          if (e.basis === "returning_neighbour")
+            compareMove(
+              li,
+              "核对相邻新牌",
+              e.origin,
+              dest,
+              basis + " · 两张牌在落位时同时可见",
+            );
+          if (e.basis === "pair_checked")
+            compareMove(
+              li,
+              "核对相邻候选",
+              { frame: e.proposal_frame, id: e.id },
+              dest,
+              basis,
+            );
+          if (e.basis === "seat_after_turn")
+            compareMove(
+              li,
+              "核对转头后落点",
+              { frame: e.proposal_frame, id: e.id },
+              dest,
+              "初始候选为" +
+                sides[e.proposal_seat] +
+                "，连续两帧支持" +
+                sides[e.seat],
+            );
+          if (e.basis === "changed_read")
+            compareMove(
+              li,
+              "核对遮挡后读数",
+              { frame: e.prior_frame, id: e.prior_id },
+              dest,
+              basis,
+            );
+          if (e.basis === "count_increase")
+            compareMove(
+              li,
+              "查看新增同名牌",
+              e.existing,
+              dest,
+              basis + " · 展开整桌位置可同时看到两张牌",
+            );
+          if (e.basis === "released_copy" || e.basis === "hand_pan")
+            compareMove(
+              li,
+              "对照手牌和落点",
+              e.origin || e.held[0],
+              dest,
+              basis + " · 未确认同一张实体牌",
+            );
+        }
+        if (e.basis === "claim_seat" && atReport) {
+          compareMove(
+            li,
+            "比对报出座位",
+            { frame: e.vote_frames[0], id: e.id },
+            { frame: atReport.frame, id: e.id },
+            nameOf(e) +
+              " · 初始候选为" +
+              sides[e.proposal_seat] +
+              "，结合刚才的副露和 " +
+              e.vote_frames.length +
+              " 帧落点，改记" +
+              sides[e.seat],
+          );
+        }
         const retry = atReport?.tiles.find((t) => t.id === e.id)?.landing_retry;
         if (retry && e.basis !== "retried_landing")
           li.append("　换号后重新核对落位");

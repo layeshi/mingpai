@@ -14,6 +14,7 @@ os.environ.setdefault("OPENCV_IO_MAX_IMAGE_PIXELS", str(2560 * 2560))
 
 import cv2
 import numpy as np
+from blind import profiles_from
 from dual_reader import DualReader, layout
 from flow import Flow
 from live_review import LiveObserver
@@ -28,6 +29,9 @@ from v10 import Observer as RiverObserver
 from v12 import Observer as PackObserver
 from v13 import Observer as MoveObserver
 from v14 import Observer as RiverStayObserver
+from v15 import Observer as ReconcileObserver
+from v15b import Observer as RecheckedObserver
+from v15c import Observer as PositionObserver
 
 WEB = Path(__file__).resolve().parent / "web"
 TYPES = {
@@ -64,7 +68,7 @@ class Viewer(ThreadingHTTPServer):
         )
         result = (
             tracker.step(row, image, self.reader)
-            if self.profile in ("v09", "v10", "v11", "v12", "v13", "v14")
+            if self.profile in profiles_from("v09")
             else tracker.step(row)
         )
         if key:
@@ -156,7 +160,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(port, finder, faces, profile):
-    current = profile in ("v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14")
+    current = profile in profiles_from("v07")
     cv2.setNumThreads(3 if current else 4)
     with Viewer(("127.0.0.1", port), Handler) as server:
         server.profile = profile
@@ -171,6 +175,9 @@ def serve(port, finder, faces, profile):
             "v12": PackObserver,
             "v13": MoveObserver,
             "v14": RiverStayObserver,
+            "v15": ReconcileObserver,
+            "v15b": RecheckedObserver,
+            "v15c": PositionObserver,
         }[profile]
         server.grip = Moving()
         server.sessions = {}
@@ -185,22 +192,13 @@ if __name__ == "__main__":
     p.add_argument("--port", type=int, default=8779)
     p.add_argument(
         "--profile",
-        choices=("v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14"),
+        choices=profiles_from("v06"),
     )
     p.add_argument("--finder", type=Path)
     p.add_argument("--faces", type=Path)
     args = p.parse_args()
     custom = args.finder or args.faces
-    if custom and args.profile in (
-        "v07",
-        "v08",
-        "v09",
-        "v10",
-        "v11",
-        "v12",
-        "v13",
-        "v14",
-    ):
+    if custom and args.profile in profiles_from("v07"):
         p.error("自定义模型参数仅适用于单检测器模式")
     serve(
         args.port,

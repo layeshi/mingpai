@@ -1,0 +1,69 @@
+[
+  {
+    "seed": 561358,
+    "frames": 439,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 580031,
+    "frames": 376,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 571934,
+    "frames": 926,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 541143,
+    "frames": 410,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 550432,
+    "frames": 724,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 590569,
+    "frames": 710,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 531097,
+    "frames": 672,
+    "counts": {
+      "occupied_river": 1
+    },
+    "events": [
+      {
+        "frame": 611,
+        "kind": "occupied_river",
+        "id": 696,
+        "entity": 66,
+        "zone": "river",
+        "seat": 1
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 521335,
+    "frames": 535,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  }
+]

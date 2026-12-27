@@ -1,0 +1,79 @@
+{
+  "profile": "v15b",
+  "development": true,
+  "jpeg": 0.97,
+  "samples": {
+    "samples": 809,
+    "exported": 808,
+    "first": 1,
+    "duration": 161.8,
+    "reported": 25,
+    "reviews": [
+      "reveal",
+      "reveal",
+      "reveal"
+    ],
+    "moves": 3,
+    "seats": 0,
+    "replaced": 0
+  },
+  "observations": {
+    "seed": 451707,
+    "exported": 808,
+    "frames": 809,
+    "positions": {
+      "river_exact": 52,
+      "river_points": 55,
+      "exact": 41,
+      "checkpoints": 63,
+      "hand_exact": 42,
+      "meld_exact": 30,
+      "conflict_frames": 0
+    },
+    "delivered": {
+      "total": 26,
+      "reported": 25,
+      "visible": 26,
+      "review": 0,
+      "unseen": 0,
+      "visible_correct": 25,
+      "visible_missed": 1,
+      "visible_wrong_code": 0,
+      "visible_wrong_seat": 0,
+      "visible_wrong_both": 0,
+      "visible_unknown": 0,
+      "duplicate": 0,
+      "extra": 0,
+      "out_of_order": 0,
+      "unverified_reports": 0
+    },
+    "errors": [
+      {
+        "ref": {
+          "seat": 3,
+          "code": "B8",
+          "time": 54.69954,
+          "id": 1,
+          "until": 56.19954,
+          "seen": 7,
+          "partial": 7,
+          "evidence": {
+            "clear": 7,
+            "detected": 7,
+            "named": 6,
+            "located": 6
+          }
+        },
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ]
+  },
+  "updates": {
+    "hand_confirmed": 4,
+    "river_to_meld": 3,
+    "pack_confirmed": 3,
+    "occupied_river": 3,
+    "source_vacated": 2
+  }
+}

@@ -1,0 +1,845 @@
+{
+  "development": true,
+  "history": {
+    "games": 36,
+    "frames": 19930,
+    "v15": {
+      "state": {
+        "checkpoints": 1470,
+        "exact": 1171,
+        "public_points": 1290,
+        "public_exact": 1102,
+        "hand_points": 1470,
+        "hand_exact": 1305,
+        "river_points": 1273,
+        "river_exact": 1213,
+        "meld_points": 1064,
+        "meld_exact": 926,
+        "conflict_frames": 0,
+        "hand_truth": 17344,
+        "hand_correct": 16203,
+        "hand_missing": 1141,
+        "hand_excess": 12,
+        "river_truth": 10895,
+        "river_correct": 10846,
+        "river_missing": 49,
+        "river_excess": 19,
+        "meld_truth": 7534,
+        "meld_correct": 7224,
+        "meld_missing": 310,
+        "meld_excess": 7,
+        "public_truth": 18429,
+        "public_correct": 18070,
+        "public_missing": 359,
+        "public_excess": 26
+      },
+      "delivered": {
+        "total": 581,
+        "reported": 580,
+        "visible": 566,
+        "review": 15,
+        "unseen": 0,
+        "visible_correct": 565,
+        "visible_missed": 1,
+        "visible_wrong_code": 0,
+        "visible_wrong_seat": 0,
+        "visible_wrong_both": 0,
+        "visible_unknown": 0,
+        "duplicate": 0,
+        "extra": 3,
+        "out_of_order": 0,
+        "unverified_reports": 12,
+        "review_correct": 12,
+        "review_unreported": 3
+      },
+      "claims": {
+        "calls": 102,
+        "source_visible": 100,
+        "no_extra": 100,
+        "complete": 86,
+        "both": 86,
+        "exchanges": 18,
+        "hand_exact": 10,
+        "hand_excess": 0,
+        "hand_missing": 91
+      }
+    },
+    "v15b": {
+      "state": {
+        "checkpoints": 1470,
+        "exact": 1171,
+        "public_points": 1290,
+        "public_exact": 1102,
+        "hand_points": 1470,
+        "hand_exact": 1305,
+        "river_points": 1273,
+        "river_exact": 1213,
+        "meld_points": 1064,
+        "meld_exact": 926,
+        "conflict_frames": 0,
+        "hand_truth": 17344,
+        "hand_correct": 16203,
+        "hand_missing": 1141,
+        "hand_excess": 12,
+        "river_truth": 10895,
+        "river_correct": 10846,
+        "river_missing": 49,
+        "river_excess": 19,
+        "meld_truth": 7534,
+        "meld_correct": 7224,
+        "meld_missing": 310,
+        "meld_excess": 7,
+        "public_truth": 18429,
+        "public_correct": 18070,
+        "public_missing": 359,
+        "public_excess": 26
+      },
+      "delivered": {
+        "total": 581,
+        "reported": 580,
+        "visible": 566,
+        "review": 15,
+        "unseen": 0,
+        "visible_correct": 565,
+        "visible_missed": 1,
+        "visible_wrong_code": 0,
+        "visible_wrong_seat": 0,
+        "visible_wrong_both": 0,
+        "visible_unknown": 0,
+        "duplicate": 0,
+        "extra": 3,
+        "out_of_order": 0,
+        "unverified_reports": 12,
+        "review_correct": 12,
+        "review_unreported": 3
+      },
+      "claims": {
+        "calls": 102,
+        "source_visible": 100,
+        "no_extra": 100,
+        "complete": 86,
+        "both": 86,
+        "exchanges": 18,
+        "hand_exact": 10,
+        "hand_excess": 0,
+        "hand_missing": 91
+      }
+    },
+    "changes": {
+      "exact": {
+        "1to1": 1171,
+        "0to0": 299
+      },
+      "river_exact": {
+        "1to1": 1213,
+        "0to0": 60
+      },
+      "meld_exact": {
+        "1to1": 926,
+        "0to0": 138
+      },
+      "hand_exact": {
+        "1to1": 1305,
+        "0to0": 165
+      },
+      "public_exact": {
+        "1to1": 1102,
+        "0to0": 188
+      }
+    },
+    "transfers": {
+      "group_support": 2,
+      "occupied_river": 22,
+      "interrupted_read": 1,
+      "different_frames": 8,
+      "removed": 8,
+      "filled": 0,
+      "fixed_excess": 8,
+      "lost": 0,
+      "wrong": 0,
+      "group_arrival": 2,
+      "source_vacated": 3,
+      "pack_overlap": 12,
+      "river_reaffirmed": 38,
+      "isolated_meld": 1,
+      "simultaneous_faces": 4,
+      "claim_seat": 1,
+      "carried_copy": 1
+    },
+    "controls": {
+      "v15": {
+        "river_exact": 1213,
+        "hand_exact": 1305,
+        "meld_exact": 926,
+        "exact": 1171,
+        "conflict_frames": 0,
+        "delivered_correct": 565,
+        "discard_extra": 3,
+        "left_behind": 2,
+        "meld_complete": 86
+      },
+      "full": {
+        "river_exact": 1213,
+        "hand_exact": 1305,
+        "meld_exact": 926,
+        "exact": 1171,
+        "conflict_frames": 0,
+        "delivered_correct": 565,
+        "discard_extra": 3,
+        "left_behind": 2,
+        "meld_complete": 86
+      },
+      "no_transfer": {
+        "river_exact": 1213,
+        "hand_exact": 1305,
+        "meld_exact": 926,
+        "exact": 1171,
+        "conflict_frames": 0,
+        "delivered_correct": 565,
+        "discard_extra": 3,
+        "left_behind": 2,
+        "meld_complete": 86
+      },
+      "no_return": {
+        "river_exact": 1213,
+        "hand_exact": 1305,
+        "meld_exact": 926,
+        "exact": 1171,
+        "conflict_frames": 0,
+        "delivered_correct": 565,
+        "discard_extra": 3,
+        "left_behind": 2,
+        "meld_complete": 86
+      },
+      "no_landing": {
+        "river_exact": 1213,
+        "hand_exact": 1305,
+        "meld_exact": 926,
+        "exact": 1171,
+        "conflict_frames": 0,
+        "delivered_correct": 565,
+        "discard_extra": 3,
+        "left_behind": 2,
+        "meld_complete": 86
+      },
+      "no_extra": {
+        "river_exact": 1213,
+        "hand_exact": 1305,
+        "meld_exact": 926,
+        "exact": 1171,
+        "conflict_frames": 0,
+        "delivered_correct": 565,
+        "discard_extra": 3,
+        "left_behind": 2,
+        "meld_complete": 86
+      }
+    }
+  },
+  "clips": {
+    "games": 4,
+    "frames": 400,
+    "v15": {
+      "state": {
+        "checkpoints": 16,
+        "exact": 1,
+        "public_points": 16,
+        "public_exact": 10,
+        "hand_points": 16,
+        "hand_exact": 4,
+        "river_points": 16,
+        "river_exact": 16,
+        "meld_points": 14,
+        "meld_exact": 8,
+        "conflict_frames": 0,
+        "hand_truth": 173,
+        "hand_correct": 49,
+        "hand_missing": 124,
+        "hand_excess": 0,
+        "river_truth": 175,
+        "river_correct": 175,
+        "river_missing": 0,
+        "river_excess": 0,
+        "meld_truth": 111,
+        "meld_correct": 93,
+        "meld_missing": 18,
+        "meld_excess": 0,
+        "public_truth": 286,
+        "public_correct": 268,
+        "public_missing": 18,
+        "public_excess": 0
+      },
+      "delivered": {
+        "total": 8,
+        "reported": 8,
+        "visible": 8,
+        "review": 0,
+        "unseen": 0,
+        "visible_correct": 8,
+        "visible_missed": 0,
+        "visible_wrong_code": 0,
+        "visible_wrong_seat": 0,
+        "visible_wrong_both": 0,
+        "visible_unknown": 0,
+        "duplicate": 0,
+        "extra": 0,
+        "out_of_order": 0,
+        "unverified_reports": 0
+      },
+      "claims": {
+        "calls": 4,
+        "source_visible": 4,
+        "no_extra": 4,
+        "complete": 4,
+        "both": 4
+      }
+    },
+    "v15b": {
+      "state": {
+        "checkpoints": 16,
+        "exact": 1,
+        "public_points": 16,
+        "public_exact": 10,
+        "hand_points": 16,
+        "hand_exact": 4,
+        "river_points": 16,
+        "river_exact": 16,
+        "meld_points": 14,
+        "meld_exact": 8,
+        "conflict_frames": 0,
+        "hand_truth": 173,
+        "hand_correct": 49,
+        "hand_missing": 124,
+        "hand_excess": 0,
+        "river_truth": 175,
+        "river_correct": 175,
+        "river_missing": 0,
+        "river_excess": 0,
+        "meld_truth": 111,
+        "meld_correct": 93,
+        "meld_missing": 18,
+        "meld_excess": 0,
+        "public_truth": 286,
+        "public_correct": 268,
+        "public_missing": 18,
+        "public_excess": 0
+      },
+      "delivered": {
+        "total": 8,
+        "reported": 8,
+        "visible": 8,
+        "review": 0,
+        "unseen": 0,
+        "visible_correct": 8,
+        "visible_missed": 0,
+        "visible_wrong_code": 0,
+        "visible_wrong_seat": 0,
+        "visible_wrong_both": 0,
+        "visible_unknown": 0,
+        "duplicate": 0,
+        "extra": 0,
+        "out_of_order": 0,
+        "unverified_reports": 0
+      },
+      "claims": {
+        "calls": 4,
+        "source_visible": 4,
+        "no_extra": 4,
+        "complete": 4,
+        "both": 4
+      }
+    },
+    "changes": {
+      "exact": {
+        "0to0": 15,
+        "1to1": 1
+      },
+      "river_exact": {
+        "1to1": 16
+      },
+      "meld_exact": {
+        "1to1": 8,
+        "0to0": 6
+      },
+      "hand_exact": {
+        "0to0": 12,
+        "1to1": 4
+      },
+      "public_exact": {
+        "1to1": 10,
+        "0to0": 6
+      }
+    },
+    "transfers": {}
+  },
+  "first_rounds": {
+    "games": 8,
+    "frames": 4792,
+    "v15": {
+      "state": {
+        "checkpoints": 365,
+        "exact": 234,
+        "public_points": 325,
+        "public_exact": 230,
+        "hand_points": 365,
+        "hand_exact": 294,
+        "river_points": 323,
+        "river_exact": 266,
+        "meld_points": 263,
+        "meld_exact": 213,
+        "conflict_frames": 10,
+        "hand_truth": 4291,
+        "hand_correct": 3843,
+        "hand_missing": 448,
+        "hand_excess": 22,
+        "river_truth": 3110,
+        "river_correct": 3043,
+        "river_missing": 67,
+        "river_excess": 16,
+        "meld_truth": 2267,
+        "meld_correct": 2150,
+        "meld_missing": 117,
+        "meld_excess": 8,
+        "public_truth": 5377,
+        "public_correct": 5193,
+        "public_missing": 184,
+        "public_excess": 24
+      },
+      "delivered": {
+        "total": 148,
+        "reported": 146,
+        "visible": 146,
+        "review": 2,
+        "unseen": 0,
+        "visible_correct": 142,
+        "visible_missed": 4,
+        "visible_wrong_code": 0,
+        "visible_wrong_seat": 0,
+        "visible_wrong_both": 0,
+        "visible_unknown": 0,
+        "duplicate": 0,
+        "extra": 2,
+        "out_of_order": 0,
+        "unverified_reports": 2,
+        "review_correct": 2
+      },
+      "claims": {
+        "calls": 27,
+        "source_visible": 26,
+        "no_extra": 25,
+        "complete": 21,
+        "both": 20,
+        "exchanges": 4,
+        "hand_exact": 0,
+        "hand_excess": 3,
+        "hand_missing": 22
+      }
+    },
+    "v15b": {
+      "state": {
+        "checkpoints": 365,
+        "exact": 258,
+        "public_points": 325,
+        "public_exact": 258,
+        "hand_points": 365,
+        "hand_exact": 294,
+        "river_points": 323,
+        "river_exact": 305,
+        "meld_points": 263,
+        "meld_exact": 213,
+        "conflict_frames": 0,
+        "hand_truth": 4291,
+        "hand_correct": 3843,
+        "hand_missing": 448,
+        "hand_excess": 22,
+        "river_truth": 3110,
+        "river_correct": 3092,
+        "river_missing": 18,
+        "river_excess": 0,
+        "meld_truth": 2267,
+        "meld_correct": 2150,
+        "meld_missing": 117,
+        "meld_excess": 8,
+        "public_truth": 5377,
+        "public_correct": 5242,
+        "public_missing": 135,
+        "public_excess": 8
+      },
+      "delivered": {
+        "total": 148,
+        "reported": 147,
+        "visible": 146,
+        "review": 2,
+        "unseen": 0,
+        "visible_correct": 145,
+        "visible_missed": 1,
+        "visible_wrong_code": 0,
+        "visible_wrong_seat": 0,
+        "visible_wrong_both": 0,
+        "visible_unknown": 0,
+        "duplicate": 0,
+        "extra": 0,
+        "out_of_order": 0,
+        "unverified_reports": 2,
+        "review_correct": 2
+      },
+      "claims": {
+        "calls": 27,
+        "source_visible": 26,
+        "no_extra": 27,
+        "complete": 21,
+        "both": 21,
+        "exchanges": 4,
+        "hand_exact": 0,
+        "hand_excess": 3,
+        "hand_missing": 22
+      }
+    },
+    "changes": {
+      "exact": {
+        "1to1": 234,
+        "0to0": 107,
+        "0to1": 24
+      },
+      "river_exact": {
+        "1to1": 266,
+        "0to0": 18,
+        "0to1": 39
+      },
+      "meld_exact": {
+        "1to1": 213,
+        "0to0": 50
+      },
+      "hand_exact": {
+        "1to1": 294,
+        "0to0": 71
+      },
+      "public_exact": {
+        "1to1": 230,
+        "0to0": 67,
+        "0to1": 28
+      }
+    },
+    "transfers": {
+      "river_reaffirmed": 7,
+      "different_frames": 438,
+      "removed": 183,
+      "filled": 461,
+      "fixed_excess": 183,
+      "lost": 0,
+      "wrong": 0,
+      "group_arrival": 3,
+      "hand_arrival": 1,
+      "renewed_read": 418,
+      "count_increase": 1,
+      "old_pair": 1,
+      "hand_pan": 1,
+      "simultaneous_faces": 2,
+      "released_copy": 1,
+      "occupied_river": 1
+    },
+    "controls": {
+      "v15": {
+        "river_exact": 266,
+        "hand_exact": 294,
+        "meld_exact": 213,
+        "exact": 234,
+        "conflict_frames": 10,
+        "delivered_correct": 142,
+        "discard_extra": 2,
+        "left_behind": 2,
+        "meld_complete": 21
+      },
+      "full": {
+        "river_exact": 305,
+        "hand_exact": 294,
+        "meld_exact": 213,
+        "exact": 258,
+        "conflict_frames": 0,
+        "delivered_correct": 145,
+        "discard_extra": 0,
+        "left_behind": 0,
+        "meld_complete": 21
+      },
+      "no_transfer": {
+        "river_exact": 283,
+        "hand_exact": 294,
+        "meld_exact": 213,
+        "exact": 248,
+        "conflict_frames": 10,
+        "delivered_correct": 145,
+        "discard_extra": 0,
+        "left_behind": 1,
+        "meld_complete": 21
+      },
+      "no_return": {
+        "river_exact": 292,
+        "hand_exact": 294,
+        "meld_exact": 213,
+        "exact": 247,
+        "conflict_frames": 0,
+        "delivered_correct": 145,
+        "discard_extra": 1,
+        "left_behind": 0,
+        "meld_complete": 21
+      },
+      "no_landing": {
+        "river_exact": 278,
+        "hand_exact": 294,
+        "meld_exact": 213,
+        "exact": 235,
+        "conflict_frames": 0,
+        "delivered_correct": 142,
+        "discard_extra": 2,
+        "left_behind": 1,
+        "meld_complete": 21
+      },
+      "no_extra": {
+        "river_exact": 291,
+        "hand_exact": 294,
+        "meld_exact": 213,
+        "exact": 246,
+        "conflict_frames": 0,
+        "delivered_correct": 142,
+        "discard_extra": 1,
+        "left_behind": 1,
+        "meld_complete": 21
+      }
+    }
+  },
+  "first_stress": {
+    "games": 8,
+    "frames": 4010,
+    "v15": {
+      "state": {
+        "checkpoints": 293,
+        "exact": 159,
+        "public_points": 253,
+        "public_exact": 139,
+        "hand_points": 293,
+        "hand_exact": 204,
+        "river_points": 252,
+        "river_exact": 199,
+        "meld_points": 177,
+        "meld_exact": 94,
+        "conflict_frames": 38,
+        "hand_truth": 3529,
+        "hand_correct": 2970,
+        "hand_missing": 559,
+        "hand_excess": 46,
+        "river_truth": 1905,
+        "river_correct": 1848,
+        "river_missing": 57,
+        "river_excess": 53,
+        "meld_truth": 1110,
+        "meld_correct": 861,
+        "meld_missing": 249,
+        "meld_excess": 0,
+        "public_truth": 3015,
+        "public_correct": 2709,
+        "public_missing": 306,
+        "public_excess": 53
+      },
+      "delivered": {
+        "total": 114,
+        "reported": 111,
+        "visible": 106,
+        "review": 4,
+        "unseen": 4,
+        "visible_correct": 104,
+        "visible_missed": 1,
+        "visible_wrong_code": 0,
+        "visible_wrong_seat": 1,
+        "visible_wrong_both": 0,
+        "visible_unknown": 0,
+        "duplicate": 0,
+        "extra": 5,
+        "out_of_order": 0,
+        "unverified_reports": 1,
+        "review_unreported": 3,
+        "unseen_unreported": 4,
+        "review_correct": 1
+      },
+      "claims": {
+        "calls": 20,
+        "source_visible": 19,
+        "no_extra": 19,
+        "complete": 14,
+        "both": 14,
+        "exchanges": 4,
+        "hand_exact": 1,
+        "hand_excess": 3,
+        "hand_missing": 22
+      }
+    },
+    "v15b": {
+      "state": {
+        "checkpoints": 293,
+        "exact": 177,
+        "public_points": 253,
+        "public_exact": 158,
+        "hand_points": 293,
+        "hand_exact": 205,
+        "river_points": 252,
+        "river_exact": 228,
+        "meld_points": 177,
+        "meld_exact": 94,
+        "conflict_frames": 0,
+        "hand_truth": 3529,
+        "hand_correct": 2971,
+        "hand_missing": 558,
+        "hand_excess": 46,
+        "river_truth": 1905,
+        "river_correct": 1861,
+        "river_missing": 44,
+        "river_excess": 9,
+        "meld_truth": 1110,
+        "meld_correct": 861,
+        "meld_missing": 249,
+        "meld_excess": 0,
+        "public_truth": 3015,
+        "public_correct": 2722,
+        "public_missing": 293,
+        "public_excess": 9
+      },
+      "delivered": {
+        "total": 114,
+        "reported": 111,
+        "visible": 106,
+        "review": 4,
+        "unseen": 4,
+        "visible_correct": 106,
+        "visible_missed": 0,
+        "visible_wrong_code": 0,
+        "visible_wrong_seat": 0,
+        "visible_wrong_both": 0,
+        "visible_unknown": 0,
+        "duplicate": 0,
+        "extra": 4,
+        "out_of_order": 0,
+        "unverified_reports": 1,
+        "review_unreported": 3,
+        "unseen_unreported": 4,
+        "review_correct": 1
+      },
+      "claims": {
+        "calls": 20,
+        "source_visible": 19,
+        "no_extra": 20,
+        "complete": 14,
+        "both": 14,
+        "exchanges": 4,
+        "hand_exact": 1,
+        "hand_excess": 3,
+        "hand_missing": 22
+      }
+    },
+    "changes": {
+      "exact": {
+        "1to1": 159,
+        "0to0": 116,
+        "0to1": 18
+      },
+      "river_exact": {
+        "1to1": 199,
+        "0to0": 24,
+        "0to1": 29
+      },
+      "meld_exact": {
+        "1to1": 94,
+        "0to0": 83
+      },
+      "hand_exact": {
+        "1to1": 204,
+        "0to0": 88,
+        "0to1": 1
+      },
+      "public_exact": {
+        "1to1": 139,
+        "0to0": 95,
+        "0to1": 19
+      }
+    },
+    "transfers": {
+      "different_frames": 344,
+      "removed": 488,
+      "filled": 156,
+      "fixed_excess": 488,
+      "lost": 0,
+      "wrong": 0,
+      "seat_after_turn": 1,
+      "occupied_river": 2,
+      "possible_take": 1,
+      "source_vacated": 2,
+      "pack_overlap": 1,
+      "changed_read": 1
+    },
+    "controls": {
+      "v15": {
+        "river_exact": 199,
+        "hand_exact": 204,
+        "meld_exact": 94,
+        "exact": 159,
+        "conflict_frames": 38,
+        "delivered_correct": 104,
+        "discard_extra": 5,
+        "left_behind": 1,
+        "meld_complete": 14
+      },
+      "full": {
+        "river_exact": 228,
+        "hand_exact": 205,
+        "meld_exact": 94,
+        "exact": 177,
+        "conflict_frames": 0,
+        "delivered_correct": 106,
+        "discard_extra": 4,
+        "left_behind": 0,
+        "meld_complete": 14
+      },
+      "no_transfer": {
+        "river_exact": 228,
+        "hand_exact": 205,
+        "meld_exact": 94,
+        "exact": 177,
+        "conflict_frames": 0,
+        "delivered_correct": 106,
+        "discard_extra": 4,
+        "left_behind": 0,
+        "meld_complete": 14
+      },
+      "no_return": {
+        "river_exact": 228,
+        "hand_exact": 205,
+        "meld_exact": 94,
+        "exact": 177,
+        "conflict_frames": 0,
+        "delivered_correct": 106,
+        "discard_extra": 4,
+        "left_behind": 0,
+        "meld_complete": 14
+      },
+      "no_landing": {
+        "river_exact": 199,
+        "hand_exact": 204,
+        "meld_exact": 94,
+        "exact": 159,
+        "conflict_frames": 38,
+        "delivered_correct": 104,
+        "discard_extra": 5,
+        "left_behind": 1,
+        "meld_complete": 14
+      },
+      "no_extra": {
+        "river_exact": 228,
+        "hand_exact": 205,
+        "meld_exact": 94,
+        "exact": 177,
+        "conflict_frames": 0,
+        "delivered_correct": 105,
+        "discard_extra": 4,
+        "left_behind": 0,
+        "meld_complete": 14
+      }
+    }
+  }
+}

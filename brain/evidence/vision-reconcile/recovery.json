@@ -1,0 +1,1004 @@
+{
+  "baseline": {
+    "games": 8,
+    "perfect": 0,
+    "errors_by_region": {
+      "meld": 18,
+      "hand": 36,
+      "multiple": 38,
+      "river": 39
+    },
+    "first_observed_after": {
+      "PENG": 4,
+      "DRAW": 9,
+      "CHI": 3,
+      "PLAY": 13,
+      "SWAP": 4,
+      "GANG": 1
+    },
+    "resolved": 32,
+    "median_seconds": 2.0,
+    "max_seconds": 27.2,
+    "unresolved_at_last_checkpoint": 2,
+    "rounds": [
+      {
+        "seed": 521335,
+        "rule": "cs",
+        "exact": 32,
+        "checkpoints": 38,
+        "errors": {
+          "meld": 6
+        },
+        "runs": [
+          {
+            "start": 187,
+            "action": "PENG",
+            "regions": [
+              "meld"
+            ],
+            "points": 6,
+            "next_correct": 260,
+            "seconds_to_next_correct": 14.6,
+            "last_error": 235
+          }
+        ]
+      },
+      {
+        "seed": 541143,
+        "rule": "cs",
+        "exact": 22,
+        "checkpoints": 26,
+        "errors": {
+          "hand": 2,
+          "meld": 1,
+          "multiple": 1
+        },
+        "runs": [
+          {
+            "start": 154,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 163,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 154
+          },
+          {
+            "start": 213,
+            "action": "CHI",
+            "regions": [
+              "meld"
+            ],
+            "points": 1,
+            "next_correct": 220,
+            "seconds_to_next_correct": 1.4,
+            "last_error": 213
+          },
+          {
+            "start": 258,
+            "action": "PLAY",
+            "regions": [
+              "hand",
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 268,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 258
+          },
+          {
+            "start": 340,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 352,
+            "seconds_to_next_correct": 2.4,
+            "last_error": 340
+          }
+        ]
+      },
+      {
+        "seed": 561358,
+        "rule": "cs",
+        "exact": 22,
+        "checkpoints": 28,
+        "errors": {
+          "hand": 5,
+          "multiple": 1
+        },
+        "runs": [
+          {
+            "start": 170,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 180,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 170
+          },
+          {
+            "start": 283,
+            "action": "CHI",
+            "regions": [
+              "hand"
+            ],
+            "points": 5,
+            "next_correct": 329,
+            "seconds_to_next_correct": 9.2,
+            "last_error": 319
+          }
+        ]
+      },
+      {
+        "seed": 580031,
+        "rule": "cs",
+        "exact": 19,
+        "checkpoints": 22,
+        "errors": {
+          "river": 1,
+          "meld": 2
+        },
+        "runs": [
+          {
+            "start": 225,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 243,
+            "seconds_to_next_correct": 3.6,
+            "last_error": 225
+          },
+          {
+            "start": 311,
+            "action": "CHI",
+            "regions": [
+              "meld"
+            ],
+            "points": 2,
+            "next_correct": 331,
+            "seconds_to_next_correct": 4.0,
+            "last_error": 321
+          }
+        ]
+      },
+      {
+        "seed": 531097,
+        "rule": "sc",
+        "exact": 19,
+        "checkpoints": 55,
+        "errors": {
+          "hand": 1,
+          "river": 1,
+          "multiple": 30,
+          "meld": 4
+        },
+        "runs": [
+          {
+            "start": 142,
+            "action": "SWAP",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 152,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 142
+          },
+          {
+            "start": 309,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 35,
+            "next_correct": null,
+            "seconds_to_next_correct": null,
+            "last_error": 664
+          }
+        ]
+      },
+      {
+        "seed": 550432,
+        "rule": "sc",
+        "exact": 35,
+        "checkpoints": 59,
+        "errors": {
+          "hand": 2,
+          "river": 14,
+          "meld": 5,
+          "multiple": 3
+        },
+        "runs": [
+          {
+            "start": 144,
+            "action": "SWAP",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 154,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 144
+          },
+          {
+            "start": 215,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 224,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 215
+          },
+          {
+            "start": 412,
+            "action": "PENG",
+            "regions": [
+              "meld"
+            ],
+            "points": 6,
+            "next_correct": 481,
+            "seconds_to_next_correct": 13.8,
+            "last_error": 461
+          },
+          {
+            "start": 499,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 509,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 499
+          },
+          {
+            "start": 529,
+            "action": "PENG",
+            "regions": [
+              "river"
+            ],
+            "points": 14,
+            "next_correct": 665,
+            "seconds_to_next_correct": 27.2,
+            "last_error": 655
+          },
+          {
+            "start": 697,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 706,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 697
+          }
+        ]
+      },
+      {
+        "seed": 571934,
+        "rule": "sc",
+        "exact": 46,
+        "checkpoints": 81,
+        "errors": {
+          "hand": 10,
+          "river": 22,
+          "multiple": 3
+        },
+        "runs": [
+          {
+            "start": 141,
+            "action": "SWAP",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 150,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 141
+          },
+          {
+            "start": 268,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 276,
+            "seconds_to_next_correct": 1.6,
+            "last_error": 268
+          },
+          {
+            "start": 317,
+            "action": "GANG",
+            "regions": [
+              "river",
+              "meld"
+            ],
+            "points": 2,
+            "next_correct": 336,
+            "seconds_to_next_correct": 3.8,
+            "last_error": 325
+          },
+          {
+            "start": 373,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 7,
+            "next_correct": 440,
+            "seconds_to_next_correct": 13.4,
+            "last_error": 432
+          },
+          {
+            "start": 451,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 459,
+            "seconds_to_next_correct": 1.6,
+            "last_error": 451
+          },
+          {
+            "start": 467,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 476,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 467
+          },
+          {
+            "start": 487,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 495,
+            "seconds_to_next_correct": 1.6,
+            "last_error": 487
+          },
+          {
+            "start": 602,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 611,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 602
+          },
+          {
+            "start": 641,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 5,
+            "next_correct": 689,
+            "seconds_to_next_correct": 9.6,
+            "last_error": 680
+          },
+          {
+            "start": 744,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 754,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 744
+          },
+          {
+            "start": 781,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 791,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 781
+          },
+          {
+            "start": 810,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 13,
+            "next_correct": null,
+            "seconds_to_next_correct": null,
+            "last_error": 918
+          }
+        ]
+      },
+      {
+        "seed": 590569,
+        "rule": "sc",
+        "exact": 39,
+        "checkpoints": 56,
+        "errors": {
+          "hand": 16,
+          "river": 1
+        },
+        "runs": [
+          {
+            "start": 140,
+            "action": "SWAP",
+            "regions": [
+              "hand"
+            ],
+            "points": 13,
+            "next_correct": 253,
+            "seconds_to_next_correct": 22.6,
+            "last_error": 242
+          },
+          {
+            "start": 323,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 333,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 323
+          },
+          {
+            "start": 435,
+            "action": "PENG",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 443,
+            "seconds_to_next_correct": 1.6,
+            "last_error": 435
+          },
+          {
+            "start": 461,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 471,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 461
+          },
+          {
+            "start": 510,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 520,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 510
+          }
+        ]
+      }
+    ]
+  },
+  "current": {
+    "games": 8,
+    "perfect": 0,
+    "errors_by_region": {
+      "meld": 18,
+      "hand": 36,
+      "multiple": 38,
+      "river": 39
+    },
+    "first_observed_after": {
+      "PENG": 4,
+      "DRAW": 9,
+      "CHI": 3,
+      "PLAY": 13,
+      "SWAP": 4,
+      "GANG": 1
+    },
+    "resolved": 32,
+    "median_seconds": 2.0,
+    "max_seconds": 27.2,
+    "unresolved_at_last_checkpoint": 2,
+    "rounds": [
+      {
+        "seed": 521335,
+        "rule": "cs",
+        "exact": 32,
+        "checkpoints": 38,
+        "errors": {
+          "meld": 6
+        },
+        "runs": [
+          {
+            "start": 187,
+            "action": "PENG",
+            "regions": [
+              "meld"
+            ],
+            "points": 6,
+            "next_correct": 260,
+            "seconds_to_next_correct": 14.6,
+            "last_error": 235
+          }
+        ]
+      },
+      {
+        "seed": 541143,
+        "rule": "cs",
+        "exact": 22,
+        "checkpoints": 26,
+        "errors": {
+          "hand": 2,
+          "meld": 1,
+          "multiple": 1
+        },
+        "runs": [
+          {
+            "start": 154,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 163,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 154
+          },
+          {
+            "start": 213,
+            "action": "CHI",
+            "regions": [
+              "meld"
+            ],
+            "points": 1,
+            "next_correct": 220,
+            "seconds_to_next_correct": 1.4,
+            "last_error": 213
+          },
+          {
+            "start": 258,
+            "action": "PLAY",
+            "regions": [
+              "hand",
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 268,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 258
+          },
+          {
+            "start": 340,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 352,
+            "seconds_to_next_correct": 2.4,
+            "last_error": 340
+          }
+        ]
+      },
+      {
+        "seed": 561358,
+        "rule": "cs",
+        "exact": 22,
+        "checkpoints": 28,
+        "errors": {
+          "hand": 5,
+          "multiple": 1
+        },
+        "runs": [
+          {
+            "start": 170,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 180,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 170
+          },
+          {
+            "start": 283,
+            "action": "CHI",
+            "regions": [
+              "hand"
+            ],
+            "points": 5,
+            "next_correct": 329,
+            "seconds_to_next_correct": 9.2,
+            "last_error": 319
+          }
+        ]
+      },
+      {
+        "seed": 580031,
+        "rule": "cs",
+        "exact": 19,
+        "checkpoints": 22,
+        "errors": {
+          "river": 1,
+          "meld": 2
+        },
+        "runs": [
+          {
+            "start": 225,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 243,
+            "seconds_to_next_correct": 3.6,
+            "last_error": 225
+          },
+          {
+            "start": 311,
+            "action": "CHI",
+            "regions": [
+              "meld"
+            ],
+            "points": 2,
+            "next_correct": 331,
+            "seconds_to_next_correct": 4.0,
+            "last_error": 321
+          }
+        ]
+      },
+      {
+        "seed": 531097,
+        "rule": "sc",
+        "exact": 19,
+        "checkpoints": 55,
+        "errors": {
+          "hand": 1,
+          "river": 1,
+          "multiple": 30,
+          "meld": 4
+        },
+        "runs": [
+          {
+            "start": 142,
+            "action": "SWAP",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 152,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 142
+          },
+          {
+            "start": 309,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 35,
+            "next_correct": null,
+            "seconds_to_next_correct": null,
+            "last_error": 664
+          }
+        ]
+      },
+      {
+        "seed": 550432,
+        "rule": "sc",
+        "exact": 35,
+        "checkpoints": 59,
+        "errors": {
+          "hand": 2,
+          "river": 14,
+          "meld": 5,
+          "multiple": 3
+        },
+        "runs": [
+          {
+            "start": 144,
+            "action": "SWAP",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 154,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 144
+          },
+          {
+            "start": 215,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 224,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 215
+          },
+          {
+            "start": 412,
+            "action": "PENG",
+            "regions": [
+              "meld"
+            ],
+            "points": 6,
+            "next_correct": 481,
+            "seconds_to_next_correct": 13.8,
+            "last_error": 461
+          },
+          {
+            "start": 499,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 509,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 499
+          },
+          {
+            "start": 529,
+            "action": "PENG",
+            "regions": [
+              "river"
+            ],
+            "points": 14,
+            "next_correct": 665,
+            "seconds_to_next_correct": 27.2,
+            "last_error": 655
+          },
+          {
+            "start": 697,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 706,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 697
+          }
+        ]
+      },
+      {
+        "seed": 571934,
+        "rule": "sc",
+        "exact": 46,
+        "checkpoints": 81,
+        "errors": {
+          "hand": 10,
+          "river": 22,
+          "multiple": 3
+        },
+        "runs": [
+          {
+            "start": 141,
+            "action": "SWAP",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 150,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 141
+          },
+          {
+            "start": 268,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 276,
+            "seconds_to_next_correct": 1.6,
+            "last_error": 268
+          },
+          {
+            "start": 317,
+            "action": "GANG",
+            "regions": [
+              "river",
+              "meld"
+            ],
+            "points": 2,
+            "next_correct": 336,
+            "seconds_to_next_correct": 3.8,
+            "last_error": 325
+          },
+          {
+            "start": 373,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 7,
+            "next_correct": 440,
+            "seconds_to_next_correct": 13.4,
+            "last_error": 432
+          },
+          {
+            "start": 451,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 459,
+            "seconds_to_next_correct": 1.6,
+            "last_error": 451
+          },
+          {
+            "start": 467,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 476,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 467
+          },
+          {
+            "start": 487,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 495,
+            "seconds_to_next_correct": 1.6,
+            "last_error": 487
+          },
+          {
+            "start": 602,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 611,
+            "seconds_to_next_correct": 1.8,
+            "last_error": 602
+          },
+          {
+            "start": 641,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 5,
+            "next_correct": 689,
+            "seconds_to_next_correct": 9.6,
+            "last_error": 680
+          },
+          {
+            "start": 744,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 754,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 744
+          },
+          {
+            "start": 781,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 791,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 781
+          },
+          {
+            "start": 810,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 13,
+            "next_correct": null,
+            "seconds_to_next_correct": null,
+            "last_error": 918
+          }
+        ]
+      },
+      {
+        "seed": 590569,
+        "rule": "sc",
+        "exact": 39,
+        "checkpoints": 56,
+        "errors": {
+          "hand": 16,
+          "river": 1
+        },
+        "runs": [
+          {
+            "start": 140,
+            "action": "SWAP",
+            "regions": [
+              "hand"
+            ],
+            "points": 13,
+            "next_correct": 253,
+            "seconds_to_next_correct": 22.6,
+            "last_error": 242
+          },
+          {
+            "start": 323,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 333,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 323
+          },
+          {
+            "start": 435,
+            "action": "PENG",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 443,
+            "seconds_to_next_correct": 1.6,
+            "last_error": 435
+          },
+          {
+            "start": 461,
+            "action": "PLAY",
+            "regions": [
+              "river"
+            ],
+            "points": 1,
+            "next_correct": 471,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 461
+          },
+          {
+            "start": 510,
+            "action": "DRAW",
+            "regions": [
+              "hand"
+            ],
+            "points": 1,
+            "next_correct": 520,
+            "seconds_to_next_correct": 2.0,
+            "last_error": 510
+          }
+        ]
+      }
+    ]
+  }
+}

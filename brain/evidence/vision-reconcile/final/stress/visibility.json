@@ -1,0 +1,582 @@
+[
+  {
+    "seed": 1020972,
+    "index": 0,
+    "glances": [
+      [
+        39.75723,
+        42.657230000000006,
+        50,
+        -21
+      ],
+      [
+        42.657230000000006,
+        46.85723,
+        21,
+        33
+      ],
+      [
+        46.85723,
+        49.85723,
+        48,
+        -22
+      ]
+    ],
+    "case": "own_pung",
+    "arrival": [
+      {
+        "frames": 9,
+        "clear": 9,
+        "offscreen": 0,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.0
+      },
+      {
+        "frames": 9,
+        "clear": 9,
+        "offscreen": 0,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.0
+      },
+      {
+        "frames": 9,
+        "clear": 9,
+        "offscreen": 0,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.0
+      }
+    ],
+    "away": [
+      {
+        "frames": 21,
+        "clear": 1,
+        "offscreen": 19,
+        "partly_hidden": 0,
+        "max_offscreen_s": 3.8
+      },
+      {
+        "frames": 21,
+        "clear": 1,
+        "offscreen": 19,
+        "partly_hidden": 0,
+        "max_offscreen_s": 3.8
+      },
+      {
+        "frames": 21,
+        "clear": 1,
+        "offscreen": 19,
+        "partly_hidden": 0,
+        "max_offscreen_s": 3.8
+      }
+    ],
+    "return_view": [
+      {
+        "frames": 15,
+        "clear": 11,
+        "offscreen": 3,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.4
+      },
+      {
+        "frames": 15,
+        "clear": 11,
+        "offscreen": 3,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.4
+      },
+      {
+        "frames": 15,
+        "clear": 11,
+        "offscreen": 2,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.2
+      }
+    ],
+    "action": "PENG",
+    "end": 40.95723,
+    "checkpoint": 207,
+    "entities": [
+      33,
+      7,
+      5
+    ],
+    "v14": {
+      "exact": false,
+      "updates": [
+        "hand_confirmed",
+        "pack_confirmed",
+        "river_to_meld"
+      ]
+    },
+    "v15c": {
+      "exact": true,
+      "updates": [
+        "hand_confirmed",
+        "pack_confirmed",
+        "river_to_meld"
+      ]
+    }
+  },
+  {
+    "seed": 1031302,
+    "index": 1,
+    "glances": [
+      [
+        58.44121,
+        61.341210000000004,
+        50,
+        -21
+      ],
+      [
+        61.341210000000004,
+        65.54121,
+        21,
+        33
+      ],
+      [
+        65.54121,
+        68.54121,
+        48,
+        -22
+      ]
+    ],
+    "case": "own_pung",
+    "arrival": [
+      {
+        "frames": 8,
+        "clear": 8,
+        "offscreen": 0,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.0
+      },
+      {
+        "frames": 8,
+        "clear": 8,
+        "offscreen": 0,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.0
+      },
+      {
+        "frames": 8,
+        "clear": 8,
+        "offscreen": 0,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.0
+      }
+    ],
+    "away": [
+      {
+        "frames": 21,
+        "clear": 2,
+        "offscreen": 19,
+        "partly_hidden": 0,
+        "max_offscreen_s": 3.8
+      },
+      {
+        "frames": 21,
+        "clear": 2,
+        "offscreen": 19,
+        "partly_hidden": 0,
+        "max_offscreen_s": 3.8
+      },
+      {
+        "frames": 21,
+        "clear": 2,
+        "offscreen": 19,
+        "partly_hidden": 0,
+        "max_offscreen_s": 3.8
+      }
+    ],
+    "return_view": [
+      {
+        "frames": 15,
+        "clear": 12,
+        "offscreen": 2,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.4
+      },
+      {
+        "frames": 15,
+        "clear": 12,
+        "offscreen": 2,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.4
+      },
+      {
+        "frames": 15,
+        "clear": 12,
+        "offscreen": 2,
+        "partly_hidden": 0,
+        "max_offscreen_s": 0.4
+      }
+    ],
+    "action": "PENG",
+    "end": 59.64121,
+    "checkpoint": 301,
+    "entities": [
+      28,
+      3,
+      5
+    ],
+    "v14": {
+      "exact": false,
+      "updates": [
+        "hand_confirmed",
+        "hand_replaced",
+        "hand_to_meld_count",
+        "hand_unsettled",
+        "pack_confirmed",
+        "river_to_meld"
+      ]
+    },
+    "v15c": {
+      "exact": false,
+      "updates": [
+        "hand_confirmed",
+        "hand_replaced",
+        "hand_to_meld_count",
+        "hand_unsettled",
+        "occupied_river",
+        "pack_confirmed",
+        "pack_overlap",
+        "river_to_meld"
+      ]
+    }
+  },
+  {
+    "seed": 1040192,
+    "index": 2,
+    "glances": [],
+    "case": "distinct_copy",
+    "other_id": 9,
+    "other_zone": "river",
+    "other_seat": 3,
+    "copy_visibility": {
+      "frames": 20,
+      "clear": 20,
+      "offscreen": 0,
+      "partly_hidden": 0,
+      "max_offscreen_s": 0.0
+    },
+    "action": "CHI",
+    "end": 37.78226,
+    "checkpoint": 191,
+    "entities": [
+      53,
+      33,
+      31
+    ],
+    "v14": {
+      "exact": true,
+      "updates": [
+        "hand_confirmed",
+        "pack_confirmed",
+        "river_to_meld"
+      ],
+      "other_expected": 1,
+      "other_observed": 1
+    },
+    "v15c": {
+      "exact": true,
+      "updates": [
+        "hand_confirmed",
+        "pack_confirmed",
+        "river_to_meld"
+      ],
+      "other_expected": 1,
+      "other_observed": 1
+    }
+  },
+  {
+    "seed": 1050778,
+    "index": 3,
+    "glances": [],
+    "case": "distinct_copy",
+    "other_id": 53,
+    "other_zone": "hand",
+    "other_seat": 0,
+    "copy_visibility": {
+      "frames": 20,
+      "clear": 0,
+      "offscreen": 20,
+      "partly_hidden": 0,
+      "max_offscreen_s": 4.0
+    },
+    "action": "PENG",
+    "end": 105.26839,
+    "checkpoint": 529,
+    "entities": [
+      24,
+      6,
+      58
+    ],
+    "v14": {
+      "exact": false,
+      "updates": [
+        "hand_confirmed",
+        "hand_unsettled",
+        "pack_confirmed",
+        "river_seat_kept",
+        "river_to_meld"
+      ],
+      "other_expected": 1,
+      "other_observed": 1
+    },
+    "v15c": {
+      "exact": false,
+      "updates": [
+        "hand_confirmed",
+        "hand_unsettled",
+        "pack_confirmed",
+        "river_reaffirmed",
+        "river_seat_kept",
+        "river_to_meld"
+      ],
+      "other_expected": 1,
+      "other_observed": 1
+    }
+  },
+  {
+    "seed": 1061505,
+    "index": 4,
+    "glances": [
+      [
+        48.364309999999996,
+        51.06431,
+        18,
+        55
+      ]
+    ],
+    "case": "turn_during_claim",
+    "source_before": {
+      "frames": 5,
+      "clear": 4,
+      "offscreen": 0,
+      "partly_hidden": 3,
+      "max_offscreen_s": 0.0
+    },
+    "transfer": {
+      "frames": 5,
+      "clear": 0,
+      "offscreen": 0,
+      "partly_hidden": 3,
+      "max_offscreen_s": 0.0
+    },
+    "receiver": {
+      "frames": 15,
+      "clear": 11,
+      "offscreen": 0,
+      "partly_hidden": 1,
+      "max_offscreen_s": 0.0
+    },
+    "action": "PENG",
+    "end": 51.40172,
+    "checkpoint": 260,
+    "entities": [
+      24,
+      45,
+      43
+    ],
+    "v14": {
+      "exact": false,
+      "updates": [
+        "pack_confirmed",
+        "river_seat_kept",
+        "river_taken",
+        "river_to_meld"
+      ]
+    },
+    "v15c": {
+      "exact": false,
+      "updates": [
+        "group_arrival",
+        "pack_confirmed",
+        "river_reaffirmed",
+        "river_seat_kept",
+        "river_to_meld"
+      ]
+    }
+  },
+  {
+    "seed": 1070601,
+    "index": 5,
+    "glances": [
+      [
+        42.552589999999995,
+        45.25259,
+        18,
+        -55
+      ]
+    ],
+    "case": "turn_during_claim",
+    "source_before": {
+      "frames": 5,
+      "clear": 3,
+      "offscreen": 0,
+      "partly_hidden": 2,
+      "max_offscreen_s": 0.0
+    },
+    "transfer": {
+      "frames": 5,
+      "clear": 0,
+      "offscreen": 3,
+      "partly_hidden": 2,
+      "max_offscreen_s": 0.6
+    },
+    "receiver": {
+      "frames": 19,
+      "clear": 13,
+      "offscreen": 6,
+      "partly_hidden": 0,
+      "max_offscreen_s": 1.2
+    },
+    "action": "PENG",
+    "end": 46.59812,
+    "checkpoint": 235,
+    "entities": [
+      14,
+      30,
+      51
+    ],
+    "v14": {
+      "exact": true,
+      "updates": [
+        "hand_confirmed",
+        "pack_confirmed",
+        "river_seat_kept",
+        "river_taken",
+        "river_to_meld"
+      ]
+    },
+    "v15c": {
+      "exact": true,
+      "updates": [
+        "group_arrival",
+        "hand_confirmed",
+        "pack_confirmed",
+        "river_reaffirmed",
+        "river_seat_kept",
+        "river_to_meld",
+        "source_vacated"
+      ]
+    }
+  },
+  {
+    "seed": 1081286,
+    "index": 6,
+    "glances": [
+      [
+        34.73057,
+        67.73057,
+        20,
+        -55
+      ]
+    ],
+    "case": "long_absence",
+    "before": {
+      "frames": 26,
+      "clear": 25,
+      "offscreen": 0,
+      "partly_hidden": 1,
+      "max_offscreen_s": 0.0
+    },
+    "away": {
+      "frames": 165,
+      "clear": 4,
+      "offscreen": 161,
+      "partly_hidden": 0,
+      "max_offscreen_s": 32.2
+    },
+    "return_view": {
+      "frames": 26,
+      "clear": 26,
+      "offscreen": 0,
+      "partly_hidden": 0,
+      "max_offscreen_s": 0.0
+    },
+    "action": "PLAY",
+    "end": 29.55778,
+    "checkpoint": 150,
+    "entities": [
+      3
+    ],
+    "v14": {
+      "exact": true,
+      "updates": [
+        "river_released",
+        "river_retained"
+      ],
+      "extended_frames": 11
+    },
+    "v15c": {
+      "exact": true,
+      "updates": [
+        "river_released",
+        "river_retained"
+      ],
+      "extended_frames": 11
+    }
+  },
+  {
+    "seed": 1090840,
+    "index": 7,
+    "glances": [
+      [
+        26.44354,
+        29.34354,
+        22,
+        -29
+      ],
+      [
+        29.34354,
+        32.44354,
+        54,
+        0
+      ]
+    ],
+    "case": "exchange",
+    "most_clear_on_return": 13,
+    "action": "SWAP",
+    "end": 28.24354,
+    "checkpoint": 144,
+    "entities": [
+      3,
+      11,
+      12,
+      15,
+      22,
+      25,
+      37,
+      30,
+      33,
+      43,
+      45,
+      50
+    ],
+    "v14": {
+      "exact": false,
+      "updates": [
+        "hand_confirmed",
+        "hand_replaced",
+        "hand_unsettled",
+        "pack_confirmed",
+        "river_seat_kept",
+        "river_to_meld"
+      ],
+      "hand_exact": false
+    },
+    "v15c": {
+      "exact": false,
+      "updates": [
+        "hand_confirmed",
+        "hand_replaced",
+        "hand_unsettled",
+        "pack_confirmed",
+        "river_reaffirmed",
+        "river_seat_kept",
+        "river_to_meld"
+      ],
+      "hand_exact": false
+    }
+  }
+]

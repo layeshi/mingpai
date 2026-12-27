@@ -1,0 +1,244 @@
+{
+  "prior": 123,
+  "overlap": [],
+  "groups": {
+    "rounds": [
+      {
+        "clip": "f72c3cc10a44428a",
+        "wall": "c7484c75bbdfaa6f2ce05f7cac10e6fc2ac7702e59721b3025d0ec826911aa2f",
+        "rule": "cs",
+        "seat": 0,
+        "seed": 721484,
+        "frames": 399,
+        "glances": []
+      },
+      {
+        "clip": "0a928eea5085495b",
+        "wall": "05745c15149a01d6dfccde81d25c6ab9f5350f23c2610cb62974a2fa43a3eccb",
+        "rule": "sc",
+        "seat": 0,
+        "seed": 730082,
+        "frames": 682,
+        "glances": []
+      },
+      {
+        "clip": "83f81a59065d40a7",
+        "wall": "ad6bf86f7fc3ccb784d79f2a520f3ac0a1c59cc05ee73b3e02db5d62713e450b",
+        "rule": "cs",
+        "seat": 1,
+        "seed": 741847,
+        "frames": 403,
+        "glances": []
+      },
+      {
+        "clip": "224717e00ae147ca",
+        "wall": "6b549059eb7b3852c0907e0a5a9214d63c9c55d416c9eed4c9967f9b12d87b8d",
+        "rule": "sc",
+        "seat": 1,
+        "seed": 750342,
+        "frames": 774,
+        "glances": []
+      },
+      {
+        "clip": "6b09087b352d4e1d",
+        "wall": "2e7729a343880d922c54a105b017865748ee266d47b1a16fd3a19af931da29bb",
+        "rule": "cs",
+        "seat": 2,
+        "seed": 761392,
+        "frames": 428,
+        "glances": []
+      },
+      {
+        "clip": "c769665a87a34f61",
+        "wall": "4c8604d7497749d039f71e90b3ef5f10bd7264c1bec22e3cb8cbc5c911f1a40b",
+        "rule": "sc",
+        "seat": 2,
+        "seed": 770633,
+        "frames": 903,
+        "glances": []
+      },
+      {
+        "clip": "2e9f984691664524",
+        "wall": "fc961f3d5371003868687978a1f40e040137dca7c58060b4819ddf206a78e196",
+        "rule": "cs",
+        "seat": 3,
+        "seed": 781521,
+        "frames": 416,
+        "glances": []
+      },
+      {
+        "clip": "14b61bcfb0ae48d2",
+        "wall": "ae5acebddd2cf2c4a7e278cfaf9fbfac39b495445d17d9a065691316f018f264",
+        "rule": "sc",
+        "seat": 3,
+        "seed": 790008,
+        "frames": 591,
+        "glances": []
+      }
+    ],
+    "stress": [
+      {
+        "clip": "0dda05b45037496f",
+        "wall": "059f037feb15eb29b680532338bfd36dcc52dd2399583e151b3a0e859769c554",
+        "rule": "cs",
+        "seat": 0,
+        "seed": 820543,
+        "frames": 381,
+        "glances": [
+          [
+            54.184439999999995,
+            57.08444,
+            50,
+            -21
+          ],
+          [
+            57.08444,
+            61.28444,
+            21,
+            33
+          ],
+          [
+            61.28444,
+            64.28444,
+            48,
+            -22
+          ]
+        ]
+      },
+      {
+        "clip": "0dedca4abfb64605",
+        "wall": "1f88f507da9f2c3a8032f0799ffb9fc4e71804ce3e867d295c95f5bac5ae92d6",
+        "rule": "sc",
+        "seat": 0,
+        "seed": 830927,
+        "frames": 635,
+        "glances": [
+          [
+            65.80227,
+            68.70227,
+            50,
+            -21
+          ],
+          [
+            68.70227,
+            72.90227,
+            21,
+            33
+          ],
+          [
+            72.90227,
+            75.90227,
+            48,
+            -22
+          ]
+        ]
+      },
+      {
+        "clip": "930c1fb9e43a45ea",
+        "wall": "94f65749eaefe597121430a7da5b370d59559b8364fd01cad6d702567c0fa1e9",
+        "rule": "cs",
+        "seat": 1,
+        "seed": 841062,
+        "frames": 503,
+        "glances": []
+      },
+      {
+        "clip": "e482a4f60935483f",
+        "wall": "ef0c21afe79b83e5d2c681b5432df2ff4fb6b76f24ef06925e82dcd3e29d7890",
+        "rule": "sc",
+        "seat": 1,
+        "seed": 851643,
+        "frames": 764,
+        "glances": []
+      },
+      {
+        "clip": "43920cec43694758",
+        "wall": "d704d27d35c7c225df6ad7ebc31dff6c6c36b138f35556e04bed3ad54de97d24",
+        "rule": "cs",
+        "seat": 2,
+        "seed": 860788,
+        "frames": 365,
+        "glances": [
+          [
+            40.96336,
+            43.663360000000004,
+            18,
+            55
+          ]
+        ]
+      },
+      {
+        "clip": "fac2720952d84c89",
+        "wall": "8eab18cfff5145f0a82a2dc17650ae801b4bef8c880565ef5b2e15ab9858a5db",
+        "rule": "sc",
+        "seat": 2,
+        "seed": 871932,
+        "frames": 610,
+        "glances": [
+          [
+            39.46767,
+            42.16767,
+            18,
+            -55
+          ]
+        ]
+      },
+      {
+        "clip": "68e53403cba045e6",
+        "wall": "5c540ebd0e3ea32c07afb4e042de3fbf82ee350685ff1f47d8648c1272cae21a",
+        "rule": "cs",
+        "seat": 3,
+        "seed": 881360,
+        "frames": 379,
+        "glances": [
+          [
+            34.04676,
+            67.04676,
+            20,
+            -55
+          ]
+        ]
+      },
+      {
+        "clip": "071244edf6464ae4",
+        "wall": "1567e4075e596e1f2ded82751330d440d046e7c94d91663b836b4a6786dd45e7",
+        "rule": "sc",
+        "seat": 3,
+        "seed": 890265,
+        "frames": 599,
+        "glances": [
+          [
+            27.021639999999998,
+            29.92164,
+            22,
+            -29
+          ],
+          [
+            29.92164,
+            33.02164,
+            54,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "new_games": [
+    "05745c15149a01d6dfccde81d25c6ab9f5350f23c2610cb62974a2fa43a3eccb",
+    "059f037feb15eb29b680532338bfd36dcc52dd2399583e151b3a0e859769c554",
+    "1567e4075e596e1f2ded82751330d440d046e7c94d91663b836b4a6786dd45e7",
+    "1f88f507da9f2c3a8032f0799ffb9fc4e71804ce3e867d295c95f5bac5ae92d6",
+    "2e7729a343880d922c54a105b017865748ee266d47b1a16fd3a19af931da29bb",
+    "4c8604d7497749d039f71e90b3ef5f10bd7264c1bec22e3cb8cbc5c911f1a40b",
+    "5c540ebd0e3ea32c07afb4e042de3fbf82ee350685ff1f47d8648c1272cae21a",
+    "6b549059eb7b3852c0907e0a5a9214d63c9c55d416c9eed4c9967f9b12d87b8d",
+    "8eab18cfff5145f0a82a2dc17650ae801b4bef8c880565ef5b2e15ab9858a5db",
+    "94f65749eaefe597121430a7da5b370d59559b8364fd01cad6d702567c0fa1e9",
+    "ad6bf86f7fc3ccb784d79f2a520f3ac0a1c59cc05ee73b3e02db5d62713e450b",
+    "ae5acebddd2cf2c4a7e278cfaf9fbfac39b495445d17d9a065691316f018f264",
+    "c7484c75bbdfaa6f2ce05f7cac10e6fc2ac7702e59721b3025d0ec826911aa2f",
+    "d704d27d35c7c225df6ad7ebc31dff6c6c36b138f35556e04bed3ad54de97d24",
+    "ef0c21afe79b83e5d2c681b5432df2ff4fb6b76f24ef06925e82dcd3e29d7890",
+    "fc961f3d5371003868687978a1f40e040137dca7c58060b4819ddf206a78e196"
+  ]
+}

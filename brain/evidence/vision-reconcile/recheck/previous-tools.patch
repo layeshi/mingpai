@@ -1,0 +1,452 @@
+--- a/brain/vision/tiles/action_audit.py
++++ b/brain/vision/tiles/action_audit.py
+@@ -7,7 +7,7 @@
+ from statistics import median
+
+ from assessment import read, saved
+-from blind import digest, profiles_from
++from blind import digest
+ from discards import WINDOW, score_discards
+
+
+@@ -275,13 +275,23 @@
+             "profile": receipt.get("profile", "v06"),
+             **delivery(report, rows),
+         }
+-        if result["profile"] in profiles_from("v08"):
++        if result["profile"] in (
++            "v08",
++            "v09",
++            "v10",
++            "v11",
++            "v12",
++            "v13",
++            "v14",
++            "v15",
++            "v15b",
++        ):
+             with track.open() as fp:
+                 result["sources"] = provenance(
+                     fp,
+                     rows,
+-                    result["profile"] in profiles_from("v12"),
+-                    result["profile"] in profiles_from("v14"),
++                    result["profile"] in ("v12", "v13", "v14", "v15", "v15b"),
++                    result["profile"] in ("v14", "v15", "v15b"),
+                 )
+         results.append(result)
+     return results
+--- a/brain/vision/tiles/blind.py
++++ b/brain/vision/tiles/blind.py
+@@ -7,7 +7,6 @@
+ import subprocess
+ import sys
+ import tempfile
+-from functools import cache
+ from pathlib import Path
+
+ HOME = Path(__file__).resolve().parent
+@@ -107,19 +106,6 @@
+ )
+
+
+-PROFILES["v15c"] = (
+-    "v15c.py",
+-    PROFILES["v15b"][1] + ("position_check.py", "position_review.py", "v15c.py"),
+-)
+-
+-
+-@cache
+-def profiles_from(earliest):
+-    """The profile registry follows release order. Each observer extends its predecessor."""
+-    versions = tuple(PROFILES)
+-    return versions[versions.index(earliest) :]
+-
+-
+ def digest(path):
+     with path.open("rb") as fp:
+         return hashlib.file_digest(fp, "sha256").hexdigest()
+--- a/brain/vision/tiles/claim_audit.py
++++ b/brain/vision/tiles/claim_audit.py
+@@ -6,7 +6,7 @@
+ from pathlib import Path
+
+ from assessment import read, saved
+-from blind import digest, profiles_from, verify
++from blind import digest, verify
+ from evaluate import match
+ from round_metrics import bag, side
+
+@@ -94,7 +94,16 @@
+                 swap["updates"].extend(
+                     u for u in updates if u["kind"].startswith("hand_")
+                 )
+-            if receipt.get("profile") not in profiles_from("v09"):
++            if receipt.get("profile") not in (
++                "v09",
++                "v10",
++                "v11",
++                "v12",
++                "v13",
++                "v14",
++                "v15",
++                "v15b",
++            ):
+                 continue
+             refs = [
+                 dict(t, quad=t["quad_px"])
+--- a/brain/vision/tiles/ledger.py
++++ b/brain/vision/tiles/ledger.py
+@@ -7,7 +7,6 @@
+
+ import cv2
+ import numpy as np
+-from blind import profiles_from
+ from features import CODES
+ from tracking import HOLD, snapshot
+
+@@ -106,11 +105,7 @@
+
+
+ def replay(tracks: Path, dest: Path, profile="v06"):
+-    if profile == "v15c":
+-        from position_check import PositionInventory
+-
+-        state = PositionInventory()
+-    elif profile == "v15b":
++    if profile == "v15b":
+         from transfer_window import TransferInventory
+
+         state = TransferInventory()
+@@ -153,7 +148,17 @@
+             r = json.loads(line)
+             validate_row(r, i, ms, segment)
+             ms, segment = r["t_ms"], r["segment"]
+-            if profile in profiles_from("v08"):
++            if profile in (
++                "v08",
++                "v09",
++                "v10",
++                "v11",
++                "v12",
++                "v13",
++                "v14",
++                "v15",
++                "v15b",
++            ):
+                 memory = state.step(r)
+                 items = memory["items"]
+                 if (
+--- a/brain/vision/tiles/move_audit.py
++++ b/brain/vision/tiles/move_audit.py
+@@ -7,7 +7,7 @@
+
+ from action_memory import key, readable
+ from assessment import read, saved
+-from blind import digest, profiles_from, verify
++from blind import digest, verify
+ from evaluate import match
+ from river_map import project, view
+ from round_metrics import side
+@@ -136,7 +136,7 @@
+     receipt = verify(job / "video.mp4", pred)
+     hashes = read(folder / "checksums.json")
+     if (
+-        receipt.get("profile") not in profiles_from("v13")
++        receipt.get("profile") not in ("v13", "v14", "v15", "v15b")
+         or receipt != read(folder / "receipt.json")
+         or digest(folder / "report.json") != hashes["results"]["report.json"]
+         or any(digest(job / n) != v for n, v in hashes["source"].items())
+--- a/brain/vision/tiles/pack_audit.py
++++ b/brain/vision/tiles/pack_audit.py
+@@ -6,7 +6,7 @@
+ from pathlib import Path
+
+ from assessment import read, saved
+-from blind import digest, profiles_from, verify
++from blind import digest, verify
+ from evaluate import match
+ from round_metrics import side
+
+@@ -16,12 +16,12 @@
+     receipt = verify(job / "video.mp4", pred)
+     checks = read(folder / "checksums.json")
+     if (
+-        receipt.get("profile") not in profiles_from("v12")
++        receipt.get("profile") not in ("v12", "v13", "v14", "v15", "v15b")
+         or receipt != read(folder / "receipt.json")
+         or digest(folder / "report.json") != checks["results"]["report.json"]
+         or any(digest(job / name) != sha for name, sha in checks["source"].items())
+     ):
+-        raise ValueError("副露复核需要配套的 V12 至 V15C 录像、预测和评分")
++        raise ValueError("副露复核需要配套的 V12 至 V15B 录像、预测和评分")
+     marks = {
+         (x["pred"]["frame"], x["pred"]["id"]): x["outcome"]
+         for x in report["discards"]["rows"]
+--- a/brain/vision/tiles/reconcile_report.py
++++ b/brain/vision/tiles/reconcile_report.py
+@@ -12,12 +12,13 @@
+ from reconcile_audit import inspect, require
+ from version_report import render
+
++
+ GROUPS = ("rounds", "stress")
+ SOURCES = ROOT / "brain/evidence/vision-reconcile"
+
+
+ def observers(profile):
+-    require(profile in ("v15", "v15b", "v15c"), "仅支持 V15 系列观察")
++    require(profile in ("v15", "v15b"), "仅支持两轮 V15 观察")
+     return (("baseline", "v14"), ("current", profile))
+
+
+@@ -62,7 +63,7 @@
+
+
+ def check_split(videos, profile="v15"):
+-    folder = SOURCES / {"v15": "", "v15b": "recheck", "v15c": "final"}[profile]
++    folder = SOURCES / "recheck" if profile == "v15b" else SOURCES
+     spec = read(folder / "splits.json")
+     known = set()
+     for group, jobs in videos.items():
+@@ -188,15 +189,11 @@
+     p.add_argument(
+         "--infer", action="store_true", help="先对两组各八盘录像执行两版隔离推理"
+     )
+-    phase = p.add_mutually_exclusive_group()
+-    phase.add_argument(
+-        "--final", action="store_true", help="最后一批，比较 V14 和 V15C"
+-    )
+-    phase.add_argument(
++    p.add_argument(
+         "--recheck", action="store_true", help="第二批独立牌墙，比较 V14 和 V15B"
+     )
+     args = p.parse_args()
+-    current = "v15c" if args.final else "v15b" if args.recheck else "v15"
++    current = "v15b" if args.recheck else "v15"
+     if args.infer:
+         for group in batches(args.root).values():
+             for job in group:
+--- a/brain/vision/tiles/settling_audit.py
++++ b/brain/vision/tiles/settling_audit.py
+@@ -6,7 +6,7 @@
+ from pathlib import Path
+
+ from assessment import read, saved
+-from blind import digest, profiles_from, verify
++from blind import digest, verify
+ from evaluate import match
+ from round_metrics import side
+
+@@ -93,12 +93,12 @@
+     receipt = verify(job / "video.mp4", pred)
+     checks = read(folder / "checksums.json")
+     if (
+-        receipt.get("profile") not in profiles_from("v11")
++        receipt.get("profile") not in ("v11", "v12", "v13", "v14", "v15", "v15b")
+         or receipt != read(folder / "receipt.json")
+         or digest(folder / "report.json") != checks["results"]["report.json"]
+         or any(digest(job / name) != sha for name, sha in checks["source"].items())
+     ):
+-        raise ValueError("复核需要配套的 V11 至 V15C 录像、预测和评分")
++        raise ValueError("复核需要配套的 V11 至 V15B 录像、预测和评分")
+     marks = {
+         (x["pred"]["frame"], x["pred"]["id"]): x["outcome"]
+         for x in report["discards"]["rows"]
+--- a/brain/vision/tiles/stay_audit.py
++++ b/brain/vision/tiles/stay_audit.py
+@@ -7,7 +7,7 @@
+
+ from action_memory import key
+ from assessment import read, saved
+-from blind import digest, profiles_from, verify
++from blind import digest, verify
+ from clear_spot import plane, vacant
+ from evaluate import match
+ from move_audit import witness
+@@ -119,7 +119,7 @@
+     receipt = verify(job / "video.mp4", pred)
+     hashes = read(folder / "checksums.json")
+     if (
+-        receipt.get("profile") not in profiles_from("v14")
++        receipt.get("profile") not in ("v14", "v15", "v15b")
+         or receipt != read(folder / "receipt.json")
+         or digest(folder / "report.json") != hashes["results"]["report.json"]
+         or any(digest(job / n) != v for n, v in hashes["source"].items())
+--- a/brain/vision/tiles/transition_pairs.py
++++ b/brain/vision/tiles/transition_pairs.py
+@@ -6,7 +6,7 @@
+ from pathlib import Path
+
+ from assessment import read, saved
+-from blind import profiles_from, verify
++from blind import verify
+ from evaluate import match
+
+
+@@ -84,7 +84,12 @@
+         "seed": read(job / "events.json")["config"]["seed"],
+         "areas": counts,
+         "small": small,
+-        **({"links": links} if profiles[1] in profiles_from("v08") else {}),
++        **(
++            {"links": links}
++            if profiles[1]
++            in ("v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v15b")
++            else {}
++        ),
+     }
+
+
+@@ -95,7 +100,6 @@
+     versions = cli.add_mutually_exclusive_group()
+     versions.add_argument("--v08", action="store_true")
+     versions.add_argument("--v09", action="store_true")
+-    versions.add_argument("--v15c", action="store_true")
+     versions.add_argument("--v15b", action="store_true")
+     versions.add_argument("--v15", action="store_true")
+     versions.add_argument("--v14", action="store_true")
+@@ -112,9 +116,7 @@
+                 path.parent,
+                 root / "baseline" / path.parent.name,
+                 root / "current" / path.parent.name,
+-                ("v14", "v15c")
+-                if args.v15c
+-                else ("v14", "v15b")
++                ("v14", "v15b")
+                 if args.v15b
+                 else ("v14", "v15")
+                 if args.v15
+--- a/brain/vision/tiles/version_report.py
++++ b/brain/vision/tiles/version_report.py
+@@ -8,7 +8,7 @@
+
+ from action_audit import delivery
+ from assessment import combine, read
+-from blind import digest, profiles_from
++from blind import digest
+ from claim_audit import scores
+
+ METRICS = (
+@@ -124,7 +124,7 @@
+                     frames=report["frames"],
+                 )
+         if timing:
+-            if profile in profiles_from("v10"):
++            if profile in ("v10", "v11", "v12", "v13", "v14", "v15", "v15b"):
+                 games[key]["times"] = report_times(report)
+             with (path / "ledger.jsonl").open() as fp:
+                 games[key]["metrics"]["at_report"] = delivery(
+@@ -146,21 +146,31 @@
+
+
+ def pair(root, profiles=("v06", "v07")):
+-    timing = profiles[1] in profiles_from("v08")
+-    claims = profiles[1] in profiles_from("v09")
++    timing = profiles[1] in (
++        "v08",
++        "v09",
++        "v10",
++        "v11",
++        "v12",
++        "v13",
++        "v14",
++        "v15",
++        "v15b",
++    )
++    claims = profiles[1] in ("v09", "v10", "v11", "v12", "v13", "v14", "v15", "v15b")
+     a, old = extract(
+         root / "baseline",
+         profiles[0],
+         timing,
+         claims,
+-        profiles[1] in profiles_from("v10"),
++        profiles[1] in ("v10", "v11", "v12", "v13", "v14", "v15", "v15b"),
+     )
+     b, new = extract(
+         root / "current",
+         profiles[1],
+         timing,
+         claims,
+-        profiles[1] in profiles_from("v10"),
++        profiles[1] in ("v10", "v11", "v12", "v13", "v14", "v15", "v15b"),
+     )
+     if old.keys() != new.keys():
+         raise ValueError("牌墙不对应")
+@@ -180,11 +190,11 @@
+                 "newer": r["metrics"],
+             }
+         )
+-        if profiles[1] in profiles_from("v11"):
++        if profiles[1] in ("v11", "v12", "v13", "v14", "v15", "v15b"):
+             pairs = paired_times(s["times"], r["times"])
+             out[-1]["timing"] = timing_note(pairs, profiles)
+             comparisons.extend(pairs)
+-    if profiles[1] in profiles_from("v11"):
++    if profiles[1] in ("v11", "v12", "v13", "v14", "v15", "v15b"):
+         out[0]["timing"] = timing_note(comparisons, profiles)
+     return out
+
+@@ -192,10 +202,10 @@
+ def render(root, profiles=("v06", "v07")):
+     data = pair(root, profiles)
+     metrics = list(METRICS)
+-    if profiles[1] in profiles_from("v08"):
++    if profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v15b"):
+         metrics.insert(6, DELIVERY)
+-    if profiles[1] in profiles_from("v09"):
+-        if profiles[1] in profiles_from("v10"):
++    if profiles[1] in ("v09", "v10", "v11", "v12", "v13", "v14", "v15", "v15b"):
++        if profiles[1] in ("v10", "v11", "v12", "v13", "v14", "v15", "v15b"):
+             metrics.extend(IDENTITY)
+         metrics.extend(CLAIMS)
+     payload = json.dumps(
+@@ -203,25 +213,25 @@
+     ).replace("<", "\\u003c")
+     page = Path(__file__).with_name("compare.html").read_text()
+     page = page.replace("V07", profiles[1].upper()).replace("V06", profiles[0].upper())
+-    if profiles[1] in profiles_from("v08"):
++    if profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v15b"):
+         page = page.replace(
+             "<footer>",
+             """<footer>
+         <p>可见弃牌按首次判断时刻计分。下一行改用实际报出帧的录像时间，两行都要求座位和牌名正确，时间与落牌相差不超过 1.5 秒。等待确认会带来延迟。</p>""",
+         )
+-    if profiles[1] in profiles_from("v09"):
++    if profiles[1] in ("v09", "v10", "v11", "v12", "v13", "v14", "v15", "v15b"):
+         page = page.replace(
+             "<footer>",
+             """<footer>
+         <p>末四行只核对动作落定后的第一个检查点。原牌河未多留也可能是之前没看到这张牌。副露齐全按本次涉及的牌种逐一核对累计张数。没有对应动作时显示横线。</p>""",
+         )
+-    if profiles[1] in profiles_from("v10"):
++    if profiles[1] in ("v10", "v11", "v12", "v13", "v14", "v15", "v15b"):
+         page = page.replace(
+             "<footer>",
+             """<footer>
+         <p>两区编号按同一实体在牌河、副露中最近一次匹配的记录核对。未超量按帧统计，少记也可能符合这一条件，请结合局面全对率查看。</p>""",
+         )
+-    if profiles[1] in profiles_from("v11"):
++    if profiles[1] in ("v11", "v12", "v13", "v14", "v15", "v15b"):
+         page = page.replace(
+             'el("errors").replaceChildren(',
+             'el("errors").replaceChildren(make("strong",r.timing),',
+@@ -235,7 +245,6 @@
+     versions = p.add_mutually_exclusive_group()
+     versions.add_argument("--v08", action="store_true")
+     versions.add_argument("--v09", action="store_true")
+-    versions.add_argument("--v15c", action="store_true")
+     versions.add_argument("--v15b", action="store_true")
+     versions.add_argument("--v15", action="store_true")
+     versions.add_argument("--v14", action="store_true")
+@@ -246,9 +255,7 @@
+     args = p.parse_args()
+     render(
+         args.folder,
+-        ("v14", "v15c")
+-        if args.v15c
+-        else ("v14", "v15b")
++        ("v14", "v15b")
+         if args.v15b
+         else ("v14", "v15")
+         if args.v15

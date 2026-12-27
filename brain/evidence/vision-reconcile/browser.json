@@ -1,0 +1,193 @@
+{
+  "samples": {
+    "samples": 809,
+    "exported": 808,
+    "first": 1,
+    "duration": 161.8,
+    "reported": 25,
+    "reviews": [
+      "reveal",
+      "reveal",
+      "reveal"
+    ],
+    "moves": 3,
+    "seats": 0,
+    "replaced": 0
+  },
+  "development": true,
+  "quality_test": {
+    "0.97": {
+      "seed": 451707,
+      "exported": 808,
+      "frames": 809,
+      "positions": {
+        "river_exact": 52,
+        "river_points": 55,
+        "exact": 41,
+        "checkpoints": 63,
+        "hand_exact": 42,
+        "meld_exact": 30,
+        "conflict_frames": 0
+      },
+      "delivered": {
+        "total": 26,
+        "reported": 25,
+        "visible": 26,
+        "review": 0,
+        "unseen": 0,
+        "visible_correct": 25,
+        "visible_missed": 1,
+        "visible_wrong_code": 0,
+        "visible_wrong_seat": 0,
+        "visible_wrong_both": 0,
+        "visible_unknown": 0,
+        "duplicate": 0,
+        "extra": 0,
+        "out_of_order": 0,
+        "unverified_reports": 0
+      },
+      "errors": [
+        {
+          "ref": {
+            "seat": 3,
+            "code": "B8",
+            "time": 54.69954,
+            "id": 1,
+            "until": 56.19954,
+            "seen": 7,
+            "partial": 7,
+            "evidence": {
+              "clear": 7,
+              "detected": 7,
+              "named": 6,
+              "located": 6
+            }
+          },
+          "visibility": "visible",
+          "outcome": "missed"
+        }
+      ]
+    },
+    "1": {
+      "seed": 451707,
+      "exported": 808,
+      "frames": 809,
+      "positions": {
+        "river_exact": 48,
+        "river_points": 55,
+        "exact": 46,
+        "checkpoints": 63,
+        "hand_exact": 48,
+        "meld_exact": 29,
+        "conflict_frames": 0
+      },
+      "delivered": {
+        "total": 26,
+        "reported": 24,
+        "visible": 26,
+        "review": 0,
+        "unseen": 0,
+        "visible_correct": 24,
+        "visible_missed": 2,
+        "visible_wrong_code": 0,
+        "visible_wrong_seat": 0,
+        "visible_wrong_both": 0,
+        "visible_unknown": 0,
+        "duplicate": 0,
+        "extra": 0,
+        "out_of_order": 0,
+        "unverified_reports": 0
+      },
+      "errors": [
+        {
+          "ref": {
+            "seat": 3,
+            "code": "B8",
+            "time": 54.69954,
+            "id": 1,
+            "until": 56.19954,
+            "seen": 7,
+            "partial": 7,
+            "evidence": {
+              "clear": 7,
+              "detected": 7,
+              "named": 6,
+              "located": 6
+            }
+          },
+          "visibility": "visible",
+          "outcome": "missed"
+        },
+        {
+          "ref": {
+            "seat": 2,
+            "code": "W3",
+            "time": 110.25507,
+            "id": 66,
+            "until": 111.02562,
+            "seen": 3,
+            "partial": 4,
+            "evidence": {
+              "clear": 3,
+              "detected": 3,
+              "named": 2,
+              "located": 2
+            }
+          },
+          "visibility": "visible",
+          "outcome": "missed"
+        }
+      ]
+    }
+  },
+  "review_log": "V15 8 次双画面核对，时间位置不变，导出与清空通过 [\n  'occupied_river',\n  'interrupted_read',\n  'source_vacated',\n  'pack_overlap',\n  'isolated_meld',\n  'simultaneous_faces',\n  'claim_seat',\n  'carried_copy'\n]",
+  "legacy": [
+    "Tile UI passed",
+    "43 observations [",
+    "  {",
+    "    kind: 'discard',",
+    "    id: 63,",
+    "    seat: 0,",
+    "    code: 'B4',",
+    "    t_ms: 2800,",
+    "    reported_ms: 3000",
+    "  }",
+    "]",
+    "Tracking UI passed",
+    "归档冲突标记、来源和清空通过 6筒 共 5 张，左家副露 3 张、本人牌河 1 张、右家副露 1 张。同种牌最多四张，请点选红框中的牌核对来源。",
+    "实测转移前后画面、导出和暂停通过 {",
+    "  kind: 'river_to_meld',",
+    "  id: 63,",
+    "  code: 'B4',",
+    "  source: 0,",
+    "  seat: 1,",
+    "  frame: 41,",
+    "  origin_frame: 31,",
+    "  ms: 4100",
+    "} 归档换牌界面通过",
+    "归档换号、快速报牌双帧、窄屏和导出通过 [ 147, 148, 333, 339, 340 ]",
+    "V11 归档复核、未计入记录、双画面、清空和原样导出通过 [ '复核座位', '保留', '改判', '复查小牌', '比较候选', '查看来源' ]",
+    "V12 已核对 18 张副露原始画面、清空、窄屏与导出 [ 'after_claim', 'interrupted_landing', 'aged' ]",
+    "V13 11 次双画面核对，时间位置不变，导出与清空通过 [",
+    "  'pan_landing',",
+    "  'river_taken',",
+    "  'river_seat_kept',",
+    "  'same_spot',",
+    "  'paired_flips',",
+    "  'successive_flips',",
+    "  'pack_reacquired',",
+    "  'hand_reappeared',",
+    "  'masked_landing',",
+    "  'hand_to_pack'",
+    "]",
+    "V14 7 次双画面核对，时间位置不变，导出与清空通过 [",
+    "  'covered_arrival',",
+    "  'edge_landing',",
+    "  'clear_spot',",
+    "  'river_retained',",
+    "  'river_split',",
+    "  'separate_copies',",
+    "  'retry'",
+    "]"
+  ]
+}

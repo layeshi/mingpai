@@ -8,7 +8,7 @@ from pathlib import Path
 from action_rounds import build, generate, split, wall, wall_id
 
 
-def choose(index):
+def choose(index, start=420000, scenario=None):
     seat, variant = divmod(index, 2)
     rule = ("cs", "sc")[variant]
     ocean = (seat % 2) ^ variant
@@ -29,6 +29,8 @@ def choose(index):
                 "layout": "natural",
             }
         )
+        if scenario is not None:
+            return scenario(index, plan)
         own = [
             e["end"]
             for e in plan["events"]
@@ -56,7 +58,7 @@ def choose(index):
         return None
 
     seeds = (
-        s for s in count(420000 + 10000 * index) if split(wall_id(wall(s))) == "test"
+        s for s in count(start + 10000 * index) if split(wall_id(wall(s))) == "test"
     )
     with ThreadPoolExecutor(max_workers=4) as pool:
         while True:
@@ -65,13 +67,13 @@ def choose(index):
                 return min(plans, key=lambda p: (p["duration"], p["config"]["seed"]))
 
 
-def main(folder, indices):
+def main(folder, indices, selector=choose):
     generate.JOBS = folder.resolve()
     generate.JOBS.mkdir(parents=True, exist_ok=True)
     generate.FORMATS["evaluation"] = [1024, 576, 5]
 
     def job_for(index):
-        plan = choose(index)
+        plan = selector(index)
         job = next(
             (
                 p.parent

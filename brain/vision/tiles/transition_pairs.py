@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from assessment import read, saved
-from blind import verify
+from blind import profiles_from, verify
 from evaluate import match
 
 
@@ -84,11 +84,7 @@ def paired(job, original, current, profiles=("v06", "v07")):
         "seed": read(job / "events.json")["config"]["seed"],
         "areas": counts,
         "small": small,
-        **(
-            {"links": links}
-            if profiles[1] in ("v08", "v09", "v10", "v11", "v12", "v13", "v14")
-            else {}
-        ),
+        **({"links": links} if profiles[1] in profiles_from("v08") else {}),
     }
 
 
@@ -99,6 +95,9 @@ if __name__ == "__main__":
     versions = cli.add_mutually_exclusive_group()
     versions.add_argument("--v08", action="store_true")
     versions.add_argument("--v09", action="store_true")
+    versions.add_argument("--v15c", action="store_true")
+    versions.add_argument("--v15b", action="store_true")
+    versions.add_argument("--v15", action="store_true")
     versions.add_argument("--v14", action="store_true")
     versions.add_argument("--v13", action="store_true")
     versions.add_argument("--v12", action="store_true")
@@ -113,7 +112,13 @@ if __name__ == "__main__":
                 path.parent,
                 root / "baseline" / path.parent.name,
                 root / "current" / path.parent.name,
-                ("v13", "v14")
+                ("v14", "v15c")
+                if args.v15c
+                else ("v14", "v15b")
+                if args.v15b
+                else ("v14", "v15")
+                if args.v15
+                else ("v13", "v14")
                 if args.v14
                 else ("v12", "v13")
                 if args.v13

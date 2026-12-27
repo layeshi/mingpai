@@ -12,11 +12,11 @@ P4–P7 已开发国标模型对照、离线安卓练习、长沙经典和四川
 
 ## 自由牌桌识别
 
-在 Mac 上双击 [打开牌面识别.command](打开牌面识别.command)，或访问[已启动的本机识别页](http://127.0.0.1:8779/)。V14 支持绿背、蓝背样例和本地图片与录像，按相对座位筛选手牌、牌河、副露和牌墙。点选检测框查看编号与局部，连续识别时可区分当帧所见与记忆局面。吃、碰、杠按座位分组，点其中任一张牌可以核对来源和记录时间。点「复核座位」或「比较候选」查看有争议的弃牌，展开「查看整桌位置」核对两帧中牌的位置。在「局面变化」可核对牌河移出、同组换号和本人手牌扣减。旧牌重新入镜时，点「对照原位置」检查两次画面。跨区换号会标明原编号，换牌期间会提示手牌待确认。点「核对保留依据」可查看超过 30 秒的牌河记录，点「核对两张同名牌」可比较两处落点。支持导出单帧或追踪记录。
+在 Mac 上双击 [打开牌面识别.command](打开牌面识别.command) 使用 V14。要核对转头、移牌和同名牌分组，双击 [试用V15牌面识别.command](试用V15牌面识别.command)，确认页头显示「V15C · 本机识别」。V15 在新盘上的改进有限，牌河与超量指标尚未达标。启动器保留旧版会话，在 8779 至 8782 中选择端口。V15C 支持绿背、蓝背样例和本地图片与录像，按相对座位筛选手牌、牌河、副露和牌墙。点选检测框查看编号与局部，连续识别时可区分当帧所见与记忆局面。吃、碰、杠按座位分组，点其中任一张牌可以核对来源和记录时间。点「复核座位」或「比较候选」查看有争议的弃牌，展开「查看整桌位置」核对两帧中牌的位置。在「局面变化」可核对牌河移出、同组换号和本人手牌扣减。旧牌重新入镜时，点「对照原位置」检查两次画面。跨区换号会标明原编号，换牌期间会提示手牌待确认。点「核对保留依据」可查看超过 30 秒的牌河记录，点「核对两张同名牌」可比较两处落点。点「比对副露与手牌」可核对重新入镜的同名牌。点「查看取牌依据」或「查看接收方」检查为什么撤销旧记录。点「比对两排位置」查看手牌和副露之间的间隔，点「分开核对两组」检查同名牌是否被误并成一组。支持导出单帧或追踪记录。
 
 [数据集、模型及命令行说明](brain/vision/tiles/README.md) · [单帧测试](brain/evidence/vision-tiles/README.md) · [分座、连续追踪及限制](brain/evidence/tracking/README.md)。跨区域搬动和遮挡后仍可能换号，候选弃牌需人工核对。尚未建立完整牌谱或接入安卓与实物眼镜。
 
-双击 [打开记牌评测.command](打开记牌评测.command) 比较 V13 和 V14 在相同八盘录像上的结果，按弃牌、局面、追踪或牌面定位错例。[V14 测试与限制](brain/evidence/vision-rivers/README.md) · [运行与复算](brain/vision/tiles/V14.md) · [V13 记录](brain/evidence/vision-moves/README.md) · [V12 记录](brain/evidence/vision-packs/README.md) · [V11 记录](brain/evidence/vision-settling/README.md) · [V10 记录](brain/evidence/vision-identity/README.md) · [V09 记录](brain/evidence/vision-claims/README.md) · [V08 记录](brain/evidence/vision-actions/README.md) · [V07 记录](brain/evidence/vision-retrain/README.md) · [此前 V06 记录](brain/evidence/vision-evaluation/README.md)。评测只在预测结束后核对答案。
+双击 [打开记牌评测.command](打开记牌评测.command) 比较 V14 与 V15 最后一轮（V15C）的常规八盘，切换「查看专项组」另看八盘转头和同名牌样本。按弃牌、局面、追踪或牌面定位错例。[V15 测试与限制](brain/evidence/vision-reconcile/README.md) · [运行与复算](brain/vision/tiles/V15.md) · [V14 测试与限制](brain/evidence/vision-rivers/README.md) · [V14 复算](brain/vision/tiles/V14.md) · [V13 记录](brain/evidence/vision-moves/README.md) · [V12 记录](brain/evidence/vision-packs/README.md) · [V11 记录](brain/evidence/vision-settling/README.md) · [V10 记录](brain/evidence/vision-identity/README.md) · [V09 记录](brain/evidence/vision-claims/README.md) · [V08 记录](brain/evidence/vision-actions/README.md) · [V07 记录](brain/evidence/vision-retrain/README.md) · [此前 V06 记录](brain/evidence/vision-evaluation/README.md)。评测只在预测结束后核对答案。
 
 ## 四川 B15 攻防兼备
 

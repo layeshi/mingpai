@@ -110,6 +110,12 @@ class Performance:
         if j:
             end = min(self.times[j + 1] if j + 1 < len(self.times) else a + 1, a + 0.88)
             x = x + (np.array(self.look[j - 1][1:]) - x) * (1 - smooth(a, end, t))
+        # Optional fixture poses affect both image and label cameras. Keep
+        # the recorded deal, actions and every physical trajectory intact.
+        for start, stop, pitch, yaw in self.plan.get("glances", ()):
+            if start < t < stop:
+                weight = smooth(start, start + 0.85, t) * smooth(-stop, -stop + 0.85, -t)
+                x[3:5] += (np.array([pitch, yaw]) - x[3:5]) * weight
         q = self.phase
         x += np.array(
             [

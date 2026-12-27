@@ -2,8 +2,8 @@
 # Open the offline comparison. Keep the original V06 report and evaluation available.
 set -eu
 cd "${0:A:h}"
-profile=v14
-root="$PWD/outputs/vision-rivers"
+profile=v15c
+root="$PWD/outputs/vision-reconcile/final"
 case "${1:-}" in
   --v06) profile=v06; shift ;;
   --v07) profile=v07; root="$PWD/outputs/vision-retrain"; shift ;;
@@ -13,8 +13,15 @@ case "${1:-}" in
   --v11) profile=v11; root="$PWD/outputs/vision-settling"; shift ;;
   --v12) profile=v12; root="$PWD/outputs/vision-packs"; shift ;;
   --v13) profile=v13; root="$PWD/outputs/vision-moves"; shift ;;
-  --v14) shift ;;
+  --v14) profile=v14; root="$PWD/outputs/vision-rivers"; shift ;;
+  --v15) profile=v15; root="$PWD/outputs/vision-reconcile"; shift ;;
+  --v15b) profile=v15b; root="$PWD/outputs/vision-reconcile/recheck"; shift ;;
+  --v15c) shift ;;
 esac
+if [[ "${1:-}" == "--stress" && ( "$profile" == v15 || "$profile" == v15b || "$profile" == v15c ) ]]; then
+  root="$root/stress"
+  shift
+fi
 target="$root/index.html"
 if [[ "$profile" == v06 ]]; then
   root="$PWD/outputs/vision-evaluation"
@@ -25,7 +32,7 @@ if [[ "$#" -gt 0 ]]; then
     test -s "$target"
     if [[ "$profile" != v06 ]]; then
       games=2
-      if [[ "$profile" == v12 || "$profile" == v13 || "$profile" == v14 ]]; then games=8; fi
+      if [[ "$profile" == v12 || "$profile" == v13 || "$profile" == v14 || "$profile" == v15 || "$profile" == v15b || "$profile" == v15c ]]; then games=8; fi
       for version in baseline current; do
         test -s "$root/$version/index.html"
         for ((i=1; i<=games; i++)); do
@@ -53,6 +60,7 @@ if [[ "$#" -gt 0 ]]; then
 fi
 if [[ ! -s "$target" ]]; then
   echo "本机尚未生成整盘报告。可把摄影台录像目录作为参数传入，或按操作说明重建整盘测试。"
+  if [[ "$profile" == v15b || "$profile" == v15c ]]; then profile=v15; fi
   open "$PWD/brain/vision/tiles/${(U)profile}.md"
   exit 1
 fi

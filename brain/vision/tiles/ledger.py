@@ -7,6 +7,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from blind import profiles_from
 from features import CODES
 from tracking import HOLD, snapshot
 
@@ -105,7 +106,19 @@ class Ledger:
 
 
 def replay(tracks: Path, dest: Path, profile="v06"):
-    if profile == "v14":
+    if profile == "v15c":
+        from position_check import PositionInventory
+
+        state = PositionInventory()
+    elif profile == "v15b":
+        from transfer_window import TransferInventory
+
+        state = TransferInventory()
+    elif profile == "v15":
+        from reconcile import ReconciledInventory
+
+        state = ReconciledInventory()
+    elif profile == "v14":
         from river_stay import RiverInventory
 
         state = RiverInventory()
@@ -140,7 +153,7 @@ def replay(tracks: Path, dest: Path, profile="v06"):
             r = json.loads(line)
             validate_row(r, i, ms, segment)
             ms, segment = r["t_ms"], r["segment"]
-            if profile in ("v08", "v09", "v10", "v11", "v12", "v13", "v14"):
+            if profile in profiles_from("v08"):
                 memory = state.step(r)
                 items = memory["items"]
                 if (

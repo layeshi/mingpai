@@ -59,9 +59,18 @@ const path = require("node:path");
     );
     assert(frames.length >= 5);
     if (
-      ["v08", "v09", "v10", "v11", "v12", "v13", "v14"].includes(
-        frames[0].profile,
-      )
+      [
+        "v08",
+        "v09",
+        "v10",
+        "v11",
+        "v12",
+        "v13",
+        "v14",
+        "v15",
+        "v15b",
+        "v15c",
+      ].includes(frames[0].profile)
     ) {
       for (const r of frames) {
         assert(
@@ -129,9 +138,18 @@ const path = require("node:path");
     assert.equal(reset.length, 1);
     assert.equal(reset[0].changes.length, 0);
     if (
-      ["v08", "v09", "v10", "v11", "v12", "v13", "v14"].includes(
-        reset[0].profile,
-      )
+      [
+        "v08",
+        "v09",
+        "v10",
+        "v11",
+        "v12",
+        "v13",
+        "v14",
+        "v15",
+        "v15b",
+        "v15c",
+      ].includes(reset[0].profile)
     ) {
       assert.deepEqual(reset[0].memory.items, []);
       assert.equal(await p.locator("#memoryRows button").count(), 0);

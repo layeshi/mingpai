@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 from assessment import read, saved
-from blind import digest, verify
+from blind import digest, profiles_from, verify
 from evaluate import match
 from round_metrics import bag, side
 
@@ -94,7 +94,7 @@ def verify_round(job, pred, folder):
                 swap["updates"].extend(
                     u for u in updates if u["kind"].startswith("hand_")
                 )
-            if receipt.get("profile") not in ("v09", "v10", "v11", "v12", "v13", "v14"):
+            if receipt.get("profile") not in profiles_from("v09"):
                 continue
             refs = [
                 dict(t, quad=t["quad_px"])

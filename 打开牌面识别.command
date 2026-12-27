@@ -1,21 +1,43 @@
 #!/bin/zsh
 set -eu
 cd "${0:A:h}"
-url=http://127.0.0.1:8779
+profile=v14
+case "${1:-}" in
+  --v14|--v15|--v15b|--v15c) profile=${1#--}; shift ;;
+esac
+name="local.mingju.tiles.$profile.$UID"
+if [[ "$profile" == v14 ]]; then name="local.mingju.tiles.$UID"; fi
 check_mingju_tiles() {
-  curl -fsS --noproxy '*' --max-time 1 "$url/health" 2>/dev/null | grep -q '"mingju-tiles-v1"'
+  local health
+  health=$(curl -fsS --noproxy '*' --max-time 1 "http://127.0.0.1:$port/health" 2>/dev/null) || return 1
+  [[ $health == *'"mingju-tiles-v1"'* && $health == *"\"profile\": \"$profile\""* ]]
 }
+# Prefer the running version even if an earlier port has since become free.
+available=""
+for port in 8779 8780 8781 8782; do
+  if check_mingju_tiles; then break; fi
+  if [[ -z "$available" ]] && ! lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
+    available="$port"
+  fi
+done
 if ! check_mingju_tiles; then
+  if [[ -z "$available" ]]; then
+    echo "本机 8779 至 8782 端口已占用，旧会话仍可继续使用。"
+    exit 1
+  fi
+  port="$available"
   mkdir -p build/vision
-  launchctl submit -l "local.mingju.tiles.$UID" -o "$PWD/build/vision/tiles.log" -e "$PWD/build/vision/tiles-error.log" -- "$PWD/.venv/bin/python" -B "$PWD/brain/vision/tiles/web.py"
+  launchctl submit -l "$name" -o "$PWD/build/vision/tiles-$profile.log" -e "$PWD/build/vision/tiles-$profile-error.log" -- "$PWD/.venv/bin/python" -B "$PWD/brain/vision/tiles/web.py" --port "$port" --profile "$profile"
   for n in {1..40}; do
     if check_mingju_tiles; then break; fi
     sleep .25
   done
 fi
 if ! check_mingju_tiles; then
-  tail -10 build/vision/tiles-error.log
-  echo "请检查本机 8779 端口、OpenCV 和识别模型。"
+  tail -10 "build/vision/tiles-$profile-error.log"
+  echo "请检查本机 $port 端口、OpenCV 和识别模型。"
   exit 1
 fi
+url="http://127.0.0.1:$port"
+print -r -- "$url"
 if [[ "${1:-}" != "--server-only" ]]; then open "$url/"; fi

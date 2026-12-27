@@ -553,6 +553,7 @@ footer {
   overflow: auto;
 }
 #updateList li {
+  text-wrap: balance;
   display: flex;
   gap: 6px 12px;
   align-items: center;

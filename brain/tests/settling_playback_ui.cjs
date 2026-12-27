@@ -32,7 +32,7 @@ const path = require("node:path");
     await p.goto(base);
     await p
       .locator("#version")
-      .filter({ hasText: /V11|V12|V13|V14/ })
+      .filter({ hasText: /V11|V12|V13|V14|V15/ })
       .waitFor();
     await p.setInputFiles("#file", video);
     await p.locator("#continuity").filter({ hasText: "已跟踪 1 帧" }).waitFor();
@@ -41,7 +41,7 @@ const path = require("node:path");
     await p.waitForFunction(
       () => document.getElementById("play").textContent === "连续识别",
       undefined,
-      { timeout: 540000 },
+      { timeout: 900000 },
     );
     const duration = await p.locator("#video").evaluate((v) => v.duration);
     const [download] = await Promise.all([
@@ -84,13 +84,19 @@ const path = require("node:path");
     for (const f of records) {
       assert.equal(
         f.profile,
-        process.argv.includes("--v14")
-          ? "v14"
-          : process.argv.includes("--v13")
-            ? "v13"
-            : process.argv.includes("--v12")
-              ? "v12"
-              : "v11",
+        process.argv.includes("--v15c")
+          ? "v15c"
+          : process.argv.includes("--v15b")
+            ? "v15b"
+            : process.argv.includes("--v15")
+              ? "v15"
+              : process.argv.includes("--v14")
+                ? "v14"
+                : process.argv.includes("--v13")
+                  ? "v13"
+                  : process.argv.includes("--v12")
+                    ? "v12"
+                    : "v11",
       );
       for (const e of f.changes.filter((c) => c.kind === "discard"))
         assert.equal(e.reported_ms, f.t_ms);

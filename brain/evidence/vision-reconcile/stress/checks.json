@@ -1,0 +1,116 @@
+[
+  {
+    "seed": 641105,
+    "frames": 411,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 630850,
+    "frames": 561,
+    "counts": {
+      "occupied_river": 1
+    },
+    "events": [
+      {
+        "frame": 525,
+        "kind": "occupied_river",
+        "id": 604,
+        "entity": 60,
+        "zone": "river",
+        "seat": 1
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 650765,
+    "frames": 705,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 691690,
+    "frames": 673,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 661249,
+    "frames": 369,
+    "counts": {
+      "pack_overlap": 1
+    },
+    "events": [
+      {
+        "frame": 299,
+        "kind": "pack_overlap",
+        "id": 299,
+        "entity": 26,
+        "zone": "meld",
+        "seat": 0
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 680257,
+    "frames": 361,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  },
+  {
+    "seed": 671115,
+    "frames": 531,
+    "counts": {
+      "occupied_river": 1,
+      "different_frames": 11,
+      "removed": 11,
+      "filled": 0,
+      "fixed_excess": 11,
+      "lost": 0,
+      "wrong": 0,
+      "source_vacated": 1
+    },
+    "events": [
+      {
+        "frame": 376,
+        "kind": "occupied_river",
+        "id": 375,
+        "entity": 21,
+        "zone": "river",
+        "seat": 0
+      },
+      {
+        "frame": 424,
+        "kind": "source_vacated",
+        "id": 442,
+        "origin": {
+          "id": 419,
+          "code": "T5",
+          "zone": "river",
+          "seat": 1,
+          "ms": 81400.0,
+          "frame": 407
+        },
+        "basis": "empty_source",
+        "excess_after": 0,
+        "entity": 14,
+        "zone": "meld",
+        "seat": 3
+      }
+    ],
+    "new_errors": []
+  },
+  {
+    "seed": 621610,
+    "frames": 399,
+    "counts": {},
+    "events": [],
+    "new_errors": []
+  }
+]

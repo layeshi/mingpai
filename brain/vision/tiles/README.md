@@ -8,6 +8,8 @@
 
 [V08 动作与记忆局面](V08.md) · [新旧同盘测试](../../evidence/vision-actions/README.md)
 
+[V15 跨区记牌复核](V15.md) · [V14 与 V15 常规及专项测试](../../evidence/vision-reconcile/README.md)
+
 [V14 弃牌落位与牌河保留](V14.md) · [V13 与 V14 八盘同盘测试](../../evidence/vision-rivers/README.md)
 
 [V13 牌河与跨区移牌](V13.md) · [V12 与 V13 八盘同盘测试](../../evidence/vision-moves/README.md)
@@ -24,13 +26,13 @@
 
 [牌桌分区与视频追踪操作说明](TRACKING.md) · [录像与逐帧结果](../../../outputs/tracking/tracking-samples.zip)
 
-在 Mac 上双击项目根目录的 [打开牌面识别.command](../../../打开牌面识别.command)。默认使用 V14。先看自动载入的绿背样例或选择「蓝背样例」，点牌名或框检查原始局部。默认隐藏牌背框，勾选「牌背」可检查漏检。选择一段摄影台录像，拖动时间条查看单帧或点击「连续识别」，暂停后可导出本帧 JSON。连续预览默认每次前进 0.1 秒，5 帧/秒的录像可选 0.2 秒。记忆局面按座位列出吃、碰、杠和未成组的牌。浅黄色代表先前的读数，虚线框标出超过 30 秒仍有依据的弃牌，点牌可看当时的画面局部。有争议的弃牌可点「复核座位」或「比较候选」，再展开「查看整桌位置」。来源不明的候选单独提示。出现「局面变化」后，点「对照画面」核对同编号的移牌。只确认张数变化时，点「核对移牌」比较两个分别观察到的位置。程序会等待上一帧完成再继续，负载高时慢于录像原速。需要逐帧结果时用下方命令行。
+在 Mac 上双击项目根目录的 [打开牌面识别.command](../../../打开牌面识别.command)。默认仍使用 V14。另有 [试用V15牌面识别.command](../../../试用V15牌面识别.command)，可独立体验 V15C。先看自动载入的绿背样例或选择「蓝背样例」，点牌名或框检查原始局部。默认隐藏牌背框，勾选「牌背」可检查漏检。选择一段摄影台录像，拖动时间条查看单帧或点击「连续识别」，暂停后可导出本帧 JSON。连续预览默认每次前进 0.1 秒，5 帧/秒的录像可选 0.2 秒。记忆局面按座位列出吃、碰、杠和未成组的牌。浅黄色代表先前的读数，虚线框标出超过 30 秒仍有依据的弃牌，点牌可看当时的画面局部。有争议的弃牌可点「复核座位」或「比较候选」，再展开「查看整桌位置」。来源不明的候选单独提示。出现「局面变化」后，点「对照画面」核对同编号的移牌。只确认张数变化时，点「核对移牌」比较两个分别观察到的位置。程序会等待上一帧完成再继续，负载高时慢于录像原速。需要逐帧结果时用下方命令行。
 
-网页按比例缩放到最长边不超过 1920 像素。只有当前帧以 JPEG 形式交给 127.0.0.1 本机服务，默认不保存。清空后会停止播放、释放文件、撤销请求并清除结果。仅在全员同意、无赌注场景使用，不将真人画面放入仓库。服务不随开机启动，可用 `launchctl remove local.mingju.tiles.$UID` 停止双击启动的服务。
+网页按比例缩放到最长边不超过 1920 像素。只有当前帧以 JPEG 形式交给 127.0.0.1 本机服务，默认不保存。清空后会停止播放、释放文件、撤销请求并清除结果。仅在全员同意、无赌注场景使用，不将真人画面放入仓库。服务不随开机启动，可用 `launchctl remove local.mingju.tiles.$UID` 停止 V14，用 `launchctl remove local.mingju.tiles.v15c.$UID` 停止 V15C。
 
 ## 命令行
 
-下列旧版命令保留 V01–V05 行为。需要蓝背识别和跨帧记忆请使用 [V14 命令](V14.md)。以下命令在仓库根目录执行。单帧检测只需要 Python、NumPy 与 OpenCV。网页和跨帧追踪还需要 SciPy，实测 1.18.1。实测 Python 3.12、numpy 2.5.5、opencv-python-headless 5.1.0.95，无需安装 PyTorch、下载权重或联网。网页也可直接运行 `.venv/bin/python -B brain/vision/tiles/web.py`。
+下列旧版命令保留 V01–V05 行为。需要蓝背识别和跨帧记忆请使用 [V15 命令](V15.md)。以下命令在仓库根目录执行。单帧检测只需要 Python、NumPy 与 OpenCV。网页和跨帧追踪还需要 SciPy，实测 1.18.1。实测 Python 3.12、numpy 2.5.5、opencv-python-headless 5.1.0.95，无需安装 PyTorch、下载权重或联网。网页也可直接运行 `.venv/bin/python -B brain/vision/tiles/web.py`。
 
 ```sh
 V=brain/vision/tiles
@@ -110,4 +112,4 @@ V=brain/vision/tiles
 .venv/bin/python -B "$V/discard_windows.py" outputs/virtual-table/runs build/video-details.jsonl
 ```
 
-浏览器测试使用 Playwright 和 Chromium。启动本地服务后运行 `node brain/tests/tiles_ui.cjs http://127.0.0.1:8779 视频路径`，可设置 `CHROMIUM` 指向浏览器。若 8779 正由先前版本服务占用，先按文首命令停掉该版本再双击启动。
+浏览器测试使用 Playwright 和 Chromium。启动本地服务后运行 `node brain/tests/tiles_ui.cjs http://127.0.0.1:8779 视频路径`，可设置 `CHROMIUM` 指向浏览器。若 8779 正由先前版本服务占用，使用启动器实际输出的端口。
