@@ -1,0 +1,1735 @@
+{
+  "clip": "4f3b878dd127405d",
+  "split": "test",
+  "development": false,
+  "wall": "caa5290bbc2c4abe90b7e29bfb5aa6d48f40b8d7a418c4abb4d01807357e424b",
+  "rule": "cs",
+  "seed": 1420435,
+  "viewer": 0,
+  "light": "warm",
+  "blur_radius": null,
+  "full": true,
+  "format": [
+    1024,
+    576,
+    5
+  ],
+  "frames": 341,
+  "seconds": 68.2,
+  "actions": {
+    "RISE": 1,
+    "DEAL": 16,
+    "SORT": 1,
+    "DRAW": 5,
+    "PLAY": 8,
+    "CHI": 2,
+    "PENG": 1,
+    "BIRD": 1,
+    "HU": 1,
+    "END": 1
+  },
+  "action_coverage": {
+    "RISE": "not_recognized",
+    "DEAL": "not_recognized",
+    "SORT": "not_recognized",
+    "DRAW": "not_recognized",
+    "PLAY": "discard",
+    "CHI": "layout_only",
+    "PENG": "layout_only",
+    "BIRD": "not_recognized",
+    "HU": "not_recognized",
+    "END": "not_recognized"
+  },
+  "checked": {
+    "frames": 341,
+    "tiles": 36828,
+    "rule": "cs",
+    "seconds": 68.2,
+    "public_actions": [
+      "RISE",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "DEAL",
+      "SORT",
+      "DRAW",
+      "PLAY",
+      "CHI",
+      "PLAY",
+      "DRAW",
+      "PLAY",
+      "DRAW",
+      "PLAY",
+      "CHI",
+      "PLAY",
+      "PENG",
+      "PLAY",
+      "DRAW",
+      "PLAY",
+      "DRAW",
+      "PLAY",
+      "BIRD",
+      "HU",
+      "END"
+    ],
+    "wall_faces": 0,
+    "clear_centers": 3221,
+    "median_center_value": 151.0
+  },
+  "vision": {
+    "counts": {
+      "clear": 2575,
+      "right": 2520,
+      "wrong": 0,
+      "miss": 17,
+      "rejected": 38,
+      "back_named": 0,
+      "private_named": 22,
+      "clear_hands": 33,
+      "exact_hands": 23,
+      "occluded_returns": 368,
+      "occluded_resumed": 280,
+      "offscreen_returns": 271,
+      "offscreen_resumed": 214,
+      "frames": 341,
+      "outputs": 18972,
+      "resets": 0,
+      "matched": 18492,
+      "offscreen": 6477,
+      "covered": 9567,
+      "observable": 19960,
+      "matched_observable": 18468,
+      "zones": 11251,
+      "located": 11009,
+      "found": 11171,
+      "backs": 8795,
+      "back_detected": 8655,
+      "cropped": 1390,
+      "cropped_named": 1,
+      "adjacent": 17018,
+      "kept": 16923,
+      "unmatched": 480,
+      "unmatched_named": 0,
+      "occluded": 2483,
+      "occluded_named": 15,
+      "occluded_flagged": 1969,
+      "transfers": 56,
+      "transfer_kept": 8,
+      "moving_pairs": 254,
+      "moving_kept": 207
+    },
+    "by_group": {
+      "area_wall": {
+        "zones": 5134,
+        "located": 5030,
+        "found": 5099
+      },
+      "B6": {
+        "clear": 181,
+        "right": 178,
+        "rejected": 3
+      },
+      "area_flight": {
+        "clear": 78,
+        "right": 60,
+        "miss": 11,
+        "rejected": 7
+      },
+      "area_hand": {
+        "zones": 1474,
+        "located": 1439,
+        "found": 1468,
+        "clear": 1474,
+        "right": 1441,
+        "rejected": 27,
+        "miss": 6
+      },
+      "B8": {
+        "clear": 247,
+        "right": 247
+      },
+      "W3": {
+        "clear": 164,
+        "right": 158,
+        "rejected": 6
+      },
+      "B1": {
+        "clear": 266,
+        "right": 261,
+        "miss": 5
+      },
+      "area_other_hand": {
+        "zones": 3677,
+        "located": 3576,
+        "found": 3638
+      },
+      "W9": {
+        "clear": 202,
+        "right": 200,
+        "rejected": 2
+      },
+      "B9": {
+        "clear": 276,
+        "right": 274,
+        "rejected": 2
+      },
+      "W7": {
+        "clear": 208,
+        "right": 189,
+        "miss": 5,
+        "rejected": 14
+      },
+      "W8": {
+        "clear": 133,
+        "miss": 2,
+        "right": 131
+      },
+      "T5": {
+        "clear": 145,
+        "right": 139,
+        "rejected": 5,
+        "miss": 1
+      },
+      "T2": {
+        "clear": 134,
+        "right": 130,
+        "miss": 2,
+        "rejected": 2
+      },
+      "W5": {
+        "clear": 127,
+        "right": 123,
+        "rejected": 2,
+        "miss": 2
+      },
+      "area_river": {
+        "zones": 489,
+        "located": 487,
+        "found": 489,
+        "clear": 489,
+        "right": 487,
+        "rejected": 2
+      },
+      "area_meld": {
+        "zones": 477,
+        "located": 477,
+        "found": 477,
+        "clear": 477,
+        "right": 475,
+        "rejected": 2
+      },
+      "T1": {
+        "clear": 102,
+        "right": 102
+      },
+      "T3": {
+        "clear": 111,
+        "right": 111
+      },
+      "W1": {
+        "clear": 152,
+        "right": 152
+      },
+      "T7": {
+        "clear": 78,
+        "right": 78
+      },
+      "W2": {
+        "clear": 21,
+        "rejected": 2,
+        "right": 19
+      },
+      "area_bird": {
+        "clear": 57,
+        "right": 57
+      },
+      "T9": {
+        "clear": 28,
+        "right": 28
+      }
+    },
+    "first_exact_clear_hand": 93,
+    "recall": 0.993398,
+    "named_accuracy": 1.0,
+    "end_to_end": 0.978641,
+    "located": 0.978491,
+    "transfers": [
+      {
+        "start": 6,
+        "frame": 11,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 6,
+        "frame": 12,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 14,
+        "frame": 18,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 13,
+        "frame": 18,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 13,
+        "frame": 19,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 21,
+        "frame": 24,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 20,
+        "frame": 24,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 27,
+        "frame": 31,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 27,
+        "frame": 32,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 27,
+        "frame": 35,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 33,
+        "frame": 43,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 33,
+        "frame": 43,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 32,
+        "frame": 44,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 32,
+        "frame": 44,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 33,
+        "frame": 45,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 47,
+        "frame": 51,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 47,
+        "frame": 52,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 54,
+        "frame": 58,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 54,
+        "frame": 58,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 54,
+        "frame": 58,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 61,
+        "frame": 65,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 60,
+        "frame": 66,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 67,
+        "frame": 72,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 67,
+        "frame": 72,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 67,
+        "frame": 74,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 75,
+        "frame": 78,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 74,
+        "frame": 79,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 82,
+        "frame": 85,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 81,
+        "frame": 85,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 81,
+        "frame": 85,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 88,
+        "frame": 93,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 95,
+        "frame": 103,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 103,
+        "frame": 107,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 102,
+        "frame": 113,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 125,
+        "frame": 132,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 135,
+        "frame": 142,
+        "before": "hand",
+        "after": "river",
+        "kept": true
+      },
+      {
+        "start": 143,
+        "frame": 148,
+        "before": "river",
+        "after": "meld",
+        "kept": true
+      },
+      {
+        "start": 149,
+        "frame": 154,
+        "before": "hand",
+        "after": "meld",
+        "kept": false
+      },
+      {
+        "start": 154,
+        "frame": 160,
+        "before": "hand",
+        "after": "meld",
+        "kept": false
+      },
+      {
+        "start": 164,
+        "frame": 171,
+        "before": "hand",
+        "after": "river",
+        "kept": false
+      },
+      {
+        "start": 169,
+        "frame": 180,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 183,
+        "frame": 189,
+        "before": "hand",
+        "after": "river",
+        "kept": false
+      },
+      {
+        "start": 185,
+        "frame": 198,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 202,
+        "frame": 208,
+        "before": "hand",
+        "after": "river",
+        "kept": false
+      },
+      {
+        "start": 210,
+        "frame": 216,
+        "before": "river",
+        "after": "meld",
+        "kept": true
+      },
+      {
+        "start": 216,
+        "frame": 221,
+        "before": "hand",
+        "after": "meld",
+        "kept": false
+      },
+      {
+        "start": 221,
+        "frame": 225,
+        "before": "hand",
+        "after": "meld",
+        "kept": true
+      },
+      {
+        "start": 229,
+        "frame": 236,
+        "before": "hand",
+        "after": "river",
+        "kept": true
+      },
+      {
+        "start": 237,
+        "frame": 241,
+        "before": "river",
+        "after": "meld",
+        "kept": true
+      },
+      {
+        "start": 242,
+        "frame": 246,
+        "before": "hand",
+        "after": "meld",
+        "kept": false
+      },
+      {
+        "start": 247,
+        "frame": 251,
+        "before": "hand",
+        "after": "meld",
+        "kept": false
+      },
+      {
+        "start": 256,
+        "frame": 262,
+        "before": "hand",
+        "after": "river",
+        "kept": false
+      },
+      {
+        "start": 263,
+        "frame": 277,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 265,
+        "frame": 282,
+        "before": "hand",
+        "after": "river",
+        "kept": true
+      },
+      {
+        "start": 284,
+        "frame": 291,
+        "before": "wall",
+        "after": "hand",
+        "kept": false
+      },
+      {
+        "start": 295,
+        "frame": 302,
+        "before": "hand",
+        "after": "river",
+        "kept": true
+      }
+    ]
+  },
+  "discards": {
+    "counts": {
+      "total": 8,
+      "reported": 8,
+      "visible": 8,
+      "review": 0,
+      "unseen": 0,
+      "visible_correct": 8,
+      "visible_missed": 0,
+      "visible_wrong_code": 0,
+      "visible_wrong_seat": 0,
+      "visible_wrong_both": 0,
+      "visible_unknown": 0,
+      "duplicate": 0,
+      "extra": 0,
+      "out_of_order": 0,
+      "unverified_reports": 0,
+      "clipped": 0
+    },
+    "recall": 1.0,
+    "verified_per_report": 1.0,
+    "rows": [
+      {
+        "ref": {
+          "seat": 0,
+          "code": "T2",
+          "time": 28.15096,
+          "id": 11,
+          "until": 28.84199,
+          "seen": 2,
+          "partial": 3,
+          "evidence": {
+            "clear": 2,
+            "detected": 2,
+            "named": 2,
+            "located": 2
+          }
+        },
+        "visibility": "visible",
+        "outcome": "correct",
+        "pred": {
+          "kind": "discard",
+          "id": 116,
+          "seat": 0,
+          "code": "T2",
+          "t_ms": 28400.0,
+          "reported_ms": 28600.0,
+          "frame": 143,
+          "segment": 1
+        },
+        "out_of_order": false,
+        "reference_frame": 142
+      },
+      {
+        "ref": {
+          "seat": 1,
+          "code": "B9",
+          "time": 34.03665,
+          "id": 23,
+          "until": 35.53665,
+          "seen": 7,
+          "partial": 7,
+          "evidence": {
+            "clear": 7,
+            "detected": 7,
+            "named": 7,
+            "located": 7
+          }
+        },
+        "visibility": "visible",
+        "outcome": "correct",
+        "pred": {
+          "kind": "discard",
+          "id": 227,
+          "seat": 1,
+          "code": "B9",
+          "t_ms": 34400.0,
+          "reported_ms": 34400.0,
+          "basis": "short_landing",
+          "support_frame": 171,
+          "frame": 172,
+          "segment": 1
+        },
+        "out_of_order": false,
+        "reference_frame": 171
+      },
+      {
+        "ref": {
+          "seat": 2,
+          "code": "W1",
+          "time": 37.60763,
+          "id": 30,
+          "until": 39.10763,
+          "seen": 7,
+          "partial": 7,
+          "evidence": {
+            "clear": 7,
+            "detected": 7,
+            "named": 7,
+            "located": 7
+          }
+        },
+        "visibility": "visible",
+        "outcome": "correct",
+        "pred": {
+          "kind": "discard",
+          "id": 274,
+          "code": "W1",
+          "seat": 2,
+          "basis": "visible_landing",
+          "arrival_frame": 188,
+          "vote_frames": [
+            189,
+            190
+          ],
+          "t_ms": 38000.0,
+          "reported_ms": 38000.0,
+          "frame": 190,
+          "segment": 1
+        },
+        "out_of_order": false,
+        "reference_frame": 189
+      },
+      {
+        "ref": {
+          "seat": 3,
+          "code": "W9",
+          "time": 41.51845,
+          "id": 41,
+          "until": 42.26179,
+          "seen": 3,
+          "partial": 3,
+          "evidence": {
+            "clear": 3,
+            "detected": 3,
+            "named": 2,
+            "located": 1
+          }
+        },
+        "visibility": "visible",
+        "outcome": "correct",
+        "pred": {
+          "kind": "discard",
+          "id": 283,
+          "seat": 3,
+          "code": "W9",
+          "t_ms": 42000.0,
+          "reported_ms": 42000.0,
+          "basis": "observed_vacancy",
+          "support_frame": 209,
+          "frame": 210,
+          "segment": 1
+        },
+        "out_of_order": false,
+        "reference_frame": 208
+      },
+      {
+        "ref": {
+          "seat": 0,
+          "code": "T5",
+          "time": 46.87372,
+          "id": 10,
+          "until": 47.58158,
+          "seen": 2,
+          "partial": 2,
+          "evidence": {
+            "clear": 2,
+            "detected": 2,
+            "named": 2,
+            "located": 2
+          }
+        },
+        "visibility": "visible",
+        "outcome": "correct",
+        "pred": {
+          "kind": "discard",
+          "id": 288,
+          "seat": 0,
+          "code": "T5",
+          "t_ms": 47200.0,
+          "reported_ms": 47400.0,
+          "frame": 237,
+          "segment": 1
+        },
+        "out_of_order": false,
+        "reference_frame": 236
+      },
+      {
+        "ref": {
+          "seat": 2,
+          "code": "T7",
+          "time": 52.29784,
+          "id": 26,
+          "until": 53.79784,
+          "seen": 6,
+          "partial": 7,
+          "evidence": {
+            "clear": 6,
+            "detected": 6,
+            "named": 6,
+            "located": 6
+          }
+        },
+        "visibility": "visible",
+        "outcome": "correct",
+        "pred": {
+          "kind": "discard",
+          "id": 351,
+          "seat": 2,
+          "code": "T7",
+          "t_ms": 52800.0,
+          "reported_ms": 52800.0,
+          "basis": "observed_vacancy",
+          "support_frame": 263,
+          "frame": 264,
+          "segment": 1
+        },
+        "out_of_order": false,
+        "reference_frame": 263
+      },
+      {
+        "ref": {
+          "seat": 3,
+          "code": "T5",
+          "time": 56.30552,
+          "id": 40,
+          "until": 57.80552,
+          "seen": 8,
+          "partial": 8,
+          "evidence": {
+            "clear": 8,
+            "detected": 8,
+            "named": 7,
+            "located": 7
+          }
+        },
+        "visibility": "visible",
+        "outcome": "correct",
+        "pred": {
+          "kind": "discard",
+          "id": 256,
+          "seat": 3,
+          "code": "T5",
+          "t_ms": 56600.0,
+          "reported_ms": 56600.0,
+          "basis": "short_landing",
+          "support_frame": 281,
+          "frame": 283,
+          "segment": 1
+        },
+        "out_of_order": false,
+        "reference_frame": 282
+      },
+      {
+        "ref": {
+          "seat": 0,
+          "code": "B6",
+          "time": 60.19632,
+          "id": 3,
+          "until": 61.69632,
+          "seen": 7,
+          "partial": 7,
+          "evidence": {
+            "clear": 7,
+            "detected": 7,
+            "named": 7,
+            "located": 7
+          }
+        },
+        "visibility": "visible",
+        "outcome": "correct",
+        "pred": {
+          "kind": "discard",
+          "id": 379,
+          "seat": 0,
+          "code": "B6",
+          "t_ms": 60400.0,
+          "reported_ms": 60600.0,
+          "frame": 303,
+          "segment": 1
+        },
+        "out_of_order": false,
+        "reference_frame": 302
+      }
+    ]
+  },
+  "state": {
+    "counts": {
+      "checkpoints": 20,
+      "exact": 6,
+      "public_points": 18,
+      "public_exact": 15,
+      "hand_points": 20,
+      "hand_exact": 9,
+      "river_points": 17,
+      "river_exact": 14,
+      "meld_points": 17,
+      "meld_exact": 17,
+      "conflict_frames": 0,
+      "hand_truth": 230,
+      "hand_correct": 213,
+      "hand_missing": 17,
+      "hand_excess": 0,
+      "river_truth": 51,
+      "river_correct": 51,
+      "river_missing": 0,
+      "river_excess": 3,
+      "meld_truth": 111,
+      "meld_correct": 111,
+      "meld_missing": 0,
+      "meld_excess": 0,
+      "public_truth": 162,
+      "public_correct": 162,
+      "public_missing": 0,
+      "public_excess": 3
+    },
+    "claims": [
+      {
+        "source": 0,
+        "seat": 1,
+        "code": "T2",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 164
+      },
+      {
+        "source": 3,
+        "seat": 0,
+        "code": "W9",
+        "action": "CHI",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 229
+      },
+      {
+        "source": 0,
+        "seat": 2,
+        "code": "T5",
+        "action": "PENG",
+        "meld_complete": true,
+        "extra_in_river": 0,
+        "source_observed": true,
+        "identity_linked": true,
+        "frame": 255
+      }
+    ],
+    "positions": [
+      {
+        "frame": 125,
+        "action": "SORT",
+        "missing": "无",
+        "excess": "无",
+        "stale": 13,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 1,
+          "hand_points": 1,
+          "hand_exact": 1,
+          "hand_truth": 13,
+          "hand_correct": 13,
+          "hand_missing": 0,
+          "hand_excess": 0,
+          "river_truth": 0,
+          "river_correct": 0,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_truth": 0,
+          "meld_correct": 0,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_truth": 0,
+          "public_correct": 0,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 133,
+        "action": "DRAW",
+        "missing": "本人手牌7万",
+        "excess": "无",
+        "stale": 13,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 14,
+          "hand_correct": 13,
+          "hand_missing": 1,
+          "hand_excess": 0,
+          "river_truth": 0,
+          "river_correct": 0,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_truth": 0,
+          "meld_correct": 0,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_truth": 0,
+          "public_correct": 0,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 143,
+        "action": "PLAY",
+        "missing": "本人手牌7万",
+        "excess": "无",
+        "stale": 12,
+        "pending": 7,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 13,
+          "hand_correct": 12,
+          "hand_missing": 1,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 1,
+          "river_correct": 1,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_truth": 0,
+          "meld_correct": 0,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 1,
+          "public_correct": 1,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 164,
+        "action": "CHI",
+        "missing": "本人手牌7万",
+        "excess": "无",
+        "stale": 12,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 13,
+          "hand_correct": 12,
+          "hand_missing": 1,
+          "hand_excess": 0,
+          "river_truth": 0,
+          "river_correct": 0,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 3,
+          "meld_correct": 3,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 3,
+          "public_correct": 3,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 173,
+        "action": "PLAY",
+        "missing": "本人手牌7万",
+        "excess": "无",
+        "stale": 12,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 13,
+          "hand_correct": 12,
+          "hand_missing": 1,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 1,
+          "river_correct": 1,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 3,
+          "meld_correct": 3,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 4,
+          "public_correct": 4,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 182,
+        "action": "DRAW",
+        "missing": "本人手牌7万",
+        "excess": "无",
+        "stale": 15,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 13,
+          "hand_correct": 12,
+          "hand_missing": 1,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 1,
+          "river_correct": 1,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 3,
+          "meld_correct": 3,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 4,
+          "public_correct": 4,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 191,
+        "action": "PLAY",
+        "missing": "本人手牌7万",
+        "excess": "无",
+        "stale": 15,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 13,
+          "hand_correct": 12,
+          "hand_missing": 1,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 2,
+          "river_correct": 2,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 3,
+          "meld_correct": 3,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 5,
+          "public_correct": 5,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 199,
+        "action": "DRAW",
+        "missing": "本人手牌7万",
+        "excess": "无",
+        "stale": 15,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 13,
+          "hand_correct": 12,
+          "hand_missing": 1,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 2,
+          "river_correct": 2,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 3,
+          "meld_correct": 3,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 5,
+          "public_correct": 5,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 210,
+        "action": "PLAY",
+        "missing": "本人手牌1筒、本人手牌6筒、本人手牌8筒×2、本人手牌9筒、本人手牌5条、本人手牌7万",
+        "excess": "无",
+        "stale": 3,
+        "pending": 3,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 13,
+          "hand_correct": 6,
+          "hand_missing": 7,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 3,
+          "river_correct": 3,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 3,
+          "meld_correct": 3,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 6,
+          "public_correct": 6,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 229,
+        "action": "CHI",
+        "missing": "本人手牌7万",
+        "excess": "无",
+        "stale": 3,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 11,
+          "hand_correct": 10,
+          "hand_missing": 1,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 2,
+          "river_correct": 2,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 6,
+          "meld_correct": 6,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 8,
+          "public_correct": 8,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 237,
+        "action": "PLAY",
+        "missing": "无",
+        "excess": "无",
+        "stale": 0,
+        "pending": 3,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 1,
+          "hand_points": 1,
+          "hand_exact": 1,
+          "hand_truth": 10,
+          "hand_correct": 10,
+          "hand_missing": 0,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 3,
+          "river_correct": 3,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 6,
+          "meld_correct": 6,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 9,
+          "public_correct": 9,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 255,
+        "action": "PENG",
+        "missing": "无",
+        "excess": "无",
+        "stale": 16,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 1,
+          "hand_points": 1,
+          "hand_exact": 1,
+          "hand_truth": 10,
+          "hand_correct": 10,
+          "hand_missing": 0,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 2,
+          "river_correct": 2,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 9,
+          "meld_correct": 9,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 11,
+          "public_correct": 11,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 264,
+        "action": "PLAY",
+        "missing": "无",
+        "excess": "无",
+        "stale": 16,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 1,
+          "hand_points": 1,
+          "hand_exact": 1,
+          "hand_truth": 10,
+          "hand_correct": 10,
+          "hand_missing": 0,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 3,
+          "river_correct": 3,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 9,
+          "meld_correct": 9,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 12,
+          "public_correct": 12,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 273,
+        "action": "DRAW",
+        "missing": "无",
+        "excess": "无",
+        "stale": 17,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 1,
+          "hand_points": 1,
+          "hand_exact": 1,
+          "hand_truth": 10,
+          "hand_correct": 10,
+          "hand_missing": 0,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 3,
+          "river_correct": 3,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 9,
+          "meld_correct": 9,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 12,
+          "public_correct": 12,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 284,
+        "action": "PLAY",
+        "missing": "无",
+        "excess": "无",
+        "stale": 13,
+        "pending": 4,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 1,
+          "hand_points": 1,
+          "hand_exact": 1,
+          "hand_truth": 10,
+          "hand_correct": 10,
+          "hand_missing": 0,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 4,
+          "river_correct": 4,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 9,
+          "meld_correct": 9,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 13,
+          "public_correct": 13,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 293,
+        "action": "DRAW",
+        "missing": "本人手牌2万",
+        "excess": "无",
+        "stale": 13,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 11,
+          "hand_correct": 10,
+          "hand_missing": 1,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 4,
+          "river_correct": 4,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 9,
+          "meld_correct": 9,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 13,
+          "public_correct": 13,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 303,
+        "action": "PLAY",
+        "missing": "本人手牌2万",
+        "excess": "无",
+        "stale": 16,
+        "pending": 8,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 0,
+          "hand_truth": 10,
+          "hand_correct": 9,
+          "hand_missing": 1,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 1,
+          "river_truth": 5,
+          "river_correct": 5,
+          "river_missing": 0,
+          "river_excess": 0,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 9,
+          "meld_correct": 9,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 1,
+          "public_truth": 14,
+          "public_correct": 14,
+          "public_missing": 0,
+          "public_excess": 0
+        }
+      },
+      {
+        "frame": 314,
+        "action": "BIRD",
+        "missing": "无",
+        "excess": "本人牌河6筒",
+        "stale": 13,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 1,
+          "hand_truth": 10,
+          "hand_correct": 10,
+          "hand_missing": 0,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 0,
+          "river_truth": 5,
+          "river_correct": 5,
+          "river_missing": 0,
+          "river_excess": 1,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 9,
+          "meld_correct": 9,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 0,
+          "public_truth": 14,
+          "public_correct": 14,
+          "public_missing": 0,
+          "public_excess": 1
+        }
+      },
+      {
+        "frame": 322,
+        "action": "HU",
+        "missing": "无",
+        "excess": "本人牌河6筒",
+        "stale": 16,
+        "pending": 4,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 1,
+          "hand_truth": 10,
+          "hand_correct": 10,
+          "hand_missing": 0,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 0,
+          "river_truth": 5,
+          "river_correct": 5,
+          "river_missing": 0,
+          "river_excess": 1,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 9,
+          "meld_correct": 9,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 0,
+          "public_truth": 14,
+          "public_correct": 14,
+          "public_missing": 0,
+          "public_excess": 1
+        }
+      },
+      {
+        "frame": 333,
+        "action": "END",
+        "missing": "无",
+        "excess": "本人牌河6筒",
+        "stale": 16,
+        "pending": 0,
+        "counts": {
+          "checkpoints": 1,
+          "exact": 0,
+          "hand_points": 1,
+          "hand_exact": 1,
+          "hand_truth": 10,
+          "hand_correct": 10,
+          "hand_missing": 0,
+          "hand_excess": 0,
+          "river_points": 1,
+          "river_exact": 0,
+          "river_truth": 5,
+          "river_correct": 5,
+          "river_missing": 0,
+          "river_excess": 1,
+          "meld_points": 1,
+          "meld_exact": 1,
+          "meld_truth": 9,
+          "meld_correct": 9,
+          "meld_missing": 0,
+          "meld_excess": 0,
+          "public_points": 1,
+          "public_exact": 0,
+          "public_truth": 14,
+          "public_correct": 14,
+          "public_missing": 0,
+          "public_excess": 1
+        }
+      }
+    ]
+  },
+  "categories": {
+    "wrong_region": 162,
+    "unmatched": 480,
+    "lost_occluded": 88,
+    "lost_transfer": 48,
+    "lost_offscreen": 57,
+    "id_switch": 95,
+    "rejected": 38,
+    "miss": 17,
+    "state": 14,
+    "claim": 3,
+    "private_named": 22,
+    "play_correct": 8
+  }
+}

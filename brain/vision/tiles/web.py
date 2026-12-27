@@ -33,12 +33,14 @@ from v15 import Observer as ReconcileObserver
 from v15b import Observer as RecheckedObserver
 from v15c import Observer as PositionObserver
 from v16 import Observer as RecoveryObserver
+from v17 import Observer as VerificationObserver
 
 WEB = Path(__file__).resolve().parent / "web"
 TYPES = {
     "index.html": "text/html; charset=utf-8",
     "tiles.css": "text/css",
     "tiles.js": "text/javascript",
+    "practice.js": "text/javascript",
     "example.jpg": "image/jpeg",
     "blue.jpg": "image/jpeg",
 }
@@ -115,7 +117,12 @@ class Handler(BaseHTTPRequestHandler):
         name = "index.html" if self.path == "/" else self.path[1:]
         if name not in TYPES:
             return self.send_error(404)
-        self.reply((WEB / name).read_bytes(), TYPES[name])
+        content = (WEB / name).read_bytes()
+        if name == "index.html" and self.server.profile == "v17":
+            content = content.replace(
+                b"<!-- practice-script -->", b'<script defer src="/practice.js"></script>'
+            )
+        self.reply(content, TYPES[name])
 
     def do_POST(self):
         if (
@@ -180,6 +187,7 @@ def serve(port, finder, faces, profile):
             "v15b": RecheckedObserver,
             "v15c": PositionObserver,
             "v16": RecoveryObserver,
+            "v17": VerificationObserver,
         }[profile]
         server.grip = Moving()
         server.sessions = {}

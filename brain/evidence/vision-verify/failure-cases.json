@@ -1,0 +1,5103 @@
+[
+  {
+    "seed": 1441558,
+    "rule": "cs",
+    "wall": "0c58401983125ab0e3d9f9315e51aa51778a2868f1239e508cbd516b072c39c5",
+    "group": "rounds",
+    "clip": "73e5530ca2d54964",
+    "focus": "W9",
+    "position_delta_truth_minus_memory": [
+      [
+        177,
+        "PLAY",
+        [
+          [
+            "hand",
+            0,
+            -1
+          ],
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        204,
+        "BU",
+        [
+          [
+            "hand",
+            0,
+            -1
+          ]
+        ]
+      ],
+      [
+        213,
+        "DRAW",
+        [
+          [
+            "hand",
+            0,
+            -1
+          ]
+        ]
+      ],
+      [
+        224,
+        "PLAY",
+        [
+          [
+            "hand",
+            0,
+            -1
+          ]
+        ]
+      ],
+      [
+        234,
+        "DRAW",
+        [
+          [
+            "hand",
+            0,
+            -1
+          ]
+        ]
+      ],
+      [
+        246,
+        "PLAY",
+        [
+          [
+            "hand",
+            0,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "overflow": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248
+    ],
+    "events": [
+      {
+        "action": "PLAY",
+        "seat": 0,
+        "video_frame": 175
+      },
+      {
+        "action": "BU",
+        "seat": 1,
+        "video_frame": 202
+      }
+    ],
+    "samples": [
+      {
+        "frame": 152,
+        "readings": [
+          {
+            "id": 238,
+            "code": "W9",
+            "zone": "hand",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 0.9997,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 5,
+            "quad": [
+              [
+                739.46,
+                468.16
+              ],
+              [
+                754.79,
+                444.71
+              ],
+              [
+                793.8,
+                457.08
+              ],
+              [
+                778.45,
+                480.8
+              ]
+            ],
+            "matched": {
+              "id": 16,
+              "seat": 0,
+              "zone": "hand",
+              "code": "W9"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 238,
+            "code": "W9",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 30400.0,
+            "frame": 152
+          }
+        ],
+        "expected": [
+          [
+            "hand",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 175,
+        "readings": [],
+        "stored": [
+          {
+            "id": 238,
+            "code": "W9",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 30400.0,
+            "frame": 152
+          }
+        ],
+        "expected": [
+          [
+            "river",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 194,
+        "readings": [
+          {
+            "id": 275,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 13,
+            "quad": [
+              [
+                671.17,
+                434.89
+              ],
+              [
+                653.53,
+                416.29
+              ],
+              [
+                689.17,
+                401.73
+              ],
+              [
+                707.29,
+                420.22
+              ]
+            ],
+            "matched": {
+              "id": 16,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          },
+          {
+            "id": 265,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 16,
+            "quad": [
+              [
+                651.59,
+                413.46
+              ],
+              [
+                633.4,
+                396.19
+              ],
+              [
+                670.08,
+                384.59
+              ],
+              [
+                688.24,
+                401.54
+              ]
+            ],
+            "matched": {
+              "id": 38,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          },
+          {
+            "id": 266,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9925,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 17,
+            "quad": [
+              [
+                630.27,
+                394.7
+              ],
+              [
+                618.84,
+                379.96
+              ],
+              [
+                654.14,
+                369.16
+              ],
+              [
+                665.26,
+                383.85
+              ]
+            ],
+            "matched": {
+              "id": 29,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 275,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 38800.0,
+            "frame": 194
+          },
+          {
+            "id": 265,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 38800.0,
+            "frame": 194
+          },
+          {
+            "id": 238,
+            "code": "W9",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 30400.0,
+            "frame": 152
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            1,
+            3
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 201,
+        "readings": [
+          {
+            "id": 265,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 23,
+            "quad": [
+              [
+                645.63,
+                407.4
+              ],
+              [
+                629.14,
+                390.19
+              ],
+              [
+                663.54,
+                379.88
+              ],
+              [
+                680.09,
+                397.14
+              ]
+            ],
+            "matched": {
+              "id": 38,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          },
+          {
+            "id": 266,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9994,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 24,
+            "quad": [
+              [
+                627.59,
+                388.51
+              ],
+              [
+                612.14,
+                372.81
+              ],
+              [
+                646.31,
+                362.71
+              ],
+              [
+                661.69,
+                378.26
+              ]
+            ],
+            "matched": {
+              "id": 29,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          },
+          {
+            "id": 267,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9998,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 22,
+            "quad": [
+              [
+                610.48,
+                372.51
+              ],
+              [
+                596.7,
+                357.83
+              ],
+              [
+                628.84,
+                345.86
+              ],
+              [
+                642.36,
+                360.31
+              ]
+            ],
+            "matched": {
+              "id": 27,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          },
+          {
+            "id": 275,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9997,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 20,
+            "quad": [
+              [
+                665.55,
+                428.87
+              ],
+              [
+                647.61,
+                410.43
+              ],
+              [
+                683.31,
+                396.93
+              ],
+              [
+                701.46,
+                415.18
+              ]
+            ],
+            "matched": {
+              "id": 16,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 265,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 40200.0,
+            "frame": 201,
+            "pack": 2
+          },
+          {
+            "id": 266,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 40200.0,
+            "frame": 201,
+            "pack": 2
+          },
+          {
+            "id": 267,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 40200.0,
+            "frame": 201,
+            "pack": 2
+          },
+          {
+            "id": 275,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 40200.0,
+            "frame": 201,
+            "pack": 2
+          },
+          {
+            "id": 238,
+            "code": "W9",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 30400.0,
+            "frame": 152
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            1,
+            4
+          ]
+        ],
+        "updates": [
+          "fourth_checked",
+          "pack_upgraded"
+        ],
+        "plays": []
+      },
+      {
+        "frame": 202,
+        "readings": [
+          {
+            "id": 265,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9995,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 24,
+            "quad": [
+              [
+                646.78,
+                406.87
+              ],
+              [
+                628.1,
+                390.08
+              ],
+              [
+                662.38,
+                377.74
+              ],
+              [
+                681.07,
+                394.35
+              ]
+            ],
+            "matched": {
+              "id": 38,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          },
+          {
+            "id": 267,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 23,
+            "quad": [
+              [
+                609.77,
+                371.69
+              ],
+              [
+                596.23,
+                356.65
+              ],
+              [
+                628.18,
+                344.88
+              ],
+              [
+                641.55,
+                359.88
+              ]
+            ],
+            "matched": {
+              "id": 27,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          },
+          {
+            "id": 266,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9998,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 25,
+            "quad": [
+              [
+                627.04,
+                387.98
+              ],
+              [
+                611.08,
+                372.17
+              ],
+              [
+                645.46,
+                361.88
+              ],
+              [
+                661.49,
+                377.54
+              ]
+            ],
+            "matched": {
+              "id": 29,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          },
+          {
+            "id": 275,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 21,
+            "quad": [
+              [
+                664.8,
+                426.89
+              ],
+              [
+                648.37,
+                409.79
+              ],
+              [
+                684.71,
+                395.65
+              ],
+              [
+                701.32,
+                412.65
+              ]
+            ],
+            "matched": {
+              "id": 16,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W9"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 265,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 40400.0,
+            "frame": 202,
+            "pack": 2
+          },
+          {
+            "id": 266,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 40400.0,
+            "frame": 202,
+            "pack": 2
+          },
+          {
+            "id": 267,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 40400.0,
+            "frame": 202,
+            "pack": 2
+          },
+          {
+            "id": 275,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 40400.0,
+            "frame": 202,
+            "pack": 2
+          },
+          {
+            "id": 238,
+            "code": "W9",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 30400.0,
+            "frame": 152
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            1,
+            4
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 248,
+        "readings": [],
+        "stored": [
+          {
+            "id": 265,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 45000.0,
+            "frame": 225,
+            "pack": 2
+          },
+          {
+            "id": 266,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 45000.0,
+            "frame": 225,
+            "pack": 2
+          },
+          {
+            "id": 267,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 45000.0,
+            "frame": 225,
+            "pack": 2
+          },
+          {
+            "id": 275,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 45000.0,
+            "frame": 225,
+            "pack": 2
+          },
+          {
+            "id": 238,
+            "code": "W9",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 30400.0,
+            "frame": 152
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            1,
+            4
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 249,
+        "readings": [],
+        "stored": [
+          {
+            "id": 265,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 45000.0,
+            "frame": 225,
+            "pack": 2
+          },
+          {
+            "id": 266,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 45000.0,
+            "frame": 225,
+            "pack": 2
+          },
+          {
+            "id": 267,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 45000.0,
+            "frame": 225,
+            "pack": 2
+          },
+          {
+            "id": 275,
+            "code": "W9",
+            "zone": "meld",
+            "seat": 1,
+            "ms": 45000.0,
+            "frame": 225,
+            "pack": 2
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            1,
+            4
+          ]
+        ],
+        "updates": [
+          "hand_confirmed"
+        ],
+        "plays": []
+      }
+    ]
+  },
+  {
+    "seed": 1571827,
+    "rule": "sc",
+    "wall": "1a71fa0f7d345b3ff8e4ab30cf81c9393a191120936fbf9df3d45e3e5e8ca17d",
+    "group": "repeat",
+    "clip": "dc8981eba68f4416",
+    "focus": "B7",
+    "position_delta_truth_minus_memory": [
+      [
+        491,
+        "PENG",
+        [
+          [
+            "meld",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        500,
+        "PLAY",
+        [
+          [
+            "meld",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        571,
+        "UPGRADE",
+        [
+          [
+            "meld",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        580,
+        "DRAW",
+        [
+          [
+            "meld",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        590,
+        "PLAY",
+        [
+          [
+            "meld",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        812,
+        "DRAW",
+        [
+          [
+            "meld",
+            3,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "overflow": [
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814
+    ],
+    "events": [
+      {
+        "action": "PLAY",
+        "seat": 1,
+        "video_frame": 468
+      },
+      {
+        "action": "PENG",
+        "seat": 3,
+        "video_frame": 488
+      },
+      {
+        "action": "OFFER",
+        "seat": 3,
+        "video_frame": 560
+      },
+      {
+        "action": "UPGRADE",
+        "seat": 3,
+        "video_frame": 569
+      }
+    ],
+    "samples": [
+      {
+        "frame": 804,
+        "readings": [
+          {
+            "id": 481,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 299,
+            "quad": [
+              [
+                284.33,
+                207.92
+              ],
+              [
+                279.06,
+                217.22
+              ],
+              [
+                253.93,
+                217.03
+              ],
+              [
+                259.43,
+                207.59
+              ]
+            ],
+            "matched": {
+              "id": 67,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          },
+          {
+            "id": 730,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "small",
+            "confidence": 0.97383,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 52,
+            "quad": [
+              [
+                270.95,
+                191.04
+              ],
+              [
+                276.25,
+                183.92
+              ],
+              [
+                299.67,
+                185.76
+              ],
+              [
+                294.23,
+                192.15
+              ]
+            ],
+            "matched": {
+              "id": 45,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          },
+          {
+            "id": 486,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 250,
+            "quad": [
+              [
+                259.19,
+                208.17
+              ],
+              [
+                265.48,
+                199.55
+              ],
+              [
+                290.08,
+                200.22
+              ],
+              [
+                284.15,
+                208.16
+              ]
+            ],
+            "matched": {
+              "id": 5,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          },
+          {
+            "id": 715,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 36,
+            "quad": [
+              [
+                295.56,
+                190.7
+              ],
+              [
+                289.54,
+                199.1
+              ],
+              [
+                265.04,
+                199.68
+              ],
+              [
+                271.39,
+                191.28
+              ]
+            ],
+            "matched": {
+              "id": 20,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 481,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 160800.0,
+            "frame": 804,
+            "pack": 2
+          },
+          {
+            "id": 486,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 160800.0,
+            "frame": 804,
+            "pack": 2
+          },
+          {
+            "id": 715,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 160800.0,
+            "frame": 804,
+            "pack": 2
+          },
+          {
+            "id": 730,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 160800.0,
+            "frame": 804,
+            "pack": 2
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            3,
+            4
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 805,
+        "readings": [
+          {
+            "id": 730,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9964,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 53,
+            "quad": [
+              [
+                252.07,
+                47.51
+              ],
+              [
+                256.81,
+                38.78
+              ],
+              [
+                283.07,
+                38.37
+              ],
+              [
+                278.49,
+                47.23
+              ]
+            ],
+            "matched": {
+              "id": 45,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          },
+          {
+            "id": 481,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9968,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 300,
+            "quad": [
+              [
+                270.83,
+                63.17
+              ],
+              [
+                264.94,
+                75.82
+              ],
+              [
+                236.62,
+                76.4
+              ],
+              [
+                242.73,
+                63.83
+              ]
+            ],
+            "matched": {
+              "id": 67,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          },
+          {
+            "id": 790,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.979,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 1,
+            "quad": [
+              [
+                245.03,
+                60.85
+              ],
+              [
+                250.1,
+                51.37
+              ],
+              [
+                277.99,
+                50.2
+              ],
+              [
+                273.02,
+                59.3
+              ]
+            ]
+          },
+          {
+            "id": 715,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9982,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 37,
+            "quad": [
+              [
+                279.87,
+                43.22
+              ],
+              [
+                274.96,
+                53.73
+              ],
+              [
+                248.55,
+                53.96
+              ],
+              [
+                253.71,
+                44.1
+              ]
+            ]
+          },
+          {
+            "id": 486,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 251,
+            "quad": [
+              [
+                241.68,
+                67.78
+              ],
+              [
+                247.12,
+                57.87
+              ],
+              [
+                273.96,
+                55.95
+              ],
+              [
+                268.33,
+                66.01
+              ]
+            ],
+            "matched": {
+              "id": 5,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 481,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 486,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 730,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 790,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 715,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            3,
+            4
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 806,
+        "readings": [],
+        "stored": [
+          {
+            "id": 481,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 486,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 730,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 790,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 715,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            3,
+            4
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 814,
+        "readings": [
+          {
+            "id": 486,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9996,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 255,
+            "quad": [
+              [
+                228.74,
+                18.6
+              ],
+              [
+                235.9,
+                7.16
+              ],
+              [
+                263.79,
+                6.69
+              ],
+              [
+                257.36,
+                18.02
+              ]
+            ],
+            "matched": {
+              "id": 5,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          },
+          {
+            "id": 481,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 309,
+            "quad": [
+              [
+                258.44,
+                15.82
+              ],
+              [
+                253.3,
+                28.49
+              ],
+              [
+                224.96,
+                29.39
+              ],
+              [
+                230.57,
+                16.54
+              ]
+            ],
+            "matched": {
+              "id": 67,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 481,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 486,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 730,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 790,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805,
+            "pack": 2
+          },
+          {
+            "id": 715,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 161000.0,
+            "frame": 805
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            3,
+            4
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 815,
+        "readings": [
+          {
+            "id": 730,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9953,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 54,
+            "quad": [
+              [
+                239.76,
+                26.33
+              ],
+              [
+                243.78,
+                17.55
+              ],
+              [
+                268.96,
+                17.14
+              ],
+              [
+                265.34,
+                25.82
+              ]
+            ],
+            "matched": {
+              "id": 45,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          },
+          {
+            "id": 481,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 310,
+            "quad": [
+              [
+                225.41,
+                55.51
+              ],
+              [
+                230.31,
+                43.04
+              ],
+              [
+                259.59,
+                41.68
+              ],
+              [
+                254.75,
+                54.08
+              ]
+            ],
+            "matched": {
+              "id": 67,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          },
+          {
+            "id": 486,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9931,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 256,
+            "quad": [
+              [
+                232.03,
+                43.18
+              ],
+              [
+                236.93,
+                33.56
+              ],
+              [
+                263.89,
+                31.55
+              ],
+              [
+                259.0,
+                41.23
+              ]
+            ],
+            "matched": {
+              "id": 5,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          },
+          {
+            "id": 715,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9977,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 39,
+            "quad": [
+              [
+                234.17,
+                37.56
+              ],
+              [
+                238.49,
+                27.5
+              ],
+              [
+                266.97,
+                24.67
+              ],
+              [
+                262.88,
+                33.94
+              ]
+            ],
+            "matched": {
+              "id": 20,
+              "seat": 3,
+              "zone": "meld",
+              "code": "B7"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 481,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 163000.0,
+            "frame": 815,
+            "pack": 2
+          },
+          {
+            "id": 486,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 163000.0,
+            "frame": 815,
+            "pack": 2
+          },
+          {
+            "id": 715,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 163000.0,
+            "frame": 815,
+            "pack": 2
+          },
+          {
+            "id": 730,
+            "code": "B7",
+            "zone": "meld",
+            "seat": 3,
+            "ms": 163000.0,
+            "frame": 815,
+            "pack": 2
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            3,
+            4
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      }
+    ]
+  },
+  {
+    "seed": 1580637,
+    "rule": "cs",
+    "wall": "9dcd42dd5f2c195068006c9e7014b4a795c10d99f3eabda2a09c3e2f18e2e8c2",
+    "group": "repeat",
+    "clip": "c2e3f5dab255424f",
+    "focus": "W1",
+    "position_delta_truth_minus_memory": [
+      [
+        173,
+        "PENG",
+        [
+          [
+            "meld",
+            2,
+            2
+          ],
+          [
+            "river",
+            1,
+            -1
+          ]
+        ]
+      ],
+      [
+        181,
+        "PLAY",
+        [
+          [
+            "meld",
+            2,
+            1
+          ],
+          [
+            "river",
+            1,
+            -1
+          ]
+        ]
+      ],
+      [
+        376,
+        "CHI",
+        [
+          [
+            "hand",
+            0,
+            -1
+          ],
+          [
+            "meld",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        384,
+        "PLAY",
+        [
+          [
+            "hand",
+            0,
+            -1
+          ],
+          [
+            "meld",
+            0,
+            1
+          ]
+        ]
+      ]
+    ],
+    "overflow": [
+      188
+    ],
+    "events": [
+      {
+        "action": "PLAY",
+        "seat": 1,
+        "video_frame": 148
+      },
+      {
+        "action": "PENG",
+        "seat": 2,
+        "video_frame": 170
+      }
+    ],
+    "samples": [
+      {
+        "frame": 151,
+        "readings": [
+          {
+            "id": 196,
+            "code": "W1",
+            "zone": "river",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9989,
+            "review_reason": null,
+            "river_scores": [
+              6e-06,
+              0.99341,
+              0.0,
+              0.000855
+            ],
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 3,
+            "quad": [
+              [
+                366.39,
+                402.99
+              ],
+              [
+                363.99,
+                386.74
+              ],
+              [
+                400.67,
+                379.97
+              ],
+              [
+                403.25,
+                396.27
+              ]
+            ],
+            "matched": {
+              "id": 9,
+              "seat": 1,
+              "zone": "river",
+              "code": "W1"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 196,
+            "code": "W1",
+            "zone": "river",
+            "seat": 1,
+            "ms": 30200.0,
+            "frame": 151
+          },
+          {
+            "id": 146,
+            "code": "W1",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 26200.0,
+            "frame": 131
+          }
+        ],
+        "expected": [
+          [
+            "river",
+            1,
+            1
+          ],
+          [
+            "hand",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": [
+          [
+            196,
+            1,
+            "W1"
+          ]
+        ]
+      },
+      {
+        "frame": 170,
+        "readings": [],
+        "stored": [
+          {
+            "id": 196,
+            "code": "W1",
+            "zone": "river",
+            "seat": 1,
+            "ms": 30200.0,
+            "frame": 151
+          },
+          {
+            "id": 146,
+            "code": "W1",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 26200.0,
+            "frame": 131
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            2,
+            3
+          ],
+          [
+            "hand",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 188,
+        "readings": [
+          {
+            "id": 67,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "state": "clear",
+            "confidence": 0.9938,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 150,
+            "quad": [
+              [
+                949.22,
+                296.53
+              ],
+              [
+                945.17,
+                284.39
+              ],
+              [
+                967.31,
+                288.21
+              ],
+              [
+                971.49,
+                300.21
+              ]
+            ],
+            "matched": {
+              "id": 20,
+              "seat": 2,
+              "zone": "meld",
+              "code": "W1"
+            }
+          },
+          {
+            "id": 221,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "state": "clear",
+            "confidence": 0.9648,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 32,
+            "quad": [
+              [
+                973.31,
+                300.71
+              ],
+              [
+                967.97,
+                288.77
+              ],
+              [
+                990.6,
+                292.39
+              ],
+              [
+                995.87,
+                304.25
+              ]
+            ],
+            "matched": {
+              "id": 9,
+              "seat": 2,
+              "zone": "meld",
+              "code": "W1"
+            }
+          },
+          {
+            "id": 66,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "state": "clear",
+            "confidence": 0.9802,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 147,
+            "quad": [
+              [
+                925.76,
+                291.22
+              ],
+              [
+                921.82,
+                279.66
+              ],
+              [
+                942.98,
+                284.0
+              ],
+              [
+                946.88,
+                295.8
+              ]
+            ],
+            "matched": {
+              "id": 17,
+              "seat": 2,
+              "zone": "meld",
+              "code": "W1"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 67,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "ms": 37600.0,
+            "frame": 188
+          },
+          {
+            "id": 221,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "ms": 37600.0,
+            "frame": 188
+          },
+          {
+            "id": 66,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "ms": 37600.0,
+            "frame": 188
+          },
+          {
+            "id": 196,
+            "code": "W1",
+            "zone": "river",
+            "seat": 1,
+            "ms": 30200.0,
+            "frame": 151
+          },
+          {
+            "id": 146,
+            "code": "W1",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 26200.0,
+            "frame": 131
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            2,
+            3
+          ],
+          [
+            "hand",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 189,
+        "readings": [
+          {
+            "id": 66,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "state": "clear",
+            "confidence": 0.9972,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 148,
+            "quad": [
+              [
+                923.92,
+                286.21
+              ],
+              [
+                919.75,
+                274.5
+              ],
+              [
+                941.78,
+                279.33
+              ],
+              [
+                946.26,
+                291.15
+              ]
+            ],
+            "matched": {
+              "id": 17,
+              "seat": 2,
+              "zone": "meld",
+              "code": "W1"
+            }
+          },
+          {
+            "id": 221,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "state": "clear",
+            "confidence": 0.9242,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 33,
+            "quad": [
+              [
+                973.09,
+                295.99
+              ],
+              [
+                966.53,
+                283.61
+              ],
+              [
+                988.11,
+                286.69
+              ],
+              [
+                994.53,
+                299.14
+              ]
+            ],
+            "matched": {
+              "id": 9,
+              "seat": 2,
+              "zone": "meld",
+              "code": "W1"
+            }
+          },
+          {
+            "id": 67,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "state": "clear",
+            "confidence": 0.9998,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 151,
+            "quad": [
+              [
+                947.08,
+                290.57
+              ],
+              [
+                942.85,
+                278.49
+              ],
+              [
+                965.86,
+                283.0
+              ],
+              [
+                970.03,
+                294.9
+              ]
+            ],
+            "matched": {
+              "id": 20,
+              "seat": 2,
+              "zone": "meld",
+              "code": "W1"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 66,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "ms": 37800.0,
+            "frame": 189,
+            "pack": 1
+          },
+          {
+            "id": 67,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "ms": 37800.0,
+            "frame": 189,
+            "pack": 1
+          },
+          {
+            "id": 221,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "ms": 37800.0,
+            "frame": 189,
+            "pack": 1
+          },
+          {
+            "id": 146,
+            "code": "W1",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 26200.0,
+            "frame": 131
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            2,
+            3
+          ],
+          [
+            "hand",
+            0,
+            1
+          ]
+        ],
+        "updates": [
+          "pack_confirmed",
+          "river_taken"
+        ],
+        "plays": []
+      },
+      {
+        "frame": 345,
+        "readings": [
+          {
+            "id": 410,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "state": "clear",
+            "confidence": 0.9765,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 1,
+            "quad": [
+              [
+                954.69,
+                259.06
+              ],
+              [
+                947.79,
+                247.45
+              ],
+              [
+                970.45,
+                249.57
+              ],
+              [
+                977.48,
+                260.84
+              ]
+            ],
+            "matched": {
+              "id": 9,
+              "seat": 2,
+              "zone": "meld",
+              "code": "W1"
+            }
+          },
+          {
+            "id": 322,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "state": "clear",
+            "confidence": 0.9857,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 90,
+            "quad": [
+              [
+                905.76,
+                253.25
+              ],
+              [
+                902.38,
+                242.64
+              ],
+              [
+                924.25,
+                245.33
+              ],
+              [
+                927.9,
+                256.28
+              ]
+            ],
+            "matched": {
+              "id": 17,
+              "seat": 2,
+              "zone": "meld",
+              "code": "W1"
+            }
+          },
+          {
+            "id": 286,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "state": "clear",
+            "confidence": 0.9887,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 114,
+            "quad": [
+              [
+                930.11,
+                255.76
+              ],
+              [
+                925.28,
+                244.53
+              ],
+              [
+                947.98,
+                247.79
+              ],
+              [
+                952.98,
+                259.07
+              ]
+            ],
+            "matched": {
+              "id": 20,
+              "seat": 2,
+              "zone": "meld",
+              "code": "W1"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 286,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "ms": 69000.0,
+            "frame": 345,
+            "pack": 1
+          },
+          {
+            "id": 322,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "ms": 69000.0,
+            "frame": 345,
+            "pack": 1
+          },
+          {
+            "id": 410,
+            "code": "W1",
+            "zone": "meld",
+            "seat": 2,
+            "ms": 69000.0,
+            "frame": 345,
+            "pack": 1
+          },
+          {
+            "id": 319,
+            "code": "W1",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 56600.0,
+            "frame": 283
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            2,
+            3
+          ],
+          [
+            "hand",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      }
+    ]
+  },
+  {
+    "seed": 1461058,
+    "rule": "cs",
+    "wall": "e20eb5b7e91b394a32fc5116384dbdcd179b9df8cc14c39f173f25daba4a3978",
+    "group": "rounds",
+    "clip": "60d084bf3a264a99",
+    "focus": "T9",
+    "position_delta_truth_minus_memory": [
+      [
+        136,
+        "DRAW",
+        [
+          [
+            "hand",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        146,
+        "PLAY",
+        [
+          [
+            "hand",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        156,
+        "DRAW",
+        [
+          [
+            "hand",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        164,
+        "PLAY",
+        [
+          [
+            "hand",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        273,
+        "CHI",
+        [
+          [
+            "hand",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        281,
+        "PLAY",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        291,
+        "DRAW",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        303,
+        "PLAY",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        311,
+        "DRAW",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        320,
+        "PLAY",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        329,
+        "DRAW",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        340,
+        "PLAY",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        349,
+        "DRAW",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        359,
+        "PLAY",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        382,
+        "PENG",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        390,
+        "PLAY",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        399,
+        "DRAW",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        409,
+        "PLAY",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        420,
+        "BIRD",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        428,
+        "HU",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        439,
+        "END",
+        [
+          [
+            "river",
+            0,
+            1
+          ]
+        ]
+      ]
+    ],
+    "overflow": [],
+    "events": [
+      {
+        "action": "PLAY",
+        "seat": 0,
+        "video_frame": 278
+      }
+    ],
+    "samples": [
+      {
+        "frame": 268,
+        "readings": [
+          {
+            "id": 313,
+            "code": "T9",
+            "zone": "hand",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 14,
+            "quad": [
+              [
+                843.11,
+                467.87
+              ],
+              [
+                817.42,
+                490.84
+              ],
+              [
+                773.36,
+                477.39
+              ],
+              [
+                798.56,
+                454.19
+              ]
+            ],
+            "matched": {
+              "id": 32,
+              "seat": 0,
+              "zone": "hand",
+              "code": "T9"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 313,
+            "code": "T9",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 51400.0,
+            "frame": 257
+          }
+        ],
+        "expected": [
+          [
+            "hand",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 270,
+        "readings": [],
+        "stored": [
+          {
+            "id": 313,
+            "code": "T9",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 51400.0,
+            "frame": 257
+          }
+        ],
+        "expected": [
+          [
+            "hand",
+            0,
+            1
+          ]
+        ],
+        "updates": [
+          "pack_confirmed"
+        ],
+        "plays": []
+      },
+      {
+        "frame": 278,
+        "readings": [],
+        "stored": [],
+        "expected": [],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 280,
+        "readings": [
+          {
+            "id": 346,
+            "code": "T9",
+            "zone": "river",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": [
+              0.999352,
+              1e-06,
+              9e-06,
+              1.7e-05
+            ],
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 1,
+            "quad": [
+              [
+                480.56,
+                211.6
+              ],
+              [
+                487.75,
+                185.19
+              ],
+              [
+                517.08,
+                186.02
+              ],
+              [
+                510.27,
+                212.51
+              ]
+            ],
+            "matched": {
+              "id": 32,
+              "seat": 0,
+              "zone": "river",
+              "code": "T9"
+            }
+          }
+        ],
+        "stored": [],
+        "expected": [
+          [
+            "river",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 282,
+        "readings": [
+          {
+            "id": 346,
+            "code": "T9",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": "multiple",
+            "river_scores": [
+              0.998285,
+              4e-06,
+              0.00038,
+              8.2e-05
+            ],
+            "event_uncertain": true,
+            "region_conflict": null,
+            "seen": 2,
+            "quad": [
+              [
+                346.22,
+                332.0
+              ],
+              [
+                349.28,
+                308.87
+              ],
+              [
+                379.95,
+                305.01
+              ],
+              [
+                377.02,
+                328.28
+              ]
+            ],
+            "matched": {
+              "id": 32,
+              "seat": 0,
+              "zone": "river",
+              "code": "T9"
+            }
+          }
+        ],
+        "stored": [],
+        "expected": [
+          [
+            "river",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 285,
+        "readings": [
+          {
+            "id": 346,
+            "code": "T9",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": "multiple",
+            "river_scores": [
+              0.999517,
+              0.0,
+              8e-06,
+              1e-05
+            ],
+            "event_uncertain": true,
+            "region_conflict": null,
+            "seen": 4,
+            "quad": [
+              [
+                260.75,
+                407.18
+              ],
+              [
+                263.12,
+                377.4
+              ],
+              [
+                297.9,
+                371.69
+              ],
+              [
+                295.76,
+                401.62
+              ]
+            ],
+            "matched": {
+              "id": 32,
+              "seat": 0,
+              "zone": "river",
+              "code": "T9"
+            }
+          }
+        ],
+        "stored": [],
+        "expected": [
+          [
+            "river",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 302,
+        "readings": [
+          {
+            "id": 346,
+            "code": "T9",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": "multiple",
+            "river_scores": [
+              0.999207,
+              0.0,
+              3e-06,
+              2.9e-05
+            ],
+            "event_uncertain": true,
+            "region_conflict": null,
+            "seen": 21,
+            "quad": [
+              [
+                304.92,
+                374.96
+              ],
+              [
+                304.27,
+                401.59
+              ],
+              [
+                272.97,
+                407.58
+              ],
+              [
+                273.98,
+                380.82
+              ]
+            ],
+            "matched": {
+              "id": 32,
+              "seat": 0,
+              "zone": "river",
+              "code": "T9"
+            }
+          }
+        ],
+        "stored": [],
+        "expected": [
+          [
+            "river",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": [
+          [
+            311,
+            1,
+            "W9"
+          ]
+        ]
+      },
+      {
+        "frame": 320,
+        "readings": [
+          {
+            "id": 346,
+            "code": "T9",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": "multiple",
+            "river_scores": [
+              0.999206,
+              1e-06,
+              4e-06,
+              1.3e-05
+            ],
+            "event_uncertain": true,
+            "region_conflict": null,
+            "seen": 39,
+            "quad": [
+              [
+                527.01,
+                435.54
+              ],
+              [
+                534.59,
+                409.99
+              ],
+              [
+                564.39,
+                413.16
+              ],
+              [
+                557.41,
+                438.73
+              ]
+            ],
+            "matched": {
+              "id": 32,
+              "seat": 0,
+              "zone": "river",
+              "code": "T9"
+            }
+          }
+        ],
+        "stored": [],
+        "expected": [
+          [
+            "river",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": [
+          [
+            377,
+            2,
+            "B8"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 1591090,
+    "rule": "sc",
+    "wall": "5df71891a9ca670b5fc8d5da3f3823f6cc475c776b5c4ca802e4953395c7929c",
+    "group": "repeat",
+    "clip": "c0cb97149831443f",
+    "focus": "T2",
+    "position_delta_truth_minus_memory": [
+      [
+        594,
+        "PLAY",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        602,
+        "DRAW",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        613,
+        "PLAY",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        622,
+        "HU",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        631,
+        "DRAW",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        641,
+        "PLAY",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        651,
+        "DRAW",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        662,
+        "PLAY",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        671,
+        "DRAW",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        681,
+        "PLAY",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        689,
+        "DRAW",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        700,
+        "SELF",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        709,
+        "END",
+        [
+          [
+            "river",
+            3,
+            1
+          ]
+        ]
+      ]
+    ],
+    "overflow": [],
+    "events": [
+      {
+        "action": "PLAY",
+        "seat": 3,
+        "video_frame": 434
+      }
+    ],
+    "samples": [
+      {
+        "frame": 434,
+        "readings": [
+          {
+            "id": 331,
+            "code": "T2",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 171,
+            "quad": [
+              [
+                896.4,
+                212.78
+              ],
+              [
+                895.03,
+                224.49
+              ],
+              [
+                872.71,
+                218.88
+              ],
+              [
+                874.18,
+                207.23
+              ]
+            ],
+            "matched": {
+              "id": 24,
+              "seat": 2,
+              "zone": "hand"
+            }
+          }
+        ],
+        "stored": [],
+        "expected": [],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 436,
+        "readings": [
+          {
+            "id": 331,
+            "code": "T2",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 173,
+            "quad": [
+              [
+                877.59,
+                189.57
+              ],
+              [
+                876.01,
+                201.54
+              ],
+              [
+                854.32,
+                196.44
+              ],
+              [
+                855.96,
+                184.44
+              ]
+            ],
+            "matched": {
+              "id": 24,
+              "seat": 2,
+              "zone": "hand"
+            }
+          },
+          {
+            "id": 529,
+            "code": "T2",
+            "zone": "river",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": [
+              0.0,
+              0.000955,
+              0.0,
+              0.998751
+            ],
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 2,
+            "quad": [
+              [
+                722.64,
+                292.39
+              ],
+              [
+                715.79,
+                306.45
+              ],
+              [
+                678.1,
+                296.55
+              ],
+              [
+                684.93,
+                282.3
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 3,
+              "zone": "river",
+              "code": "T2"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 529,
+            "code": "T2",
+            "zone": "river",
+            "seat": 3,
+            "ms": 87200.0,
+            "frame": 436
+          }
+        ],
+        "expected": [
+          [
+            "river",
+            3,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": [
+          [
+            529,
+            3,
+            "T2"
+          ]
+        ]
+      },
+      {
+        "frame": 482,
+        "readings": [
+          {
+            "id": 372,
+            "code": "T2",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": "ambiguous",
+            "river_scores": null,
+            "event_uncertain": true,
+            "region_conflict": null,
+            "seen": 171,
+            "quad": [
+              [
+                679.86,
+                332.72
+              ],
+              [
+                674.94,
+                347.81
+              ],
+              [
+                636.98,
+                343.01
+              ],
+              [
+                641.55,
+                328.26
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 3,
+              "zone": "river",
+              "code": "T2"
+            }
+          },
+          {
+            "id": 567,
+            "code": "T2",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 0.9998,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 24,
+            "quad": [
+              [
+                805.83,
+                233.46
+              ],
+              [
+                806.61,
+                222.96
+              ],
+              [
+                825.97,
+                225.51
+              ],
+              [
+                825.44,
+                236.05
+              ]
+            ],
+            "matched": {
+              "id": 20,
+              "seat": 2,
+              "zone": "hand"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 529,
+            "code": "T2",
+            "zone": "river",
+            "seat": 3,
+            "ms": 87200.0,
+            "frame": 436
+          }
+        ],
+        "expected": [
+          [
+            "river",
+            3,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 586,
+        "readings": [
+          {
+            "id": 372,
+            "code": "T2",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": "ambiguous",
+            "river_scores": null,
+            "event_uncertain": true,
+            "region_conflict": null,
+            "seen": 271,
+            "quad": [
+              [
+                222.12,
+                363.53
+              ],
+              [
+                220.26,
+                346.55
+              ],
+              [
+                264.03,
+                336.9
+              ],
+              [
+                265.84,
+                353.58
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 3,
+              "zone": "river",
+              "code": "T2"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 529,
+            "code": "T2",
+            "zone": "river",
+            "seat": 3,
+            "ms": 87200.0,
+            "frame": 436
+          }
+        ],
+        "expected": [
+          [
+            "river",
+            3,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 587,
+        "readings": [
+          {
+            "id": 635,
+            "code": "T2",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 51,
+            "quad": [
+              [
+                307.65,
+                190.98
+              ],
+              [
+                302.22,
+                179.72
+              ],
+              [
+                320.39,
+                176.83
+              ],
+              [
+                326.17,
+                188.17
+              ]
+            ],
+            "matched": {
+              "id": 24,
+              "seat": 2,
+              "zone": "hand"
+            }
+          },
+          {
+            "id": 372,
+            "code": "T2",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": "ambiguous",
+            "river_scores": null,
+            "event_uncertain": true,
+            "region_conflict": null,
+            "seen": 272,
+            "quad": [
+              [
+                204.24,
+                355.64
+              ],
+              [
+                200.81,
+                339.77
+              ],
+              [
+                244.11,
+                328.7
+              ],
+              [
+                247.57,
+                344.63
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 3,
+              "zone": "river",
+              "code": "T2"
+            }
+          }
+        ],
+        "stored": [],
+        "expected": [
+          [
+            "river",
+            3,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 620,
+        "readings": [
+          {
+            "id": 372,
+            "code": "T2",
+            "zone": "unknown",
+            "seat": null,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": "ambiguous",
+            "river_scores": null,
+            "event_uncertain": true,
+            "region_conflict": null,
+            "seen": 305,
+            "quad": [
+              [
+                481.9,
+                32.5
+              ],
+              [
+                479.48,
+                51.3
+              ],
+              [
+                436.41,
+                50.34
+              ],
+              [
+                438.8,
+                31.61
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 3,
+              "zone": "river",
+              "code": "T2"
+            }
+          }
+        ],
+        "stored": [],
+        "expected": [
+          [
+            "river",
+            3,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      }
+    ]
+  },
+  {
+    "seed": 1580637,
+    "rule": "cs",
+    "wall": "9dcd42dd5f2c195068006c9e7014b4a795c10d99f3eabda2a09c3e2f18e2e8c2",
+    "group": "repeat",
+    "clip": "c2e3f5dab255424f",
+    "focus": "W8",
+    "position_delta_truth_minus_memory": [],
+    "overflow": [
+      188
+    ],
+    "events": [
+      {
+        "action": "PLAY",
+        "seat": 3,
+        "video_frame": 199
+      },
+      {
+        "action": "PLAY",
+        "seat": 0,
+        "video_frame": 219
+      },
+      {
+        "action": "CHI",
+        "seat": 1,
+        "video_frame": 240
+      }
+    ],
+    "samples": [
+      {
+        "frame": 224,
+        "readings": [
+          {
+            "id": 204,
+            "code": "W8",
+            "zone": "river",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9982,
+            "review_reason": null,
+            "river_scores": [
+              0.0,
+              0.006305,
+              6e-05,
+              0.984972
+            ],
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 68,
+            "quad": [
+              [
+                215.83,
+                247.16
+              ],
+              [
+                217.07,
+                235.76
+              ],
+              [
+                249.55,
+                231.69
+              ],
+              [
+                248.68,
+                243.06
+              ]
+            ],
+            "matched": {
+              "id": 33,
+              "seat": 3,
+              "zone": "river",
+              "code": "W8"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 204,
+            "code": "W8",
+            "zone": "river",
+            "seat": 3,
+            "ms": 44800.0,
+            "frame": 224
+          },
+          {
+            "id": 280,
+            "code": "W8",
+            "zone": "river",
+            "seat": 0,
+            "ms": 44400.0,
+            "frame": 222
+          }
+        ],
+        "expected": [
+          [
+            "river",
+            3,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 225,
+        "readings": [
+          {
+            "id": 204,
+            "code": "W8",
+            "zone": "river",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9958,
+            "review_reason": null,
+            "river_scores": [
+              1e-06,
+              0.012548,
+              8.2e-05,
+              0.977078
+            ],
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 69,
+            "quad": [
+              [
+                227.11,
+                293.14
+              ],
+              [
+                225.86,
+                305.09
+              ],
+              [
+                192.35,
+                309.91
+              ],
+              [
+                193.69,
+                298.03
+              ]
+            ],
+            "matched": {
+              "id": 33,
+              "seat": 3,
+              "zone": "river",
+              "code": "W8"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 204,
+            "code": "W8",
+            "zone": "river",
+            "seat": 3,
+            "ms": 45000.0,
+            "frame": 225
+          },
+          {
+            "id": 280,
+            "code": "W8",
+            "zone": "river",
+            "seat": 0,
+            "ms": 44400.0,
+            "frame": 222
+          }
+        ],
+        "expected": [
+          [
+            "river",
+            3,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 226,
+        "readings": [
+          {
+            "id": 204,
+            "code": "W8",
+            "zone": "river",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.9997,
+            "review_reason": null,
+            "river_scores": [
+              1e-06,
+              0.006689,
+              0.000977,
+              0.968667
+            ],
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 70,
+            "quad": [
+              [
+                193.87,
+                315.52
+              ],
+              [
+                195.33,
+                303.92
+              ],
+              [
+                227.43,
+                299.67
+              ],
+              [
+                226.11,
+                311.45
+              ]
+            ],
+            "matched": {
+              "id": 33,
+              "seat": 3,
+              "zone": "river",
+              "code": "W8"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 204,
+            "code": "W8",
+            "zone": "river",
+            "seat": 3,
+            "ms": 45200.0,
+            "frame": 226
+          },
+          {
+            "id": 280,
+            "code": "W8",
+            "zone": "river",
+            "seat": 0,
+            "ms": 44400.0,
+            "frame": 222
+          }
+        ],
+        "expected": [
+          [
+            "river",
+            3,
+            1
+          ]
+        ],
+        "updates": [
+          "transfer_pending"
+        ],
+        "plays": []
+      },
+      {
+        "frame": 229,
+        "readings": [
+          {
+            "id": 204,
+            "code": "W8",
+            "zone": "river",
+            "seat": 3,
+            "state": "clear",
+            "confidence": 0.999,
+            "review_reason": null,
+            "river_scores": [
+              0.0,
+              0.003194,
+              3.9e-05,
+              0.991651
+            ],
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 73,
+            "quad": [
+              [
+                230.76,
+                307.91
+              ],
+              [
+                229.91,
+                319.85
+              ],
+              [
+                195.84,
+                324.54
+              ],
+              [
+                196.78,
+                312.83
+              ]
+            ],
+            "matched": {
+              "id": 33,
+              "seat": 3,
+              "zone": "river",
+              "code": "W8"
+            }
+          },
+          {
+            "id": 289,
+            "code": "W8",
+            "zone": "meld",
+            "seat": 1,
+            "state": "clear",
+            "confidence": 0.9992,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 4,
+            "quad": [
+              [
+                692.64,
+                451.96
+              ],
+              [
+                673.24,
+                433.47
+              ],
+              [
+                708.48,
+                418.22
+              ],
+              [
+                728.03,
+                436.48
+              ]
+            ],
+            "matched": {
+              "id": 54,
+              "seat": 1,
+              "zone": "meld",
+              "code": "W8"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 204,
+            "code": "W8",
+            "zone": "river",
+            "seat": 3,
+            "ms": 45800.0,
+            "frame": 229
+          }
+        ],
+        "expected": [
+          [
+            "river",
+            3,
+            1
+          ],
+          [
+            "meld",
+            1,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      }
+    ]
+  },
+  {
+    "seed": 1671330,
+    "rule": "sc",
+    "wall": "3e1099f3d2041ce359b44b0b8610ee2896e8069f69a93cf14cc6c1f5020efac6",
+    "group": "stress",
+    "clip": "bcab506d1d8148a3",
+    "focus": "B4",
+    "position_delta_truth_minus_memory": [
+      [
+        142,
+        "SWAP",
+        [
+          [
+            "hand",
+            0,
+            2
+          ]
+        ]
+      ],
+      [
+        546,
+        "PLAY",
+        [
+          [
+            "river",
+            1,
+            1
+          ]
+        ]
+      ]
+    ],
+    "overflow": [],
+    "events": [
+      {
+        "action": "PLAY",
+        "seat": 2,
+        "video_frame": 401
+      },
+      {
+        "action": "PENG",
+        "seat": 0,
+        "video_frame": 422
+      },
+      {
+        "action": "PLAY",
+        "seat": 1,
+        "video_frame": 544
+      }
+    ],
+    "samples": [
+      {
+        "frame": 403,
+        "readings": [
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 29,
+            "quad": [
+              [
+                555.83,
+                396.14
+              ],
+              [
+                560.46,
+                372.91
+              ],
+              [
+                593.93,
+                374.29
+              ],
+              [
+                588.79,
+                397.44
+              ]
+            ],
+            "matched": {
+              "id": 31,
+              "seat": 0,
+              "zone": "hand",
+              "code": "B4"
+            }
+          },
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 0.9998,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 8,
+            "quad": [
+              [
+                557.88,
+                372.23
+              ],
+              [
+                556.12,
+                394.78
+              ],
+              [
+                521.79,
+                394.55
+              ],
+              [
+                523.32,
+                371.95
+              ]
+            ],
+            "matched": {
+              "id": 26,
+              "seat": 0,
+              "zone": "hand",
+              "code": "B4"
+            }
+          },
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "river",
+            "seat": 2,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": [
+              0.001293,
+              6e-06,
+              0.992788,
+              9.2e-05
+            ],
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 4,
+            "quad": [
+              [
+                518.62,
+                72.3
+              ],
+              [
+                513.72,
+                88.46
+              ],
+              [
+                491.18,
+                85.0
+              ],
+              [
+                496.28,
+                68.86
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 2,
+              "zone": "river",
+              "code": "B4"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "river",
+            "seat": 2,
+            "ms": 80600.0,
+            "frame": 403
+          },
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 80600.0,
+            "frame": 403
+          },
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 80600.0,
+            "frame": 403
+          }
+        ],
+        "expected": [
+          [
+            "hand",
+            0,
+            2
+          ],
+          [
+            "river",
+            2,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": [
+          [
+            422,
+            2,
+            "B4"
+          ]
+        ]
+      },
+      {
+        "frame": 406,
+        "readings": [
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 32,
+            "quad": [
+              [
+                668.06,
+                454.46
+              ],
+              [
+                678.5,
+                435.08
+              ],
+              [
+                715.69,
+                450.8
+              ],
+              [
+                704.79,
+                470.14
+              ]
+            ],
+            "matched": {
+              "id": 31,
+              "seat": 0,
+              "zone": "hand",
+              "code": "B4"
+            }
+          },
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 11,
+            "quad": [
+              [
+                633.09,
+                441.12
+              ],
+              [
+                641.76,
+                419.92
+              ],
+              [
+                677.55,
+                433.95
+              ],
+              [
+                668.48,
+                455.04
+              ]
+            ],
+            "matched": {
+              "id": 26,
+              "seat": 0,
+              "zone": "hand",
+              "code": "B4"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "river",
+            "seat": 2,
+            "ms": 80600.0,
+            "frame": 403
+          },
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 81000.0,
+            "frame": 405
+          },
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 81000.0,
+            "frame": 405
+          }
+        ],
+        "expected": [
+          [
+            "hand",
+            0,
+            2
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 410,
+        "readings": [
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 5,
+            "quad": [
+              [
+                420.9,
+                297.85
+              ],
+              [
+                399.85,
+                329.84
+              ],
+              [
+                371.84,
+                319.97
+              ],
+              [
+                393.16,
+                287.81
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 0,
+              "zone": "meld",
+              "code": "B4"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "river",
+            "seat": 2,
+            "ms": 80600.0,
+            "frame": 403
+          },
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 81600.0,
+            "frame": 408
+          },
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 81600.0,
+            "frame": 408
+          }
+        ],
+        "expected": [
+          [
+            "hand",
+            0,
+            1
+          ],
+          [
+            "meld",
+            0,
+            1
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 411,
+        "readings": [
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 6,
+            "quad": [
+              [
+                418.89,
+                295.1
+              ],
+              [
+                399.83,
+                327.34
+              ],
+              [
+                371.89,
+                316.02
+              ],
+              [
+                390.95,
+                283.89
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 0,
+              "zone": "meld",
+              "code": "B4"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 81600.0,
+            "frame": 408
+          },
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 81600.0,
+            "frame": 408
+          }
+        ],
+        "expected": [
+          [
+            "hand",
+            0,
+            1
+          ],
+          [
+            "meld",
+            0,
+            1
+          ]
+        ],
+        "updates": [
+          "river_to_meld"
+        ],
+        "plays": []
+      },
+      {
+        "frame": 416,
+        "readings": [
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 8,
+            "quad": [
+              [
+                426.96,
+                301.45
+              ],
+              [
+                406.91,
+                335.05
+              ],
+              [
+                380.23,
+                324.37
+              ],
+              [
+                399.82,
+                290.82
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 0,
+              "zone": "meld",
+              "code": "B4"
+            }
+          },
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 16,
+            "quad": [
+              [
+                407.85,
+                334.99
+              ],
+              [
+                428.09,
+                303.19
+              ],
+              [
+                456.19,
+                314.76
+              ],
+              [
+                436.13,
+                346.66
+              ]
+            ],
+            "matched": {
+              "id": 26,
+              "seat": 0,
+              "zone": "meld",
+              "code": "B4"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 83200.0,
+            "frame": 416
+          },
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 83200.0,
+            "frame": 416
+          },
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "hand",
+            "seat": 0,
+            "ms": 81600.0,
+            "frame": 408
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            0,
+            2
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 422,
+        "readings": [
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 0.9999,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 19,
+            "quad": [
+              [
+                405.16,
+                326.36
+              ],
+              [
+                423.95,
+                293.33
+              ],
+              [
+                450.51,
+                303.53
+              ],
+              [
+                431.8,
+                336.27
+              ]
+            ],
+            "matched": {
+              "id": 26,
+              "seat": 0,
+              "zone": "meld",
+              "code": "B4"
+            }
+          },
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 41,
+            "quad": [
+              [
+                433.6,
+                337.07
+              ],
+              [
+                453.02,
+                303.66
+              ],
+              [
+                481.75,
+                314.28
+              ],
+              [
+                462.66,
+                347.57
+              ]
+            ],
+            "matched": {
+              "id": 31,
+              "seat": 0,
+              "zone": "meld",
+              "code": "B4"
+            }
+          },
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 10,
+            "quad": [
+              [
+                373.73,
+                315.45
+              ],
+              [
+                394.17,
+                282.22
+              ],
+              [
+                421.91,
+                292.64
+              ],
+              [
+                401.06,
+                325.94
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 0,
+              "zone": "meld",
+              "code": "B4"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 84400.0,
+            "frame": 422
+          },
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 84400.0,
+            "frame": 422
+          },
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 84400.0,
+            "frame": 422
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            0,
+            3
+          ]
+        ],
+        "updates": [],
+        "plays": []
+      },
+      {
+        "frame": 423,
+        "readings": [
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 42,
+            "quad": [
+              [
+                434.61,
+                338.21
+              ],
+              [
+                453.17,
+                304.0
+              ],
+              [
+                481.39,
+                315.93
+              ],
+              [
+                462.99,
+                350.06
+              ]
+            ],
+            "matched": {
+              "id": 31,
+              "seat": 0,
+              "zone": "meld",
+              "code": "B4"
+            }
+          },
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 20,
+            "quad": [
+              [
+                404.49,
+                327.89
+              ],
+              [
+                424.21,
+                294.04
+              ],
+              [
+                451.55,
+                304.18
+              ],
+              [
+                431.93,
+                337.81
+              ]
+            ],
+            "matched": {
+              "id": 26,
+              "seat": 0,
+              "zone": "meld",
+              "code": "B4"
+            }
+          },
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "state": "clear",
+            "confidence": 1.0,
+            "review_reason": null,
+            "river_scores": null,
+            "event_uncertain": null,
+            "region_conflict": null,
+            "seen": 11,
+            "quad": [
+              [
+                422.33,
+                294.05
+              ],
+              [
+                402.84,
+                326.02
+              ],
+              [
+                375.16,
+                315.67
+              ],
+              [
+                394.57,
+                283.39
+              ]
+            ],
+            "matched": {
+              "id": 61,
+              "seat": 0,
+              "zone": "meld",
+              "code": "B4"
+            }
+          }
+        ],
+        "stored": [
+          {
+            "id": 357,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 84600.0,
+            "frame": 423,
+            "pack": 2
+          },
+          {
+            "id": 415,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 84600.0,
+            "frame": 423,
+            "pack": 2
+          },
+          {
+            "id": 422,
+            "code": "B4",
+            "zone": "meld",
+            "seat": 0,
+            "ms": 84600.0,
+            "frame": 423,
+            "pack": 2
+          }
+        ],
+        "expected": [
+          [
+            "meld",
+            0,
+            3
+          ]
+        ],
+        "updates": [
+          "pack_confirmed"
+        ],
+        "plays": []
+      }
+    ]
+  }
+]

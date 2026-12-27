@@ -1,0 +1,1150 @@
+--- a/brain/tests/recovery_analysis.py
++++ b/brain/tests/recovery_analysis.py
+@@ -1,4 +1,4 @@
+-"""Summarise the pre-registered three-version comparisons and the actual stress exposures."""
++"""Summarise the pre-registered V16 comparisons and the actual stress exposures."""
+
+ import argparse
+ import json
+@@ -12,17 +12,17 @@
+ from reconcile_audit import require
+ from reconcile_recovery import intervals
+ from recovery_audit import VERSIONS, summarize
+-from recovery_report import GROUPS, RECOVERY, VERIFY, verify_seal
++from recovery_report import GROUPS, OBSERVERS, SOURCES, verify_seal
+ from round_metrics import bag, checkpoints, side
+
+
+-def compare(rows, versions=VERSIONS):
++def compare(rows):
+     total = summarize(rows)
+     total["areas"] = {
+         rule: summarize([r for r in rows if r["rule"] == rule]) for rule in ("cs", "sc")
+     }
+     fixes = {}
+-    for n, v in enumerate(versions[:2], 2):
++    for n, v in enumerate(VERSIONS[:2], 2):
+         gains = []
+         for r in rows:
+             differences = [(p[0], p[-1][0] - p[n][0]) for p in r["points"]]
+@@ -42,7 +42,7 @@
+                 continue
+             other = [r for r in rows if r["seed"] != g["seed"]]
+             old = sum(r["stats"][v]["exact"] for r in other)
+-            new = sum(r["stats"][versions[-1]]["exact"] for r in other)
++            new = sum(r["stats"]["v16"]["exact"] for r in other)
+             removed.append(
+                 {
+                     "seed": g["seed"],
+@@ -59,7 +59,7 @@
+         }
+     total["comparisons"] = fixes
+     gates = {}
+-    for v in versions:
++    for v in VERSIONS:
+         c = total["stats"][v]
+         gates[v] = {
+             k: c[x] * 100 >= n * c[y]
+@@ -77,7 +77,7 @@
+     return total
+
+
+-def challenge(index, job, data, r, study=RECOVERY):
++def challenge(index, job, data, r):
+     plan = read(job / "plan.json")
+     events = plan["events"]
+     fps = r["fps"]
+@@ -124,20 +124,7 @@
+         "trigger_counts": r["trigger_counts"],
+     }
+     extra = None
+-    if index == 0 and study == VERIFY:
+-        from features import CODES
+-
+-        info["case"] = "far_characters"
+-        event = next(
+-            e
+-            for e in calls
+-            if side(e["seat"], viewer) == 2
+-            and e["end"] + 4 < finish
+-            and any(
+-                CODES[plan["record"]["wall"][i]] in ("W1", "W2") for i in e["tiles"]
+-            )
+-        )
+-    elif index == 0:
++    if index == 0:
+         first, event = next(
+             (a, b)
+             for a in calls
+@@ -211,7 +198,7 @@
+     if n is not None:
+         truth = [dict(v, seat=side(v["seat"], viewer)) for v in frames[n]]
+         expected = bag(truth)
+-        for sub, v in study.observers.items():
++        for sub, v in OBSERVERS.items():
+             report = read(data / f"{sub}-{r['rule']}-{r['seed']}.json")
+             result = next(p for p in report["state"]["positions"] if p["frame"] == n)
+             info[v] = {
+@@ -237,11 +224,9 @@
+     return info
+
+
+-def main(root, out, v17=False):
+-    study = VERIFY if v17 else RECOVERY
+-    versions = tuple(study.observers.values())
++def main(root, out):
+     require(
+-        verify_seal(root, study)
++        verify_seal(root)
+         == read(out / "prediction-pairs.json")
+         == read(root / "sealed-predictions.json"),
+         "请先校验全部预测并执行原有评分",
+@@ -252,9 +237,9 @@
+         data = out / name
+         rows[name] = read(data / "checks.json")
+         require(len(rows[name]) == 8, "每组需八盘")
+-        sections[name] = compare(rows[name], versions)
++        sections[name] = compare(rows[name])
+         recovery = {}
+-        for sub, v in study.observers.items():
++        for sub, v in OBSERVERS.items():
+             totals = sections[name]["stats"][v]
+             published = read(data / (sub + ".json"))
+             for label in (
+@@ -285,15 +270,13 @@
+                 for r in rows[name]
+             ]
+         saved(data / "recovery.json", recovery)
+-    sections["combined"] = compare(rows["rounds"] + rows["repeat"], versions)
++    sections["combined"] = compare(rows["rounds"] + rows["repeat"])
+     saved(out / "results.json", sections)
+     stress = {r["wall"]: r for r in rows["stress"]}
+     visible = []
+-    for i, spec in enumerate(read(study.sources / "splits.json")["groups"]["stress"]):
++    for i, spec in enumerate(read(SOURCES / "splits.json")["groups"]["stress"]):
+         r = stress[spec["wall"]]
+-        visible.append(
+-            challenge(i, root / "stress" / r["clip"], out / "stress", r, study)
+-        )
++        visible.append(challenge(i, root / "stress" / r["clip"], out / "stress", r))
+     saved(out / "stress/visibility.json", visible)
+
+
+@@ -301,5 +284,4 @@
+     cli = argparse.ArgumentParser(description=__doc__)
+     cli.add_argument("root", type=Path)
+     cli.add_argument("out", type=Path)
+-    cli.add_argument("--v17", action="store_true")
+     main(**vars(cli.parse_args()))
+--- a/brain/vision/tiles/blind.py
++++ b/brain/vision/tiles/blind.py
+@@ -126,13 +126,6 @@
+ )
+
+
+-PROFILES["v17"] = (
+-    "v17.py",
+-    PROFILES["v16"][1]
+-    + ("verified_sets.py", "verified_river.py", "verification.py", "v17.py"),
+-)
+-
+-
+ @cache
+ def profiles_from(earliest):
+     """The profile registry follows release order. Each observer extends its predecessor."""
+--- a/brain/vision/tiles/ledger.py
++++ b/brain/vision/tiles/ledger.py
+@@ -106,11 +106,7 @@
+
+
+ def replay(tracks: Path, dest: Path, profile="v06"):
+-    if profile == "v17":
+-        from verification import VerifiedInventory
+-
+-        state = VerifiedInventory()
+-    elif profile == "v16":
++    if profile == "v16":
+         from recovery import RecoveryInventory
+
+         state = RecoveryInventory()
+--- a/brain/vision/tiles/recovery_audit.py
++++ b/brain/vision/tiles/recovery_audit.py
+@@ -261,33 +261,11 @@
+     return [r for r in runs if r["end"] - r["start"] + 1 >= fps]
+
+
+-def evaluate(job, folders, development=False, controls=False, *, current="v16"):
+-    """Use the same checkpoints, denominators and provenance audit across editions."""
+-    earlier = None
+-    if current == "v17":
+-        from verification import Verification
+-        from verify_audit import FEATURES as features
+-        from verify_audit import inspect
+-
+-        profiles = ("v14", "v16", current)
+-        observer = Verification
+-        if development and "v16" not in folders and "v15c" in folders:
+-            earlier = Recovery()
+-    elif current == "v16":
+-        profiles, features, observer, inspect = (
+-            VERSIONS,
+-            FEATURES,
+-            Recovery,
+-            audit_events,
+-        )
+-    else:
+-        raise ValueError("未知复算版本")
+-    previous = profiles[1]
++def evaluate(job, folders, development=False, controls=False):
++    """Full V16 can be rebuilt on authenticated V15C rows for development only."""
+     versions = list(folders)
+     require(
+-        (previous in versions or earlier is not None)
+-        and "v14" in versions
+-        and (development or current in versions),
++        "v15c" in versions and "v14" in versions and (development or "v16" in versions),
+         "缺少配对观察",
+     )
+     receipts = {v: verify(job / "video.mp4", d) for v, d in folders.items()}
+@@ -307,12 +285,12 @@
+         if a["time"] <= (frames - 1) / fps
+         and (a["until"] <= frames / fps or a["seen"] >= 2)
+     ]
+-    arms = {current: observer()}
++    arms = {"v16": Recovery()}
+     if controls:
+-        arms.update({"without_" + k: observer((k,)) for k in features})
+-    data = {v: Counter() for v in (*profiles, *arms)}
++        arms.update({"without_" + k: Recovery((k,)) for k in FEATURES})
++    data = {v: Counter() for v in (*VERSIONS, *arms)}
+     actions = defaultdict(list)
+-    losses = {v: [] for v in profiles[:2]}
++    losses = {v: [] for v in VERSIONS[:2]}
+     deltas = {v: Counter() for v in losses}
+     history = []
+     intervals = defaultdict(list)
+@@ -335,15 +313,13 @@
+                 zip(labels, *files.values(), strict=True)
+             ):
+                 rows = {k: json.loads(s) for k, s in zip(versions, lines, strict=True)}
+-                if earlier is not None:
+-                    rows[previous] = earlier.step(rows.pop("v15c"))
+-                source = rows[previous]
++                source = rows["v15c"]
+                 for k, arm in arms.items():
+                     derived = arm.step(source)
+                     if k in rows:
+                         require(rows[k] == derived, f"直接推理与历史观测复算不符 #{f}")
+                     rows[k] = derived
+-                row = rows[current]
++                row = rows["v16"]
+                 require(
+                     all(
+                         r["frame"] == f and r["t_ms"] == row["t_ms"]
+@@ -358,7 +334,7 @@
+                 frame = json.loads(line)
+                 truth = [dict(t, seat=side(t["seat"], viewer)) for t in frame["tiles"]]
+                 expected = bag(truth)
+-                notes = inspect(history, source)
++                notes = audit_events(history, source)
+                 if notes:
+                     matched = visible_entities(frame, row)
+                     for note in notes:
+@@ -392,14 +368,14 @@
+                     bags[k] = observed_now
+                     counts = data[k]
+                     counts["conflict_frames"] += int(r["memory"]["conflict"])
+-                    if r["memory"]["conflict"] and k in profiles:
++                    if r["memory"]["conflict"] and k in VERSIONS:
+                         conflicts[k].append(f)
+                     actions[k].extend(
+                         dict(e, frame=f, segment=r["segment"], t_ms=e["reported_ms"])
+                         for e in r["changes"]
+                         if e["kind"] == "discard"
+                     )
+-                    if k in profiles:
++                    if k in VERSIONS:
+                         faces = [
+                             t for t in r["tiles"] if t["zone"] == "hand" and readable(t)
+                         ]
+@@ -423,7 +399,7 @@
+                     action = points[f]
+                     score = score_state(expected, observed_now)
+                     counts.update(score)
+-                    if k in profiles:
++                    if k in VERSIONS:
+                         point[k] = [
+                             score.get(m, 0)
+                             for m in (
+@@ -447,22 +423,20 @@
+                         )
+                 if point:
+                     per_point.append(
+-                        [f, points[f]["action"], *[point[k] for k in profiles]]
++                        [f, points[f]["action"], *[point[k] for k in VERSIONS]]
+                     )
+                 for k, deficits in losses.items():
+-                    frame_delta(
+-                        f, bags[k], bags[current], expected, deltas[k], deficits
+-                    )
++                    frame_delta(f, bags[k], bags["v16"], expected, deltas[k], deficits)
+         require(len(history) == frames, "帧数与录像不符")
+-        replay(records, temp / "ledger.jsonl", current)
++        replay(records, temp / "ledger.jsonl", "v16")
+         with records.open() as scenes, (temp / "ledger.jsonl").open() as ledger:
+             origins = provenance(scenes, map(json.loads, ledger), True, True)
+         for k, counts in data.items():
+             delivered, details = score_discards(refs, actions[k])
+             counts.update({"play_" + field: n for field, n in delivered.items()})
+-            if k in profiles:
++            if k in VERSIONS:
+                 errors[k] = [v for v in details if v["outcome"] != "correct"]
+-        for e in actions[current]:
++        for e in actions["v16"]:
+             if e.get("basis") in ("paired_landing", "same_seat_landing"):
+                 order.append([e["frame"], e["id"], e["seat"], e["code"]])
+         return {
+@@ -475,7 +449,7 @@
+             "fps": fps,
+             "receipts": {v: r["output"] for v, r in receipts.items()},
+             "derived": digest(records),
+-            "source": receipts["v14"]["input"],
++            "source": receipts["v15c"]["input"],
+             "origins": origins,
+             "stats": data,
+             "trigger_counts": Counter(v["kind"] for v in checked)
+--- a/brain/vision/tiles/recovery_report.py
++++ b/brain/vision/tiles/recovery_report.py
+@@ -1,4 +1,4 @@
+-"""Paired evaluations. Verify and seal all 24 x 3 predictions before opening any answers."""
++"""V16. Verify and seal all 24 x 3 predictions before opening any answers."""
+
+ import argparse
+ import gzip
+@@ -9,7 +9,6 @@
+ import time
+ from collections import Counter
+ from contextlib import contextmanager
+-from dataclasses import dataclass
+ from pathlib import Path
+
+ from action_audit import audit as deliveries
+@@ -23,28 +22,12 @@
+ from version_report import render
+
+ GROUPS = {"rounds": "常规第一批", "repeat": "常规第二批", "stress": "专项"}
++OBSERVERS = {"baseline": "v14", "previous": "v15c", "current": "v16"}
+ SOURCES = ROOT / "brain/evidence/vision-recovery"
+
+
+-@dataclass(frozen=True)
+-class Study:
+-    sources: Path
+-    previous: str
+-    current: str
+-    earlier_walls: int
+-
+-    @property
+-    def observers(self):
+-        return {"baseline": "v14", "previous": self.previous, "current": self.current}
+-
+-
+-RECOVERY = Study(SOURCES, "v15c", "v16", 155)
+-OBSERVERS = RECOVERY.observers
+-VERIFY = Study(ROOT / "brain/evidence/vision-verify", "v16", "v17", 179)
+-
+-
+-def guard(study=RECOVERY):
+-    for line in (study.sources / "frozen.sha256").read_text().splitlines():
++def guard():
++    for line in (SOURCES / "frozen.sha256").read_text().splitlines():
+         require(digest(ROOT / line[66:]) == line[:64], "冻结后文件有变化 " + line[66:])
+
+
+@@ -75,19 +58,19 @@
+     return receipt
+
+
+-def predict_one(root, j, sub, version, study=RECOVERY):
++def predict_one(root, j, sub, version):
+     folder = root / "sealed" / sub / j.name
+     video = j / "video.mp4"
+     if folder.exists():
+         return checked(video, folder, version)
+-    guard(study)
++    guard()
+     folder.parent.mkdir(parents=True, exist_ok=True)
+     with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
+         work = Path(tmp)
+         pred = work / "raw"
+         predict(video, pred, version)
+         receipt = verify(video, pred)
+-        guard(study)
++        guard()
+         archive = work / "archive"
+         archive.mkdir()
+         shutil.copyfile(pred / "receipt.json", archive / "receipt.json")
+@@ -102,16 +85,16 @@
+     return receipt
+
+
+-def verify_seal(root, study=RECOVERY):
+-    guard(study)
++def verify_seal(root):
++    guard()
+     all_rows = {}
+     videos = set()
+-    outputs = {v: set() for v in study.observers.values()}
++    outputs = {v: set() for v in OBSERVERS.values()}
+     for name, group in jobs(root).items():
+         all_rows[name] = []
+         for j in group:
+             rec = {}
+-            for sub, version in study.observers.items():
++            for sub, version in OBSERVERS.items():
+                 r = checked(j / "video.mp4", root / "sealed" / sub / j.name, version)
+                 rec.setdefault("input", r["input"])
+                 require(r["input"] == rec["input"], "三版录像不一致")
+@@ -126,21 +109,21 @@
+     return all_rows
+
+
+-def predict_all(root, wait=False, study=RECOVERY):
+-    guard(study)
++def predict_all(root, wait=False):
++    guard()
+     queue = [j for group in jobs(root).values() for j in group]
+     while queue:
+         for j in queue:
+             if not (j / "video.mp4").is_file():
+                 continue
+-            for sub, v in study.observers.items():
+-                predict_one(root, j, sub, v, study)
++            for sub, v in OBSERVERS.items():
++                predict_one(root, j, sub, v)
+             queue.remove(j)
+             break
+         else:
+             require(wait, "尚有录像未生成")
+             time.sleep(15)
+-    seal = verify_seal(root, study)
++    seal = verify_seal(root)
+     dest = root / "sealed-predictions.json"
+     if dest.exists():
+         require(read(dest) == seal, "已有不同的封存清单")
+@@ -150,12 +133,9 @@
+     print(time.ctime(), "三组共 72 份预测全部通过校验", flush=True)
+
+
+-def check_split(groups, study=RECOVERY):
+-    selected = read(study.sources / "splits.json")
+-    require(
+-        not selected["overlap"] and selected["prior"] == study.earlier_walls,
+-        "历史去重记录不完整",
+-    )
++def check_split(groups):
++    selected = read(SOURCES / "splits.json")
++    require(not selected["overlap"] and selected["prior"] == 155, "历史去重记录不完整")
+     walls = set()
+     for name, group in groups.items():
+         allowed = {x["wall"]: x for x in selected["groups"][name]}
+@@ -178,9 +158,9 @@
+     require(sorted(walls) == selected["new_games"], "新墙清单不符")
+
+
+-def restore_labels(root, study=RECOVERY):
++def restore_labels(root):
+     """Only restore byte-identical render files once all receipts have passed."""
+-    seal = verify_seal(root, study)
++    seal = verify_seal(root)
+     require(seal == read(root / "sealed-predictions.json"), "完整封存清单不符")
+     for group in jobs(root).values():
+         for j in group:
+@@ -201,38 +181,7 @@
+     return seal
+
+
+-def restore_scored_job(job, study):
+-    """Reopen one published clip without running an earlier frozen scorer."""
+-    group = job.parent.name
+-    require(group in GROUPS, "未知批次")
+-    root = job.parent.parent
+-    seal = read(root / "sealed-predictions.json")
+-    require(
+-        seal == read(study.sources / "prediction-pairs.json"), "已公布的封存清单不符"
+-    )
+-    row = next(r for r in seal[group] if r["clip"] == job.name)
+-    video = job / "video.mp4"
+-    require(digest(video) == row["input"], "录像校验失败")
+-    for sub, profile in study.observers.items():
+-        r = checked(video, root / "sealed" / sub / job.name, profile)
+-        require(r["output"] == row[profile], "已公布的预测不符")
+-    report = ROOT / "outputs" / study.sources.name / group / "current"
+-    due = next(
+-        read(p.with_name("checksums.json"))["source"]
+-        for p in report.glob("*/report.json")
+-        if read(p)["clip"] == job.name
+-    )
+-    for name in ("settings.json", "plan.json", "events.json", "record.json"):
+-        require(digest(job / name) == due[name], "场景记录不符")
+-    with tempfile.TemporaryDirectory(dir=job) as d:
+-        data = Path(d) / "frames"
+-        with gzip.open(job / "frames.jsonl.gz", "rb") as src, data.open("xb") as dst:
+-            shutil.copyfileobj(src, dst)
+-        require(digest(data) == due["frames.jsonl"], "标注不符")
+-        (job / "frames.jsonl").hardlink_to(data)
+-
+-
+-def unpack(root, job, sub, folder, study=RECOVERY):
++def unpack(root, job, sub, folder):
+     folder.mkdir()
+     src = root / "sealed" / sub / job.name
+     shutil.copyfile(src / "receipt.json", folder / "receipt.json")
+@@ -242,22 +191,22 @@
+     ):
+         shutil.copyfileobj(fp, dst)
+     require(
+-        verify(job / "video.mp4", folder)["profile"] == study.observers[sub],
++        verify(job / "video.mp4", folder)["profile"] == OBSERVERS[sub],
+         "解压观察版本不符",
+     )
+
+
+ @contextmanager
+-def uncompressed(root, group, sub, study=RECOVERY):
++def uncompressed(root, group, sub):
+     with tempfile.TemporaryDirectory(dir=root) as tmp:
+         folder = Path(tmp)
+         for job in group:
+-            unpack(root, job, sub, folder / job.name, study)
++            unpack(root, job, sub, folder / job.name)
+         yield folder
+
+
+-def one_version(root, group, sub, target, data, study=RECOVERY):
+-    with uncompressed(root, group, sub, study) as pred:
++def one_version(root, group, sub, target, data):
++    with uncompressed(root, group, sub) as pred:
+         if not target.exists():
+             run(group, pred, target, require_full=True)
+         reports = []
+@@ -282,13 +231,13 @@
+         return reports
+
+
+-def pages(folder, name, study=RECOVERY):
++def pages(folder, name):
+     for previous in (False, True):
+-        profiles = (study.previous if previous else "v14", study.current)
++        profiles = ("v15c" if previous else "v14", "v16")
+         render(folder, profiles, previous=previous)
+         page = folder / ("previous.html" if previous else "index.html")
+         switch = "index.html" if previous else "previous.html"
+-        compare = "V14" if previous else study.previous.upper()
++        compare = "V14" if previous else "V15C"
+         links = [f'<a href="{switch}">改与 {compare} 对照</a>']
+         links.extend(
+             f'<a href="../{k}/{page.name}">{title}</a>'
+@@ -307,26 +256,26 @@
+         page.write_text(html)
+
+
+-def score(root, out, evidence, study=RECOVERY):
+-    seal = restore_labels(root, study)
++def score(root, out, evidence):
++    seal = restore_labels(root)
+     groups = jobs(root)
+-    check_split(groups, study)
++    check_split(groups)
+     evidence.mkdir(exist_ok=True, parents=True)
+     saved(evidence / "prediction-pairs.json", seal)
+     for name, group in groups.items():
+         data = evidence / name
+         data.mkdir(exist_ok=True)
+         reports = {
+-            v: one_version(root, group, k, out / name / k, data, study)
+-            for k, v in study.observers.items()
++            v: one_version(root, group, k, out / name / k, data)
++            for k, v in OBSERVERS.items()
+         }
+         records = []
+         for n, j in enumerate(group):
+             with tempfile.TemporaryDirectory(dir=root) as tmp:
+-                folders = {v: Path(tmp) / k for k, v in study.observers.items()}
+-                for k, v in study.observers.items():
+-                    unpack(root, j, k, folders[v], study)
+-                result = evaluate(j, folders, current=study.current)
++                folders = {v: Path(tmp) / k for k, v in OBSERVERS.items()}
++                for k, v in OBSERVERS.items():
++                    unpack(root, j, k, folders[v])
++                result = evaluate(j, folders)
+                 for v, rows in reports.items():
+                     c = result["stats"][v]
+                     state = rows[n]["state"]["counts"]
+@@ -347,37 +296,34 @@
+                 records.append(result)
+         saved(data / "checks.json", records)
+         saved(data / "summary.json", summarize(records))
+-        for prior in ("v14", study.previous):
++        for prior in ("v14", "v15c"):
+             saved(
+                 data / f"vs-{prior}.json",
+                 [
+                     difference(a, b)
+-                    for a, b in zip(reports[prior], reports[study.current], strict=True)
++                    for a, b in zip(reports[prior], reports["v16"], strict=True)
+                 ],
+             )
+-        pages(out / name, name, study)
++        pages(out / name, name)
+         print(name, "三版复算完成", flush=True)
+-    guard(study)
++    guard()
+
+
+ if __name__ == "__main__":
+     cli = argparse.ArgumentParser(description=__doc__)
+     cli.add_argument("root", type=Path)
+-    cli.add_argument("--v17", action="store_true")
+     cli.add_argument("--wait", action="store_true")
+     cli.add_argument("--score", type=Path)
+-    cli.add_argument("--evidence", type=Path)
++    cli.add_argument("--evidence", type=Path, default=SOURCES)
+     cli.add_argument("--check", action="store_true")
+     args = cli.parse_args()
+-    study = VERIFY if args.v17 else RECOVERY
+     if args.check:
+         require(
+-            verify_seal(args.root, study)
+-            == read(args.root / "sealed-predictions.json"),
++            verify_seal(args.root) == read(args.root / "sealed-predictions.json"),
+             "封存校验失败",
+         )
+         print("72 份预测与原录像一致")
+     elif args.score:
+-        score(args.root, args.score, args.evidence or study.sources, study)
++        score(args.root, args.score, args.evidence)
+     else:
+-        predict_all(args.root, args.wait, study)
++        predict_all(args.root, args.wait)
+--- a/brain/vision/tiles/transition_pairs.py
++++ b/brain/vision/tiles/transition_pairs.py
+@@ -95,7 +95,6 @@
+     versions = cli.add_mutually_exclusive_group()
+     versions.add_argument("--v08", action="store_true")
+     versions.add_argument("--v09", action="store_true")
+-    versions.add_argument("--v17", action="store_true")
+     versions.add_argument("--v16", action="store_true")
+     versions.add_argument("--v15c", action="store_true")
+     versions.add_argument("--v15b", action="store_true")
+@@ -114,9 +113,7 @@
+                 path.parent,
+                 root / "baseline" / path.parent.name,
+                 root / "current" / path.parent.name,
+-                ("v14", "v17")
+-                if args.v17
+-                else ("v14", "v16")
++                ("v14", "v16")
+                 if args.v16
+                 else ("v14", "v15c")
+                 if args.v15c
+--- a/brain/vision/tiles/version_report.py
++++ b/brain/vision/tiles/version_report.py
+@@ -239,7 +239,6 @@
+     versions = p.add_mutually_exclusive_group()
+     versions.add_argument("--v08", action="store_true")
+     versions.add_argument("--v09", action="store_true")
+-    versions.add_argument("--v17", action="store_true")
+     versions.add_argument("--v16", action="store_true")
+     versions.add_argument("--v15c", action="store_true")
+     versions.add_argument("--v15b", action="store_true")
+@@ -252,9 +251,7 @@
+     args = p.parse_args()
+     render(
+         args.folder,
+-        ("v14", "v17")
+-        if args.v17
+-        else ("v14", "v16")
++        ("v14", "v16")
+         if args.v16
+         else ("v14", "v15c")
+         if args.v15c
+--- a/brain/vision/tiles/web/index.html
++++ b/brain/vision/tiles/web/index.html
+@@ -5,7 +5,6 @@
+     <meta name="viewport" content="width=device-width,initial-scale=1" />
+     <title>明局 · 自由牌桌识别</title>
+     <link rel="stylesheet" href="/tiles.css" />
+-    <!-- practice-script -->
+     <script defer src="/tiles.js"></script>
+   </head>
+   <body>
+@@ -85,31 +84,6 @@
+             <div id="riverReview" hidden></div>
+             <ol id="events"></ol>
+           </div>
+-          <section id="practice" hidden aria-labelledby="practiceTitle">
+-            <div class="bar">
+-              <h3 id="practiceTitle">练习牌谱</h3>
+-              <span id="practiceCount"></span>
+-            </div>
+-            <p id="practiceHint" role="status"></p>
+-            <div class="practiceFields">
+-              <label
+-                ><input type="checkbox" id="practiceOnly" />只看待核对</label
+-              >
+-              <button id="practiceUndo" disabled>撤销</button>
+-              <button id="practiceRedo" disabled>重做</button>
+-              <button id="practiceSave" disabled>导出牌谱</button>
+-            </div>
+-            <p class="note">
+-              更正会重算本段牌谱，保留原始识别记录。拖动进度、断流或换片会清空本段。
+-            </p>
+-            <details>
+-              <summary>查看重算后的四家牌河与副露</summary>
+-              <div id="practiceState"></div>
+-            </details>
+-            <form id="practiceEditor" hidden></form>
+-            <p id="practiceFeedback" role="status"></p>
+-            <ol id="practiceList"></ol>
+-          </section>
+           <div id="inventory" hidden>
+             <div class="bar">
+               <h3>记忆局面</h3>
+@@ -117,8 +91,7 @@
+             </div>
+             <p id="memoryWarning" hidden>同种牌超过四张，请核对牌名和位置。</p>
+             <p class="note">
+-              浅黄为先前看到的牌。标有“保留”的弃牌已超过 30
+-              秒，点牌查看上次看清的时间。吃、碰、杠按看到的组合标记，具体动作请回看确认。点牌可暂停查看来源画面。
++              浅黄为先前看到的牌。标有“保留”的弃牌已超过 30 秒，点牌查看上次看清的时间。吃、碰、杠按看到的组合标记，具体动作请回看确认。点牌可暂停查看来源画面。
+             </p>
+             <p id="handPending" hidden>
+               开局手牌有变化，等待看清新手牌。旧记录已暂停使用。
+--- a/brain/vision/tiles/web/tiles.js
++++ b/brain/vision/tiles/web/tiles.js
+@@ -242,44 +242,7 @@
+
+ function moveUpdate(li, u, row) {
+   const at = seconds(u.ms) + "　";
+-  if (u.kind === "transfer_pending") {
+-    const info =
+-      sides[u.source] +
+-      nameOf(u) +
+-      "原位保留，" +
+-      sides[u.seat] +
+-      "的两次读数都没有牌名";
+-    li.textContent = at + info;
+-    if (u.origin_frame != null)
+-      compareMove(li, "核对编号", { frame: u.origin_frame, id: u.id }, u, info);
+-  } else if (u.kind === "called_set") {
+-    const info =
+-      sides[u.seat] +
+-      "三处实读与取牌相符，复核为" +
+-      showCodes(u.arrivals.map((t) => t.code));
+-    li.textContent = at + info;
+-    compareMove(
+-      li,
+-      "对照小牌",
+-      { id: u.origin.id, frame: u.origin.origin_frame },
+-      u.arrivals[0],
+-      info,
+-    );
+-  } else if (u.kind === "face_dispute") {
+-    const info = sides[u.seat] + "小牌读数冲突，暂保留原副露";
+-    li.textContent = at + info;
+-    compareMove(li, "比较读数", u.prior[0], u.arrivals[0], info);
+-  } else if (u.kind === "hand_separated") {
+-    const info = "本人手牌已离手，副露旁有第四个独立位置，是否成杠仍需核对";
+-    li.textContent = at + info;
+-    compareMove(
+-      li,
+-      "核对离手",
+-      u.removed[0],
+-      { frame: u.frame, id: u.positions[0].ids[0] },
+-      info,
+-    );
+-  } else if (u.kind === "kong_pending") {
++  if (u.kind === "kong_pending") {
+     const extra = u.arrivals.find((t) => !u.previous_set.ids.includes(t.id));
+     const info =
+       sides[u.previous_set.seat] +
+@@ -1088,323 +1051,7 @@
+     }
+   }
+ }
+-const practice =
+-  typeof PracticeBook === "undefined" ? null : new PracticeBook();
+-let lastBoard = "";
+-function closePracticeEditor() {
+-  $("practiceEditor").hidden = true;
+-  $("practiceEditor").replaceChildren();
+-  $("practiceEditor").onsubmit = null;
+-}
+-function resetPractice(clearRecords = true) {
+-  if (clearRecords) practice?.reset();
+-  lastBoard = "";
+-  closePracticeEditor();
+-  $("practice").hidden = true;
+-  for (const id of [
+-    "practiceList",
+-    "practiceHint",
+-    "practiceCount",
+-    "practiceState",
+-    "practiceFeedback",
+-  ])
+-    $(id).replaceChildren();
+-  $("practiceOnly").checked = false;
+-  $("practice").querySelector("details").open = false;
+-  $("practiceUndo").disabled =
+-    $("practiceRedo").disabled =
+-    $("practiceSave").disabled =
+-      true;
+-}
+-function actionName(e) {
+-  const who = sides[e.seat] ?? "";
+-  const codes = showCodes(e.codes || []);
+-  if (e.type === "play") return who + "打出 " + codes;
+-  if (e.type === "move") return who + "取牌 " + codes;
+-  if (e.type === "gap" || e.type === "check")
+-    return [who, codes, e.reason].filter(Boolean).join(" · ");
+-  return (
+-    who +
+-    (e.type === "change" ? "更正为" : "") +
+-    (PracticeBook.meld(e.codes) || "副露") +
+-    " " +
+-    codes
+-  );
+-}
+-function practiceButton(text, fn) {
+-  const button = document.createElement("button");
+-  button.type = "button";
+-  button.textContent = text;
+-  button.onclick = fn;
+-  return button;
+-}
+-function practiceChange(msg) {
+-  closePracticeEditor();
+-  renderPractice();
+-  $("practiceFeedback").textContent = msg;
+-}
+-function editPractice(item, items) {
+-  pause();
+-  closePracticeEditor();
+-  const form = $("practiceEditor");
+-  form.hidden = false;
+-  $("practiceFeedback").textContent = "";
+-  const title = document.createElement("b");
+-  title.textContent = seconds(item.ms) + " · " + actionName(item);
+-  form.append(title);
+-  const fields = document.createElement("div");
+-  fields.className = "practiceFields";
+-  fields.classList.add("practiceInputs");
+-  form.append(fields);
+-  function field(name, options, value) {
+-    const label = document.createElement("label");
+-    label.append(name);
+-    const sel = document.createElement("select");
+-    sel.setAttribute("aria-label", name);
+-    for (const [k, v] of options) sel.add(new Option(v, k));
+-    sel.value = String(value);
+-    label.append(sel);
+-    if (name === "来源弃牌") label.classList.add("practiceSource");
+-    fields.append(label);
+-    return sel;
+-  }
+-  const controls = document.createElement("div");
+-  controls.className = "practiceFields";
+-  const commit = (patch, msg) => {
+-    practice.edit(item.editKey ?? item.key, patch);
+-    practiceChange(msg);
+-  };
+-  const pendingSeat = item.basis === "seat_pending";
+-  if (["play", "set", "change"].includes(item.type) || pendingSeat) {
+-    const seat = field(
+-      "座位",
+-      [
+-        ...(pendingSeat ? [["", "选择座位"]] : []),
+-        ...sides.map((v, k) => [k, v]),
+-      ],
+-      item.seat ?? "",
+-    );
+-    const tileOptions = Object.keys(labels).flatMap((s) =>
+-      Array.from({ length: 9 }, (_, i) => [
+-        s + (i + 1),
+-        nameOf({ code: s + (i + 1) }),
+-      ]),
+-    );
+-    const codes = item.codes.map((c, i) =>
+-      field(
+-        item.codes.length === 1 ? "牌名" : "第" + (i + 1) + "张",
+-        tileOptions,
+-        c,
+-      ),
+-    );
+-    let from;
+-    if (item.type === "set") {
+-      const choices = items
+-        .filter(
+-          (e) =>
+-            e.type === "play" &&
+-            !e.ignored &&
+-            !e.resolved &&
+-            e.frame <= item.frame,
+-        )
+-        .reverse()
+-        .map((e) => [e.key, seconds(e.ms) + " " + actionName(e)]);
+-      if (item.codes.length === 4) choices.unshift(["self", "已确认自行成杠"]);
+-      from = field(
+-        "来源弃牌",
+-        [["", "来源待核对"], ...choices],
+-        item.from ?? "",
+-      );
+-    }
+-    const save = document.createElement("button");
+-    save.type = "submit";
+-    save.className = "primary";
+-    save.textContent =
+-      pendingSeat && !item.accepted ? "确认弃牌并重算" : "保存并重算";
+-    controls.append(save);
+-    const warning = document.createElement("span");
+-    warning.setAttribute("role", "alert");
+-    form.append(warning);
+-    form.onsubmit = (event) => {
+-      event.preventDefault();
+-      const values = codes.map((el) => el.value);
+-      if (values.length > 1 && !PracticeBook.meld(values)) {
+-        warning.textContent = "请核对牌名，这几张牌无法组成吃、碰或杠。";
+-        return;
+-      }
+-      if (seat.value === "") {
+-        warning.textContent = "请先回看画面，选择实际打出这张牌的座位。";
+-        return;
+-      }
+-      const patch = { seat: Number(seat.value), codes: values, ignored: false };
+-      if (pendingSeat) patch.accepted = true;
+-      if (from) patch.from = from.value;
+-      commit(patch, "已按更正内容重算本段牌谱。");
+-    };
+-  } else if (item.type === "check") {
+-    controls.append(
+-      practiceButton("已核对，保留原记录", () =>
+-        commit({ checked: true }, "已记录核对结果。"),
+-      ),
+-    );
+-  }
+-  if (item.type !== "gap") {
+-    controls.append(
+-      practiceButton(item.ignored ? "恢复记录" : "标为误报", () =>
+-        commit(
+-          { ignored: !item.ignored },
+-          item.ignored ? "已恢复并重算。" : "已排除误报并重算。",
+-        ),
+-      ),
+-    );
+-  }
+-  controls.append(practiceButton("取消", closePracticeEditor));
+-  form.append(controls);
+-  form.querySelector("select,button").focus();
+-  form.scrollIntoView({ block: "nearest" });
+-}
+-function renderPractice() {
+-  const { items, pending, blocked, counts, rivers, melds } = practice.replay();
+-  $("practice").hidden = false;
+-  $("practiceUndo").disabled = !practice.undoStack.length;
+-  $("practiceRedo").disabled = !practice.redoStack.length;
+-  $("practiceSave").disabled = !items.length;
+-  const visible = items.filter((e) => !e.resolved && !e.used);
+-  const plays = visible.filter(
+-    (e) => e.type === "play" && !e.ignored && !e.pending,
+-  );
+-  $("practiceCount").textContent =
+-    plays.length +
+-    " 次弃牌 · " +
+-    melds.flat().length +
+-    " 组副露 · " +
+-    pending +
+-    " 项待核对";
+-  const last = plays.at(-1);
+-  const hint = $("practiceHint");
+-  hint.classList.toggle("wait", !!blocked);
+-  if (blocked)
+-    hint.textContent =
+-      "复盘提示已暂停 · " + blocked + "。请查看待核对记录或重新播放。";
+-  else if (last) {
+-    const code = last.codes[0];
+-    hint.textContent =
+-      "复盘提示 · " +
+-      actionName(last) +
+-      "。本段牌河与副露共记录 " +
+-      counts[code] +
+-      " 张" +
+-      nameOf({ code }) +
+-      "，被取走的牌只算一次。";
+-  } else
+-    hint.textContent =
+-      "连续识别后在此查看弃牌与吃碰杠。点「更正」可暂停、改牌和撤销。";
+-  $("practiceState").replaceChildren(
+-    ...sides.map((side, i) => {
+-      const p = document.createElement("div");
+-      p.textContent =
+-        side +
+-        "　牌河 " +
+-        (showCodes(rivers[i]) || "—") +
+-        "　副露 " +
+-        (melds[i].map((m) => m.kind + " " + showCodes(m.codes)).join(" / ") ||
+-          "—");
+-      return p;
+-    }),
+-  );
+-  const list = $("practiceList");
+-  const rows = visible
+-    .filter((e) => !$("practiceOnly").checked || e.pending)
+-    .reverse();
+-  list.replaceChildren(
+-    ...rows.map((e) => {
+-      const li = document.createElement("li");
+-      if (e.pending) li.className = "pending";
+-      const time = document.createElement("time");
+-      time.textContent = seconds(e.ms);
+-      const main = document.createElement("span");
+-      const state = e.ignored
+-        ? "误报已排除"
+-        : e.pending
+-          ? e.reason === e.pending
+-            ? "待核对"
+-            : e.pending
+-          : e.checked
+-            ? "已核对"
+-            : practice.edits.has(e.editKey ?? e.key)
+-              ? "已更正"
+-              : e.taken
+-                ? "已取走"
+-                : "";
+-      main.textContent = actionName(e) + (state ? " · " + state : "");
+-      li.append(time, main);
+-      const src = items.find((p) => p.key === e.from && !p.resolved);
+-      if (e.ref)
+-        li.append(
+-          practiceButton(src?.ref ? "对照来源" : "看画面", () => {
+-            const proof = src?.ref ? { ...src.ref, move: e.ref } : e.ref;
+-            inspectSource(
+-              proof,
+-              (src?.ref ? actionName(src) + " → " : "") +
+-                actionName(e) +
+-                " · " +
+-                seconds(e.ms),
+-            );
+-          }),
+-        );
+-      if (e.type !== "gap")
+-        li.append(
+-          practiceButton(e.type === "check" ? "核对" : "更正", () =>
+-            editPractice(e, items),
+-          ),
+-        );
+-      return li;
+-    }),
+-  );
+-  if (!rows.length && $("practiceOnly").checked)
+-    list.textContent = "没有待核对的记录。";
+-}
+-function recordPractice(row) {
+-  if (!practice || row.profile !== "v17" || row.duplicate) return;
+-  const before = practice.entries;
+-  practice.ingest(row);
+-  if (practice.entries !== before) resetPractice(false);
+-  const signature = [practice.entries.length, practice.blocked].join("/");
+-  if (signature !== lastBoard) {
+-    $("practiceFeedback").textContent = "";
+-    renderPractice();
+-    lastBoard = signature;
+-  }
+-}
+-$("practiceUndo").onclick = () => {
+-  pause();
+-  practice.undo();
+-  practiceChange("已撤销上次更正。");
+-};
+-$("practiceRedo").onclick = () => {
+-  pause();
+-  practice.redo();
+-  practiceChange("已重做更正。");
+-};
+-$("practiceOnly").onchange = () => {
+-  closePracticeEditor();
+-  renderPractice();
+-};
+-$("practiceSave").onclick = () => {
+-  pause();
+-  const link = document.createElement("a");
+-  link.href = URL.createObjectURL(
+-    new Blob([JSON.stringify(practice.export(), null, 2)], {
+-      type: "application/json",
+-    }),
+-  );
+-  link.download = "mingju-practice-v17.json";
+-  link.click();
+-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+-};
+-
+ function forget() {
+-  resetPractice();
+   clearInventory();
+   if (session) {
+     fetch("/forget", {
+@@ -1462,7 +1109,6 @@
+     if (events.length > 100) events.shift();
+   }
+   showInventory(data);
+-  recordPractice(data);
+   $("export").disabled = !log.length;
+   $("continuity").textContent =
+     (partial ? "记录已分段 · " : "") +
+@@ -2147,7 +1793,6 @@
+     return;
+   }
+   clearSource();
+-  closePracticeEditor();
+   running = true;
+   $("play").textContent = "暂停识别";
+   if (task || video.seeking) return;
+--- a/brain/vision/tiles/web.py
++++ b/brain/vision/tiles/web.py
+@@ -33,14 +33,12 @@
+ from v15b import Observer as RecheckedObserver
+ from v15c import Observer as PositionObserver
+ from v16 import Observer as RecoveryObserver
+-from v17 import Observer as VerificationObserver
+
+ WEB = Path(__file__).resolve().parent / "web"
+ TYPES = {
+     "index.html": "text/html; charset=utf-8",
+     "tiles.css": "text/css",
+     "tiles.js": "text/javascript",
+-    "practice.js": "text/javascript",
+     "example.jpg": "image/jpeg",
+     "blue.jpg": "image/jpeg",
+ }
+@@ -117,12 +115,7 @@
+         name = "index.html" if self.path == "/" else self.path[1:]
+         if name not in TYPES:
+             return self.send_error(404)
+-        content = (WEB / name).read_bytes()
+-        if name == "index.html" and self.server.profile == "v17":
+-            content = content.replace(
+-                b"<!-- practice-script -->", b'<script defer src="/practice.js"></script>'
+-            )
+-        self.reply(content, TYPES[name])
++        self.reply((WEB / name).read_bytes(), TYPES[name])
+
+     def do_POST(self):
+         if (
+@@ -187,7 +180,6 @@
+             "v15b": RecheckedObserver,
+             "v15c": PositionObserver,
+             "v16": RecoveryObserver,
+-            "v17": VerificationObserver,
+         }[profile]
+         server.grip = Moving()
+         server.sessions = {}

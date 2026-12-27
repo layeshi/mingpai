@@ -1,4 +1,4 @@
-"""Summarise the pre-registered V16 comparisons and the actual stress exposures."""
+"""Summarise the pre-registered three-version comparisons and the actual stress exposures."""
 
 import argparse
 import json
@@ -12,17 +12,17 @@ from assessment import read, saved
 from reconcile_audit import require
 from reconcile_recovery import intervals
 from recovery_audit import VERSIONS, summarize
-from recovery_report import GROUPS, OBSERVERS, SOURCES, verify_seal
+from recovery_report import GROUPS, RECOVERY, VERIFY, verify_seal
 from round_metrics import bag, checkpoints, side
 
 
-def compare(rows):
+def compare(rows, versions=VERSIONS):
     total = summarize(rows)
     total["areas"] = {
         rule: summarize([r for r in rows if r["rule"] == rule]) for rule in ("cs", "sc")
     }
     fixes = {}
-    for n, v in enumerate(VERSIONS[:2], 2):
+    for n, v in enumerate(versions[:2], 2):
         gains = []
         for r in rows:
             differences = [(p[0], p[-1][0] - p[n][0]) for p in r["points"]]
@@ -42,7 +42,7 @@ def compare(rows):
                 continue
             other = [r for r in rows if r["seed"] != g["seed"]]
             old = sum(r["stats"][v]["exact"] for r in other)
-            new = sum(r["stats"]["v16"]["exact"] for r in other)
+            new = sum(r["stats"][versions[-1]]["exact"] for r in other)
             removed.append(
                 {
                     "seed": g["seed"],
@@ -59,7 +59,7 @@ def compare(rows):
         }
     total["comparisons"] = fixes
     gates = {}
-    for v in VERSIONS:
+    for v in versions:
         c = total["stats"][v]
         gates[v] = {
             k: c[x] * 100 >= n * c[y]
@@ -77,7 +77,7 @@ def compare(rows):
     return total
 
 
-def challenge(index, job, data, r):
+def challenge(index, job, data, r, study=RECOVERY):
     plan = read(job / "plan.json")
     events = plan["events"]
     fps = r["fps"]
@@ -124,7 +124,20 @@ def challenge(index, job, data, r):
         "trigger_counts": r["trigger_counts"],
     }
     extra = None
-    if index == 0:
+    if index == 0 and study == VERIFY:
+        from features import CODES
+
+        info["case"] = "far_characters"
+        event = next(
+            e
+            for e in calls
+            if side(e["seat"], viewer) == 2
+            and e["end"] + 4 < finish
+            and any(
+                CODES[plan["record"]["wall"][i]] in ("W1", "W2") for i in e["tiles"]
+            )
+        )
+    elif index == 0:
         first, event = next(
             (a, b)
             for a in calls
@@ -198,7 +211,7 @@ def challenge(index, job, data, r):
     if n is not None:
         truth = [dict(v, seat=side(v["seat"], viewer)) for v in frames[n]]
         expected = bag(truth)
-        for sub, v in OBSERVERS.items():
+        for sub, v in study.observers.items():
             report = read(data / f"{sub}-{r['rule']}-{r['seed']}.json")
             result = next(p for p in report["state"]["positions"] if p["frame"] == n)
             info[v] = {
@@ -224,9 +237,11 @@ def challenge(index, job, data, r):
     return info
 
 
-def main(root, out):
+def main(root, out, v17=False):
+    study = VERIFY if v17 else RECOVERY
+    versions = tuple(study.observers.values())
     require(
-        verify_seal(root)
+        verify_seal(root, study)
         == read(out / "prediction-pairs.json")
         == read(root / "sealed-predictions.json"),
         "请先校验全部预测并执行原有评分",
@@ -237,9 +252,9 @@ def main(root, out):
         data = out / name
         rows[name] = read(data / "checks.json")
         require(len(rows[name]) == 8, "每组需八盘")
-        sections[name] = compare(rows[name])
+        sections[name] = compare(rows[name], versions)
         recovery = {}
-        for sub, v in OBSERVERS.items():
+        for sub, v in study.observers.items():
             totals = sections[name]["stats"][v]
             published = read(data / (sub + ".json"))
             for label in (
@@ -270,13 +285,15 @@ def main(root, out):
                 for r in rows[name]
             ]
         saved(data / "recovery.json", recovery)
-    sections["combined"] = compare(rows["rounds"] + rows["repeat"])
+    sections["combined"] = compare(rows["rounds"] + rows["repeat"], versions)
     saved(out / "results.json", sections)
     stress = {r["wall"]: r for r in rows["stress"]}
     visible = []
-    for i, spec in enumerate(read(SOURCES / "splits.json")["groups"]["stress"]):
+    for i, spec in enumerate(read(study.sources / "splits.json")["groups"]["stress"]):
         r = stress[spec["wall"]]
-        visible.append(challenge(i, root / "stress" / r["clip"], out / "stress", r))
+        visible.append(
+            challenge(i, root / "stress" / r["clip"], out / "stress", r, study)
+        )
     saved(out / "stress/visibility.json", visible)
 
 
@@ -284,4 +301,5 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("out", type=Path)
+    cli.add_argument("--v17", action="store_true")
     main(**vars(cli.parse_args()))

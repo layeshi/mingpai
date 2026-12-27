@@ -17,14 +17,16 @@ case "${1:-}" in
   --v15) profile=v15; root="$PWD/outputs/vision-reconcile"; shift ;;
   --v15b) profile=v15b; root="$PWD/outputs/vision-reconcile/recheck"; shift ;;
   --v15c) shift ;;
-  --v16)
-    profile=v16
+  --v16|--v17)
+    profile=${1#--}
     shift
     batch=rounds
     case "${1:-}" in
       --stress|--repeat) batch=${1#--}; shift ;;
     esac
-    root="$PWD/outputs/vision-recovery/$batch"
+    study=vision-recovery
+    if [[ "$profile" == v17 ]]; then study=vision-verify; fi
+    root="$PWD/outputs/$study/$batch"
     ;;
 esac
 if [[ "${1:-}" == "--stress" && ( "$profile" == v15 || "$profile" == v15b || "$profile" == v15c ) ]]; then
@@ -32,7 +34,7 @@ if [[ "${1:-}" == "--stress" && ( "$profile" == v15 || "$profile" == v15b || "$p
   shift
 fi
 target="$root/index.html"
-if [[ "$profile" == v16 && "${1:-}" == "--previous" ]]; then
+if [[ ( "$profile" == v16 || "$profile" == v17 ) && "${1:-}" == "--previous" ]]; then
   target="$root/previous.html"
   shift
 fi
@@ -45,9 +47,9 @@ if [[ "$#" -gt 0 ]]; then
     test -s "$target"
     if [[ "$profile" != v06 ]]; then
       games=2
-      if [[ "$profile" == v12 || "$profile" == v13 || "$profile" == v14 || "$profile" == v15 || "$profile" == v15b || "$profile" == v15c || "$profile" == v16 ]]; then games=8; fi
+      if [[ "$profile" == v12 || "$profile" == v13 || "$profile" == v14 || "$profile" == v15 || "$profile" == v15b || "$profile" == v15c || ( "$profile" == v16 || "$profile" == v17 ) ]]; then games=8; fi
       versions=(baseline current)
-      if [[ "$profile" == v16 ]]; then
+      if [[ ( "$profile" == v16 || "$profile" == v17 ) ]]; then
         versions+=(previous)
         test -s "$root/previous.html"
       fi
@@ -65,9 +67,9 @@ if [[ "$#" -gt 0 ]]; then
   fi
   job="${1:A}"
   if [[ "${job:t}" == "video.mp4" ]]; then job="${job:h}"; fi
-  if [[ "$profile" == v16 && "${job:h:h}" == "$PWD/build/v16" && ! -f "$job/frames.jsonl" && -s "$job/frames.jsonl.gz" ]]; then
+  if [[ ( "$profile" == v16 || "$profile" == v17 ) && "${job:h:h}" == "$PWD/build/$profile" && ! -f "$job/frames.jsonl" && -s "$job/frames.jsonl.gz" ]]; then
     echo "正在核对三版预测并恢复本轮标注。"
-    .venv/bin/python -B -c 'import sys; from pathlib import Path; sys.path.insert(0,"brain/vision/tiles"); from recovery_report import restore_labels; restore_labels(Path("build/v16"))'
+    .venv/bin/python -B -c 'import sys; from pathlib import Path; sys.path.insert(0,"brain/vision/tiles"); from recovery_report import restore_scored_job,RECOVERY,VERIFY; restore_scored_job(Path(sys.argv[2]),VERIFY if sys.argv[1]=="v17" else RECOVERY)' "$profile" "$job"
   fi
   if [[ ! -s "$job/video.mp4" || ! -s "$job/frames.jsonl" || ! -s "$job/plan.json" ]]; then
     echo "请指定已完成的虚拟摄影台录像目录，保留视频和对应标注。"

@@ -1,4 +1,4 @@
-"""V16. Verify and seal all 24 x 3 predictions before opening any answers."""
+"""Paired evaluations. Verify and seal all 24 x 3 predictions before opening any answers."""
 
 import argparse
 import gzip
@@ -9,6 +9,7 @@ import tempfile
 import time
 from collections import Counter
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 
 from action_audit import audit as deliveries
@@ -22,12 +23,28 @@ from recovery_audit import evaluate, summarize
 from version_report import render
 
 GROUPS = {"rounds": "常规第一批", "repeat": "常规第二批", "stress": "专项"}
-OBSERVERS = {"baseline": "v14", "previous": "v15c", "current": "v16"}
 SOURCES = ROOT / "brain/evidence/vision-recovery"
 
 
-def guard():
-    for line in (SOURCES / "frozen.sha256").read_text().splitlines():
+@dataclass(frozen=True)
+class Study:
+    sources: Path
+    previous: str
+    current: str
+    earlier_walls: int
+
+    @property
+    def observers(self):
+        return {"baseline": "v14", "previous": self.previous, "current": self.current}
+
+
+RECOVERY = Study(SOURCES, "v15c", "v16", 155)
+OBSERVERS = RECOVERY.observers
+VERIFY = Study(ROOT / "brain/evidence/vision-verify", "v16", "v17", 179)
+
+
+def guard(study=RECOVERY):
+    for line in (study.sources / "frozen.sha256").read_text().splitlines():
         require(digest(ROOT / line[66:]) == line[:64], "冻结后文件有变化 " + line[66:])
 
 
@@ -58,19 +75,19 @@ def checked(video, folder, version):
     return receipt
 
 
-def predict_one(root, j, sub, version):
+def predict_one(root, j, sub, version, study=RECOVERY):
     folder = root / "sealed" / sub / j.name
     video = j / "video.mp4"
     if folder.exists():
         return checked(video, folder, version)
-    guard()
+    guard(study)
     folder.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
         work = Path(tmp)
         pred = work / "raw"
         predict(video, pred, version)
         receipt = verify(video, pred)
-        guard()
+        guard(study)
         archive = work / "archive"
         archive.mkdir()
         shutil.copyfile(pred / "receipt.json", archive / "receipt.json")
@@ -85,16 +102,16 @@ def predict_one(root, j, sub, version):
     return receipt
 
 
-def verify_seal(root):
-    guard()
+def verify_seal(root, study=RECOVERY):
+    guard(study)
     all_rows = {}
     videos = set()
-    outputs = {v: set() for v in OBSERVERS.values()}
+    outputs = {v: set() for v in study.observers.values()}
     for name, group in jobs(root).items():
         all_rows[name] = []
         for j in group:
             rec = {}
-            for sub, version in OBSERVERS.items():
+            for sub, version in study.observers.items():
                 r = checked(j / "video.mp4", root / "sealed" / sub / j.name, version)
                 rec.setdefault("input", r["input"])
                 require(r["input"] == rec["input"], "三版录像不一致")
@@ -109,21 +126,21 @@ def verify_seal(root):
     return all_rows
 
 
-def predict_all(root, wait=False):
-    guard()
+def predict_all(root, wait=False, study=RECOVERY):
+    guard(study)
     queue = [j for group in jobs(root).values() for j in group]
     while queue:
         for j in queue:
             if not (j / "video.mp4").is_file():
                 continue
-            for sub, v in OBSERVERS.items():
-                predict_one(root, j, sub, v)
+            for sub, v in study.observers.items():
+                predict_one(root, j, sub, v, study)
             queue.remove(j)
             break
         else:
             require(wait, "尚有录像未生成")
             time.sleep(15)
-    seal = verify_seal(root)
+    seal = verify_seal(root, study)
     dest = root / "sealed-predictions.json"
     if dest.exists():
         require(read(dest) == seal, "已有不同的封存清单")
@@ -133,9 +150,12 @@ def predict_all(root, wait=False):
     print(time.ctime(), "三组共 72 份预测全部通过校验", flush=True)
 
 
-def check_split(groups):
-    selected = read(SOURCES / "splits.json")
-    require(not selected["overlap"] and selected["prior"] == 155, "历史去重记录不完整")
+def check_split(groups, study=RECOVERY):
+    selected = read(study.sources / "splits.json")
+    require(
+        not selected["overlap"] and selected["prior"] == study.earlier_walls,
+        "历史去重记录不完整",
+    )
     walls = set()
     for name, group in groups.items():
         allowed = {x["wall"]: x for x in selected["groups"][name]}
@@ -158,9 +178,9 @@ def check_split(groups):
     require(sorted(walls) == selected["new_games"], "新墙清单不符")
 
 
-def restore_labels(root):
+def restore_labels(root, study=RECOVERY):
     """Only restore byte-identical render files once all receipts have passed."""
-    seal = verify_seal(root)
+    seal = verify_seal(root, study)
     require(seal == read(root / "sealed-predictions.json"), "完整封存清单不符")
     for group in jobs(root).values():
         for j in group:
@@ -181,7 +201,38 @@ def restore_labels(root):
     return seal
 
 
-def unpack(root, job, sub, folder):
+def restore_scored_job(job, study):
+    """Reopen one published clip without running an earlier frozen scorer."""
+    group = job.parent.name
+    require(group in GROUPS, "未知批次")
+    root = job.parent.parent
+    seal = read(root / "sealed-predictions.json")
+    require(
+        seal == read(study.sources / "prediction-pairs.json"), "已公布的封存清单不符"
+    )
+    row = next(r for r in seal[group] if r["clip"] == job.name)
+    video = job / "video.mp4"
+    require(digest(video) == row["input"], "录像校验失败")
+    for sub, profile in study.observers.items():
+        r = checked(video, root / "sealed" / sub / job.name, profile)
+        require(r["output"] == row[profile], "已公布的预测不符")
+    report = ROOT / "outputs" / study.sources.name / group / "current"
+    due = next(
+        read(p.with_name("checksums.json"))["source"]
+        for p in report.glob("*/report.json")
+        if read(p)["clip"] == job.name
+    )
+    for name in ("settings.json", "plan.json", "events.json", "record.json"):
+        require(digest(job / name) == due[name], "场景记录不符")
+    with tempfile.TemporaryDirectory(dir=job) as d:
+        data = Path(d) / "frames"
+        with gzip.open(job / "frames.jsonl.gz", "rb") as src, data.open("xb") as dst:
+            shutil.copyfileobj(src, dst)
+        require(digest(data) == due["frames.jsonl"], "标注不符")
+        (job / "frames.jsonl").hardlink_to(data)
+
+
+def unpack(root, job, sub, folder, study=RECOVERY):
     folder.mkdir()
     src = root / "sealed" / sub / job.name
     shutil.copyfile(src / "receipt.json", folder / "receipt.json")
@@ -191,22 +242,22 @@ def unpack(root, job, sub, folder):
     ):
         shutil.copyfileobj(fp, dst)
     require(
-        verify(job / "video.mp4", folder)["profile"] == OBSERVERS[sub],
+        verify(job / "video.mp4", folder)["profile"] == study.observers[sub],
         "解压观察版本不符",
     )
 
 
 @contextmanager
-def uncompressed(root, group, sub):
+def uncompressed(root, group, sub, study=RECOVERY):
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         folder = Path(tmp)
         for job in group:
-            unpack(root, job, sub, folder / job.name)
+            unpack(root, job, sub, folder / job.name, study)
         yield folder
 
 
-def one_version(root, group, sub, target, data):
-    with uncompressed(root, group, sub) as pred:
+def one_version(root, group, sub, target, data, study=RECOVERY):
+    with uncompressed(root, group, sub, study) as pred:
         if not target.exists():
             run(group, pred, target, require_full=True)
         reports = []
@@ -231,13 +282,13 @@ def one_version(root, group, sub, target, data):
         return reports
 
 
-def pages(folder, name):
+def pages(folder, name, study=RECOVERY):
     for previous in (False, True):
-        profiles = ("v15c" if previous else "v14", "v16")
+        profiles = (study.previous if previous else "v14", study.current)
         render(folder, profiles, previous=previous)
         page = folder / ("previous.html" if previous else "index.html")
         switch = "index.html" if previous else "previous.html"
-        compare = "V14" if previous else "V15C"
+        compare = "V14" if previous else study.previous.upper()
         links = [f'<a href="{switch}">改与 {compare} 对照</a>']
         links.extend(
             f'<a href="../{k}/{page.name}">{title}</a>'
@@ -256,26 +307,26 @@ def pages(folder, name):
         page.write_text(html)
 
 
-def score(root, out, evidence):
-    seal = restore_labels(root)
+def score(root, out, evidence, study=RECOVERY):
+    seal = restore_labels(root, study)
     groups = jobs(root)
-    check_split(groups)
+    check_split(groups, study)
     evidence.mkdir(exist_ok=True, parents=True)
     saved(evidence / "prediction-pairs.json", seal)
     for name, group in groups.items():
         data = evidence / name
         data.mkdir(exist_ok=True)
         reports = {
-            v: one_version(root, group, k, out / name / k, data)
-            for k, v in OBSERVERS.items()
+            v: one_version(root, group, k, out / name / k, data, study)
+            for k, v in study.observers.items()
         }
         records = []
         for n, j in enumerate(group):
             with tempfile.TemporaryDirectory(dir=root) as tmp:
-                folders = {v: Path(tmp) / k for k, v in OBSERVERS.items()}
-                for k, v in OBSERVERS.items():
-                    unpack(root, j, k, folders[v])
-                result = evaluate(j, folders)
+                folders = {v: Path(tmp) / k for k, v in study.observers.items()}
+                for k, v in study.observers.items():
+                    unpack(root, j, k, folders[v], study)
+                result = evaluate(j, folders, current=study.current)
                 for v, rows in reports.items():
                     c = result["stats"][v]
                     state = rows[n]["state"]["counts"]
@@ -296,34 +347,37 @@ def score(root, out, evidence):
                 records.append(result)
         saved(data / "checks.json", records)
         saved(data / "summary.json", summarize(records))
-        for prior in ("v14", "v15c"):
+        for prior in ("v14", study.previous):
             saved(
                 data / f"vs-{prior}.json",
                 [
                     difference(a, b)
-                    for a, b in zip(reports[prior], reports["v16"], strict=True)
+                    for a, b in zip(reports[prior], reports[study.current], strict=True)
                 ],
             )
-        pages(out / name, name)
+        pages(out / name, name, study)
         print(name, "三版复算完成", flush=True)
-    guard()
+    guard(study)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
+    cli.add_argument("--v17", action="store_true")
     cli.add_argument("--wait", action="store_true")
     cli.add_argument("--score", type=Path)
-    cli.add_argument("--evidence", type=Path, default=SOURCES)
+    cli.add_argument("--evidence", type=Path)
     cli.add_argument("--check", action="store_true")
     args = cli.parse_args()
+    study = VERIFY if args.v17 else RECOVERY
     if args.check:
         require(
-            verify_seal(args.root) == read(args.root / "sealed-predictions.json"),
+            verify_seal(args.root, study)
+            == read(args.root / "sealed-predictions.json"),
             "封存校验失败",
         )
         print("72 份预测与原录像一致")
     elif args.score:
-        score(args.root, args.score, args.evidence)
+        score(args.root, args.score, args.evidence or study.sources, study)
     else:
-        predict_all(args.root, args.wait)
+        predict_all(args.root, args.wait, study)

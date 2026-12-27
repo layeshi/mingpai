@@ -242,7 +242,44 @@ function compareMove(parent, label, origin, dest, note) {
 
 function moveUpdate(li, u, row) {
   const at = seconds(u.ms) + "　";
-  if (u.kind === "kong_pending") {
+  if (u.kind === "transfer_pending") {
+    const info =
+      sides[u.source] +
+      nameOf(u) +
+      "原位保留，" +
+      sides[u.seat] +
+      "的两次读数都没有牌名";
+    li.textContent = at + info;
+    if (u.origin_frame != null)
+      compareMove(li, "核对编号", { frame: u.origin_frame, id: u.id }, u, info);
+  } else if (u.kind === "called_set") {
+    const info =
+      sides[u.seat] +
+      "三处实读与取牌相符，复核为" +
+      showCodes(u.arrivals.map((t) => t.code));
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "对照小牌",
+      { id: u.origin.id, frame: u.origin.origin_frame },
+      u.arrivals[0],
+      info,
+    );
+  } else if (u.kind === "face_dispute") {
+    const info = sides[u.seat] + "小牌读数冲突，暂保留原副露";
+    li.textContent = at + info;
+    compareMove(li, "比较读数", u.prior[0], u.arrivals[0], info);
+  } else if (u.kind === "hand_separated") {
+    const info = "本人手牌已离手，副露旁有第四个独立位置，是否成杠仍需核对";
+    li.textContent = at + info;
+    compareMove(
+      li,
+      "核对离手",
+      u.removed[0],
+      { frame: u.frame, id: u.positions[0].ids[0] },
+      info,
+    );
+  } else if (u.kind === "kong_pending") {
     const extra = u.arrivals.find((t) => !u.previous_set.ids.includes(t.id));
     const info =
       sides[u.previous_set.seat] +
@@ -1051,7 +1088,323 @@ function showInventory(data) {
     }
   }
 }
+const practice =
+  typeof PracticeBook === "undefined" ? null : new PracticeBook();
+let lastBoard = "";
+function closePracticeEditor() {
+  $("practiceEditor").hidden = true;
+  $("practiceEditor").replaceChildren();
+  $("practiceEditor").onsubmit = null;
+}
+function resetPractice(clearRecords = true) {
+  if (clearRecords) practice?.reset();
+  lastBoard = "";
+  closePracticeEditor();
+  $("practice").hidden = true;
+  for (const id of [
+    "practiceList",
+    "practiceHint",
+    "practiceCount",
+    "practiceState",
+    "practiceFeedback",
+  ])
+    $(id).replaceChildren();
+  $("practiceOnly").checked = false;
+  $("practice").querySelector("details").open = false;
+  $("practiceUndo").disabled =
+    $("practiceRedo").disabled =
+    $("practiceSave").disabled =
+      true;
+}
+function actionName(e) {
+  const who = sides[e.seat] ?? "";
+  const codes = showCodes(e.codes || []);
+  if (e.type === "play") return who + "打出 " + codes;
+  if (e.type === "move") return who + "取牌 " + codes;
+  if (e.type === "gap" || e.type === "check")
+    return [who, codes, e.reason].filter(Boolean).join(" · ");
+  return (
+    who +
+    (e.type === "change" ? "更正为" : "") +
+    (PracticeBook.meld(e.codes) || "副露") +
+    " " +
+    codes
+  );
+}
+function practiceButton(text, fn) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = text;
+  button.onclick = fn;
+  return button;
+}
+function practiceChange(msg) {
+  closePracticeEditor();
+  renderPractice();
+  $("practiceFeedback").textContent = msg;
+}
+function editPractice(item, items) {
+  pause();
+  closePracticeEditor();
+  const form = $("practiceEditor");
+  form.hidden = false;
+  $("practiceFeedback").textContent = "";
+  const title = document.createElement("b");
+  title.textContent = seconds(item.ms) + " · " + actionName(item);
+  form.append(title);
+  const fields = document.createElement("div");
+  fields.className = "practiceFields";
+  fields.classList.add("practiceInputs");
+  form.append(fields);
+  function field(name, options, value) {
+    const label = document.createElement("label");
+    label.append(name);
+    const sel = document.createElement("select");
+    sel.setAttribute("aria-label", name);
+    for (const [k, v] of options) sel.add(new Option(v, k));
+    sel.value = String(value);
+    label.append(sel);
+    if (name === "来源弃牌") label.classList.add("practiceSource");
+    fields.append(label);
+    return sel;
+  }
+  const controls = document.createElement("div");
+  controls.className = "practiceFields";
+  const commit = (patch, msg) => {
+    practice.edit(item.editKey ?? item.key, patch);
+    practiceChange(msg);
+  };
+  const pendingSeat = item.basis === "seat_pending";
+  if (["play", "set", "change"].includes(item.type) || pendingSeat) {
+    const seat = field(
+      "座位",
+      [
+        ...(pendingSeat ? [["", "选择座位"]] : []),
+        ...sides.map((v, k) => [k, v]),
+      ],
+      item.seat ?? "",
+    );
+    const tileOptions = Object.keys(labels).flatMap((s) =>
+      Array.from({ length: 9 }, (_, i) => [
+        s + (i + 1),
+        nameOf({ code: s + (i + 1) }),
+      ]),
+    );
+    const codes = item.codes.map((c, i) =>
+      field(
+        item.codes.length === 1 ? "牌名" : "第" + (i + 1) + "张",
+        tileOptions,
+        c,
+      ),
+    );
+    let from;
+    if (item.type === "set") {
+      const choices = items
+        .filter(
+          (e) =>
+            e.type === "play" &&
+            !e.ignored &&
+            !e.resolved &&
+            e.frame <= item.frame,
+        )
+        .reverse()
+        .map((e) => [e.key, seconds(e.ms) + " " + actionName(e)]);
+      if (item.codes.length === 4) choices.unshift(["self", "已确认自行成杠"]);
+      from = field(
+        "来源弃牌",
+        [["", "来源待核对"], ...choices],
+        item.from ?? "",
+      );
+    }
+    const save = document.createElement("button");
+    save.type = "submit";
+    save.className = "primary";
+    save.textContent =
+      pendingSeat && !item.accepted ? "确认弃牌并重算" : "保存并重算";
+    controls.append(save);
+    const warning = document.createElement("span");
+    warning.setAttribute("role", "alert");
+    form.append(warning);
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      const values = codes.map((el) => el.value);
+      if (values.length > 1 && !PracticeBook.meld(values)) {
+        warning.textContent = "请核对牌名，这几张牌无法组成吃、碰或杠。";
+        return;
+      }
+      if (seat.value === "") {
+        warning.textContent = "请先回看画面，选择实际打出这张牌的座位。";
+        return;
+      }
+      const patch = { seat: Number(seat.value), codes: values, ignored: false };
+      if (pendingSeat) patch.accepted = true;
+      if (from) patch.from = from.value;
+      commit(patch, "已按更正内容重算本段牌谱。");
+    };
+  } else if (item.type === "check") {
+    controls.append(
+      practiceButton("已核对，保留原记录", () =>
+        commit({ checked: true }, "已记录核对结果。"),
+      ),
+    );
+  }
+  if (item.type !== "gap") {
+    controls.append(
+      practiceButton(item.ignored ? "恢复记录" : "标为误报", () =>
+        commit(
+          { ignored: !item.ignored },
+          item.ignored ? "已恢复并重算。" : "已排除误报并重算。",
+        ),
+      ),
+    );
+  }
+  controls.append(practiceButton("取消", closePracticeEditor));
+  form.append(controls);
+  form.querySelector("select,button").focus();
+  form.scrollIntoView({ block: "nearest" });
+}
+function renderPractice() {
+  const { items, pending, blocked, counts, rivers, melds } = practice.replay();
+  $("practice").hidden = false;
+  $("practiceUndo").disabled = !practice.undoStack.length;
+  $("practiceRedo").disabled = !practice.redoStack.length;
+  $("practiceSave").disabled = !items.length;
+  const visible = items.filter((e) => !e.resolved && !e.used);
+  const plays = visible.filter(
+    (e) => e.type === "play" && !e.ignored && !e.pending,
+  );
+  $("practiceCount").textContent =
+    plays.length +
+    " 次弃牌 · " +
+    melds.flat().length +
+    " 组副露 · " +
+    pending +
+    " 项待核对";
+  const last = plays.at(-1);
+  const hint = $("practiceHint");
+  hint.classList.toggle("wait", !!blocked);
+  if (blocked)
+    hint.textContent =
+      "复盘提示已暂停 · " + blocked + "。请查看待核对记录或重新播放。";
+  else if (last) {
+    const code = last.codes[0];
+    hint.textContent =
+      "复盘提示 · " +
+      actionName(last) +
+      "。本段牌河与副露共记录 " +
+      counts[code] +
+      " 张" +
+      nameOf({ code }) +
+      "，被取走的牌只算一次。";
+  } else
+    hint.textContent =
+      "连续识别后在此查看弃牌与吃碰杠。点「更正」可暂停、改牌和撤销。";
+  $("practiceState").replaceChildren(
+    ...sides.map((side, i) => {
+      const p = document.createElement("div");
+      p.textContent =
+        side +
+        "　牌河 " +
+        (showCodes(rivers[i]) || "—") +
+        "　副露 " +
+        (melds[i].map((m) => m.kind + " " + showCodes(m.codes)).join(" / ") ||
+          "—");
+      return p;
+    }),
+  );
+  const list = $("practiceList");
+  const rows = visible
+    .filter((e) => !$("practiceOnly").checked || e.pending)
+    .reverse();
+  list.replaceChildren(
+    ...rows.map((e) => {
+      const li = document.createElement("li");
+      if (e.pending) li.className = "pending";
+      const time = document.createElement("time");
+      time.textContent = seconds(e.ms);
+      const main = document.createElement("span");
+      const state = e.ignored
+        ? "误报已排除"
+        : e.pending
+          ? e.reason === e.pending
+            ? "待核对"
+            : e.pending
+          : e.checked
+            ? "已核对"
+            : practice.edits.has(e.editKey ?? e.key)
+              ? "已更正"
+              : e.taken
+                ? "已取走"
+                : "";
+      main.textContent = actionName(e) + (state ? " · " + state : "");
+      li.append(time, main);
+      const src = items.find((p) => p.key === e.from && !p.resolved);
+      if (e.ref)
+        li.append(
+          practiceButton(src?.ref ? "对照来源" : "看画面", () => {
+            const proof = src?.ref ? { ...src.ref, move: e.ref } : e.ref;
+            inspectSource(
+              proof,
+              (src?.ref ? actionName(src) + " → " : "") +
+                actionName(e) +
+                " · " +
+                seconds(e.ms),
+            );
+          }),
+        );
+      if (e.type !== "gap")
+        li.append(
+          practiceButton(e.type === "check" ? "核对" : "更正", () =>
+            editPractice(e, items),
+          ),
+        );
+      return li;
+    }),
+  );
+  if (!rows.length && $("practiceOnly").checked)
+    list.textContent = "没有待核对的记录。";
+}
+function recordPractice(row) {
+  if (!practice || row.profile !== "v17" || row.duplicate) return;
+  const before = practice.entries;
+  practice.ingest(row);
+  if (practice.entries !== before) resetPractice(false);
+  const signature = [practice.entries.length, practice.blocked].join("/");
+  if (signature !== lastBoard) {
+    $("practiceFeedback").textContent = "";
+    renderPractice();
+    lastBoard = signature;
+  }
+}
+$("practiceUndo").onclick = () => {
+  pause();
+  practice.undo();
+  practiceChange("已撤销上次更正。");
+};
+$("practiceRedo").onclick = () => {
+  pause();
+  practice.redo();
+  practiceChange("已重做更正。");
+};
+$("practiceOnly").onchange = () => {
+  closePracticeEditor();
+  renderPractice();
+};
+$("practiceSave").onclick = () => {
+  pause();
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(
+    new Blob([JSON.stringify(practice.export(), null, 2)], {
+      type: "application/json",
+    }),
+  );
+  link.download = "mingju-practice-v17.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+
 function forget() {
+  resetPractice();
   clearInventory();
   if (session) {
     fetch("/forget", {
@@ -1109,6 +1462,7 @@ function record(data) {
     if (events.length > 100) events.shift();
   }
   showInventory(data);
+  recordPractice(data);
   $("export").disabled = !log.length;
   $("continuity").textContent =
     (partial ? "记录已分段 · " : "") +
@@ -1793,6 +2147,7 @@ $("play").onclick = () => {
     return;
   }
   clearSource();
+  closePracticeEditor();
   running = true;
   $("play").textContent = "暂停识别";
   if (task || video.seeking) return;

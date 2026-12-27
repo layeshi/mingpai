@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>明局 · 自由牌桌识别</title>
     <link rel="stylesheet" href="/tiles.css" />
+    <!-- practice-script -->
     <script defer src="/tiles.js"></script>
   </head>
   <body>
@@ -84,6 +85,31 @@
             <div id="riverReview" hidden></div>
             <ol id="events"></ol>
           </div>
+          <section id="practice" hidden aria-labelledby="practiceTitle">
+            <div class="bar">
+              <h3 id="practiceTitle">练习牌谱</h3>
+              <span id="practiceCount"></span>
+            </div>
+            <p id="practiceHint" role="status"></p>
+            <div class="practiceFields">
+              <label
+                ><input type="checkbox" id="practiceOnly" />只看待核对</label
+              >
+              <button id="practiceUndo" disabled>撤销</button>
+              <button id="practiceRedo" disabled>重做</button>
+              <button id="practiceSave" disabled>导出牌谱</button>
+            </div>
+            <p class="note">
+              更正会重算本段牌谱，保留原始识别记录。拖动进度、断流或换片会清空本段。
+            </p>
+            <details>
+              <summary>查看重算后的四家牌河与副露</summary>
+              <div id="practiceState"></div>
+            </details>
+            <form id="practiceEditor" hidden></form>
+            <p id="practiceFeedback" role="status"></p>
+            <ol id="practiceList"></ol>
+          </section>
           <div id="inventory" hidden>
             <div class="bar">
               <h3>记忆局面</h3>
@@ -91,7 +117,8 @@
             </div>
             <p id="memoryWarning" hidden>同种牌超过四张，请核对牌名和位置。</p>
             <p class="note">
-              浅黄为先前看到的牌。标有“保留”的弃牌已超过 30 秒，点牌查看上次看清的时间。吃、碰、杠按看到的组合标记，具体动作请回看确认。点牌可暂停查看来源画面。
+              浅黄为先前看到的牌。标有“保留”的弃牌已超过 30
+              秒，点牌查看上次看清的时间。吃、碰、杠按看到的组合标记，具体动作请回看确认。点牌可暂停查看来源画面。
             </p>
             <p id="handPending" hidden>
               开局手牌有变化，等待看清新手牌。旧记录已暂停使用。

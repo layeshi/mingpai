@@ -51,6 +51,7 @@ const path = require("node:path");
         "v15b",
         "v15c",
         "v16",
+        "v17",
       ].includes(json.profile)
     ) {
       await p.click("#blue");

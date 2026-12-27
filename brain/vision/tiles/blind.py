@@ -126,6 +126,13 @@ PROFILES["v16"] = (
 )
 
 
+PROFILES["v17"] = (
+    "v17.py",
+    PROFILES["v16"][1]
+    + ("verified_sets.py", "verified_river.py", "verification.py", "v17.py"),
+)
+
+
 @cache
 def profiles_from(earliest):
     """The profile registry follows release order. Each observer extends its predecessor."""

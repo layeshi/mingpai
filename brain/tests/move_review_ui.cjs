@@ -35,7 +35,7 @@ const { chromium } = require("playwright");
     await page.goto(base);
     await page
       .locator("#version")
-      .filter({ hasText: /V13|V14|V15|V16/ })
+      .filter({ hasText: /V13|V14|V15|V16|V17/ })
       .waitFor();
     const cases = new Map(
       recovery

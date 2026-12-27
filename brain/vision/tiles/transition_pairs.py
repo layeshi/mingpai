@@ -95,6 +95,7 @@ if __name__ == "__main__":
     versions = cli.add_mutually_exclusive_group()
     versions.add_argument("--v08", action="store_true")
     versions.add_argument("--v09", action="store_true")
+    versions.add_argument("--v17", action="store_true")
     versions.add_argument("--v16", action="store_true")
     versions.add_argument("--v15c", action="store_true")
     versions.add_argument("--v15b", action="store_true")
@@ -113,7 +114,9 @@ if __name__ == "__main__":
                 path.parent,
                 root / "baseline" / path.parent.name,
                 root / "current" / path.parent.name,
-                ("v14", "v16")
+                ("v14", "v17")
+                if args.v17
+                else ("v14", "v16")
                 if args.v16
                 else ("v14", "v15c")
                 if args.v15c

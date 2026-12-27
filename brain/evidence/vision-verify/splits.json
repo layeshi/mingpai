@@ -1,0 +1,281 @@
+{
+  "prior": 179,
+  "overlap": [],
+  "groups": {
+    "rounds": [
+      {
+        "clip": "4f3b878dd127405d",
+        "wall": "caa5290bbc2c4abe90b7e29bfb5aa6d48f40b8d7a418c4abb4d01807357e424b",
+        "rule": "cs",
+        "seat": 0,
+        "seed": 1420435,
+        "frames": 341,
+        "glances": []
+      },
+      {
+        "clip": "ccf6968706594605",
+        "wall": "6512d36daa88c17da03463481578c79cfe5c95956d58e7549ca528d836b5c6fe",
+        "rule": "sc",
+        "seat": 0,
+        "seed": 1430697,
+        "frames": 769,
+        "glances": []
+      },
+      {
+        "clip": "73e5530ca2d54964",
+        "wall": "0c58401983125ab0e3d9f9315e51aa51778a2868f1239e508cbd516b072c39c5",
+        "rule": "cs",
+        "seat": 1,
+        "seed": 1441558,
+        "frames": 416,
+        "glances": []
+      },
+      {
+        "clip": "17d56721d6994f62",
+        "wall": "890182ddcc4f5dc6bd47861bf91385e40de0d6875f3c99b38c73022efe52742e",
+        "rule": "sc",
+        "seat": 1,
+        "seed": 1450666,
+        "frames": 627,
+        "glances": []
+      },
+      {
+        "clip": "60d084bf3a264a99",
+        "wall": "e20eb5b7e91b394a32fc5116384dbdcd179b9df8cc14c39f173f25daba4a3978",
+        "rule": "cs",
+        "seat": 2,
+        "seed": 1461058,
+        "frames": 446,
+        "glances": []
+      },
+      {
+        "clip": "bac1dc593d194df1",
+        "wall": "b1a984a1d83bea72a51b816f652f606dadd0c02fde5df0c2ad14903a3582a0c4",
+        "rule": "sc",
+        "seat": 2,
+        "seed": 1470914,
+        "frames": 732,
+        "glances": []
+      },
+      {
+        "clip": "a09e353029424269",
+        "wall": "ecb71a3b7af393725002e094f5b6f54d540cc301eaf8af83e8a4fcc606ea0282",
+        "rule": "cs",
+        "seat": 3,
+        "seed": 1480905,
+        "frames": 430,
+        "glances": []
+      },
+      {
+        "clip": "cd639ee4db5f4028",
+        "wall": "94eb2d979c11fc842f974b049123562dd16398e78f7cc93a815c3168ee25bfef",
+        "rule": "sc",
+        "seat": 3,
+        "seed": 1490708,
+        "frames": 796,
+        "glances": []
+      }
+    ],
+    "repeat": [
+      {
+        "clip": "e7947689732c480c",
+        "wall": "0ea7bc23593d6d9a513b83c59d95b0cf23610eadcd4243d4a6ee65abe1c9279b",
+        "rule": "cs",
+        "seat": 0,
+        "seed": 1520520,
+        "frames": 479,
+        "glances": []
+      },
+      {
+        "clip": "93d86254790d496f",
+        "wall": "8d44bb357c94f060433149aa1e8c2b46d8d6532d9b4f813688b415f61405db7d",
+        "rule": "sc",
+        "seat": 0,
+        "seed": 1530071,
+        "frames": 668,
+        "glances": []
+      },
+      {
+        "clip": "158559d519d8485e",
+        "wall": "bc596687ea95a12278e29300fb5d8782a912dd0920ca4ee703c33325c27767ac",
+        "rule": "cs",
+        "seat": 1,
+        "seed": 1541112,
+        "frames": 413,
+        "glances": []
+      },
+      {
+        "clip": "9fdd59d3c4184e40",
+        "wall": "9d963eff18c4cd77baa2aff8a7998d27186976277ca200224a9ad10cc7c4f401",
+        "rule": "sc",
+        "seat": 1,
+        "seed": 1550275,
+        "frames": 765,
+        "glances": []
+      },
+      {
+        "clip": "d8051f2d7e41467b",
+        "wall": "f0e431f7eed3b2eec610c653f9129482949a6661079101904f40bc7ba9d9e49b",
+        "rule": "cs",
+        "seat": 2,
+        "seed": 1560337,
+        "frames": 468,
+        "glances": []
+      },
+      {
+        "clip": "dc8981eba68f4416",
+        "wall": "1a71fa0f7d345b3ff8e4ab30cf81c9393a191120936fbf9df3d45e3e5e8ca17d",
+        "rule": "sc",
+        "seat": 2,
+        "seed": 1571827,
+        "frames": 862,
+        "glances": []
+      },
+      {
+        "clip": "c2e3f5dab255424f",
+        "wall": "9dcd42dd5f2c195068006c9e7014b4a795c10d99f3eabda2a09c3e2f18e2e8c2",
+        "rule": "cs",
+        "seat": 3,
+        "seed": 1580637,
+        "frames": 460,
+        "glances": []
+      },
+      {
+        "clip": "c0cb97149831443f",
+        "wall": "5df71891a9ca670b5fc8d5da3f3823f6cc475c776b5c4ca802e4953395c7929c",
+        "rule": "sc",
+        "seat": 3,
+        "seed": 1591090,
+        "frames": 717,
+        "glances": []
+      }
+    ],
+    "stress": [
+      {
+        "clip": "f0cddb7edef14109",
+        "wall": "6b055d3b265174eb093cb1fe62f2e25570d875f3d3f9d19dc295812103ad1e33",
+        "rule": "cs",
+        "seat": 0,
+        "seed": 1620919,
+        "frames": 541,
+        "glances": []
+      },
+      {
+        "clip": "5240e5500338456f",
+        "wall": "4e2d49535045ff97b65bb4634c534372e69c534e57c78e5fbe0c0c89e96b7004",
+        "rule": "sc",
+        "seat": 0,
+        "seed": 1630613,
+        "frames": 547,
+        "glances": []
+      },
+      {
+        "clip": "66914e06490a4952",
+        "wall": "3b10e5ff9d1de9c5789ad57951a43ec036c8281f04827ca8ba591b1e43bbee03",
+        "rule": "cs",
+        "seat": 1,
+        "seed": 1640169,
+        "frames": 438,
+        "glances": []
+      },
+      {
+        "clip": "14e547a4b99a4783",
+        "wall": "c33ae3594ff5cc793b7fb74d1ce28cb9664e3ed09d5f294c26a6bcfa3fe5baa4",
+        "rule": "sc",
+        "seat": 1,
+        "seed": 1650383,
+        "frames": 824,
+        "glances": []
+      },
+      {
+        "clip": "59c85090b3e044e4",
+        "wall": "6b1c9433648a7d228c0d2166c4b69384d33fdee9242f4ce06d8253570ce1034b",
+        "rule": "cs",
+        "seat": 2,
+        "seed": 1661428,
+        "frames": 378,
+        "glances": [
+          [
+            50.35263,
+            53.05263,
+            18,
+            55
+          ]
+        ]
+      },
+      {
+        "clip": "bcab506d1d8148a3",
+        "wall": "3e1099f3d2041ce359b44b0b8610ee2896e8069f69a93cf14cc6c1f5020efac6",
+        "rule": "sc",
+        "seat": 2,
+        "seed": 1671330,
+        "frames": 583,
+        "glances": []
+      },
+      {
+        "clip": "97a9b58d059749a8",
+        "wall": "4c05d63b0a01353a4bfabcb8aff0292cdb9bcc8422fc5f69d8ea62f867dbb55e",
+        "rule": "cs",
+        "seat": 3,
+        "seed": 1680400,
+        "frames": 399,
+        "glances": [
+          [
+            40.41967,
+            73.41967,
+            20,
+            55
+          ]
+        ]
+      },
+      {
+        "clip": "1b8a4d5e58604b27",
+        "wall": "dce8470b6c3ee4e79ddce79bab2b4cffda6e5edf49b339237ddf0fbfbb3b26ea",
+        "rule": "sc",
+        "seat": 3,
+        "seed": 1690975,
+        "frames": 659,
+        "glances": [
+          [
+            26.36978,
+            29.26978,
+            22,
+            -29
+          ],
+          [
+            29.26978,
+            32.36978,
+            54,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "new_games": [
+    "0c58401983125ab0e3d9f9315e51aa51778a2868f1239e508cbd516b072c39c5",
+    "0ea7bc23593d6d9a513b83c59d95b0cf23610eadcd4243d4a6ee65abe1c9279b",
+    "1a71fa0f7d345b3ff8e4ab30cf81c9393a191120936fbf9df3d45e3e5e8ca17d",
+    "3b10e5ff9d1de9c5789ad57951a43ec036c8281f04827ca8ba591b1e43bbee03",
+    "3e1099f3d2041ce359b44b0b8610ee2896e8069f69a93cf14cc6c1f5020efac6",
+    "4c05d63b0a01353a4bfabcb8aff0292cdb9bcc8422fc5f69d8ea62f867dbb55e",
+    "4e2d49535045ff97b65bb4634c534372e69c534e57c78e5fbe0c0c89e96b7004",
+    "5df71891a9ca670b5fc8d5da3f3823f6cc475c776b5c4ca802e4953395c7929c",
+    "6512d36daa88c17da03463481578c79cfe5c95956d58e7549ca528d836b5c6fe",
+    "6b055d3b265174eb093cb1fe62f2e25570d875f3d3f9d19dc295812103ad1e33",
+    "6b1c9433648a7d228c0d2166c4b69384d33fdee9242f4ce06d8253570ce1034b",
+    "890182ddcc4f5dc6bd47861bf91385e40de0d6875f3c99b38c73022efe52742e",
+    "8d44bb357c94f060433149aa1e8c2b46d8d6532d9b4f813688b415f61405db7d",
+    "94eb2d979c11fc842f974b049123562dd16398e78f7cc93a815c3168ee25bfef",
+    "9d963eff18c4cd77baa2aff8a7998d27186976277ca200224a9ad10cc7c4f401",
+    "9dcd42dd5f2c195068006c9e7014b4a795c10d99f3eabda2a09c3e2f18e2e8c2",
+    "b1a984a1d83bea72a51b816f652f606dadd0c02fde5df0c2ad14903a3582a0c4",
+    "bc596687ea95a12278e29300fb5d8782a912dd0920ca4ee703c33325c27767ac",
+    "c33ae3594ff5cc793b7fb74d1ce28cb9664e3ed09d5f294c26a6bcfa3fe5baa4",
+    "caa5290bbc2c4abe90b7e29bfb5aa6d48f40b8d7a418c4abb4d01807357e424b",
+    "dce8470b6c3ee4e79ddce79bab2b4cffda6e5edf49b339237ddf0fbfbb3b26ea",
+    "e20eb5b7e91b394a32fc5116384dbdcd179b9df8cc14c39f173f25daba4a3978",
+    "ecb71a3b7af393725002e094f5b6f54d540cc301eaf8af83e8a4fcc606ea0282",
+    "f0e431f7eed3b2eec610c653f9129482949a6661079101904f40bc7ba9d9e49b"
+  ]
+}

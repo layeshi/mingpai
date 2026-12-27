@@ -261,11 +261,33 @@ def hand_gaps(history, fps):
     return [r for r in runs if r["end"] - r["start"] + 1 >= fps]
 
 
-def evaluate(job, folders, development=False, controls=False):
-    """Full V16 can be rebuilt on authenticated V15C rows for development only."""
+def evaluate(job, folders, development=False, controls=False, *, current="v16"):
+    """Use the same checkpoints, denominators and provenance audit across editions."""
+    earlier = None
+    if current == "v17":
+        from verification import Verification
+        from verify_audit import FEATURES as features
+        from verify_audit import inspect
+
+        profiles = ("v14", "v16", current)
+        observer = Verification
+        if development and "v16" not in folders and "v15c" in folders:
+            earlier = Recovery()
+    elif current == "v16":
+        profiles, features, observer, inspect = (
+            VERSIONS,
+            FEATURES,
+            Recovery,
+            audit_events,
+        )
+    else:
+        raise ValueError("未知复算版本")
+    previous = profiles[1]
     versions = list(folders)
     require(
-        "v15c" in versions and "v14" in versions and (development or "v16" in versions),
+        (previous in versions or earlier is not None)
+        and "v14" in versions
+        and (development or current in versions),
         "缺少配对观察",
     )
     receipts = {v: verify(job / "video.mp4", d) for v, d in folders.items()}
@@ -285,12 +307,12 @@ def evaluate(job, folders, development=False, controls=False):
         if a["time"] <= (frames - 1) / fps
         and (a["until"] <= frames / fps or a["seen"] >= 2)
     ]
-    arms = {"v16": Recovery()}
+    arms = {current: observer()}
     if controls:
-        arms.update({"without_" + k: Recovery((k,)) for k in FEATURES})
-    data = {v: Counter() for v in (*VERSIONS, *arms)}
+        arms.update({"without_" + k: observer((k,)) for k in features})
+    data = {v: Counter() for v in (*profiles, *arms)}
     actions = defaultdict(list)
-    losses = {v: [] for v in VERSIONS[:2]}
+    losses = {v: [] for v in profiles[:2]}
     deltas = {v: Counter() for v in losses}
     history = []
     intervals = defaultdict(list)
@@ -313,13 +335,15 @@ def evaluate(job, folders, development=False, controls=False):
                 zip(labels, *files.values(), strict=True)
             ):
                 rows = {k: json.loads(s) for k, s in zip(versions, lines, strict=True)}
-                source = rows["v15c"]
+                if earlier is not None:
+                    rows[previous] = earlier.step(rows.pop("v15c"))
+                source = rows[previous]
                 for k, arm in arms.items():
                     derived = arm.step(source)
                     if k in rows:
                         require(rows[k] == derived, f"直接推理与历史观测复算不符 #{f}")
                     rows[k] = derived
-                row = rows["v16"]
+                row = rows[current]
                 require(
                     all(
                         r["frame"] == f and r["t_ms"] == row["t_ms"]
@@ -334,7 +358,7 @@ def evaluate(job, folders, development=False, controls=False):
                 frame = json.loads(line)
                 truth = [dict(t, seat=side(t["seat"], viewer)) for t in frame["tiles"]]
                 expected = bag(truth)
-                notes = audit_events(history, source)
+                notes = inspect(history, source)
                 if notes:
                     matched = visible_entities(frame, row)
                     for note in notes:
@@ -368,14 +392,14 @@ def evaluate(job, folders, development=False, controls=False):
                     bags[k] = observed_now
                     counts = data[k]
                     counts["conflict_frames"] += int(r["memory"]["conflict"])
-                    if r["memory"]["conflict"] and k in VERSIONS:
+                    if r["memory"]["conflict"] and k in profiles:
                         conflicts[k].append(f)
                     actions[k].extend(
                         dict(e, frame=f, segment=r["segment"], t_ms=e["reported_ms"])
                         for e in r["changes"]
                         if e["kind"] == "discard"
                     )
-                    if k in VERSIONS:
+                    if k in profiles:
                         faces = [
                             t for t in r["tiles"] if t["zone"] == "hand" and readable(t)
                         ]
@@ -399,7 +423,7 @@ def evaluate(job, folders, development=False, controls=False):
                     action = points[f]
                     score = score_state(expected, observed_now)
                     counts.update(score)
-                    if k in VERSIONS:
+                    if k in profiles:
                         point[k] = [
                             score.get(m, 0)
                             for m in (
@@ -423,20 +447,22 @@ def evaluate(job, folders, development=False, controls=False):
                         )
                 if point:
                     per_point.append(
-                        [f, points[f]["action"], *[point[k] for k in VERSIONS]]
+                        [f, points[f]["action"], *[point[k] for k in profiles]]
                     )
                 for k, deficits in losses.items():
-                    frame_delta(f, bags[k], bags["v16"], expected, deltas[k], deficits)
+                    frame_delta(
+                        f, bags[k], bags[current], expected, deltas[k], deficits
+                    )
         require(len(history) == frames, "帧数与录像不符")
-        replay(records, temp / "ledger.jsonl", "v16")
+        replay(records, temp / "ledger.jsonl", current)
         with records.open() as scenes, (temp / "ledger.jsonl").open() as ledger:
             origins = provenance(scenes, map(json.loads, ledger), True, True)
         for k, counts in data.items():
             delivered, details = score_discards(refs, actions[k])
             counts.update({"play_" + field: n for field, n in delivered.items()})
-            if k in VERSIONS:
+            if k in profiles:
                 errors[k] = [v for v in details if v["outcome"] != "correct"]
-        for e in actions["v16"]:
+        for e in actions[current]:
             if e.get("basis") in ("paired_landing", "same_seat_landing"):
                 order.append([e["frame"], e["id"], e["seat"], e["code"]])
         return {
@@ -449,7 +475,7 @@ def evaluate(job, folders, development=False, controls=False):
             "fps": fps,
             "receipts": {v: r["output"] for v, r in receipts.items()},
             "derived": digest(records),
-            "source": receipts["v15c"]["input"],
+            "source": receipts["v14"]["input"],
             "origins": origins,
             "stats": data,
             "trigger_counts": Counter(v["kind"] for v in checked)

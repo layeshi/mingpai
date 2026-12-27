@@ -8,6 +8,10 @@
 
 [V08 动作与记忆局面](V08.md) · [新旧同盘测试](../../evidence/vision-actions/README.md)
 
+[V17 记牌复核与练习牌谱](V17.md) · [同盘验证](../../evidence/vision-verify/README.md)
+
+[V16 副露与手牌恢复](V16.md) · [三版验证](../../evidence/vision-recovery/README.md)
+
 [V15 跨区记牌复核](V15.md) · [V14 与 V15 常规及专项测试](../../evidence/vision-reconcile/README.md)
 
 [V14 弃牌落位与牌河保留](V14.md) · [V13 与 V14 八盘同盘测试](../../evidence/vision-rivers/README.md)
@@ -23,6 +27,8 @@
 [V09 吃碰转移与换三张](V09.md) · [V08 与 V09 同盘测试](../../evidence/vision-claims/README.md)
 
 ## 首次使用
+
+需要更正座位、把公开弃牌同吃碰杠对照或导出练习牌谱时，双击[试用 V17 牌面识别](../../../试用V17牌面识别.command)。选择录像后点击「连续识别」，打开「练习牌谱」。从[第一段示例与操作步骤](V17.md)开始。牌谱与更正只保存在当前连续段，切换或拖动进度前请导出。
 
 [牌桌分区与视频追踪操作说明](TRACKING.md) · [录像与逐帧结果](../../../outputs/tracking/tracking-samples.zip)
 

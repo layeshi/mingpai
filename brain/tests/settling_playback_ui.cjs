@@ -32,7 +32,7 @@ const path = require("node:path");
     await p.goto(base);
     await p
       .locator("#version")
-      .filter({ hasText: /V11|V12|V13|V14|V15|V16/ })
+      .filter({ hasText: /V11|V12|V13|V14|V15|V16|V17/ })
       .waitFor();
     await p.setInputFiles("#file", video);
     await p.locator("#continuity").filter({ hasText: "已跟踪 1 帧" }).waitFor();
@@ -41,7 +41,7 @@ const path = require("node:path");
     await p.waitForFunction(
       () => document.getElementById("play").textContent === "连续识别",
       undefined,
-      { timeout: 900000 },
+      { timeout: process.argv.includes("--v17") ? 1800000 : 900000 },
     );
     const duration = await p.locator("#video").evaluate((v) => v.duration);
     const [download] = await Promise.all([
@@ -84,21 +84,23 @@ const path = require("node:path");
     for (const f of records) {
       assert.equal(
         f.profile,
-        process.argv.includes("--v16")
-          ? "v16"
-          : process.argv.includes("--v15c")
-            ? "v15c"
-            : process.argv.includes("--v15b")
-              ? "v15b"
-              : process.argv.includes("--v15")
-                ? "v15"
-                : process.argv.includes("--v14")
-                  ? "v14"
-                  : process.argv.includes("--v13")
-                    ? "v13"
-                    : process.argv.includes("--v12")
-                      ? "v12"
-                      : "v11",
+        process.argv.includes("--v17")
+          ? "v17"
+          : process.argv.includes("--v16")
+            ? "v16"
+            : process.argv.includes("--v15c")
+              ? "v15c"
+              : process.argv.includes("--v15b")
+                ? "v15b"
+                : process.argv.includes("--v15")
+                  ? "v15"
+                  : process.argv.includes("--v14")
+                    ? "v14"
+                    : process.argv.includes("--v13")
+                      ? "v13"
+                      : process.argv.includes("--v12")
+                        ? "v12"
+                        : "v11",
       );
       for (const e of f.changes.filter((c) => c.kind === "discard"))
         assert.equal(e.reported_ms, f.t_ms);
@@ -140,7 +142,29 @@ const path = require("node:path");
         JSON.stringify(samples),
       );
     }
+    if (process.argv.includes("--v17")) {
+      const [saved] = await Promise.all([
+        p.waitForEvent("download"),
+        p.click("#practiceSave"),
+      ]);
+      const book = JSON.parse(fs.readFileSync(await saved.path(), "utf8"));
+      assert.equal(book.profile, "v17");
+      assert.equal(
+        book.observations.filter((e) => e.type === "play").length,
+        events.length,
+      );
+      if (process.env.REVIEW)
+        await saved.saveAs(path.join(process.env.REVIEW, "practice.json"));
+      console.log(
+        "V17 牌谱",
+        book.observations.length,
+        "待核对",
+        book.result.pending,
+      );
+    }
     await p.click("#clear");
+    assert.equal(await p.textContent("#practiceList"), "");
+    assert.equal(await p.textContent("#practiceHint"), "");
     assert.equal(await p.textContent("#events"), "");
     assert.deepEqual(errors, []);
   } finally {

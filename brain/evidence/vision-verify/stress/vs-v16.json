@@ -1,0 +1,343 @@
+[
+  {
+    "seed": 1650383,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 29,
+          "0to0": 35
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 33,
+          "0to0": 22
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 50,
+          "0to0": 5
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 51,
+          "0to0": 13
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 32,
+          "0to0": 24
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1690975,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 43,
+          "0to0": 11
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 43,
+          "0to0": 3
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "0to0": 1,
+          "1to1": 34
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 47,
+          "0to0": 7
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 42,
+          "0to0": 4
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1630613,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 33,
+          "0to0": 11
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 35
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "0to0": 10,
+          "1to1": 25
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 41,
+          "0to0": 3
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 26,
+          "0to0": 10
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1661428,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 15,
+          "0to0": 9
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 17,
+          "0to0": 5
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "0to0": 1,
+          "1to1": 14
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 20,
+          "0to0": 4
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 16,
+          "0to0": 6
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1640169,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 19,
+          "0to0": 8
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 23,
+          "0to0": 1
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 18,
+          "0to0": 6
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 26,
+          "0to0": 1
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 18,
+          "0to0": 7
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1680400,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 9,
+          "0to0": 15
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 6,
+          "0to0": 15
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 17,
+          "0to0": 4
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 19,
+          "0to0": 5
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 7,
+          "0to0": 15
+        },
+        "changed": []
+      }
+    }
+  },
+  {
+    "seed": 1671330,
+    "rule": "sc",
+    "points": {
+      "exact": {
+        "totals": {
+          "1to1": 41,
+          "0to0": 4,
+          "0to1": 1
+        },
+        "changed": [
+          {
+            "frame": 403,
+            "now_correct": true
+          }
+        ]
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 34,
+          "0to0": 3,
+          "0to1": 1
+        },
+        "changed": [
+          {
+            "frame": 403,
+            "now_correct": true
+          }
+        ]
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 29
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "1to1": 45,
+          "0to0": 1
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 34,
+          "0to0": 3,
+          "0to1": 1
+        },
+        "changed": [
+          {
+            "frame": 403,
+            "now_correct": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seed": 1620919,
+    "rule": "cs",
+    "points": {
+      "exact": {
+        "totals": {
+          "0to0": 4,
+          "1to1": 32
+        },
+        "changed": []
+      },
+      "river_exact": {
+        "totals": {
+          "1to1": 34
+        },
+        "changed": []
+      },
+      "meld_exact": {
+        "totals": {
+          "1to1": 31
+        },
+        "changed": []
+      },
+      "hand_exact": {
+        "totals": {
+          "0to0": 4,
+          "1to1": 32
+        },
+        "changed": []
+      },
+      "public_exact": {
+        "totals": {
+          "1to1": 34
+        },
+        "changed": []
+      }
+    }
+  }
+]
