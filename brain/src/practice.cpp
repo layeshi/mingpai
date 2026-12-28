@@ -141,8 +141,8 @@ string practice(const string &request, const string &model, int millis) {
     }
     if (rule == "mcr-v1" && ((policy >= 1 && policy <= 5) || policy == 7 || policy == 10 || policy == 11))
         return play(mcr::Table(shuffleWall(136, seed), 0), in, policy, model, until);
-    if ((rule == "cs-v1" || rule == "sc-v1") && (policy == 1 || policy == 2 || policy == 10 || policy == 11))
-        return play(regional::Table(rule == "sc-v1", shuffleWall(108, seed)), in, policy, model, until);
+    if ((rule == "cs-v1" || rule == "cs-v2" || rule == "sc-v1") && (policy == 1 || policy == 2 || policy == 10 || policy == 11))
+        return play(regional::Table(rule == "sc-v1", shuffleWall(108, seed), rule == "cs-v2" ? regional::Changsha::Gold : regional::Changsha::Legacy), in, policy, model, until);
     throw std::invalid_argument("profile");
 }
 } // namespace mingju

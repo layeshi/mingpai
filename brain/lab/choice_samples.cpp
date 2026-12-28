@@ -1,3 +1,5 @@
+#include "archive_profile.hpp"
+#include "cs_outcome.hpp"
 #include "b13.hpp"
 #include "b14.hpp"
 #include "practice.hpp"
@@ -7,23 +9,8 @@
 using mingju::regional::training::Candidate;
 using namespace mingju;
 using namespace mingju::regional;
-// Strip Changsha bird multipliers to reduce label variance. Full payment
-// and the original rule engine are used in every scored comparison.
 int utility(const regional::Table &g, int seat) {
-    int bonus = 1, winner = -1;
-    if (!g.events().empty())
-        for (auto &p : g.transfers())
-            if (p.reason == "HU" || p.reason == "ROB" || p.reason == "SELF")
-                winner = p.to;
-    for (auto &event : g.events())
-        if (event.find("BIRD ") == 0)
-            bonus += (parse(event.substr(5, 2)) % 9 % 4 == winner) +
-                     (parse(event.substr(8, 2)) % 9 % 4 == winner);
-    int net = 0;
-    for (auto &p : g.transfers())
-        if (p.reason != "SHOW")
-            net += p.amount * ((p.to == seat) - (p.from == seat));
-    return net / bonus;
+    return int(sampled::utility(g, seat)[0]);
 }
 Replies play(const regional::Table &g, int seat) {
     Replies a;
@@ -47,10 +34,10 @@ int finish(regional::Table g, Replies a, int seat, const Candidate &c) {
     }
     return utility(g, seat);
 }
-void sample(int seed, std::ofstream &out) {
+void sample(Changsha version, int seed, std::ofstream &out) {
     std::mt19937 rng(seed + 101);
     int seat = seed % 4;
-    regional::Table g(false, shuffleWall(108, seed));
+    regional::Table g(false, shuffleWall(108, seed), version);
     while (!g.done()) {
         auto v = g.view(seat);
         Replies a = play(g, seat);
@@ -76,6 +63,7 @@ void sample(int seed, std::ofstream &out) {
     }
 }
 int main(int argc, char **argv) {
+    const auto version = archiveProfile(argc, argv);
     if (argc != 4)
         return 2;
     int first = std::stoi(argv[1]), n = std::stoi(argv[2]);
@@ -83,5 +71,5 @@ int main(int argc, char **argv) {
     std::ofstream out(argv[3], std::ios::binary);
     out.exceptions(std::ios::failbit | std::ios::badbit);
     for (int i = 0; i < n; i++)
-        sample(first + i, out);
+        sample(version, first + i, out);
 }

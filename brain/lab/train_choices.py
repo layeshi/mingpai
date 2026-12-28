@@ -31,6 +31,8 @@ def generate(binary, folder, start):
         "src/b14_ahead.inc",
         "src/b13_weights.inc",
         "src/regional.cpp",
+        "src/changsha.cpp",
+        "include/regional.hpp",
         "include/b13.hpp",
         "include/b14.hpp",
     ]
@@ -41,6 +43,7 @@ def generate(binary, folder, start):
         "workers": WORKERS,
         "seconds": SECONDS,
         "binary": digest(binary),
+        "versions": {"cs": "cs-v2", "sc": "sc-v1"},
         "sources": {p: digest(ROOT / p) for p in inputs},
     }
     save(folder / "plan.json", plan)

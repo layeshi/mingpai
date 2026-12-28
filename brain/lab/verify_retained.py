@@ -46,7 +46,7 @@ def audit(path, record, first, count):
 def replay(exe, rule, first, lineup, expected, weights=None):
     mode = "balance" if weights else "B15"
     raw = subprocess.check_output(
-        [exe, rule, str(first), "16", mode, lineup], input=weights, timeout=60
+        [exe, "cs-v1" if rule == "cs" else rule, str(first), "16", mode, lineup], input=weights, timeout=60
     )
     if not np.array_equal(np.asarray(parse(raw, first, 16))[:, :-2], expected):
         raise ValueError(f"replay mismatch: {rule} {lineup} {mode}")

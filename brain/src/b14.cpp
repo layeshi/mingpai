@@ -160,7 +160,7 @@ Ahead examine(const View &v, Counts cards, vector<Pack> groups, const Cost *cost
         if (cards[i] == 3)
             trip += r;
         ++cards[i];
-        int pay = points(cards, groups, -1);
+        int pay = points(cards, groups, -1, v.gold);
         if (pay) {
             self += p;
             ron += r;
@@ -370,6 +370,7 @@ Decision rankRoutes(const View &v, const Style &style, Stage stage, unsigned exp
         return std::find(v.legal.begin(), v.legal.end(), op) != v.legal.end();
     };
 
+    if (has("TAKE")) return {"TAKE", "sea"};
     if (has("SHOW"))
         return {"SHOW", "rule"};
     if (v.phase == "SWAP" || v.phase == "LACK")

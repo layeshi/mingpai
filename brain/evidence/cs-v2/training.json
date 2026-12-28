@@ -1,0 +1,90 @@
+{
+  "rule": "cs-v2",
+  "actions": [
+    "PASS",
+    "PLAY",
+    "CHI",
+    "PENG",
+    "BU",
+    "OPEN",
+    "HU",
+    "TAKE"
+  ],
+  "splits": {
+    "train": {
+      "first": 161000000,
+      "walls": 90112,
+      "sampled_walls": 86853,
+      "pairs": 331684,
+      "by_seat": [
+        83893,
+        84379,
+        82718,
+        80694
+      ],
+      "pairs_by_action_762": [
+        95988,
+        150939,
+        20058,
+        40466,
+        5960,
+        0,
+        16705,
+        1568
+      ],
+      "pairs_by_action_other": [
+        75296,
+        152951,
+        79659,
+        19036,
+        2500,
+        367,
+        1875,
+        0
+      ],
+      "changed_full_score": 192527
+    },
+    "holdout": {
+      "first": 161090112,
+      "walls": 8192,
+      "sampled_walls": 7914,
+      "pairs": 30443,
+      "by_seat": [
+        7757,
+        7684,
+        7481,
+        7521
+      ],
+      "pairs_by_action_762": [
+        8796,
+        13740,
+        1830,
+        3877,
+        566,
+        0,
+        1484,
+        150
+      ],
+      "pairs_by_action_other": [
+        7057,
+        13922,
+        7339,
+        1694,
+        242,
+        29,
+        160,
+        0
+      ],
+      "changed_full_score": 17575
+    }
+  },
+  "repeat_pilot_sha256": "9bf15d63e417f7f9a2b68b562f6051d4906e221e3afb91819edd9a3eec6391ae",
+  "same_data_refit_sha256": "11f5062d916eb9002b85ef230efbcbf6ea4b7cd277c0c13d83fdcaeea2b9a166",
+  "parity_input_sha256": "d3a2cd23814cfa095f59b45acfbb9d1e9aac1f666de307c8c2c1cef822e3efcf",
+  "interrupted_run": {
+    "wall": 161029658,
+    "reason": "inconsistent legal win",
+    "reused_samples": 0,
+    "replacement": "same walls, after earth win correction"
+  }
+}

@@ -15,7 +15,7 @@ inline int kind(const string &a) {
         return Win;
     if (a == "PENG")
         return Pung;
-    if (a == "SHOW")
+    if (a == "SHOW" || a == "TAKE")
         return Show;
     for (auto [prefix, k] :
          {std::pair{"PLAY ", Play}, {"CHI ", Chow}, {"BU ", Replacement}, {"OPEN ", Open}})
@@ -111,9 +111,12 @@ struct Observation {
                     throw std::logic_error("actor upgrade");
                 it->type = 3;
             } else
-                p.push_back({3, t, 1});
+                p.push_back({3, t, v.gold && n == 4 ? 0 : 1});
         }
-        if (k == Win && v.actor == v.seat)
+        if (v.phase == "START" && v.gold && v.seat == v.dealer) {
+            --h.at(v.tile);
+        }
+        if (k == Win && v.actor == v.seat && v.phase != "BLOOM")
             --h.at(v.tile);
         return state(h, p, -1);
     }

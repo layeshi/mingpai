@@ -1,3 +1,4 @@
+#include "archive_profile.hpp"
 // B14 post-discard returns with a mixture of fixed B13 playing styles.
 #include "b13.hpp"
 #include "b14.hpp"
@@ -15,9 +16,9 @@ template <typename Input> struct Record {
     Input x;
     size_t entry;
 };
-template <typename Input> void sample(bool sc, int seed, std::ofstream &hand, bool refine) {
+template <typename Input> void sample(Changsha version, bool sc, int seed, std::ofstream &hand, bool refine) {
     const int seat = seed % 4;
-    regional::Table table(sc, shuffleWall(108, seed));
+    regional::Table table(sc, shuffleWall(108, seed), version);
     std::vector<Record<Input>> states;
     std::mt19937 rng(seed + 71400);
     constexpr Style csStyles[] = {{140, 70, 235, 20, 10, -7, -4, 0, 0, 5, 18, 2},
@@ -78,7 +79,7 @@ template <typename Input> void sample(bool sc, int seed, std::ofstream &hand, bo
         for (size_t i = state.entry; i < table.transfers().size(); i++) {
             const auto &p = table.transfers()[i];
             if (p.to == seat && (p.reason == "HU" || p.reason == "SELF" || p.reason == "ROB")) {
-                bool big = p.amount >= (sc ? 2 : 6);
+                bool big = p.big;
                 labels[0] = 1;
                 labels[1] = big;
                 labels[2] = sc && p.amount >= 4;
@@ -97,6 +98,7 @@ template <typename Input> void sample(bool sc, int seed, std::ofstream &hand, bo
 }
 } // namespace
 int main(int argc, char **argv) {
+    const auto version = archiveProfile(argc, argv);
     if (argc != 5)
         return 2;
     string mode = argv[1];
@@ -107,8 +109,8 @@ int main(int argc, char **argv) {
     out.exceptions(std::ios::failbit | std::ios::badbit);
     for (int i = 0; i < count; i++)
         if (mode == "cs" || mode == "sc")
-            sample<RouteInput>(mode == "sc", first + i, out, false);
+            sample<RouteInput>(version, mode == "sc", first + i, out, false);
         else
-            sample<training::Ahead>(false, first + i, out, mode == "refined");
+            sample<training::Ahead>(version, false, first + i, out, mode == "refined");
     out.close();
 }

@@ -1,0 +1,41 @@
+{
+  "rule": "cs-v2",
+  "policy": "CS2",
+  "model": "11f5062d916eb9002b85ef230efbcbf6ea4b7cd277c0c13d83fdcaeea2b9a166",
+  "parameters": "7566898280a38c2f8c93b3918392e7a48e2d27223d20da88165d434cf5c3d3eb",
+  "confirmation": "8ec2fa288b7cf9079592b1acb2268b0da14fe1862cd639430eafac5be7f8269c",
+  "shortlist": "7cf7c1e0b887f5edc6a59b1ad56066feb56ab4b4cbbc14613ad4d08431b1c0cc",
+  "plan": "26165b93d5313b1891edfed7b7e240d3150f245ecf71037a52e75b273a3c3b85",
+  "checks": [
+    "1024 rows, maximum absolute logit error 0",
+    "249 matched choices with hidden tiles reordered"
+  ],
+  "index": 1,
+  "trial": 3,
+  "weights": [
+    30,
+    150,
+    180,
+    400,
+    40,
+    6,
+    30,
+    24,
+    18,
+    20,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    902
+  ]
+}

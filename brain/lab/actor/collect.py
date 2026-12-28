@@ -34,7 +34,7 @@ def read(path, first, n):
         and np.all((kind >= 0) & (kind < 8))
         and np.array_equal(np.argmax(table[:, 192:200], axis=1), kind)
         and np.max(np.abs(np.add.reduceat(table[:, 96:192], begin, axis=0))) < 0.0001
-        and np.all((left >= 0) & (left <= 54))
+        and np.all((left >= 0) & (left <= 55))
     ):
         raise ValueError(f"invalid actor decision: {path}")
     if not np.array_equal(meta[:, :4], np.repeat(meta[begin, :4], length, axis=0)):

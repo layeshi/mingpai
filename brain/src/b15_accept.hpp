@@ -16,7 +16,13 @@ inline Input encode(const View &v) {
     int j = 216;
     auto add = [&](float q) { x.at(j++) = q; };
     auto mask = waits::State(v.hand, v.packs).masks();
-    if (!(mask.win & (1u << v.tile)) || bool(mask.high & (1u << v.tile)) != (v.fan.total >= 6))
+    // The wait mask describes shape alone. In cs-v2, winning on the
+    // dealer's first discard (地胡) also upgrades an ordinary hand.
+    bool earth = v.gold && v.phase == "PLAY" && v.actor == v.dealer && v.river.size == 1 &&
+                 v.fan.total == 6 &&
+                 std::none_of(v.exposed[v.dealer].begin(), v.exposed[v.dealer].end(),
+                              [](int n) { return n != 0; });
+    if (!(mask.win & (1u << v.tile)) || (bool(mask.high & (1u << v.tile)) || earth) != (v.fan.total >= 6))
         throw std::logic_error("inconsistent legal win");
     auto current = infer<8>(h, balance::csB14After);
     for (auto a : current)

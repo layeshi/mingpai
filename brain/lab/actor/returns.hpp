@@ -12,13 +12,13 @@ inline Events classify(const Table &g, int seat) {
     Events r{};
     if (y[1])
         r[2 * int(y[5]) + int(y[2])] = 1;
-    if (y[3])
-        r[4 + int(y[4] > 1)] = 1;
-    if (y[7])
-        r[6 + int(y[0] < -1)] = 1;
-    constexpr Events values{1, 6, 3, 18, -1, -6, -1, -6};
-    if (std::inner_product(r.begin(), r.end(), values.begin(), 0.f) != y[0] ||
-        std::accumulate(r.begin(), r.end(), 0.f) > 1)
+    // These eight labels describe event types, not fixed monetary values.
+    bool big = false;
+    for (const auto &p : g.transfers())
+        if (p.from == seat && p.big) big = true;
+    if (y[3]) r[4 + int(big)] = 1;
+    if (y[7]) r[6 + int(big)] = 1;
+    if (std::accumulate(r.begin(), r.end(), 0.f) > 1)
         throw std::logic_error("incomplete settlement");
     return r;
 }

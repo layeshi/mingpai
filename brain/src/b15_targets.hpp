@@ -59,16 +59,25 @@ struct Mass {
 };
 struct Potential {
     Mass flush, pungs, pairs;
-    unsigned oneAway() const { return flush.near | pungs.near | pairs.near; }
+    unsigned special = 0;
+    unsigned oneAway() const { return flush.near | pungs.near | pairs.near | special; }
 };
 inline Potential estimate(const Counts &h, const vector<Pack> &p, const plans::Supply &pool) {
     Potential out{};
-    bool chow = false;
+    bool chow = false, jiang = true, allOpen = p.size() == 4;
     unsigned suits = 0;
     for (auto &m : p) {
         chow |= m.type == 1;
+        jiang &= m.type != 1 && m.tile % 3 == 1;
+        allOpen &= m.offer != 0;
         suits |= 1u << (m.tile / 9);
     }
+    for (int t = 0; t < 27; ++t)
+        if (h[t] && t % 3 != 1) jiang = false;
+    if (jiang || allOpen)
+        for (int t = 0; t < 27; ++t)
+            if (pool.n[t] && ((jiang && t % 3 == 1) || (allOpen && h[t])))
+                out.special |= 1u << t;
     int k = 4 - int(p.size());
     Mass pong[5][2]{}, pair[8]{};
     pong[0][0].sum[0] = pair[0].sum[0] = 1;

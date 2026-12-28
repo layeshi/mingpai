@@ -2,15 +2,37 @@
 #include "mcr.hpp"
 namespace mingju::regional {
 using namespace mcr;
-int points(const Counts &, const vector<Pack> &, int missing);
-int ready(Counts, const vector<Pack> &, int missing);
+enum class Changsha { Legacy, Gold };
+int openingKinds(const Counts &);
+// points returns a policy tier. handScore also counts overlapping big hands.
+int handScore(const Counts &, const vector<Pack> &, int missing, bool gold = true);
+int points(const Counts &, const vector<Pack> &, int missing, bool gold = true);
+int ready(Counts, const vector<Pack> &, int missing, bool gold = true);
 Decision choose(const View &, int missing, bool shared = false);
 struct Transfer {
     int from, to, amount;
     string reason;
+    int birdBonus = 0;
+    bool big = false;
+    int beforeBirds() const { return amount - birdBonus; }
 };
 class Table {
-    bool sc;
+    bool sc, gold;
+    int dealer, seaPasses = 0, seaTile = -1;
+    int firstDraw = -1;
+    bool firstDiscard = false;
+    int die = 0, secondTile = -1, pendingCount = 0;
+    uint32_t diceState = 2166136261u;
+    Seats passedValue{};
+    void startGold(const Replies &);
+    void roll();
+    void openPair(int);
+    int goldValue(int, int) const;
+    int offerValue(int) const;
+    bool advanceGold(const Replies &, const array<View, 4> &);
+    void settleGold(const Replies &, const array<View, 4> &);
+    void finishGold(const vector<int> &);
+    void goldPayment(int, int, int, const string &);
     vector<int> wall;
     array<Counts, 4> hands{}, shown{}, discarded{};
     array<vector<Pack>, 4> packs;
@@ -31,10 +53,12 @@ class Table {
     void kong(int, int, int, bool);
     void win(int, bool);
     void next();
-    int left() const { return int(wall.size()) - (sc ? 0 : 2); }
+    int left() const { return int(wall.size()) - (sc || gold ? 0 : 2); }
 
   public:
-    Table(bool sichuan, const vector<int> &);
+    Table(bool sichuan, const vector<int> &, Changsha = Changsha::Gold, int dealerSeat = 0);
+    bool isGold() const { return gold; }
+    int nextDealer() const;
     // Desktop simulations are constructed from an observation and a hypothetical allocation only.
     static Table simulatedChangsha(const View &, const array<array<int,27>,4> &, const vector<int> &);
     View view(int) const;

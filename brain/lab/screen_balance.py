@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from train_regional import digest, parse, save
 
-BINARY = Path("build/b15/regional_score")
+BINARY = Path("build/cs-v2/regional_score")
 
 
 def screen(name, rule, first, count, items, lineup="base"):
@@ -20,6 +20,7 @@ def screen(name, rule, first, count, items, lineup="base"):
         "first": first,
         "count": count,
         "rule": rule,
+        "version": "cs-v2" if rule == "cs" else "sc-v1",
         "lineup": lineup,
         "items": items,
         "rows": [],
@@ -35,7 +36,7 @@ def screen(name, rule, first, count, items, lineup="base"):
             and not (path.parent / "stop").exists()
         )
         a = subprocess.check_output(
-            [BINARY, rule, str(p), str(n), mode, lineup],
+            [BINARY, "cs-v2" if rule == "cs" else rule, str(p), str(n), mode, lineup],
             input=" ".join(map(str, w)).encode(),
             timeout=start + 3600 - time.monotonic(),
         )

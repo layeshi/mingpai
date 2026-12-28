@@ -21,7 +21,8 @@ void replay(int seed, int type) {
     Balance disabled{6};
     disabled[23] = 722;
     int seat = seed % 4;
-    regional::Table g(false, shuffleWall(108, seed));
+    // These historical divergence seeds are specific to the cs-v1 trajectories.
+    regional::Table g(false, shuffleWall(108, seed), Changsha::Legacy);
     bool changed = false;
     while (!g.done()) {
         auto v = g.view(seat);

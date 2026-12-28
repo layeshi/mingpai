@@ -1,0 +1,2311 @@
+{
+  "rule": "cs-v2",
+  "pilot": "9bf15d63e417f7f9a2b68b562f6051d4906e221e3afb91819edd9a3eec6391ae",
+  "groups": [
+    {
+      "first": 161000000,
+      "held": false,
+      "pairs": 884,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161000256,
+      "held": false,
+      "pairs": 968,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161000512,
+      "held": false,
+      "pairs": 919,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161000768,
+      "held": false,
+      "pairs": 936,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161001024,
+      "held": false,
+      "pairs": 950,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161001280,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161001536,
+      "held": false,
+      "pairs": 928,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161001792,
+      "held": false,
+      "pairs": 956,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161002048,
+      "held": false,
+      "pairs": 991,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161002304,
+      "held": false,
+      "pairs": 917,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161002560,
+      "held": false,
+      "pairs": 943,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161002816,
+      "held": false,
+      "pairs": 945,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161003072,
+      "held": false,
+      "pairs": 941,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161003328,
+      "held": false,
+      "pairs": 917,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161003584,
+      "held": false,
+      "pairs": 950,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161003840,
+      "held": false,
+      "pairs": 1000,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161004096,
+      "held": false,
+      "pairs": 941,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161004352,
+      "held": false,
+      "pairs": 969,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161004608,
+      "held": false,
+      "pairs": 909,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161004864,
+      "held": false,
+      "pairs": 955,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161005120,
+      "held": false,
+      "pairs": 942,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161005376,
+      "held": false,
+      "pairs": 978,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161005632,
+      "held": false,
+      "pairs": 942,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161005888,
+      "held": false,
+      "pairs": 946,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161006144,
+      "held": false,
+      "pairs": 909,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161006400,
+      "held": false,
+      "pairs": 901,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161006656,
+      "held": false,
+      "pairs": 943,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161006912,
+      "held": false,
+      "pairs": 919,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161007168,
+      "held": false,
+      "pairs": 988,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161007424,
+      "held": false,
+      "pairs": 942,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161007680,
+      "held": false,
+      "pairs": 945,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161007936,
+      "held": false,
+      "pairs": 996,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161008192,
+      "held": false,
+      "pairs": 956,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161008448,
+      "held": false,
+      "pairs": 967,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161008704,
+      "held": false,
+      "pairs": 969,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161008960,
+      "held": false,
+      "pairs": 961,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161009216,
+      "held": false,
+      "pairs": 965,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161009472,
+      "held": false,
+      "pairs": 907,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161009728,
+      "held": false,
+      "pairs": 986,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161009984,
+      "held": false,
+      "pairs": 967,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161010240,
+      "held": false,
+      "pairs": 994,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161010496,
+      "held": false,
+      "pairs": 933,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161010752,
+      "held": false,
+      "pairs": 964,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161011008,
+      "held": false,
+      "pairs": 868,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161011264,
+      "held": false,
+      "pairs": 955,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161011520,
+      "held": false,
+      "pairs": 955,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161011776,
+      "held": false,
+      "pairs": 934,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161012032,
+      "held": false,
+      "pairs": 938,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161012288,
+      "held": false,
+      "pairs": 915,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161012544,
+      "held": false,
+      "pairs": 911,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161012800,
+      "held": false,
+      "pairs": 913,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161013056,
+      "held": false,
+      "pairs": 924,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161013312,
+      "held": false,
+      "pairs": 971,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161013568,
+      "held": false,
+      "pairs": 956,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161013824,
+      "held": false,
+      "pairs": 944,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161014080,
+      "held": false,
+      "pairs": 975,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161014336,
+      "held": false,
+      "pairs": 901,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161014592,
+      "held": false,
+      "pairs": 936,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161014848,
+      "held": false,
+      "pairs": 920,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161015104,
+      "held": false,
+      "pairs": 1033,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161015360,
+      "held": false,
+      "pairs": 942,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161015616,
+      "held": false,
+      "pairs": 955,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161015872,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161016128,
+      "held": false,
+      "pairs": 854,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161016384,
+      "held": false,
+      "pairs": 966,
+      "sampled_walls": 239
+    },
+    {
+      "first": 161016640,
+      "held": false,
+      "pairs": 1024,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161016896,
+      "held": false,
+      "pairs": 952,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161017152,
+      "held": false,
+      "pairs": 999,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161017408,
+      "held": false,
+      "pairs": 942,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161017664,
+      "held": false,
+      "pairs": 943,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161017920,
+      "held": false,
+      "pairs": 928,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161018176,
+      "held": false,
+      "pairs": 916,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161018432,
+      "held": false,
+      "pairs": 962,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161018688,
+      "held": false,
+      "pairs": 922,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161018944,
+      "held": false,
+      "pairs": 935,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161019200,
+      "held": false,
+      "pairs": 921,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161019456,
+      "held": false,
+      "pairs": 930,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161019712,
+      "held": false,
+      "pairs": 947,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161019968,
+      "held": false,
+      "pairs": 943,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161020224,
+      "held": false,
+      "pairs": 930,
+      "sampled_walls": 239
+    },
+    {
+      "first": 161020480,
+      "held": false,
+      "pairs": 985,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161020736,
+      "held": false,
+      "pairs": 924,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161020992,
+      "held": false,
+      "pairs": 981,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161021248,
+      "held": false,
+      "pairs": 951,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161021504,
+      "held": false,
+      "pairs": 934,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161021760,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161022016,
+      "held": false,
+      "pairs": 939,
+      "sampled_walls": 237
+    },
+    {
+      "first": 161022272,
+      "held": false,
+      "pairs": 918,
+      "sampled_walls": 240
+    },
+    {
+      "first": 161022528,
+      "held": false,
+      "pairs": 958,
+      "sampled_walls": 241
+    },
+    {
+      "first": 161022784,
+      "held": false,
+      "pairs": 959,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161023040,
+      "held": false,
+      "pairs": 985,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161023296,
+      "held": false,
+      "pairs": 887,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161023552,
+      "held": false,
+      "pairs": 974,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161023808,
+      "held": false,
+      "pairs": 931,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161024064,
+      "held": false,
+      "pairs": 979,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161024320,
+      "held": false,
+      "pairs": 914,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161024576,
+      "held": false,
+      "pairs": 934,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161024832,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161025088,
+      "held": false,
+      "pairs": 1000,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161025344,
+      "held": false,
+      "pairs": 954,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161025600,
+      "held": false,
+      "pairs": 947,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161025856,
+      "held": false,
+      "pairs": 950,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161026112,
+      "held": false,
+      "pairs": 966,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161026368,
+      "held": false,
+      "pairs": 915,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161026624,
+      "held": false,
+      "pairs": 939,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161026880,
+      "held": false,
+      "pairs": 905,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161027136,
+      "held": false,
+      "pairs": 947,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161027392,
+      "held": false,
+      "pairs": 958,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161027648,
+      "held": false,
+      "pairs": 951,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161027904,
+      "held": false,
+      "pairs": 934,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161028160,
+      "held": false,
+      "pairs": 955,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161028416,
+      "held": false,
+      "pairs": 942,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161028672,
+      "held": false,
+      "pairs": 970,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161028928,
+      "held": false,
+      "pairs": 983,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161029184,
+      "held": false,
+      "pairs": 958,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161029440,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161029696,
+      "held": false,
+      "pairs": 942,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161029952,
+      "held": false,
+      "pairs": 939,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161030208,
+      "held": false,
+      "pairs": 953,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161030464,
+      "held": false,
+      "pairs": 932,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161030720,
+      "held": false,
+      "pairs": 979,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161030976,
+      "held": false,
+      "pairs": 956,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161031232,
+      "held": false,
+      "pairs": 994,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161031488,
+      "held": false,
+      "pairs": 919,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161031744,
+      "held": false,
+      "pairs": 962,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161032000,
+      "held": false,
+      "pairs": 946,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161032256,
+      "held": false,
+      "pairs": 901,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161032512,
+      "held": false,
+      "pairs": 899,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161032768,
+      "held": false,
+      "pairs": 941,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161033024,
+      "held": false,
+      "pairs": 966,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161033280,
+      "held": false,
+      "pairs": 995,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161033536,
+      "held": false,
+      "pairs": 920,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161033792,
+      "held": false,
+      "pairs": 925,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161034048,
+      "held": false,
+      "pairs": 913,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161034304,
+      "held": false,
+      "pairs": 977,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161034560,
+      "held": false,
+      "pairs": 910,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161034816,
+      "held": false,
+      "pairs": 1005,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161035072,
+      "held": false,
+      "pairs": 934,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161035328,
+      "held": false,
+      "pairs": 930,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161035584,
+      "held": false,
+      "pairs": 944,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161035840,
+      "held": false,
+      "pairs": 927,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161036096,
+      "held": false,
+      "pairs": 956,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161036352,
+      "held": false,
+      "pairs": 957,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161036608,
+      "held": false,
+      "pairs": 922,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161036864,
+      "held": false,
+      "pairs": 938,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161037120,
+      "held": false,
+      "pairs": 941,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161037376,
+      "held": false,
+      "pairs": 939,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161037632,
+      "held": false,
+      "pairs": 969,
+      "sampled_walls": 240
+    },
+    {
+      "first": 161037888,
+      "held": false,
+      "pairs": 944,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161038144,
+      "held": false,
+      "pairs": 928,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161038400,
+      "held": false,
+      "pairs": 893,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161038656,
+      "held": false,
+      "pairs": 907,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161038912,
+      "held": false,
+      "pairs": 934,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161039168,
+      "held": false,
+      "pairs": 924,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161039424,
+      "held": false,
+      "pairs": 944,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161039680,
+      "held": false,
+      "pairs": 921,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161039936,
+      "held": false,
+      "pairs": 924,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161040192,
+      "held": false,
+      "pairs": 968,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161040448,
+      "held": false,
+      "pairs": 911,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161040704,
+      "held": false,
+      "pairs": 938,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161040960,
+      "held": false,
+      "pairs": 942,
+      "sampled_walls": 253
+    },
+    {
+      "first": 161041216,
+      "held": false,
+      "pairs": 934,
+      "sampled_walls": 240
+    },
+    {
+      "first": 161041472,
+      "held": false,
+      "pairs": 975,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161041728,
+      "held": false,
+      "pairs": 936,
+      "sampled_walls": 241
+    },
+    {
+      "first": 161041984,
+      "held": false,
+      "pairs": 989,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161042240,
+      "held": false,
+      "pairs": 947,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161042496,
+      "held": false,
+      "pairs": 924,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161042752,
+      "held": false,
+      "pairs": 967,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161043008,
+      "held": false,
+      "pairs": 952,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161043264,
+      "held": false,
+      "pairs": 1022,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161043520,
+      "held": false,
+      "pairs": 939,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161043776,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161044032,
+      "held": false,
+      "pairs": 955,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161044288,
+      "held": false,
+      "pairs": 974,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161044544,
+      "held": false,
+      "pairs": 908,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161044800,
+      "held": false,
+      "pairs": 880,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161045056,
+      "held": false,
+      "pairs": 925,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161045312,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161045568,
+      "held": false,
+      "pairs": 926,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161045824,
+      "held": false,
+      "pairs": 966,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161046080,
+      "held": false,
+      "pairs": 944,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161046336,
+      "held": false,
+      "pairs": 984,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161046592,
+      "held": false,
+      "pairs": 932,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161046848,
+      "held": false,
+      "pairs": 993,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161047104,
+      "held": false,
+      "pairs": 986,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161047360,
+      "held": false,
+      "pairs": 895,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161047616,
+      "held": false,
+      "pairs": 944,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161047872,
+      "held": false,
+      "pairs": 933,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161048128,
+      "held": false,
+      "pairs": 912,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161048384,
+      "held": false,
+      "pairs": 887,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161048640,
+      "held": false,
+      "pairs": 916,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161048896,
+      "held": false,
+      "pairs": 922,
+      "sampled_walls": 240
+    },
+    {
+      "first": 161049152,
+      "held": false,
+      "pairs": 913,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161049408,
+      "held": false,
+      "pairs": 892,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161049664,
+      "held": false,
+      "pairs": 922,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161049920,
+      "held": false,
+      "pairs": 954,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161050176,
+      "held": false,
+      "pairs": 966,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161050432,
+      "held": false,
+      "pairs": 934,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161050688,
+      "held": false,
+      "pairs": 920,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161050944,
+      "held": false,
+      "pairs": 919,
+      "sampled_walls": 236
+    },
+    {
+      "first": 161051200,
+      "held": false,
+      "pairs": 935,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161051456,
+      "held": false,
+      "pairs": 963,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161051712,
+      "held": false,
+      "pairs": 980,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161051968,
+      "held": false,
+      "pairs": 1013,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161052224,
+      "held": false,
+      "pairs": 940,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161052480,
+      "held": false,
+      "pairs": 872,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161052736,
+      "held": false,
+      "pairs": 889,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161052992,
+      "held": false,
+      "pairs": 925,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161053248,
+      "held": false,
+      "pairs": 959,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161053504,
+      "held": false,
+      "pairs": 939,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161053760,
+      "held": false,
+      "pairs": 977,
+      "sampled_walls": 253
+    },
+    {
+      "first": 161054016,
+      "held": false,
+      "pairs": 904,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161054272,
+      "held": false,
+      "pairs": 972,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161054528,
+      "held": false,
+      "pairs": 982,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161054784,
+      "held": false,
+      "pairs": 997,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161055040,
+      "held": false,
+      "pairs": 952,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161055296,
+      "held": false,
+      "pairs": 971,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161055552,
+      "held": false,
+      "pairs": 929,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161055808,
+      "held": false,
+      "pairs": 948,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161056064,
+      "held": false,
+      "pairs": 930,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161056320,
+      "held": false,
+      "pairs": 1007,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161056576,
+      "held": false,
+      "pairs": 894,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161056832,
+      "held": false,
+      "pairs": 912,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161057088,
+      "held": false,
+      "pairs": 920,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161057344,
+      "held": false,
+      "pairs": 973,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161057600,
+      "held": false,
+      "pairs": 960,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161057856,
+      "held": false,
+      "pairs": 956,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161058112,
+      "held": false,
+      "pairs": 954,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161058368,
+      "held": false,
+      "pairs": 979,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161058624,
+      "held": false,
+      "pairs": 860,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161058880,
+      "held": false,
+      "pairs": 951,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161059136,
+      "held": false,
+      "pairs": 909,
+      "sampled_walls": 241
+    },
+    {
+      "first": 161059392,
+      "held": false,
+      "pairs": 964,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161059648,
+      "held": false,
+      "pairs": 946,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161059904,
+      "held": false,
+      "pairs": 962,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161060160,
+      "held": false,
+      "pairs": 927,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161060416,
+      "held": false,
+      "pairs": 910,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161060672,
+      "held": false,
+      "pairs": 838,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161060928,
+      "held": false,
+      "pairs": 874,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161061184,
+      "held": false,
+      "pairs": 929,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161061440,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161061696,
+      "held": false,
+      "pairs": 969,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161061952,
+      "held": false,
+      "pairs": 918,
+      "sampled_walls": 239
+    },
+    {
+      "first": 161062208,
+      "held": false,
+      "pairs": 931,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161062464,
+      "held": false,
+      "pairs": 885,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161062720,
+      "held": false,
+      "pairs": 911,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161062976,
+      "held": false,
+      "pairs": 940,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161063232,
+      "held": false,
+      "pairs": 920,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161063488,
+      "held": false,
+      "pairs": 929,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161063744,
+      "held": false,
+      "pairs": 979,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161064000,
+      "held": false,
+      "pairs": 907,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161064256,
+      "held": false,
+      "pairs": 953,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161064512,
+      "held": false,
+      "pairs": 988,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161064768,
+      "held": false,
+      "pairs": 949,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161065024,
+      "held": false,
+      "pairs": 984,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161065280,
+      "held": false,
+      "pairs": 918,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161065536,
+      "held": false,
+      "pairs": 917,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161065792,
+      "held": false,
+      "pairs": 919,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161066048,
+      "held": false,
+      "pairs": 920,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161066304,
+      "held": false,
+      "pairs": 949,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161066560,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161066816,
+      "held": false,
+      "pairs": 922,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161067072,
+      "held": false,
+      "pairs": 983,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161067328,
+      "held": false,
+      "pairs": 980,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161067584,
+      "held": false,
+      "pairs": 951,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161067840,
+      "held": false,
+      "pairs": 985,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161068096,
+      "held": false,
+      "pairs": 943,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161068352,
+      "held": false,
+      "pairs": 883,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161068608,
+      "held": false,
+      "pairs": 955,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161068864,
+      "held": false,
+      "pairs": 996,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161069120,
+      "held": false,
+      "pairs": 889,
+      "sampled_walls": 240
+    },
+    {
+      "first": 161069376,
+      "held": false,
+      "pairs": 938,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161069632,
+      "held": false,
+      "pairs": 992,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161069888,
+      "held": false,
+      "pairs": 992,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161070144,
+      "held": false,
+      "pairs": 924,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161070400,
+      "held": false,
+      "pairs": 942,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161070656,
+      "held": false,
+      "pairs": 902,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161070912,
+      "held": false,
+      "pairs": 1004,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161071168,
+      "held": false,
+      "pairs": 947,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161071424,
+      "held": false,
+      "pairs": 950,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161071680,
+      "held": false,
+      "pairs": 897,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161071936,
+      "held": false,
+      "pairs": 959,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161072192,
+      "held": false,
+      "pairs": 880,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161072448,
+      "held": false,
+      "pairs": 921,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161072704,
+      "held": false,
+      "pairs": 996,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161072960,
+      "held": false,
+      "pairs": 944,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161073216,
+      "held": false,
+      "pairs": 915,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161073472,
+      "held": false,
+      "pairs": 963,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161073728,
+      "held": false,
+      "pairs": 936,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161073984,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161074240,
+      "held": false,
+      "pairs": 931,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161074496,
+      "held": false,
+      "pairs": 894,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161074752,
+      "held": false,
+      "pairs": 977,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161075008,
+      "held": false,
+      "pairs": 930,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161075264,
+      "held": false,
+      "pairs": 943,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161075520,
+      "held": false,
+      "pairs": 879,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161075776,
+      "held": false,
+      "pairs": 891,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161076032,
+      "held": false,
+      "pairs": 929,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161076288,
+      "held": false,
+      "pairs": 961,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161076544,
+      "held": false,
+      "pairs": 984,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161076800,
+      "held": false,
+      "pairs": 923,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161077056,
+      "held": false,
+      "pairs": 1008,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161077312,
+      "held": false,
+      "pairs": 948,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161077568,
+      "held": false,
+      "pairs": 982,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161077824,
+      "held": false,
+      "pairs": 914,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161078080,
+      "held": false,
+      "pairs": 930,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161078336,
+      "held": false,
+      "pairs": 1007,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161078592,
+      "held": false,
+      "pairs": 944,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161078848,
+      "held": false,
+      "pairs": 957,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161079104,
+      "held": false,
+      "pairs": 914,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161079360,
+      "held": false,
+      "pairs": 962,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161079616,
+      "held": false,
+      "pairs": 957,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161079872,
+      "held": false,
+      "pairs": 922,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161080128,
+      "held": false,
+      "pairs": 940,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161080384,
+      "held": false,
+      "pairs": 892,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161080640,
+      "held": false,
+      "pairs": 960,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161080896,
+      "held": false,
+      "pairs": 985,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161081152,
+      "held": false,
+      "pairs": 952,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161081408,
+      "held": false,
+      "pairs": 900,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161081664,
+      "held": false,
+      "pairs": 930,
+      "sampled_walls": 241
+    },
+    {
+      "first": 161081920,
+      "held": false,
+      "pairs": 916,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161082176,
+      "held": false,
+      "pairs": 887,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161082432,
+      "held": false,
+      "pairs": 947,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161082688,
+      "held": false,
+      "pairs": 945,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161082944,
+      "held": false,
+      "pairs": 945,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161083200,
+      "held": false,
+      "pairs": 925,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161083456,
+      "held": false,
+      "pairs": 955,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161083712,
+      "held": false,
+      "pairs": 942,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161083968,
+      "held": false,
+      "pairs": 953,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161084224,
+      "held": false,
+      "pairs": 894,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161084480,
+      "held": false,
+      "pairs": 990,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161084736,
+      "held": false,
+      "pairs": 921,
+      "sampled_walls": 242
+    },
+    {
+      "first": 161084992,
+      "held": false,
+      "pairs": 930,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161085248,
+      "held": false,
+      "pairs": 917,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161085504,
+      "held": false,
+      "pairs": 1024,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161085760,
+      "held": false,
+      "pairs": 914,
+      "sampled_walls": 255
+    },
+    {
+      "first": 161086016,
+      "held": false,
+      "pairs": 929,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161086272,
+      "held": false,
+      "pairs": 957,
+      "sampled_walls": 252
+    },
+    {
+      "first": 161086528,
+      "held": false,
+      "pairs": 908,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161086784,
+      "held": false,
+      "pairs": 904,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161087040,
+      "held": false,
+      "pairs": 937,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161087296,
+      "held": false,
+      "pairs": 921,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161087552,
+      "held": false,
+      "pairs": 949,
+      "sampled_walls": 239
+    },
+    {
+      "first": 161087808,
+      "held": false,
+      "pairs": 910,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161088064,
+      "held": false,
+      "pairs": 931,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161088320,
+      "held": false,
+      "pairs": 969,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161088576,
+      "held": false,
+      "pairs": 961,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161088832,
+      "held": false,
+      "pairs": 982,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161089088,
+      "held": false,
+      "pairs": 939,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161089344,
+      "held": false,
+      "pairs": 931,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161089600,
+      "held": false,
+      "pairs": 985,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161089856,
+      "held": false,
+      "pairs": 951,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161090112,
+      "held": true,
+      "pairs": 931,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161090368,
+      "held": true,
+      "pairs": 897,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161090624,
+      "held": true,
+      "pairs": 952,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161090880,
+      "held": true,
+      "pairs": 957,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161091136,
+      "held": true,
+      "pairs": 950,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161091392,
+      "held": true,
+      "pairs": 1030,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161091648,
+      "held": true,
+      "pairs": 975,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161091904,
+      "held": true,
+      "pairs": 968,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161092160,
+      "held": true,
+      "pairs": 944,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161092416,
+      "held": true,
+      "pairs": 929,
+      "sampled_walls": 249
+    },
+    {
+      "first": 161092672,
+      "held": true,
+      "pairs": 1010,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161092928,
+      "held": true,
+      "pairs": 992,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161093184,
+      "held": true,
+      "pairs": 940,
+      "sampled_walls": 250
+    },
+    {
+      "first": 161093440,
+      "held": true,
+      "pairs": 1004,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161093696,
+      "held": true,
+      "pairs": 988,
+      "sampled_walls": 244
+    },
+    {
+      "first": 161093952,
+      "held": true,
+      "pairs": 906,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161094208,
+      "held": true,
+      "pairs": 889,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161094464,
+      "held": true,
+      "pairs": 983,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161094720,
+      "held": true,
+      "pairs": 972,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161094976,
+      "held": true,
+      "pairs": 923,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161095232,
+      "held": true,
+      "pairs": 916,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161095488,
+      "held": true,
+      "pairs": 941,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161095744,
+      "held": true,
+      "pairs": 918,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161096000,
+      "held": true,
+      "pairs": 984,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161096256,
+      "held": true,
+      "pairs": 952,
+      "sampled_walls": 247
+    },
+    {
+      "first": 161096512,
+      "held": true,
+      "pairs": 936,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161096768,
+      "held": true,
+      "pairs": 928,
+      "sampled_walls": 251
+    },
+    {
+      "first": 161097024,
+      "held": true,
+      "pairs": 966,
+      "sampled_walls": 248
+    },
+    {
+      "first": 161097280,
+      "held": true,
+      "pairs": 902,
+      "sampled_walls": 245
+    },
+    {
+      "first": 161097536,
+      "held": true,
+      "pairs": 950,
+      "sampled_walls": 243
+    },
+    {
+      "first": 161097792,
+      "held": true,
+      "pairs": 893,
+      "sampled_walls": 246
+    },
+    {
+      "first": 161098048,
+      "held": true,
+      "pairs": 1017,
+      "sampled_walls": 251
+    }
+  ],
+  "seconds": 501.19301316607744
+}

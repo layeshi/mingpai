@@ -19,8 +19,15 @@ BINARY = Path(sys.argv.pop(1))
 
 
 class RegionalExam(unittest.TestCase):
-    def test_replay(self):
+    def test_cs2_requires_the_new_judge(self):
         for rule in ("cs", "sc"):
+            with self.assertRaises(ValueError):
+                play(BINARY, rule, wall(5), "CS2", 0)
+        game = play(BINARY, "cs-v2", wall(5), "CS2", 0)
+        self.assertEqual(replay(BINARY, game)["scores"], game["scores"])
+
+    def test_replay(self):
+        for rule in ("cs", "cs-v2", "sc"):
             game = play(BINARY, rule, wall(2), "B10", 0)
             report = replay(BINARY, game)
             self.assertEqual(report["scores"], game["scores"])

@@ -1,5 +1,6 @@
 #include "../src/b15_plans.hpp"
 #include "b13.hpp"
+#include "cs_outcome.hpp"
 #include "practice.hpp"
 #include <fstream>
 #include <random>
@@ -47,17 +48,17 @@ void sample(int seed, std::ofstream &out) {
         if (p.reason != "SHOW") {
             if (p.to == seat) {
                 y[0] = 1;
-                y[1] = p.amount >= 6;
+                y[1] = p.big;
                 y[2] = p.reason == "SELF";
                 y[3] = y[1] * y[2];
             }
             if (p.from == seat) {
                 y[4] = p.reason != "SELF";
                 y[5] = p.reason == "SELF";
-                y[6] = (p.amount >= 6 ? 6 : 1) / 6.f;
+                y[6] += p.beforeBirds() / 6.f;
             }
         }
-    y[7] = (y[0] + 5 * y[1] + 2 * y[2] + 10 * y[3]) / 6.f - y[6];
+    y[7] = sampled::utility(g,seat)[0] / 6.f;
     for (auto &x : rows) {
         out.write((const char *)x.data(), sizeof(x));
         out.write((const char *)y.data(), sizeof(y));

@@ -91,19 +91,25 @@ struct Mask {
 };
 struct State {
     unsigned key[3]{}, exposed = 0;
-    int packs = 0, chi = 0;
+    int packs = 0, chi = 0, nonJiang = 0, hidden = 0;
     State(const Counts &h, const vector<Pack> &p) {
         for (int t = 0; t < 27; t++)
-            key[t / 9] += fit::power[t % 9] * h[t];
-        for (auto m : p)
+            change(t, h[t]);
+        for (auto m : p) {
             claim(m.tile, m.type == 1);
+            hidden += !m.offer;
+        }
     }
     void claim(int t, bool chow) {
         exposed |= 1u << (t / 9);
         ++packs;
         chi += chow;
+        nonJiang += chow || t % 3 != 1;
     }
-    void change(int t, int amount) { key[t / 9] += amount * fit::power[t % 9]; }
+    void change(int t, int amount) {
+        key[t / 9] += amount * fit::power[t % 9];
+        if (t % 3 != 1) nonJiang += amount;
+    }
     Mask masks() const {
         Mask r;
         Suit s[3]{lookup(key[0]), lookup(key[1]), lookup(key[2])};
@@ -121,6 +127,10 @@ struct State {
                 return mask;
             };
             unsigned big = 0;
+            if (packs == 4 && !hidden) big |= a.next[Eye] * (!key[j] && !key[k]);
+            if (!nonJiang)
+                for (int rank : {1,4,7})
+                    if (key[i] / fit::power[rank] % 5 < 4) big |= 1u << rank;
             if (!chi)
                 big |= normal(Pungs, PungsEye);
             if (!packs && b[Pairs] && c[Pairs])

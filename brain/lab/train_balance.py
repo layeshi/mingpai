@@ -16,6 +16,7 @@ def generate(binary, args, first, n, batch, folder, start, workers=8):
     folder.mkdir(parents=True)
     plan = {
         "binary": digest(binary),
+        "versions": {"cs": "cs-v2", "sc": "sc-v1"},
         "args": args,
         "first": first,
         "count": n,

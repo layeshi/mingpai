@@ -1,3 +1,4 @@
+#include "archive_profile.hpp"
 #include "b13.hpp"
 #include "practice.hpp"
 #include "forecast.hpp"
@@ -13,10 +14,10 @@ struct Trace {
     array<float, 6> labels;
     int step, t;
 };
-void sample(int seed, std::ofstream &out) {
+void sample(Changsha version, int seed, std::ofstream &out) {
     std::mt19937 rng(seed + 39);
     int seat = seed % 4;
-    regional::Table g(false, shuffleWall(108, seed));
+    regional::Table g(false, shuffleWall(108, seed), version);
     vector<Trace> data;
     int turn = 0;
     while (!g.done()) {
@@ -52,7 +53,7 @@ void sample(int seed, std::ofstream &out) {
                     if (s != seat && obs[s].hand[t] < 4) {
                         auto ph = obs[s].hand;
                         ++ph[t];
-                        int pay = points(ph, obs[s].packs, -1);
+                        int pay = points(ph, obs[s].packs, -1, v.gold);
                         high |= pay == 6;
                         hu |= pay > 0;
                     }
@@ -77,6 +78,7 @@ void sample(int seed, std::ofstream &out) {
     }
 }
 int main(int argc, char **argv) {
+    const auto version = archiveProfile(argc, argv);
     if (argc != 4)
         return 2;
     int first = std::stoi(argv[1]), count = std::stoi(argv[2]);
@@ -84,5 +86,5 @@ int main(int argc, char **argv) {
     std::ofstream out(argv[3], std::ios::binary);
     out.exceptions(std::ios::failbit | std::ios::badbit);
     for (int seed = first; seed < first + count; seed++)
-        sample(seed, out);
+        sample(version, seed, out);
 }

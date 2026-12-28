@@ -31,6 +31,7 @@ def generate(binary, out):
     out.mkdir(parents=True, exist_ok=False)
     plan = {
         "binary": digest(binary),
+        "versions": {"cs": "cs-v2", "sc": "sc-v1"},
         "seeds": SEEDS,
         "deals": DEALS,
         "workers": WORKERS,
@@ -44,8 +45,9 @@ def generate(binary, out):
                 "src/suit_fit.hpp",
                 "src/learnt.cpp",
                 "src/regional.cpp",
-                "src/practice.cpp",
+                "src/changsha.cpp",
                 "include/regional.hpp",
+                "src/practice.cpp",
                 "include/mcr.hpp",
             ]
         },
@@ -222,6 +224,7 @@ def rollouts(binary, first, rule, data):
     seed = SEEDS[rule] + 200000
     plan = {
         "binary": digest(binary),
+        "versions": {"cs": "cs-v2", "sc": "sc-v1"},
         "parent": digest(parent),
         "rule": rule,
         "first": seed,
@@ -236,6 +239,8 @@ def rollouts(binary, first, rule, data):
                 "include/value.hpp",
                 "src/suit_fit.hpp",
                 "src/regional.cpp",
+                "src/changsha.cpp",
+                "include/regional.hpp",
                 "src/learnt.cpp",
             ]
         },

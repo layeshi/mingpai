@@ -5,6 +5,7 @@
 #include "b13.hpp"
 #include "b14.hpp"
 #include "b15_sichuan.hpp"
+#include "cs_v2/policy.hpp"
 #include "regional.hpp"
 #include <chrono>
 #include <iomanip>
@@ -53,13 +54,13 @@ void player(const regional::Table &t, int s) {
 void live_table() {
     string rule, mode, line;
     int n;
-    if (!(cin >> rule >> mode >> n) || (rule != "cs" && rule != "sc") || n < 0 || n > 350)
+    if (!(cin >> rule >> mode >> n) || (rule != "cs" && rule != "cs-v2" && rule != "sc") || n < 0 || n > 350)
         throw invalid_argument("bad game");
     vector<int> wall(108);
     for (auto &t : wall)
         if (!(cin >> t)) throw invalid_argument("wall");
     getline(cin, line);
-    regional::Table table(rule == "sc", wall);
+    regional::Table table(rule == "sc", wall, rule == "cs-v2" ? regional::Changsha::Gold : regional::Changsha::Legacy);
     for (int i = 0; i < n; ++i) table.advance(row());
     size_t past = table.events().size();
     cout << R"({"decisions":[)";
@@ -72,6 +73,10 @@ void live_table() {
             auto start = chrono::steady_clock::now();
             if (policy == "@base")
                 d = regional::choose(v, v.lack[s]);
+            else if (policy == "@CS2") {
+                if (rule != "cs-v2") throw invalid_argument("CS2 requires cs-v2");
+                d = regional::gold::play(v);
+            }
             else if (policy == "@B15" && rule == "sc")
                 d = regional::b15Sichuan(v);
             else if (policy == "@B14")

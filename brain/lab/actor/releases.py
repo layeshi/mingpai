@@ -41,9 +41,10 @@ def read(path, first, count):
     )
     assert np.array_equal(cost > 0, deal > 0)
     assert np.all(net[paid > 0] < 0)
-    assert np.array_equal(
-        net[paid == 0], ((1 + 5 * big) * (win + 2 * self_draw) - cost)[paid == 0]
-    )
+    other = (win == 0) & (paid == 0)
+    assert np.array_equal(net[other], -cost[other])
+    assert np.all(net[win > 0] > 0)
+    assert np.all(net[big > 0] >= 6)
     return a, int(Path(str(path) + ".checked").read_text())
 
 

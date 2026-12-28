@@ -44,7 +44,7 @@ int discard(View &u, int t, bool win) {
 void observe(const regional::Table &g, const Seats &policies, int seat, const Replies &actual,
              Corrections &c, int &checked) {
     auto v = g.view(seat);
-    if (v.phase != "DRAW")
+    if (v.phase != "DRAW" || (v.gold && (!v.river.size || !v.left[0] || v.lockedSeats[v.actor])))
         return;
     sampled::Pair p{};
     sampled::observe(g, seat, p);
@@ -71,7 +71,7 @@ void observe(const regional::Table &g, const Seats &policies, int seat, const Re
         for (int i = 0; i < 4; i++)
             stock[t] -= view[i].hand[t] - (i == seat ? 0 : g.revealed(i)[t]);
     }
-    int n = v.left[0] + 3;
+    int n = v.left[0] + (v.gold ? 1 : 3);
     if (std::accumulate(stock.begin(), stock.end(), 0) != n || stock[taken] < 1)
         throw std::logic_error("unknown draw distribution");
     for (int t = 0; t < 27; t++)
@@ -88,14 +88,11 @@ void observe(const regional::Table &g, const Seats &policies, int seat, const Re
                 }
                 if (d < 0 || !(mine.win & (1u << d)))
                     continue;
-                for (int j = 1; j < 4; j++) {
-                    int q = (s + j) % 4;
-                    if (mask[q].win & (1u << d)) {
-                        if (q == seat)
-                            sampled::adjust(c[2], s, seat, (mine.high & (1u << d)) ? 6 : 1, seat, w);
-                        break;
-                    }
-                }
+                auto hand = v.hand;
+                ++hand[d];
+                int amount = handScore(hand, v.packs, -1);
+                if (amount > v.passedValue[seat])
+                    sampled::adjust(c[2], s, seat, amount, seat, w, v.dealer);
             } else if (!won) {
                 auto hand = view[s].hand;
                 ++hand[t];
@@ -146,13 +143,15 @@ size_t alternative(const vector<actor::Features> &rows, size_t original, std::mt
     return index;
 }
 Outcome follow(regional::Table g, const Seats &policies, int seat, Replies r, Corrections &corr,
-               int &checked) {
+               int &checked, float &paidBig) {
     g.advance(r);
     while (!g.done()) {
         r = actor::responses(g, policies);
         observe(g, policies, seat, r, corr, checked);
         g.advance(r);
     }
+    auto events = actor::classify(g, seat);
+    paidBig = events[5] + events[7];
     return sampled::utility(g, seat);
 }
 void record(int seed, std::ofstream &out, int &checked) {
@@ -185,13 +184,17 @@ void record(int seed, std::ofstream &out, int &checked) {
             auto b = r;
             b[seat] = v.legal[j];
             a.correction = sum;
-            a.result[1] = follow(g, policies, seat, b, a.correction, checked);
+            a.result[1] = follow(g, policies, seat, b, a.correction, checked, a.meta[10]);
             records.push_back(a);
         }
         g.advance(r);
     }
     auto y = sampled::utility(g, seat);
+    auto events = actor::classify(g, seat);
     for (auto &a : records) {
+        // cs-v2: a payment of 6 can also be three small wins. Store actual types.
+        a.meta[9] = events[5] + events[7];
+        a.meta[11] = 2;
         a.result[0] = y;
         for (int i = 0; i < 4; i++)
             for (int j = 0; j < 8; j++)

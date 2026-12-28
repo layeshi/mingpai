@@ -106,7 +106,7 @@ struct Judge {
                 if (claim < 8) claim = 0;
             } else {
                 ++h[t];
-                self = claim = regional::points(h, packs, m);
+                self = claim = regional::points(h, packs, m, v.gold);
                 --h[t];
             }
             if (self) r.liveSelf += count;
@@ -226,7 +226,7 @@ Decision attack(const View &v, bool standard, int missing, bool defend) {
     auto &legal = v.legal;
     if (legal.empty()) throw std::invalid_argument("no action");
     if (legal.size() == 1) return {legal.front(), "only"};
-    for (auto a : {"HU", "SHOW"})
+    for (auto a : {"HU", "SHOW", "TAKE"})
         if (std::find(legal.begin(), legal.end(), a) != legal.end()) return {a, "rule"};
     if (!standard) {
         if (v.phase == "SWAP" || v.phase == "LACK") {

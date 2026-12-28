@@ -34,11 +34,12 @@ class Sweep:
             raise ValueError("development only")
         if any(len(w) != 24 for w in items):
             raise ValueError("incomplete policy")
+        profile = "cs-v2" if rule == "cs" else rule
         if single:
-            cmd = [self.binary, rule, str(first), str(count), "balance", "base"]
+            cmd = [self.binary, profile, str(first), str(count), "balance", "base"]
             data = items[0]
         else:
-            cmd = [self.binary, "sweep", rule, str(first), str(count)]
+            cmd = [self.binary, "sweep", profile, str(first), str(count)]
             data = [len(items), *(i for w in items for i in w)]
         raw = subprocess.check_output(
             cmd,
@@ -63,6 +64,7 @@ class Sweep:
         info = {
             "binary": self.digest,
             "rule": rule,
+            "version": "cs-v2" if rule == "cs" else "sc-v1",
             "first": first,
             "count": count,
             "items": items,

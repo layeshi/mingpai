@@ -10,6 +10,32 @@ sys.path[:0] = [str(ROOT / "arena"), str(ROOT / "lab")]
 from live_table import Tables, judge, present
 
 binary = Path(sys.argv[1]).resolve()
+
+
+def cs2_parity():
+    from external.exam import play, wall
+
+    tiles = wall(20)
+    game = play(binary, "cs-v2", tiles, "CS2", 0)
+    policies = ["@CS2", "@base", "@base", "@base"]
+    moves = []
+    for expected in game["moves"]:
+        frame = judge(binary, "cs-v2", tiles, moves, policies)
+        actions = [decision[0] for decision in frame["decisions"]]
+        assert actions == expected
+        moves.append(actions)
+    assert frame["phase"] == "END"
+    assert [player["score"] for player in frame["players"]] == game["scores"]
+    assert frame["ledger"] == game["ledger"]
+    for rule in ("cs", "sc"):
+        try:
+            judge(binary, rule, tiles, [], policies)
+        except ValueError:
+            continue
+        raise AssertionError("CS2 allowed on a different rule")
+
+
+cs2_parity()
 for rule in ["cs", "sc"]:
     fixture = json.loads((ROOT / "fixtures/regional" / (rule + ".json")).read_text())
     prev = judge(binary, rule, fixture["wall"], [])

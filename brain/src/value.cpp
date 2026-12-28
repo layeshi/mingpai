@@ -155,7 +155,7 @@ HandInput handInput(const View &v, Counts h, const vector<Pack> &packs) {
     for (; waits; waits &= waits - 1) {
         int t = __builtin_ctz(waits);
         ++h[t];
-        int pay = points(h, packs, missing);
+        int pay = points(h, packs, missing, v.gold);
         --h[t];
         if (pay) {
             maxPay = std::max(maxPay, pay);
@@ -260,6 +260,7 @@ Decision valueAction(const View &v, const Style &style, const ValueModel &model)
     };
     if (has("HU"))
         return {"HU", "rule"};
+    if (has("TAKE")) return {"TAKE", "sea"};
     if (has("SHOW"))
         return {"SHOW", "rule"};
     if (v.phase == "SWAP" || v.phase == "LACK")

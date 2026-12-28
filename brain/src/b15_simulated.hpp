@@ -15,7 +15,10 @@ inline Table Table::simulatedChangsha(const View &v, const array<array<int, 27>,
     for (int t = 0; t < 27; t++)
         for (int k = 0; k < 4; k++)
             all.push_back(t);
-    Table g(false, all);
+    Table g(false, all, v.gold ? Changsha::Gold : Changsha::Legacy, v.dealer);
+    g.passedValue = v.passedValue;
+    for (int i = 0; i < 4; ++i) g.locked[i] = v.lockedSeats[i];
+    for (int t : stock) g.diceState = (g.diceState ^ unsigned(t + 1)) * 16777619u;
     g.phase = v.phase;
     g.actor = v.seat;
     g.tile = v.tile;

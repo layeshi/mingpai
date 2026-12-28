@@ -1,3 +1,4 @@
+#include "archive_profile.hpp"
 // Only the supervised targets use the other seats' hands and their subsequent actions.
 #include "b13.hpp"
 #include "forecast.hpp"
@@ -14,9 +15,9 @@ struct Record {
     array<float, 6> y;
     int seat, tile, turn;
 };
-void generate(bool sc, int seed, std::ofstream &out) {
+void generate(Changsha version, bool sc, int seed, std::ofstream &out) {
     int seat = seed % 4;
-    regional::Table table(sc, shuffleWall(108, seed));
+    regional::Table table(sc, shuffleWall(108, seed), version);
     std::mt19937 rng(seed + 74211);
     vector<Record> samples;
     Seats turns{};
@@ -57,7 +58,7 @@ void generate(bool sc, int seed, std::ofstream &out) {
                     for (int i = 0; i < 9; i++)
                         forced |= h[9 * v.lack[s] + i] != 0;
                 ++h[t];
-                int fan = points(h, other.packs, v.lack[s]);
+                int fan = points(h, other.packs, v.lack[s], v.gold);
                 bool can = !forced && !fan && v.left[0] > 0;
                 samples.push_back(
                     {forecastInput(v, s, t),
@@ -76,12 +77,13 @@ void generate(bool sc, int seed, std::ofstream &out) {
 }
 } // namespace
 int main(int argc, char **argv) {
+    const auto version = archiveProfile(argc, argv);
     if (argc != 5 || (string(argv[1]) != "cs" && string(argv[1]) != "sc"))
         return 2;
     int first = std::stoi(argv[2]), count = std::stoi(argv[3]);
     std::ofstream out(argv[4], std::ios::binary);
     out.exceptions(std::ios::failbit | std::ios::badbit);
     for (int i = 0; i < count; i++)
-        generate(string(argv[1]) == "sc", first + i, out);
+        generate(version, string(argv[1]) == "sc", first + i, out);
     out.close();
 }

@@ -22,6 +22,12 @@ P4–P7 已开发国标模型对照、离线安卓练习、长沙经典和四川
 
 双击 [打开记牌评测.command](打开记牌评测.command) 比较 V14 与 V15 最后一轮（V15C）的常规八盘，切换「查看专项组」另看八盘转头和同名牌样本。按弃牌、局面、追踪或牌面定位错例。[V15 测试与限制](brain/evidence/vision-reconcile/README.md) · [运行与复算](brain/vision/tiles/V15.md) · [V14 测试与限制](brain/evidence/vision-rivers/README.md) · [V14 复算](brain/vision/tiles/V14.md) · [V13 记录](brain/evidence/vision-moves/README.md) · [V12 记录](brain/evidence/vision-packs/README.md) · [V11 记录](brain/evidence/vision-settling/README.md) · [V10 记录](brain/evidence/vision-identity/README.md) · [V09 记录](brain/evidence/vision-claims/README.md) · [V08 记录](brain/evidence/vision-actions/README.md) · [V07 记录](brain/evidence/vision-retrain/README.md) · [此前 V06 记录](brain/evidence/vision-evaluation/README.md)。评测只在预测结束后核对答案。
 
+## 长沙 cs-v2 训练
+
+[CS2 训练与独立对战](brain/evidence/cs-v2/README.md) · [新版规则](docs/mahjong-brain/12-changsha-training-rules.md) · [运行和复核](brain/evidence/cs-v2/reproduce.md)
+
+CS2 在长沙新版裁判下完成训练。面对三名固定基础对手，5 万面新牌墙轮换四座，每版 20 万盘。CS2 每盘净得 2.664145 分，较同批 B14 提高 13.93%，较 762 提高 7.62%。与 762 相比，放铳率接近，每盘放铳支出增加 0.02908 分。可通过桌面计分器和新版牌谱接口调用，原竞技场及手机默认策略保持不变。下文旧版长沙成绩均对应 cs-v1。
+
 ## 四川 B15 攻防兼备
 
 在桌面竞技场选择「四川血战到底」后，可为机器人选择「B15 · 攻防兼备」。独立主测每版 20 万盘，B15 每盘净得 0.94558 分，比同批 B14 提高 17.21%，放铳率 31.48%，低于同批 B13 的 33.28%。长沙的 762 和 794 仅作为实验参数保存，未通过正式验收。默认策略保持不变。

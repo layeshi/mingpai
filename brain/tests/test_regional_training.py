@@ -52,6 +52,39 @@ def shuffled(seed):
 
 
 class RegionalTraining(unittest.TestCase):
+    def test_cs_v2_earth_win_for_retained_player(self):
+        # Seat 2 wins an ordinary shape off the dealer's first discard.
+        # The earth win is worth 7 before the two bird multipliers.
+        weights = (ROOT / "evidence/b15/retained/cs-762.txt").read_bytes()
+        raw = subprocess.check_output(
+            [SCORER, "cs-v2", "161029658", "1", "balance", "base"], input=weights
+        )
+        seat = parse(raw, 161029658, 1)[2]
+        self.assertEqual(seat[2:11], [28, 1, 0, 0, 1, 0, 0, 0, 21])
+
+    def test_cs2_profile_and_seat_parity(self):
+        for rule in ("cs-v1", "sc"):
+            result = subprocess.run([SCORER, rule, "9355", "1", "CS2", "base"])
+            self.assertEqual(result.returncode, 2)
+        if ARENA is None:
+            self.skipTest("requires region_exam")
+        raw = subprocess.check_output([SCORER, "cs-v2", "9355", "2", "CS2", "base"])
+        for seed, seat, net, win, loss, cost, *_ in parse(raw, 9355, 2):
+            game = play(ARENA, "cs-v2", shuffled(seed), "CS2", seat)
+            self.assertEqual(game["version"], "cs-v2")
+            result = outcome(game, seat)
+            self.assertEqual([result[k] for k in ("net", "win", "loss", "cost")],
+                             [net, win, loss, cost])
+
+    def test_changsha_default_profile(self):
+        def scores(profile):
+            raw = subprocess.check_output([SCORER, profile, "9090", "5", "B14", "base"])
+            return [r[:-2] for r in parse(raw, 9090, 5)]
+
+        current = scores("cs")
+        self.assertEqual(current, scores("cs-v2"))
+        self.assertNotEqual(current, scores("cs-v1"))
+
     def test_updates(self):
         freeze = read(VALIDATION / "freeze.json")
         self.assertEqual(freeze["features"], FIELDS)
@@ -84,7 +117,7 @@ class RegionalTraining(unittest.TestCase):
             for rule, lineup, first, _ in freeze["groups"]:
                 for mode in ("B11", "train"):
                     weights = [] if mode == "B11" else freeze["weights"][rule]
-                    rows = run.batch((rule, first, 4, mode, lineup, weights))
+                    rows = run.batch(("cs-v1" if rule == "cs" else rule, first, 4, mode, lineup, weights))
                     path = VALIDATION / f"{rule}-{lineup}-{mode}.tsv.gz"
                     with gzip.open(path) as stream:
                         expected = parse(
@@ -104,7 +137,7 @@ class RegionalTraining(unittest.TestCase):
                 "groups"
             ]:
                 for mode in ["B12", "B13"]:
-                    rows = run.batch((rule, first, 8, mode, lineup, []))
+                    rows = run.batch(("cs-v1" if rule == "cs" else rule, first, 8, mode, lineup, []))
                     with gzip.open(
                         B13 / f"validation/{rule}-{lineup}-{mode}.tsv.gz"
                     ) as stream:
@@ -114,7 +147,7 @@ class RegionalTraining(unittest.TestCase):
                     self.assertEqual([r[:-2] for r in rows], [r[:-2] for r in expected])
                     if mode == "B13":
                         selected = run.batch(
-                            (rule, first, 8, "value", lineup, styles[rule])
+                            ("cs-v1" if rule == "cs" else rule, first, 8, "value", lineup, styles[rule])
                         )
                         self.assertEqual(
                             [r[:-2] for r in rows], [r[:-2] for r in selected]
@@ -169,6 +202,7 @@ class RegionalTraining(unittest.TestCase):
                             str(BATCH),
                             *files,
                             *([model] if parent else []),
+                            "--cs-v1",
                         ],
                         check=True,
                         timeout=60,
@@ -240,14 +274,14 @@ class RegionalTraining(unittest.TestCase):
             )
             first = str(read(supply / "plan.json")["seed"])
             subprocess.run(
-                [SCORER.with_name("opportunities"), first, "2000", output],
+                [SCORER.with_name("opportunities"), first, "2000", output, "--cs-v1"],
                 check=True,
                 timeout=60,
             )
             self.assertEqual(digest(output), read(supply / "samples.json")[first])
             first = str(read(rank / "plan.json")["seed"])
             subprocess.run(
-                [SCORER.with_name("choice_samples"), first, "2000", output],
+                [SCORER.with_name("choice_samples"), first, "2000", output, "--cs-v1"],
                 check=True,
                 timeout=90,
             )
@@ -280,7 +314,7 @@ class RegionalTraining(unittest.TestCase):
                                 rule,
                                 str(first),
                                 "4000",
-                                output,
+                                output, "--cs-v1",
                             ],
                             timeout=60,
                             check=True,
@@ -295,7 +329,7 @@ class RegionalTraining(unittest.TestCase):
                             kind,
                             str(first),
                             "4000",
-                            output,
+                            output, "--cs-v1",
                         ],
                         timeout=90,
                         check=True,
@@ -321,7 +355,7 @@ class RegionalTraining(unittest.TestCase):
                     if lineup == "base":
                         self.cross_check(rule, policy, path)
                     raw = subprocess.check_output(
-                        [SCORER, rule, str(start), "16", policy, lineup]
+                        [SCORER, "cs-v1" if rule == "cs" else rule, str(start), "16", policy, lineup]
                     )
                     with gzip.open(path) as stream:
                         expected = parse(

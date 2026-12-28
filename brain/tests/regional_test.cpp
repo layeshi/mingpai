@@ -37,7 +37,7 @@ static void fixtures() {
         swap(wall[j], wall[target]);
         pos--;
     }
-    regional::Table cs(false, wall);
+    regional::Table cs(false, wall, regional::Changsha::Legacy);
     Replies a{"SHOW", "PASS", "PASS", "PASS"};
     cs.advance(a);
     auto v = cs.view(0);
@@ -59,7 +59,7 @@ static void fixtures() {
 }
 int main() {
     fixtures();
-    for (auto rule : {"mcr-v1", "cs-v1", "sc-v1"}) {
+    for (auto rule : {"mcr-v1", "cs-v1", "cs-v2", "sc-v1"}) {
         string req = string(rule) + " 183 1\n";
         for (int i = 0;; i++) {
             CHECK(i < 90);

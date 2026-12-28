@@ -437,6 +437,7 @@ Decision rerank(const vector<Proposal> &proposals, const Balance &w) {
 }
 } // namespace balance
 mcr::Decision balanceAction(const mcr::View &v, const Balance &w) {
+    if (v.phase == "SEA" || v.phase == "BLOOM" || v.phase == "CANNON") return choose(v, -1);
     if (v.legal.size() == 1)
         return {v.legal.front(), "only"};
     if (v.phase == "SWAP" || v.phase == "LACK")
@@ -577,6 +578,8 @@ mcr::Decision balanceAction(const mcr::View &v, const Balance &w) {
 vector<string> balanceMoves(const View &v, const vector<Balance> &weights) {
     if (weights.empty())
         return {};
+    if (v.phase == "SEA" || v.phase == "BLOOM" || v.phase == "CANNON")
+        return vector<string>(weights.size(), choose(v, -1).action);
     if (weights.size() == 1)
         return {balanceAction(v, weights.front()).action};
     if (v.legal.size() == 1)

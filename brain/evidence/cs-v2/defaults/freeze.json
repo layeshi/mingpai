@@ -1,0 +1,19 @@
+{
+  "start": "2026-12-28T10:08:50.898601+08:00",
+  "rule": "cs-v2",
+  "first": 212000000,
+  "walls": 4096,
+  "opponents": [
+    "B10",
+    "base",
+    "B11"
+  ],
+  "models": [
+    "B11",
+    "CS2"
+  ],
+  "binary": "caff88e777f7361faea82eed66a123fb813aff624c1478946e05bf8c85fd5eb6",
+  "selection": "d2811b88a5af04dd4bc08ee960565256b9ec8bf98cfd1878c90dc3f5b86386a8",
+  "plan": "b1bde434df213b035b582ac620f05e5ce0c035b54a8f1cfe8a0b875308461046",
+  "source": "1ff6764fb5b79d4e55461823239ffd06aa893f72627f3b1c1a4db7b21651a929"
+}

@@ -5,6 +5,7 @@
 #include "b14.hpp"
 #include "b15_sichuan.hpp"
 #include "b15.hpp"
+#include "cs_v2/policy.hpp"
 #include "learnt.hpp"
 #include "practice.hpp"
 #include "regional.hpp"
@@ -20,18 +21,19 @@ void check(bool ok, const char *why) {
     if (!ok)
         throw std::runtime_error(why);
 }
-void report(const regional::Table &table, bool sc, int seed, int seat, int multi, long long peak,
+void report(const regional::Table &table, int seed, int seat, int multi, long long peak,
             long long otherPeak) {
     int win = 0, loss = 0, cost = 0, high = 0, kong = 0, checkScore = 0, show = 0, birds = 0;
     Seats ledger{};
     for (auto &p : table.transfers()) {
         ledger[p.from] -= p.amount;
         ledger[p.to] += p.amount;
+        birds += p.birdBonus * ((p.to == seat) - (p.from == seat));
         int change = ((p.to == seat) - (p.from == seat)) * p.amount;
         if (p.reason == "HU" || p.reason == "SELF" || p.reason == "ROB") {
             if (p.to == seat) {
                 win = 1;
-                if (p.amount >= (sc ? 2 : 6))
+                if (p.big)
                     high = 1;
             }
             if (p.from == seat && p.reason != "SELF") {
@@ -43,26 +45,18 @@ void report(const regional::Table &table, bool sc, int seed, int seat, int multi
         else if (p.reason == "CHECK")
             checkScore += change;
         else if (p.reason == "SHOW")
-            show += change;
+            show += p.beforeBirds() * ((p.to == seat) - (p.from == seat));
         else
             throw std::logic_error("unknown transfer");
-    }
-    for (const auto &event : table.events()) {
-        if (event.find("BIRD ") != 0)
-            continue;
-        int winner = table.transfers().back().to;
-        int hits = (parse(event.substr(5, 2)) % 9 % 4 == winner) +
-                   (parse(event.substr(8, 2)) % 9 % 4 == winner);
-        birds = (ledger[seat] - show) / (1 + hits) * hits;
     }
     check(ledger == table.scores() && std::accumulate(ledger.begin(), ledger.end(), 0) == 0, "scores");
     std::cout << seed << '\t' << seat << '\t' << ledger[seat] << '\t' << win << '\t' << loss << '\t'
               << cost << '\t' << high << '\t' << kong << '\t' << checkScore << '\t' << show << '\t'
               << birds << '\t' << multi << '\t' << peak << '\t' << otherPeak << '\n';
 }
-void play(bool sc, int seed, int seat, const string &mode, int mixed, const regional::Weights &w,
+void play(bool sc, regional::Changsha version, int seed, int seat, const string &mode, int mixed, const regional::Weights &w,
           const regional::Style &style, const regional::Balance &balance) {
-    regional::Table table(sc, shuffleWall(108, seed));
+    regional::Table table(sc, shuffleWall(108, seed), version);
     long long peak = 0, otherPeak = 0;
     int multi = 0;
     for (int step = 0; !table.done(); ++step) {
@@ -84,6 +78,10 @@ void play(bool sc, int seed, int seat, const string &mode, int mixed, const regi
                     actions[s] = attack(v, false, v.lack[s], true).action;
                 else if (mode == "B12")
                     actions[s] = regional::b12(v).action;
+                else if (mode == "CS2")
+                    actions[s] = regional::gold::play(v).action;
+                else if (mode == "balance" && regional::gold::trial(balance))
+                    actions[s] = regional::gold::moves(v, {balance}).front();
                 else if (mode == "balance")
                     actions[s] = regional::balanceAction(v, balance).action;
                 else if (mode == "B15")
@@ -105,11 +103,11 @@ void play(bool sc, int seed, int seat, const string &mode, int mixed, const regi
             maxTime = std::max(maxTime, us);
             check(us < 500000, "decision timeout");
         }
-        if (sc && std::count(actions.begin(), actions.end(), "HU") > 1)
+        if ((sc || table.isGold()) && std::count(actions.begin(), actions.end(), "HU") > 1)
             multi = 1;
         table.advance(actions); // validates every reply
     }
-    report(table, sc, seed, seat, multi, peak, otherPeak);
+    report(table, seed, seat, multi, peak, otherPeak);
 }
 // Player choices remain functions of their own snapshots. The experiment
 // coordinator can reuse a prefix only while all four replies are identical.
@@ -142,7 +140,9 @@ void sweep(bool sc, int seed, int seat, const vector<regional::Balance> &weights
                         vector<regional::Balance> selected;
                         for (auto id : state.ids)
                             selected.push_back(weights[id]);
-                        moves = regional::balanceMoves(v, selected);
+                        moves = regional::gold::trial(selected.front())
+                                    ? regional::gold::moves(v, selected)
+                                    : regional::balanceMoves(v, selected);
                     }
                 } else
                     a[s] = regional::choose(v, v.lack[s]).action;
@@ -167,14 +167,14 @@ void sweep(bool sc, int seed, int seat, const vector<regional::Balance> &weights
                 a[seat] = op.first;
                 auto &target = k == 1 ? state : pending.emplace_back(state);
                 target.ids = std::move(op.second);
-                if (sc && std::count(a.begin(), a.end(), "HU") > 1)
+                if ((sc || g.isGold()) && std::count(a.begin(), a.end(), "HU") > 1)
                     target.multi = 1;
                 target.table.advance(a);
             }
         }
         for (int id : state.ids) {
             std::cout << id << '\t';
-            report(g, sc, seed, seat, state.multi, state.peak, state.other);
+            report(g, seed, seat, state.multi, state.peak, state.other);
         }
     }
 }
@@ -183,7 +183,7 @@ int main(int argc, char **argv) {
     if (argc == 5 && string(argv[1]) == "sweep") {
         string rule = argv[2];
         int first = std::stoi(argv[3]), n = std::stoi(argv[4]), size;
-        if ((rule != "cs" && rule != "sc") || first < 180000000 || n < 1 || n > 50000 ||
+        if ((rule != "cs" && rule != "cs-v2" && rule != "sc") || first < 180000000 || n < 1 || n > 50000 ||
             first > 200000000 - n || !(std::cin >> size) || size < 1 || size > 64)
             return 2;
         vector<regional::Balance> weights(size);
@@ -191,6 +191,8 @@ int main(int argc, char **argv) {
             for (auto &i : w)
                 if (!(std::cin >> i) || i < -10000 || i > 10000)
                     return 2;
+        auto trials = std::count_if(weights.begin(), weights.end(), regional::gold::trial);
+        if (trials && (rule == "sc" || trials != size)) return 2;
         string extra;
         if (std::cin >> extra)
             return 2;
@@ -210,9 +212,10 @@ int main(int argc, char **argv) {
     string rule = argv[1], mode = argv[4], lineup = argv[5];
     bool sc = rule == "sc";
     int first = std::stoi(argv[2]), count = std::stoi(argv[3]);
-    if ((!sc && rule != "cs") || (lineup != "base" && lineup != "mixed" && lineup != "strong") ||
+    if ((!sc && rule != "cs" && rule != "cs-v1" && rule != "cs-v2") || (lineup != "base" && lineup != "mixed" && lineup != "strong") ||
         !(mode == "balance" || mode == "B14" || mode == "B13" || mode == "B12" || mode == "value" ||
           mode == "route" || mode == "B11" || mode == "train" ||
+          (mode == "CS2" && (rule == "cs-v2" || rule == "cs")) ||
           (sc && (mode == "B15" || mode == "opening" || mode == "later"))) ||
         first < 0 || first > 1000000000 || count <= 0 || count > 50000)
         return 2;
@@ -223,6 +226,7 @@ int main(int argc, char **argv) {
         for (auto &item : balance)
             if (!(std::cin >> item) || item < -10000 || item > 10000)
                 return 2;
+        if (regional::gold::trial(balance) && (sc || rule == "cs-v1")) return 2;
         string extra;
         if (std::cin >> extra)
             return 2;
@@ -233,7 +237,7 @@ int main(int argc, char **argv) {
         string extra;
         if (std::cin >> extra)
             return 2;
-    } else if (mode != "B11" && mode != "B12" && mode != "B13" && mode != "B14" && mode != "B15") {
+    } else if (mode == "train") {
         for (int *p :
              {&w.flush, &w.pairs, &w.pungs, &w.outs, &w.risk, &w.claim, &w.keepPair, &w.keepTriplet,
               &w.shortSuit, &w.openingPair, &w.openingTriplet, &w.openingLink, &w.gift})
@@ -246,7 +250,7 @@ int main(int argc, char **argv) {
     for (int seed = first; seed < first + count; ++seed)
         for (int s = 0; s < 4; ++s) {
             try {
-                play(sc, seed, s, mode, lineup == "strong" ? 2 : lineup == "mixed", w, style, balance);
+                play(sc, rule == "cs-v1" ? regional::Changsha::Legacy : regional::Changsha::Gold, seed, s, mode, lineup == "strong" ? 2 : lineup == "mixed", w, style, balance);
             } catch (const std::exception &e) {
                 std::cerr << seed << ' ' << s << ' ' << e.what() << '\n';
                 return 1;

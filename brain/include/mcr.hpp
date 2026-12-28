@@ -46,6 +46,9 @@ struct View {
     Counts lastDiscard{};
     Seats lastTurn{};
     RegionalRiver river{};
+    bool gold = false;
+    Seats lockedSeats{}, passedValue{};
+    int dealer = 0, secondTile = -1;
     int previousLiability=0; // own settled discard/rob payments, excluding self draws
     Exchange exchanged{}; // only this player’s own exchange
 };

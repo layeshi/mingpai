@@ -59,7 +59,7 @@ int main(int argc, char **argv) {
                     continue;
                 if (p.to == seat) {
                     win = 1;
-                    high = p.amount >= (sc ? 2 : 6);
+                    high = p.big;
                     drawn = p.reason == "SELF";
                     pointsReceived += p.amount;
                     auto h = v.hand;

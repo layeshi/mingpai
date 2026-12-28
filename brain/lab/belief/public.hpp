@@ -12,7 +12,7 @@ struct Public {
             status = 1;
             return;
         }
-        remaining = v.left[0] + 2;
+        remaining = v.left[0] + (v.gold ? 0 : 2);
         int total = 0, required = remaining;
         for (int t = 0; t < 27; t++) {
             unseen[t] = 4 - v.visible[t] - v.hand[t];

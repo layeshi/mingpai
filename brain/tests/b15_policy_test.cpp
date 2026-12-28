@@ -126,15 +126,9 @@ int exercise(bool sc, int first) {
     for (int seed = first; seed < first + 12; seed++) {
         auto wall = shuffleWall(108, seed);
         regional::Table a(sc, wall);
-        // Up to four kongs per player take replacements from the front,
-        // after both reserved birds. Leave all 16 replacements untouched.
-        if (sc)
-            std::reverse(wall.begin() + 16, wall.begin() + 34);
-        else {
-            std::reverse(wall.begin() + 18, wall.begin() + 34);
-            std::swap(wall[0], wall[18]);
-            std::swap(wall[1], wall[19]);
-        }
+        // The base policy takes one tail replacement per kong. There are
+        // no reserved birds in cs-v2, so both variants must keep the tail.
+        std::reverse(wall.begin() + 16, wall.begin() + 34);
         regional::Table b(sc, wall);
         int seat = seed % 4;
         while (!a.done() && a.view(seat).left[0] > 34) {

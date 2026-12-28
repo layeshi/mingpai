@@ -28,7 +28,8 @@ def validate_sources(records):
         require(isinstance(record, dict), "记录须为对象")
         require(
             record.get("rule") in RULES
-            and record.get("version") == record["rule"] + "-v1",
+            and (record.get("version") == record["rule"] + "-v1"
+                 or (record["rule"] == "cs" and record.get("version") == "cs-v2")),
             "桌规不支持",
         )
         require(
@@ -86,8 +87,10 @@ def validate_sources(records):
 @contextmanager
 def judge(binary, rule, tiles, policy, seat):
     require(
-        rule in RULES
-        and (policy in ("B10", "B11", "B12", "B13", "B14", "base") or (policy == "B15" and rule == "sc"))
+        rule in (*RULES, "cs-v2")
+        and (policy in ("B10", "B11", "B12", "B13", "B14", "base")
+             or (policy == "B15" and rule == "sc")
+             or (policy == "CS2" and rule == "cs-v2"))
         and seat in range(-1, 4),
         "玩法或策略无效",
     )
@@ -192,6 +195,8 @@ def play(binary, rule, tiles, policy, seat, agent=None, record=None, branch=None
         or (record and seat == branch[1] and 0 <= branch[0] < len(record["moves"])),
         "分支无效",
     )
+    if record and record.get("version") == "cs-v2":
+        rule = "cs-v2"
     with judge(binary, rule, tiles, "base" if agent else policy, focus) as advance:
         frame = advance()
         while "scores" not in frame:
@@ -240,8 +245,8 @@ def play(binary, rule, tiles, policy, seat, agent=None, record=None, branch=None
             "groups": dict(Counter(v["actual"].split()[0] for v in choices)),
         }
     return frame | {
-        "rule": rule,
-        "version": rule + "-v1",
+        "rule": "cs" if rule == "cs-v2" else rule,
+        "version": rule if rule == "cs-v2" else rule + "-v1",
         "origin": "mingju-local",
         "kind": "simulation",
         "authorized": True,

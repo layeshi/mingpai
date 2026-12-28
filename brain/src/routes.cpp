@@ -131,7 +131,7 @@ RouteInput routeInput(const View &v, const Counts &h, const vector<Pack> &packs)
                 }
                 if (waitsMask & bit) {
                     ++cards[t];
-                    int amount = points(cards, packs, missing);
+                    int amount = points(cards, packs, missing, v.gold);
                     --cards[t];
                     if (!amount)
                         continue;

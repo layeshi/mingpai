@@ -87,6 +87,7 @@ class Experiment:
         self.start = time.monotonic()
         out.mkdir(parents=True, exist_ok=False)
         self.manifest = {
+            "versions": {"cs": "cs-v2", "sc": "sc-v1"},
             "workers": WORKERS,
             "seconds": SECONDS,
             "binary": digest(binary),
@@ -97,6 +98,8 @@ class Experiment:
                 for name in (
                     "src/attack.cpp",
                     "src/regional.cpp",
+                    "src/changsha.cpp",
+                    "include/regional.hpp",
                     "src/learnt.cpp",
                     "src/practice.cpp",
                     "lab/regional_score.cpp",
@@ -111,7 +114,7 @@ class Experiment:
         left = self.start + SECONDS - time.monotonic()
         if left <= 0 or (self.out / "stop").exists():
             raise RuntimeError("stopped")
-        cmd = [self.binary, rule, str(first), str(count), mode, lineup]
+        cmd = [self.binary, "cs-v2" if rule == "cs" else rule, str(first), str(count), mode, lineup]
         try:
             raw = subprocess.check_output(
                 cmd,

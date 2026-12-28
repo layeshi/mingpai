@@ -32,7 +32,7 @@ Outcome continuation(regional::Table t, int seat, Replies actions) {
         if (p.reason != "SHOW") {
             if (p.to == seat)
                 throw std::logic_error("passive win");
-            big |= p.amount >= 6;
+            big |= p.big;
         }
     return {float(turns >= 1), float(turns >= 2), float(turns >= 4), float(turns >= 6),
             float(turns >= 9), float(big),        turns / 14.f,      discards / 54.f};

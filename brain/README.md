@@ -4,6 +4,22 @@
 
 `basic-v1` 计算门清常规形牌效，`mcr-v1` 支持无花复式国标。共享核心由 C++17 实现，研究台用 Python 标准库和本地网页，不需要网络服务或模型。
 
+## 长沙训练桌规
+
+新训练对局默认使用 [cs-v2 长沙麻将训练规则](../docs/mahjong-brain/12-changsha-training-rules.md)，参考[黄金岛官方说明](https://www.80166.com/guide/rule/csmj.html)。`regional_score` 的 `cs` 与 `cs-v2` 等价。复核 B12 至 B15 的历史成绩时显式指定 `cs-v1`。旧牌谱、桌面竞技场和手机练习的原有 v1 入口仍按原规则运行。策略编号不代表已在新版重新训练或验收。
+
+[CS2](evidence/cs-v2/README.md) 是在新版牌墙上训练的长沙桌面策略，保留 762 的普通弃牌，学习吃碰、普通接和、杠与海底选择。[训练、复测和归档核查命令](evidence/cs-v2/reproduce.md)可在项目根目录运行。以下命令使用已导出的权重。
+
+```sh
+cmake -S brain -B build/cs-v2 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build build/cs-v2 --target regional_score region_exam changsha_test --parallel 4
+build/cs-v2/changsha_test
+build/cs-v2/regional_score cs-v2 9090 1 CS2 base
+build/cs-v2/regional_score cs-v2 9090 1 B14 base
+```
+
+每盘净分含起手胡和全部扎鸟。训练输出的 `show` 只记起手胡未乘鸟的净收支，`birds` 汇总每笔支付的鸟分增量，含起手胡。不能用收款金额反推大胡。不同规则的样本、评分表和模型成绩应分开保存。
+
 ## 在项目根目录运行
 
 需要 CMake 3.18 及以上、C++17 编译器和 Python 3。使用独立构建目录，避免覆盖概念片素材。

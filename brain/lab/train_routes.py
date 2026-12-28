@@ -88,6 +88,8 @@ def train(binary, folder, start, forecast=False, stage=None):
         "src/routes.cpp",
         "src/value.cpp",
         "src/regional.cpp",
+        "src/changsha.cpp",
+        "include/regional.hpp",
         "src/suit_fit.hpp",
         "lab/route_samples.cpp",
         "lab/train_value.py",
@@ -116,6 +118,7 @@ def train(binary, folder, start, forecast=False, stage=None):
     out.mkdir()
     plan = {
         "binary": digest(binary),
+        "versions": {"cs": "cs-v2", "sc": "sc-v1"},
         "sources": {p: digest(ROOT / p) for p in sources},
         "first": first if stage else seeds,
         "deals": deals,

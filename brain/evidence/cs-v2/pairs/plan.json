@@ -1,0 +1,14 @@
+{
+  "binary": "d11364c63161a4f53cc4826dc2ff4fa788047d9504766c312429bbf5e451a905",
+  "versions": {
+    "cs": "cs-v2",
+    "sc": "sc-v1"
+  },
+  "args": [],
+  "first": 161000000,
+  "count": 98304,
+  "batch": 256,
+  "workers": 8,
+  "seconds": 3600,
+  "numpy": "2.5.5"
+}

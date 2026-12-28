@@ -29,22 +29,26 @@ EVENTS = np.asarray(
 SCALE = np.array([0.25, 1.5, 2.5, 2, 0.4, 1, 2, 0.5], "f")
 
 
-def unmap(outcomes):
+def unmap(outcomes, paid_big=None):
     net, win, big, deal, cost, self_draw, high_draw, paid = outcomes.T
+    legacy = paid_big is None
+    if legacy:
+        paid_big = (cost == 6) | (net == -6)
     result = np.column_stack(
         (
             win - self_draw - big + high_draw,
             big - high_draw,
             self_draw - high_draw,
             high_draw,
-            deal * (cost == 1),
-            deal * (cost == 6),
-            paid * (net == -1),
-            paid * (net == -6),
+            deal * (1 - paid_big),
+            deal * paid_big,
+            paid * (1 - paid_big),
+            paid * paid_big,
         )
     )
     assert np.isin(result, [0, 1]).all() and (result.sum(1) <= 1).all()
-    assert np.array_equal(result @ EVENTS.T, outcomes)
+    if legacy:
+        assert np.array_equal(result @ EVENTS.T, outcomes)
     return result
 
 
@@ -125,7 +129,10 @@ def run(folder):
     initial = [np.asarray(x, "f") for x in json.loads(source.read_text())["weights"]]
     x = train[:, :448].reshape(-1, 224).copy()
     old = prob(forward(x, initial)[2])
-    truth = unmap(train[:, 464:480].reshape(-1, 8))
+    version = train[:, 459]
+    assert np.all(version == 0) or np.all(version == 2)
+    paid_big = train[:, 457:459].reshape(-1) if version[0] == 2 else None
+    truth = unmap(train[:, 464:480].reshape(-1, 8), paid_big)
     target = (0.7 * truth + 0.3 * old).reshape(-1, 16)
     mu = x.mean(0, dtype="d").astype("f")
     sd = x.std(0, dtype="d").clip(0.015, None).astype("f")

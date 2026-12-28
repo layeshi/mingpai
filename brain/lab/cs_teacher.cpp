@@ -6,6 +6,7 @@
 #include "b15_cs.hpp"
 #include "practice.hpp"
 #include "regional.hpp"
+#include "cs_outcome.hpp"
 #include "../src/b15_plans.hpp"
 #include <fstream>
 #include <random>
@@ -79,13 +80,13 @@ void sample(int seed, bool old, std::ofstream &out) {
         if (p.reason != "SHOW") {
             if (p.to == seat) {
                 y[0] = 1;
-                y[1] = p.amount >= 6;
+                y[1] = p.big;
                 y[2] = p.reason == "SELF";
                 y[3] = y[1] * y[2];
             } else if (p.from == seat) {
                 y[4] = p.reason != "SELF";
                 y[5] = p.reason == "SELF";
-                y[6] = p.amount >= 6;
+                y[6] = std::max(y[6],float(p.big));
             }
         }
     auto end = g.snapshot(seat);
@@ -99,7 +100,7 @@ void sample(int seed, bool old, std::ofstream &out) {
         y[7] = !(mask & (mask - 1)) && end.tile / 9 == __builtin_ctz(mask);
         y[8] = !y[7] && !end.packs.empty();
     }
-    y[9] = y[0] + 5 * y[1] + 2 * y[2] + 10 * y[3] - y[4] - y[5] - 5 * y[6];
+    y[9] = sampled::utility(g,seat)[0];
     for (auto &row : rows) {
         y[10] = row.hit;
         y[11] = (draws - row.draws) / 15.f;

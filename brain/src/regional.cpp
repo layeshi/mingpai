@@ -32,7 +32,8 @@ bool contains(const vector<string> &v, const string &a) {
     return std::find(v.begin(), v.end(), a) != v.end();
 }
 } // namespace
-int points(const Counts &h, const vector<Pack> &packs, int missing) {
+int handScore(const Counts &h, const vector<Pack> &packs, int missing, bool gold) {
+    bool jiang = gold && missing < 0, allOpen = jiang && packs.size() == 4;
     if (has(h, missing)) return 0;
     int mask = 0;
     bool seven = packs.empty(), triples = true;
@@ -40,11 +41,14 @@ int points(const Counts &h, const vector<Pack> &packs, int missing) {
         if (h[i]) {
             mask |= 1 << (i / 9);
             if (h[i] % 2) seven = false;
+            jiang &= pairRank(i);
         }
     for (auto p : packs) {
         if (p.tile / 9 == missing) return 0;
         mask |= 1 << (p.tile / 9);
         if (p.type == 1) triples = false;
+        jiang &= p.type != 1 && pairRank(p.tile);
+        allOpen &= p.offer != 0;
     }
     bool pure = (mask & (mask - 1)) == 0, normal = false, pung = false, eye = false;
     for (int i = 0; i < 27; i++)
@@ -57,11 +61,19 @@ int points(const Counts &h, const vector<Pack> &packs, int missing) {
                 pung |= triples && groups(rest, true);
             }
         }
+    if (gold && missing < 0) {
+        int big = int(jiang) + int(pure && (normal || seven)) + int(seven) + int(pung) + int(allOpen && normal);
+        return big ? 6 * big : int(eye);
+    }
     if (!seven && !normal) return 0;
     if (missing < 0) return pure || seven || pung ? 6 : eye ? 1 : 0;
     return 1 << ((pure ? 2 : 0) + (seven || pung));
 }
-int ready(Counts h, const vector<Pack> &p, int m) {
+int points(const Counts &h, const vector<Pack> &p, int m, bool gold) {
+    int n = handScore(h, p, m, gold);
+    return m < 0 ? std::min(n, 6) : n;
+}
+int ready(Counts h, const vector<Pack> &p, int m, bool gold) {
     int best = 0;
     for (int i = 0; i < 27; i++) {
         int own = h[i];
@@ -71,21 +83,33 @@ int ready(Counts h, const vector<Pack> &p, int m) {
                                     : 0;
         if (own >= 4) continue;
         ++h[i];
-        best = std::max(best, points(h, p, m));
+        best = std::max(best, points(h, p, m, gold));
         --h[i];
     }
     return best;
 }
-Table::Table(bool sichuan, const vector<int> &w) : sc(sichuan), wall(w), phase(sc ? "SWAP" : "START") {
+Table::Table(bool sichuan, const vector<int> &w, Changsha version, int dealerSeat)
+    : sc(sichuan), gold(!sc && version == Changsha::Gold), dealer(dealerSeat), wall(w),
+      phase(sc ? "SWAP" : "START") {
+    if (dealer < 0 || dealer > 3 || (!gold && dealer)) throw std::invalid_argument("dealer");
     Counts n{};
     if (w.size() != 108) throw std::invalid_argument("wall");
     for (int t : w)
         if (t < 0 || t >= 27 || ++n[t] > 4) throw std::invalid_argument("tiles");
-    for (auto &h : hands)
+    if (gold)
+        for (int t : w) diceState = (diceState ^ unsigned(t + 1)) * 16777619u;
+    actor = dealer;
+    for (int s = 0; s < 4; s++)
         for (int i = 0; i < 13; i++) {
+            auto &h = hands[(dealer + s) % 4];
             ++h[wall.back()];
             wall.pop_back();
         }
+    if (gold) {
+        firstDraw = wall.back();
+        ++hands[dealer][firstDraw];
+        wall.pop_back();
+    }
 }
 View Table::view(int s) const {
     if (done()) throw std::invalid_argument("view");
@@ -100,6 +124,11 @@ View Table::snapshot(int s) const {
         if (i != s)
             for (int t = 0; t < 27; t++)
                 v.visible[t] += shown[i][t];
+    if (gold && phase == "START" && mine) v.tile = firstDraw;
+    v.gold = gold;
+    v.dealer = dealer;
+    v.passedValue[s] = passedValue[s];
+    for (int i = 0; i < 4; ++i) v.lockedSeats[i] = locked[i];
     v.discarded = discarded;
     v.lack = missing;
     v.retired = out;
@@ -137,10 +166,29 @@ View Table::snapshot(int s) const {
         return v;
     }
     if (phase == "START") {
+        if (gold) {
+            if (openingKinds(h)) a.push_back("SHOW");
+            return v;
+        }
         bool eye = false;
         for (int i = 0; i < 27; i++)
             eye |= h[i] && pairRank(i);
         if (!eye || *std::max_element(h.begin(), h.end()) == 4) a.push_back("SHOW");
+        return v;
+    }
+    if (phase == "SEA") {
+        if (mine) a.push_back("TAKE");
+        return v;
+    }
+    if (phase == "BLOOM" || phase == "CANNON") {
+        v.secondTile = secondTile;
+        if (mine == (phase == "BLOOM")) {
+            v.fan.total = offerValue(s);
+            if (v.fan.total > passedValue[s]) {
+                if (!goldValue(s, tile)) std::swap(v.tile, v.secondTile);
+                a.push_back("HU");
+            }
+        }
         return v;
     }
     bool discard = phase == "DISCARD";
@@ -150,14 +198,14 @@ View Table::snapshot(int s) const {
     if (!discard && !forced && (mine || !passed[s])) {
         auto test = h;
         if (!mine) ++test[tile];
-        v.fan.total = points(test, packs[s], m);
-        if (v.fan.total) a.push_back("HU");
+        v.fan.total = gold ? goldValue(s, tile) : points(test, packs[s], m, false);
+        if (v.fan.total > passedValue[s]) a.push_back("HU");
     }
     if (mine)
         for (int i = 0; i < 27; i++)
-            if (h[i] && (!forced || i / 9 == m) && (!locked[s] || i == tile))
+            if (h[i] && (!forced || i / 9 == m) && ((!locked[s] && seaTile < 0) || i == tile))
                 a.push_back("PLAY " + code(i));
-    if (discard || phase == "ROB" || forced || locked[s] || left() <= 0) return v;
+    if (discard || phase == "ROB" || forced || (locked[s] && !gold) || left() <= 0) return v;
     auto add = [&](int t, int n) {
         auto p = packs[s];
         auto rest = h;
@@ -166,19 +214,20 @@ View Table::snapshot(int s) const {
             for (auto &pack : p)
                 if (pack.type == 2 && pack.tile == t) pack.type = 3;
         } else
-            p.push_back({3, t, 1});
-        a.push_back(string(sc ? "GANG " : "BU ") + code(t));
-        if (!sc && ready(rest, p, m)) a.push_back("OPEN " + code(t));
+            p.push_back({3, t, gold && n == 4 ? 0 : 1});
+        if (!locked[s]) a.push_back(string(sc ? "GANG " : "BU ") + code(t));
+        if (!sc && (!gold || left() >= 2) && ready(rest, p, m, gold))
+            a.push_back("OPEN " + code(t));
     };
     if (mine) {
         for (int i = 0; i < 27; i++)
-            if (h[i] == 4) add(i, 4);
+            if (h[i] == 4 && ((!locked[s] && seaTile < 0) || i == tile)) add(i, 4);
         for (auto p : packs[s])
-            if (p.type == 2 && h[p.tile]) add(p.tile, 1);
+            if (p.type == 2 && h[p.tile] && (!locked[s] || p.tile == tile)) add(p.tile, 1);
     } else if (tile / 9 != m) {
-        if (h[tile] >= 2) a.push_back("PENG");
+        if (!locked[s] && h[tile] >= 2) a.push_back("PENG");
         if (h[tile] == 3) add(tile, 3);
-        if (!sc && s == (actor + 1) % 4)
+        if (!sc && !locked[s] && s == (actor + 1) % 4)
             for (int i = tile - 1; i <= tile + 1; i++)
                 if (i >= 0 && i / 9 == tile / 9 && i % 9 >= 1 && i % 9 <= 7) {
                     auto r = h;
@@ -198,6 +247,12 @@ void Table::remove(int s, int t) {
     shown[s][t] = std::min(shown[s][t], hands[s][t]);
 }
 void Table::draw(int s, bool tail) {
+    if (gold && left() == 1 && !tail && phase != "SEA") {
+        phase = "SEA";
+        actor = s;
+        tile = -1;
+        return;
+    }
     if (left() <= 0) {
         if (sc) {
             Seats values{};
@@ -214,9 +269,11 @@ void Table::draw(int s, bool tail) {
     actor = s;
     phase = "DRAW";
     passed[s] = false;
+    passedValue[s] = 0;
+    if (gold && left() == 1) seaTile = wall.back();
     if (tail) {
-        tile = wall[sc ? 0 : 2];
-        wall.erase(wall.begin() + (sc ? 0 : 2));
+        tile = wall[sc || gold ? 0 : 2];
+        wall.erase(wall.begin() + (sc || gold ? 0 : 2));
     } else {
         tile = wall.back();
         wall.pop_back();
@@ -241,7 +298,7 @@ void Table::kong(int s, int t, int n, bool lock) {
         for (auto &p : packs[s])
             if (p.tile == t && p.type == 2) p.type = 3;
     } else
-        packs[s].push_back({3, t, 1});
+        packs[s].push_back({3, t, gold && n == 4 ? 0 : 1});
     visible[t] += n;
     if (sc) {
         if (n == 3)
@@ -251,19 +308,24 @@ void Table::kong(int s, int t, int n, bool lock) {
                 if (i != s && !out[i]) pay(i, s, n == 4 ? 2 : 1, "GANG");
     }
     locked[s] = lock;
-    draw(s, true);
+    if (gold && lock) openPair(s);
+    else draw(s, true);
 }
 void Table::win(int s, bool self) {
     auto h = hands[s];
     if (!self) ++h[tile];
-    int amount = points(h, packs[s], missing[s]);
+    int amount = points(h, packs[s], missing[s], false);
+    int base = amount;
     if (!sc) {
         amount *= 1 + int(wall[0] % 9 % 4 == s) + int(wall[1] % 9 % 4 == s);
         history.push_back("BIRD " + code(wall[0]) + " " + code(wall[1]));
     }
     for (int i = 0; i < 4; i++)
-        if (i != s && !out[i] && (self || i == actor))
+        if (i != s && !out[i] && (self || i == actor)) {
             pay(i, s, amount, self ? "SELF" : phase == "ROB" ? "ROB" : "HU");
+            ledger.back().birdBonus = amount - base;
+            ledger.back().big = base >= (sc ? 2 : 6);
+        }
     history.push_back(to_string(s) + " HU " + code(tile));
     out[s] = true;
 }
@@ -274,6 +336,7 @@ void Table::advance(const Replies &r) {
         views[s] = view(s);
         if (!contains(views[s].legal, r[s])) throw std::invalid_argument("action " + r[s]);
     }
+    if (gold && advanceGold(r, views)) return;
     if (phase == "SWAP") {
         array<Counts, 4> received{};
         for (int s = 0; s < 4; s++) {
@@ -377,6 +440,16 @@ void Table::advance(const Replies &r) {
         actor = s;
         tile = -1;
         phase = "DISCARD";
+    } else if (gold) {
+        int count = s == actor ? hands[s][t] : 3;
+        if (op == "OPEN") roll();
+        if (count == 1 || (count == 3 && op == "OPEN")) {
+            actor = s;
+            pending = op;
+            pendingCount = count;
+            tile = t;
+            phase = "ROB";
+        } else kong(s, t, count, op == "OPEN");
     } else if (s == actor && hands[s][t] == 1) {
         phase = "ROB";
         tile = t;
@@ -387,7 +460,7 @@ void Table::advance(const Replies &r) {
 Decision choose(const View &v, int m, bool shared) {
     const auto &a = v.legal;
     if (a.size() == 1) return {a[0], "only"};
-    for (string op : {"HU", "SHOW"})
+    for (string op : {"HU", "SHOW", "TAKE"})
         if (contains(a, op)) return {op, "rule"};
     if (v.phase == "SWAP" || v.phase == "LACK") {
         int best = 10000;
@@ -427,7 +500,7 @@ Decision choose(const View &v, int m, bool shared) {
         int t = parse(x.substr(5));
         auto h = v.hand;
         --h[t];
-        int value = 100 * ready(h, v.packs, m) - h[t] * (m < 0 && pairRank(t) ? 9 : 5);
+        int value = 100 * ready(h, v.packs, m, v.gold) - h[t] * (m < 0 && pairRank(t) ? 9 : 5);
         for (int i : {-2, -1, 1, 2})
             if (t + i >= 0 && (t + i) / 9 == t / 9) value -= h[t + i] * (3 - std::abs(i));
         if (m >= 0) value += v.visible[t];

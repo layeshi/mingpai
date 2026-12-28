@@ -5,6 +5,7 @@
 #include "b13.hpp"
 #include "b14.hpp"
 #include "b15_sichuan.hpp"
+#include "cs_v2/policy.hpp"
 #include "regional.hpp"
 #include <chrono>
 #include <iostream>
@@ -32,15 +33,16 @@ void run() {
     string rule, policy;
     int focus;
     check(bool(cin >> rule >> policy >> focus));
-    check((rule == "sc" || rule == "cs") && (policy == "B10" || policy == "B11" ||
+    check((rule == "sc" || rule == "cs" || rule == "cs-v2") && (policy == "B10" || policy == "B11" ||
                                             policy == "B12" || policy == "B13" ||
                                             policy == "B14" || policy == "base" ||
-                                            (policy == "B15" && rule == "sc")));
+                                            (policy == "B15" && rule == "sc") ||
+                                            (policy == "CS2" && rule == "cs-v2")));
     check(focus >= -1 && focus < 4);
     vector<int> wall(108);
     for (auto &t : wall)
         check(bool(cin >> t));
-    regional::Table table(rule == "sc", wall);
+    regional::Table table(rule == "sc", wall, rule == "cs-v2" ? regional::Changsha::Gold : regional::Changsha::Legacy);
     string line;
     getline(cin, line);
     for (int i = 0; !table.done(); i++) {
@@ -52,6 +54,7 @@ void run() {
             auto start = chrono::steady_clock::now();
             auto d = (policy == "base" || (focus != -1 && focus != s))
                          ? regional::choose(v, v.lack[s])
+                         : policy == "CS2" ? regional::gold::play(v)
                          : policy == "B15" ? regional::b15Sichuan(v)
                          : policy == "B14" ? regional::b14(v)
                          : policy == "B13" ? regional::b13(v)

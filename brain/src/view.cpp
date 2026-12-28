@@ -49,7 +49,7 @@ std::string analyze(std::string_view snapshot) {
     auto header = split(line);
     if (header.size() != 7 && !(header.size()==8 && header[0]=="mcr-v1")) return "error header";
     const auto& rule = header[0];
-    const bool local = rule == "cs-v1" || rule == "sc-v1";
+    const bool local = rule == "cs-v1" || rule == "cs-v2" || rule == "sc-v1";
     if (!local && rule != "basic-v1" && rule != "mcr-v1") return "error rule";
     for (int i = 1; i <= 3; ++i)
         if (number(header[i]) < 1) return "error version";
@@ -157,7 +157,7 @@ std::string analyze(std::string_view snapshot) {
     }
     if (local) {
         int missing=rule=="sc-v1"?int(suits.find(header[6])):-1;
-        if(discard&&regional::points(hand,{},missing))return "win "+rule;
+        if(discard&&regional::points(hand,{},missing,rule == "cs-v2"))return "win "+rule;
         bool forced=false;
         for(int t=0;t<27;t++)forced|=hand[t]&&t/9==missing;
         std::ostringstream out;out<<rule;
@@ -167,7 +167,7 @@ std::string analyze(std::string_view snapshot) {
             if(d>=0)--h[d];
             out<<"\n"<<(d<0?"draw":label(d));
             for(int t=0;t<27;t++)if(known[t]<4){
-                ++h[t];if(regional::points(h,{},missing))out<<" "<<label(t)<<"="<<4-known[t];--h[t];
+                ++h[t];if(regional::points(h,{},missing,rule == "cs-v2"))out<<" "<<label(t)<<"="<<4-known[t];--h[t];
             }
         }
         return out.str();

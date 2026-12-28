@@ -1,3 +1,4 @@
+#include "archive_profile.hpp"
 // Generate training labels only from executed public moves and settlement.
 // Each seed contributes one deal, with the learner's seat rotating.
 #include "b12.hpp"
@@ -20,9 +21,9 @@ template <size_t N> void write(std::ofstream &file, const array<float, N> &r) {
     if (!file)
         throw std::runtime_error("training output");
 }
-void sample(bool sc, const ValueModel *parent, int seed, std::ofstream &hand, std::ofstream &risk) {
+void sample(Changsha version, bool sc, const ValueModel *parent, int seed, std::ofstream &hand, std::ofstream &risk) {
     const int seat = seed % 4;
-    regional::Table table(sc, shuffleWall(108, seed));
+    regional::Table table(sc, shuffleWall(108, seed), version);
     std::vector<Record> states;
     // Vary the balance of big hands, speed, exposure and calls to cover
     // post-discard shapes both inside and outside the B12 distribution.
@@ -104,7 +105,7 @@ void sample(bool sc, const ValueModel *parent, int seed, std::ofstream &hand, st
         for (size_t i = state.entry; i < table.transfers().size(); ++i) {
             const auto &p = table.transfers()[i];
             if (p.to == seat && (p.reason == "HU" || p.reason == "SELF" || p.reason == "ROB")) {
-                bool big = p.amount >= (sc ? 2 : 6);
+                bool big = p.big;
                 labels[0] = 1;
                 labels[1] = big;
                 labels[2] = sc && p.amount >= 4;
@@ -124,6 +125,7 @@ void sample(bool sc, const ValueModel *parent, int seed, std::ofstream &hand, st
 } // namespace
 
 int main(int argc, char **argv) {
+    const auto version = archiveProfile(argc, argv);
     if ((argc != 6 && argc != 7) || (string(argv[1]) != "cs" && string(argv[1]) != "sc"))
         return 2;
     ValueModel parent{};
@@ -137,5 +139,5 @@ int main(int argc, char **argv) {
     int first = std::stoi(argv[2]), count = std::stoi(argv[3]);
     std::ofstream hand(argv[4], std::ios::binary), risk(argv[5], std::ios::binary);
     for (int seed = first; seed < first + count; ++seed)
-        sample(string(argv[1]) == "sc", argc == 7 ? &parent : nullptr, seed, hand, risk);
+        sample(version, string(argv[1]) == "sc", argc == 7 ? &parent : nullptr, seed, hand, risk);
 }

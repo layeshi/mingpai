@@ -43,7 +43,7 @@ Pay end(const Game &g, const View &v, int seat, const string &op) {
         for (auto &p : v.packs)
             mask |= 1 << (p.tile / 9);
         flush = __builtin_popcount(mask) == 1;
-        if (op != "HU" || points(h, v.packs, -1) != 6)
+        if (op != "HU" || v.fan.total < 6)
             throw std::logic_error("high");
     }
     int ron = y[2] - y[6];

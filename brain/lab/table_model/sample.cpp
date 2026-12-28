@@ -48,7 +48,7 @@ Labels label(const regional::Table &g, const View &v, bool check) {
             y[r][t][0] = n;
         }
     }
-    int n = v.left[0] + 2;
+    int n = v.left[0] + (v.gold ? 0 : 2);
     if (std::accumulate(stock.begin(), stock.end(), 0) != n)
         throw std::logic_error("size");
     for (int r = 0; r < 3; r++) {

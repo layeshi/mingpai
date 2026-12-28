@@ -141,7 +141,7 @@ struct Rank {
             if (!pool[t])
                 continue;
             ++h[t];
-            int pay = points(h, packs, missing);
+            int pay = points(h, packs, missing, v.gold);
             --h[t];
             if (pay) {
                 n += pool[t];
@@ -173,7 +173,7 @@ Decision rankAction(const View &v, const Weights &w) {
         throw std::invalid_argument("no legal action");
     if (v.legal.size() == 1)
         return {v.legal.front(), "only"};
-    for (auto op : {"HU", "SHOW"})
+    for (auto op : {"HU", "SHOW", "TAKE"})
         if (std::find(v.legal.begin(), v.legal.end(), op) != v.legal.end())
             return {op, "rule"};
     if (v.phase == "SWAP" || v.phase == "LACK")

@@ -1,0 +1,17 @@
+{
+  "rule": "cs-v2",
+  "layers": [
+    256,
+    80,
+    40,
+    8
+  ],
+  "epochs": 16,
+  "seed": 281226,
+  "train_pairs": 331684,
+  "held_pairs": 30443,
+  "gradient_error": 3.489511901655362e-08,
+  "inputs": 256,
+  "trainer": "d36aa7be3249d901caf37e3c727f38378ecadc0d79c9619e05d576943a0cb304",
+  "numpy": "2.5.5"
+}
