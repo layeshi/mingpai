@@ -1094,13 +1094,19 @@ function showInventory(data) {
   }
 }
 const practice =
-  typeof ReplayBook !== "undefined"
-    ? new ReplayBook()
-    : typeof PracticeBook === "undefined"
-      ? null
-      : new PracticeBook();
+  typeof TurnBook !== "undefined"
+    ? new TurnBook()
+    : typeof ReplayBook !== "undefined"
+      ? new ReplayBook()
+      : typeof PracticeBook === "undefined"
+        ? null
+        : new PracticeBook();
 const teaching =
-  typeof Teaching === "undefined" ? null : new Teaching(practice);
+  typeof TurnReview !== "undefined"
+    ? new TurnReview(practice)
+    : typeof Teaching === "undefined"
+      ? null
+      : new Teaching(practice);
 let lastBoard = "";
 function closePracticeEditor() {
   $("practiceEditor").hidden = true;
@@ -1391,8 +1397,13 @@ function renderPractice() {
     list.textContent = "没有待核对的记录。";
 }
 function recordPractice(row) {
-  if (!practice || !["v17", "v18"].includes(row.profile) || row.duplicate)
+  if (
+    !practice ||
+    !["v17", "v18", "v182"].includes(row.profile) ||
+    row.duplicate
+  )
     return;
+  if (practice.rule != null && teaching?.request) teaching.invalidate();
   const before = practice.entries;
   practice.ingest(row);
   if (practice.entries !== before) resetPractice(false);
@@ -2096,7 +2107,9 @@ async function infer(source) {
     $("version").textContent =
       data.profile === "v07"
         ? "V07 · 本机双模型"
-        : (data.profile || "v06").toUpperCase() + " · 本机识别";
+        : data.profile === "v182"
+          ? "V18.2 · 本机识别"
+          : (data.profile || "v06").toUpperCase() + " · 本机识别";
     $("status").textContent = data.ms + " ms · 本机推理";
     if (running) {
       if (nextSample() >= video.duration - 0.0005) pause();

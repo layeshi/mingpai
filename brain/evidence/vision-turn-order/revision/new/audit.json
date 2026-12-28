@@ -1,0 +1,676 @@
+[
+  {
+    "seed": 2121219,
+    "rule": "cs",
+    "slot": 0,
+    "group": "rounds",
+    "all": {
+      "actual": 3,
+      "v181": 1,
+      "v182": 1
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": []
+  },
+  {
+    "seed": 2131749,
+    "rule": "sc",
+    "slot": 1,
+    "group": "rounds",
+    "all": {
+      "actual": 7,
+      "v181": 3,
+      "v182": 6
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 3,
+        "v181": 3,
+        "v182": 3
+      },
+      "1": {
+        "actual": 2,
+        "v181": 0,
+        "v182": 1
+      },
+      "2": {
+        "actual": 2,
+        "v181": 0,
+        "v182": 2
+      }
+    },
+    "changed": [
+      {
+        "frame": 457,
+        "prior": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "current": "",
+        "prior_valid": 0,
+        "valid": 1
+      },
+      {
+        "frame": 517,
+        "prior": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "current": "",
+        "prior_valid": 0,
+        "valid": 1
+      },
+      {
+        "frame": 560,
+        "prior": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "current": "",
+        "prior_valid": 0,
+        "valid": 1
+      }
+    ],
+    "confirmations": [
+      {
+        "frame": 379,
+        "seat": 2,
+        "kind": "self",
+        "restored": 3,
+        "error": ""
+      },
+      {
+        "frame": 504,
+        "seat": 3,
+        "kind": "self",
+        "restored": 2,
+        "error": ""
+      }
+    ],
+    "late_links": [],
+    "misses": []
+  },
+  {
+    "seed": 2142079,
+    "rule": "cs",
+    "slot": 2,
+    "group": "rounds",
+    "all": {
+      "actual": 2,
+      "v181": 2,
+      "v182": 2
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": []
+  },
+  {
+    "seed": 2151515,
+    "rule": "sc",
+    "slot": 3,
+    "group": "rounds",
+    "all": {
+      "actual": 8,
+      "v181": 1,
+      "v182": 1
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 1,
+        "v181": 1,
+        "v182": 1
+      },
+      "1": {
+        "actual": 7,
+        "v181": 0,
+        "v182": 0
+      },
+      "2": {
+        "actual": 0,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 105.36898,
+        "seat": 3,
+        "code": "W9",
+        "visibility": "visible",
+        "outcome": "missed"
+      },
+      {
+        "time": 114.48174,
+        "seat": 2,
+        "code": "W1",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ]
+  },
+  {
+    "seed": 2160752,
+    "rule": "cs",
+    "slot": 4,
+    "group": "rounds",
+    "all": {
+      "actual": 3,
+      "v181": 0,
+      "v182": 0
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 40.65374,
+        "seat": 1,
+        "code": "B9",
+        "visibility": "review",
+        "outcome": "unreported"
+      }
+    ]
+  },
+  {
+    "seed": 2170034,
+    "rule": "sc",
+    "slot": 5,
+    "group": "rounds",
+    "all": {
+      "actual": 7,
+      "v181": 3,
+      "v182": 4
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 3,
+        "v181": 3,
+        "v182": 3
+      },
+      "1": {
+        "actual": 4,
+        "v181": 0,
+        "v182": 1
+      },
+      "2": {
+        "actual": 0,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [
+      {
+        "frame": 456,
+        "prior": "本人回合与出牌顺序不符",
+        "current": "",
+        "prior_valid": 0,
+        "valid": 1
+      }
+    ],
+    "confirmations": [
+      {
+        "frame": 443,
+        "seat": 3,
+        "kind": "self",
+        "restored": 1,
+        "error": ""
+      }
+    ],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 96.34389,
+        "seat": 1,
+        "code": "W9",
+        "visibility": "visible",
+        "outcome": "missed"
+      },
+      {
+        "time": 127.61217,
+        "seat": 1,
+        "code": "T8",
+        "visibility": "visible",
+        "outcome": "missed"
+      },
+      {
+        "time": 137.90175,
+        "seat": 1,
+        "code": "B6",
+        "visibility": "review",
+        "outcome": "unreported"
+      }
+    ]
+  },
+  {
+    "seed": 2181136,
+    "rule": "cs",
+    "slot": 6,
+    "group": "rounds",
+    "all": {
+      "actual": 2,
+      "v181": 1,
+      "v182": 1
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": []
+  },
+  {
+    "seed": 2191260,
+    "rule": "sc",
+    "slot": 7,
+    "group": "rounds",
+    "all": {
+      "actual": 5,
+      "v181": 4,
+      "v182": 3
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 4,
+        "v181": 4,
+        "v182": 3
+      },
+      "1": {
+        "actual": 1,
+        "v181": 0,
+        "v182": 0
+      },
+      "2": {
+        "actual": 0,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [
+      {
+        "frame": 600,
+        "prior": "",
+        "current": "仍有 1 项待核对",
+        "prior_valid": 1,
+        "valid": 0
+      }
+    ],
+    "confirmations": [
+      {
+        "frame": 617,
+        "seat": 3,
+        "kind": "hu",
+        "restored": 0,
+        "error": ""
+      }
+    ],
+    "late_links": [],
+    "misses": []
+  },
+  {
+    "seed": 2231505,
+    "rule": "sc",
+    "slot": 1,
+    "group": "stress",
+    "all": {
+      "actual": 7,
+      "v181": 2,
+      "v182": 2
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 3,
+        "v181": 2,
+        "v182": 2
+      },
+      "1": {
+        "actual": 3,
+        "v181": 0,
+        "v182": 0
+      },
+      "2": {
+        "actual": 1,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [],
+    "confirmations": [
+      {
+        "frame": 634,
+        "seat": 2,
+        "kind": "hu",
+        "restored": 0,
+        "error": ""
+      }
+    ],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 104.7401,
+        "seat": 2,
+        "code": "T1",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ]
+  },
+  {
+    "seed": 2250569,
+    "rule": "sc",
+    "slot": 3,
+    "group": "stress",
+    "all": {
+      "actual": 6,
+      "v181": 2,
+      "v182": 2
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 4,
+        "v181": 2,
+        "v182": 2
+      },
+      "1": {
+        "actual": 1,
+        "v181": 0,
+        "v182": 0
+      },
+      "2": {
+        "actual": 1,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 91.53664,
+        "seat": 0,
+        "code": "B4",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ]
+  },
+  {
+    "seed": 2221252,
+    "rule": "cs",
+    "slot": 0,
+    "group": "stress",
+    "all": {
+      "actual": 3,
+      "v181": 2,
+      "v182": 2
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 44.50993,
+        "seat": 1,
+        "code": "W7",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ],
+    "target": {
+      "action": "PENG",
+      "seat": 1,
+      "start": 51.94968,
+      "end": 55.39662,
+      "code": "B4",
+      "book": [
+        {
+          "frame": 283,
+          "type": "set",
+          "seat": 1,
+          "codes": [
+            "B4",
+            "B4",
+            "B4"
+          ],
+          "pack": 3
+        },
+        {
+          "frame": 288,
+          "type": "play",
+          "seat": 1,
+          "codes": [
+            "W5"
+          ],
+          "pack": null
+        },
+        {
+          "frame": 376,
+          "type": "play",
+          "seat": 1,
+          "codes": [
+            "B2"
+          ],
+          "pack": null
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2260338,
+    "rule": "cs",
+    "slot": 4,
+    "group": "stress",
+    "all": {
+      "actual": 3,
+      "v181": 1,
+      "v182": 1
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 68.23818,
+        "seat": 3,
+        "code": "T1",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ],
+    "target": {
+      "action": "CHI",
+      "seat": 1,
+      "start": 36.97003,
+      "end": 40.93607,
+      "code": "W3",
+      "book": [
+        {
+          "frame": 211,
+          "type": "set",
+          "seat": 1,
+          "codes": [
+            "W2",
+            "W3",
+            "W4"
+          ],
+          "pack": 1
+        },
+        {
+          "frame": 216,
+          "type": "play",
+          "seat": 1,
+          "codes": [
+            "B9"
+          ],
+          "pack": null
+        },
+        {
+          "frame": 297,
+          "type": "play",
+          "seat": 1,
+          "codes": [
+            "B6"
+          ],
+          "pack": null
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2270981,
+    "rule": "sc",
+    "slot": 5,
+    "group": "stress",
+    "all": {
+      "actual": 6,
+      "v181": 3,
+      "v182": 4
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 3,
+        "v181": 3,
+        "v182": 3
+      },
+      "1": {
+        "actual": 2,
+        "v181": 0,
+        "v182": 1
+      },
+      "2": {
+        "actual": 1,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [
+      {
+        "frame": 565,
+        "prior": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "current": "",
+        "prior_valid": 0,
+        "valid": 1
+      }
+    ],
+    "confirmations": [
+      {
+        "frame": 534,
+        "seat": 3,
+        "kind": "hu",
+        "restored": 1,
+        "error": ""
+      },
+      {
+        "frame": 711,
+        "seat": 1,
+        "kind": "hu",
+        "restored": 0,
+        "error": ""
+      }
+    ],
+    "late_links": [],
+    "misses": [],
+    "target": {
+      "action": "UPGRADE",
+      "seat": 1,
+      "start": 118.34151,
+      "end": 119.50061,
+      "code": "T8",
+      "book": [
+        {
+          "frame": 613,
+          "type": "change",
+          "seat": 1,
+          "codes": [
+            "T8",
+            "T8",
+            "T8",
+            "T8"
+          ],
+          "pack": 1
+        },
+        {
+          "frame": 617,
+          "type": "play",
+          "seat": 1,
+          "codes": [
+            "T2"
+          ],
+          "pack": null
+        },
+        {
+          "frame": 677,
+          "type": "play",
+          "seat": 1,
+          "codes": [
+            "T3"
+          ],
+          "pack": null
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2280245,
+    "rule": "cs",
+    "slot": 6,
+    "group": "stress",
+    "all": {
+      "actual": 3,
+      "v181": 1,
+      "v182": 2
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [
+      {
+        "frame": 323,
+        "prior": "仍有 2 项待核对",
+        "current": "",
+        "prior_valid": 0,
+        "valid": 1
+      }
+    ],
+    "confirmations": [],
+    "late_links": [
+      {
+        "seat": 3,
+        "from": "play-219",
+        "take": 210,
+        "discard": 232,
+        "effective": 279
+      }
+    ],
+    "misses": [
+      {
+        "time": 28.35208,
+        "seat": 1,
+        "code": "T9",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ],
+    "target": {
+      "action": "PLAY",
+      "seat": 1,
+      "start": 27.45302,
+      "end": 28.35208,
+      "code": "T9",
+      "outcome": "missed"
+    }
+  }
+]

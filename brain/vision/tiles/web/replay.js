@@ -84,6 +84,7 @@ class ReplayBook extends BaseBook {
     const memory = row.memory;
     for (const u of memory.updates)
       if (u.kind === "seat_rechecked") this.seatRechecks.push(u);
+    this.observeTurn?.(row);
     const publicTiles = memory.items.filter((t) => t.zone !== "hand");
 
     this.current = {
@@ -165,7 +166,7 @@ class ReplayBook extends BaseBook {
     this.edit(key, { accepted: true });
     return key;
   }
-  replay(at = this.current, raw = false) {
+  replay(at = this.current, raw = false, rule = this.rule) {
     const edits = raw ? new Map() : this.edits;
     const entries = [
       ...this.entries,
@@ -192,10 +193,12 @@ class ReplayBook extends BaseBook {
           rechecked: u.observation,
         };
     }
+    this.linkCalls?.(entries, edits, at);
     const result = super.replay({ entries, warning: at?.blocked || "", edits });
     result.differences = differences(at?.publicTiles || [], result);
     if (result.differences.length && !result.blocked)
       result.blocked = "视觉与牌谱不一致";
+    if (this.checkOrder) return this.checkOrder(result, at, edits, rule);
     // A confirmed call takes the next turn. A jump might also mean a
     // retirement or a missed call. Do not guess which of these occurred.
     const gaps = [];
@@ -273,7 +276,7 @@ class ReplayBook extends BaseBook {
     });
   }
   confirmRecord(key) {
-    const { play, confirmation } = this.decision(key, "", "");
+    const { play, confirmation } = this.decision(key, this.rule || "", "");
     if (!confirmation) throw new Error("请先解决尚未核对的动作与来源");
     this.edit(play.editKey ?? key, { verified: confirmation });
   }
@@ -306,18 +309,20 @@ class ReplayBook extends BaseBook {
     if (play.correctedHand) at = this.frames.get(play.correctedHand.frame);
     const actual = play.codes[0];
     if (!at) return { play, actual, blocked: "未找到出牌前看清的整手牌" };
-    const q = this.replay(at);
+    const q = this.replay(at, false, rule);
     const hand = play.correctedHand?.codes ?? at.hand.map((t) => t.code);
     const { rivers } = q,
       melds = q.melds.map((groups) => groups.map((g) => g.codes));
     const data = { play, actual, at, hand, rivers, melds, record: q };
     const stopWith = (blocked) => ({ ...data, blocked });
-    if (q.pending || at.blocked === "换牌尚未确认") return stopWith(q.blocked);
+    if (q.pending || q.invalidOrder || at.blocked === "换牌尚未确认")
+      return stopWith(q.blocked);
     const prior = q.items.findLast(
       (e) => !e.ignored && !e.resolved && ["play", "set"].includes(e.type),
     );
-    const jump =
-      prior && (prior.type === "play" ? prior.seat !== 3 : prior.seat !== 0);
+    const jump = q.activeSeats
+      ? q.expected != null && q.expected !== 0
+      : prior && (prior.type === "play" ? prior.seat !== 3 : prior.seat !== 0);
     if (q.blocked || jump) {
       const confirmation = JSON.stringify([
         at.frame,
@@ -327,6 +332,7 @@ class ReplayBook extends BaseBook {
         q.differences,
         q.gaps,
         prior?.key,
+        ...(q.activeSeats ? [rule, q.exits, q.order, play.codes] : []),
       ]);
       if (confirmation !== play.verified) {
         data.confirmation = confirmation;
@@ -334,9 +340,18 @@ class ReplayBook extends BaseBook {
       }
     }
     const before = this.frames.get(stop - 1);
+    const final = before && this.replay(before, false, rule);
     if (
-      before &&
-      this.replay(before).items.some(
+      q.activeSeats &&
+      final &&
+      (final.exits.length !== q.exits.length ||
+        final.invalidOrder ||
+        this.seatRechecks.some((u) => u.frame > at.frame && u.frame < stop))
+    )
+      return stopWith("看清手牌后回合证据已改变，请重新核对");
+    if (
+      final &&
+      final.items.some(
         (e) =>
           !e.ignored &&
           !e.resolved &&
@@ -403,7 +418,7 @@ class ReplayBook extends BaseBook {
       decisions: this.plays().map((p) => {
         const { at, actual, hand, rivers, melds } = this.decision(
           p.key,
-          "",
+          this.rule || "",
           "",
         );
         return {

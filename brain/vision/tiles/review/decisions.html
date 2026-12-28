@@ -286,14 +286,36 @@
       "use strict";
       const studies = JSON.parse(document.getElementById("data").textContent);
       const $ = (id) => document.getElementById(id);
+      const paired = Object.values(studies)[0].version === "V18.2";
+      const prior = paired ? "v181" : "v17",
+        current = paired ? "v182" : "v18";
+      if (paired) {
+        $("filter").querySelector('[value="lost"]').textContent =
+          "V18.1 临出牌丢失";
+        for (const [key, label] of [
+          ["gain", "新增合格比较"],
+          ["loss", "失去合格比较"],
+          ["early", "四川 · 他家离场前"],
+          ["late", "四川 · 他家离场后"],
+          ["twice", "四川 · 两家离场后"],
+          ["confirmed", "单次确认对照"],
+        ])
+          $("filter").add(new Option(label, key));
+      }
       const tile = (c) => c[1] + { W: "万", T: "条", B: "筒" }[c[0]];
       const areaName = { sc: "四川", cs: "长沙" };
       const groups = {
         all: () => true,
         wrong: (r) => r.wrong,
-        unsafe: (r) => r.v18_unsafe,
-        lost: (r) => r.v17_lost,
-        currentLost: (r) => r.v18_lost,
+        unsafe: (r) => r[current + "_unsafe"],
+        lost: (r) => r[prior + "_lost"],
+        currentLost: (r) => r[current + "_lost"],
+        gain: (r) => !r.v181_valid && r.v182_valid,
+        loss: (r) => r.v181_valid && !r.v182_valid,
+        early: (r) => r.after_win === 0,
+        late: (r) => r.after_win > 0,
+        twice: (r) => r.after_win === 2,
+        confirmed: (r) => r.restored_by_confirmation?.length,
         skip: (r) => r.reported == null,
         blocked: (r) => r.reported != null && r.blocked,
         success: (r) => r.best && !r.wrong,
@@ -382,8 +404,8 @@
           return;
         }
         for (const [key, name] of [
-          ["v17", "V17"],
-          ["v18", studies[$("study").value].version],
+          [prior, paired ? "V18.1" : "V17"],
+          [current, studies[$("study").value].version],
         ]) {
           const parts = [
             name,
@@ -393,7 +415,57 @@
           if (r[key + "_record_blocked"])
             parts.push("牌谱暂停 · " + r[key + "_record_blocked"]);
           if (r[key + "_unsafe"]) parts.push("公开牌有误且未暂停");
+          if (paired) {
+            const reason = key === prior ? r.prior_blocked : r.blocked;
+            if (r[key + "_valid"]) parts.push("合格比较");
+            else if (!reason || reason !== r[key + "_record_blocked"])
+              parts.push(reason || "输入不合格");
+          }
           $("detail").append(element("div", parts.join("　")));
+        }
+        if (paired) {
+          const frameButton = (label, f) => {
+            const btn = element("button", label + " " + f + " 帧");
+            btn.disabled = !r.video;
+            btn.onclick = () => seek(f);
+            return btn;
+          };
+          if (r.rule === "sc") {
+            const line = element(
+              "div",
+              "事后核对 · 当时已有 " + r.after_win + " 家离场　",
+            );
+            for (const f of r.v182_exits || [])
+              line.append(frameButton("识别", f));
+            $("detail").append(line);
+          }
+          for (const [start, end] of r.transfers) {
+            const line = element("div", "副露来源　");
+            line.append(
+              frameButton("取牌", start),
+              " → ",
+              frameButton("证据齐全", end),
+            );
+            $("detail").append(line);
+          }
+          for (const gap of r.v182_gaps || []) {
+            const line = element("div", gap.reason + "　");
+            line.append(
+              frameButton("起点", gap.start),
+              " → ",
+              frameButton("核对", gap.frame),
+            );
+            $("detail").append(line);
+          }
+          if (groups.confirmed(r))
+            $("detail").append(
+              element(
+                "div",
+                "单次确认对照 · 隐去亮牌后，按第 " +
+                  r.restored_by_confirmation.join("、") +
+                  " 帧证据分别确认，均可恢复本次比较。未计作新增自动成绩。",
+              ),
+            );
         }
         for (const [k, label] of [
           ["missing", "视觉少记"],
@@ -401,7 +473,7 @@
           ["record_missing", "牌谱少记"],
           ["record_excess", "牌谱多记"],
         ]) {
-          const value = r["v18_" + k];
+          const value = r[current + "_" + k];
           if (value !== "无")
             $("detail").append(element("div", label + "　" + value));
         }
@@ -413,9 +485,25 @@
         const rows = cohort.rows.filter(inArea);
         const extras = cohort.extras.filter(inArea);
         const comparisons = rows.concat(extras).filter((r) => r.best);
-        const unpaused = rows.filter((r) => r.v18_unpaused);
+        const unpaused = rows.filter((r) => r[current + "_unpaused"]);
         $("coverage").textContent =
           `临出牌由对转错 ${rows.filter(groups.currentLost).length} 次。牌谱未暂停 ${unpaused.length} 次，其中公开牌错误 ${unpaused.filter(groups.unsafe).length} 次。额外报出 ${extras.length} 次，单独列出并核查比较输入。`;
+        if (paired)
+          $("coverage").textContent =
+            "合格自动比较　V18.1 " +
+            rows.filter((r) => r.v181_valid).length +
+            "/" +
+            rows.length +
+            " → V18.2 " +
+            rows.filter(groups.success).length +
+            "/" +
+            rows.length +
+            "。新增 " +
+            rows.filter(groups.gain).length +
+            " 次，失去 " +
+            rows.filter(groups.loss).length +
+            " 次。" +
+            $("coverage").textContent;
         $("extras").replaceChildren();
         for (const r of extras) {
           const text =
@@ -429,10 +517,12 @@
         }
         $("metrics").replaceChildren();
         for (const [name, fn, set = rows] of [
-          ["出牌前全对", (r) => r.v18_exact_pre],
-          ["手牌与牌谱全对", (r) => r.v18_hand_record],
+          ["出牌前全对", (r) => r[current + "_exact_pre"]],
+          ["手牌与牌谱全对", (r) => r[current + "_hand_record"]],
           ["本人弃牌已定位", (r) => r.reported != null],
-          ["已定位并比较", (r) => r.best],
+          paired
+            ? ["合格自动比较", groups.success]
+            : ["已定位并比较", (r) => r.best],
           ["比较输入不合格", groups.wrong, comparisons],
         ]) {
           const card = element("div", name);
@@ -456,7 +546,7 @@
             element("span", "第 " + r.frame + " 帧 · " + tile(r.actual)),
             element("small", summary(r)),
           );
-          if (r.wrong || r.v18_unsafe) button.lastChild.className = "bad";
+          if (r.wrong || groups.unsafe(r)) button.lastChild.className = "bad";
           button.onclick = () => select(button, r);
           $("turns").append(button);
         }

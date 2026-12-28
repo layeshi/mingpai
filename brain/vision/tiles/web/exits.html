@@ -1,0 +1,39 @@
+<details id="retirements" hidden>
+  <summary id="seatSummary">四川和牌离场</summary>
+  <p>
+    亮牌后按在场座位继续记牌。和弃牌时保留来源弃牌。跳座或停顿需回看，不能单独证明有人和牌。
+  </p>
+  <div id="exitHistory"></div>
+  <form id="exitForm">
+    <div class="practiceFields">
+      <label
+        >确认离场帧
+        <input id="exitFrame" type="number" min="0" step="1" required
+      /></label>
+      <button type="button" id="watchExit">回看此帧</button>
+      <label
+        >离场座位
+        <select id="winner">
+          <option value="1">右家</option>
+          <option value="2">对家</option>
+          <option value="3">左家</option>
+        </select>
+      </label>
+      <label
+        >和牌方式
+        <select id="winKind">
+          <option value="hu">和弃牌</option>
+          <option value="self">自摸</option>
+        </select>
+      </label>
+      <label id="fromField"
+        >来源弃牌<select id="winFrom" required></select
+      ></label>
+      <button class="primary" type="submit">确认离场并重算</button>
+    </div>
+    <p>
+      填入已看清离场的帧号。多家和同一张牌时，分别确认各家，选择同一张来源弃牌。更正时先排除旧记录。可在练习牌谱撤销或重做。
+    </p>
+  </form>
+  <p role="status" id="exitMessage"></p>
+</details>

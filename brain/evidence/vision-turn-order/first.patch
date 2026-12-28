@@ -1,0 +1,294 @@
+--- a/brain/vision/tiles/web/turn_order.js
++++ b/brain/vision/tiles/web/turn_order.js
+@@ -21,36 +21,9 @@
+     this.transfers = new Map();
+     this.moving = new Map();
+     this.upgrades = new Map();
+-    this.contributed = new Map();
+-    this.riverRead = new Map();
+-    this.landings = new Map();
+   }
+   observeTurn(row) {
+     const { frame, t_ms: ms, memory } = row;
+-    // The confirmation can be a frame later than the physical landing.
+-    // Keep both times. The earlier observation never commits a play.
+-    for (const event of row.changes) {
+-      const read = this.riverRead.get(event.id);
+-      if (
+-        event.kind === "discard" &&
+-        read &&
+-        event.t_ms === read.ms &&
+-        read.seat === event.seat &&
+-        read.code === event.code &&
+-        event.reported_ms === ms
+-      )
+-        this.landings.set("play-" + event.id, read);
+-    }
+-    this.riverRead.clear();
+-    for (const t of row.tiles)
+-      if (
+-        t.zone === "river" &&
+-        t.code &&
+-        t.seat != null &&
+-        !t.seat_pending &&
+-        !t.event_uncertain
+-      )
+-        this.riverRead.set(t.id, { frame, ms, seat: t.seat, code: t.code });
+     // Only orientation and counts enter the proof. No hidden face values.
+     for (let seat = 1; seat <= 3; seat++) {
+       if (this.reveals.some((e) => e.seat === seat)) continue;
+@@ -79,15 +52,8 @@
+         )
+       )
+         continue;
+-      // With one occluded back require a longer row of exposed faces, across
+-      // all three observations. Never decide from a skip or a time gap alone.
+-      const partial =
+-        size >= 7 && opened.every((r) => r.faces >= Math.ceil(size * 0.6));
+       const standing = reads.filter(
+-        (r) =>
+-          r.frame < opened[0].frame &&
+-          r.backs >= size - Number(partial) &&
+-          r.faces <= 1,
++        (r) => r.frame < opened[0].frame && r.backs >= size && r.faces <= 1,
+       );
+       if (standing.length < 2 || opened[0].ms - standing.at(-1).ms > 1400)
+         continue;
+@@ -261,16 +227,7 @@
+         continue;
+       }
+       if (e.type === "play" || e.type === "change") {
+-        const landing = this.landings.get(e.key);
+-        const observed =
+-          landing &&
+-          landing.frame < e.frame &&
+-          !edits.has(e.key) &&
+-          landing.ms >= clock &&
+-          e.seat === landing.seat &&
+-          e.codes[0] === landing.code;
+-        if (observed) sequence.at(-1).landing = landing.frame;
+-        if (previous && (observed ? landing.ms : e.actionMs) - clock > 5000)
++        if (previous && e.actionMs - clock > 5000)
+           gap(e, "弃牌间隔较长，核对是否漏记吃碰杠");
+         if (expected != null && e.seat !== expected) gap(e, "出牌顺序有缺口");
+         expected = e.type === "change" ? e.seat : nextSeat(e.seat, active);
+@@ -333,21 +290,12 @@
+     for (const t of row.changes) {
+       if (
+         t.kind === "transfer" &&
+-        t.previous === "hand" &&
+-        t.zone === "meld" &&
+-        t.seat === 0 &&
+-        t.code
+-      )
+-        this.contributed.set(t.id, { ...point, code: t.code });
+-      if (
+-        t.kind === "transfer" &&
+         t.previous === "river" &&
+         t.zone === "meld" &&
+         t.seat != null
+       )
+         this.transfers.set(t.id, { ...point, seat: t.seat, code: t.code });
+     }
+-    this.checkFormation(row);
+     for (const u of memory.updates) {
+       if (u.kind === "fourth_checked") {
+         const start = this.moving.get(u.observation?.id);
+@@ -412,14 +360,6 @@
+           set.ids.includes(source.id)
+         )
+           basis = "direct_transfer";
+-        else if (
+-          move?.basis === "river_to_meld" &&
+-          intervening.length &&
+-          new Set(set.codes).size === 1 &&
+-          arrival &&
+-          this.continuousCall(move, set, intervening)
+-        )
+-          basis = "reacquired_group";
+         else if (
+           move?.basis === "river_to_meld" &&
+           arrival &&
+@@ -474,90 +414,7 @@
+       if (choices.length === 1) this.links.push(choices[0]);
+     }
+   }
+-  checkFormation({ frame, t_ms: ms, tiles, memory }) {
+-    // Two observed contributions and a third visible face are grounds to
+-    // pause, not to assign a source or count a new meld.
+-    const groups = new Map();
+-    for (const t of tiles) {
+-      if (
+-        t.zone !== "meld" ||
+-        t.seat !== 0 ||
+-        !t.code ||
+-        memory.packs.some((p) => p.seat === 0 && p.ids.includes(t.id))
+-      )
+-        continue;
+-      if (!groups.has(t.code)) groups.set(t.code, []);
+-      groups.get(t.code).push(t);
+-    }
+-    for (const [code, faces] of groups) {
+-      if (faces.length < 3) continue;
+-      const ids = faces.map((t) => t.id);
+-      const own = ids.filter((i) => {
+-        const x = this.contributed.get(i);
+-        return x && x.code === code && ms - x.ms <= 4000;
+-      });
+-      if (own.length < 2) continue;
+-      this.add({
+-        key: "forming-" + own.sort().join("-"),
+-        basis: "forming",
+-        type: "check",
+-        seat: 0,
+-        frame,
+-        ms,
+-        ids,
+-        own,
+-        codes: [code],
+-        ref: { frame, ms, id: own[0] },
+-        reason: "本人手牌移入副露，整组与来源尚未确认",
+-      });
+-    }
+-  }
+-  continuousCall(move, set, plays) {
+-    // A viewpoint change can replace every ID. Require an unbroken record
+-    // at this seat, with two copies present before the recipient plays.
+-    if (
+-      plays[0].ms - move.ms > 5000 ||
+-      plays.slice(1).some((p) => p.seat === set.seat)
+-    )
+-      return false;
+-    const code = move.codes[0];
+-    let paired = false,
+-      seenSource = false;
+-    for (let f = move.frame; f < set.frame; f++) {
+-      const frame = this.frames.get(f);
+-      if (!frame) return false;
+-      const visible = frame.publicTiles.filter(
+-        (t) => t.zone === "meld" && t.seat === set.seat && t.code === code,
+-      );
+-      if (
+-        !visible.length ||
+-        visible.length > set.codes.length ||
+-        frame.publicTiles.some((t) => t.zone === "river" && t.id === move.id)
+-      )
+-        return false;
+-      if (f < plays[0].frame) {
+-        seenSource ||= visible.some((t) => t.id === move.id);
+-        paired ||= visible.length >= 2;
+-      }
+-    }
+-    return seenSource && paired;
+-  }
+   linkCalls(entries, edits, at) {
+-    for (const [i, e] of entries.entries()) {
+-      if (e.basis !== "forming" || edits.has(e.key)) continue;
+-      if (
+-        entries.some(
+-          (s) =>
+-            s.type === "set" &&
+-            !edits.get(s.key)?.ignored &&
+-            (edits.get(s.key)?.seat ?? s.seat) === 0 &&
+-            s.frame >= e.frame &&
+-            (edits.get(s.key)?.codes ?? s.codes).includes(e.codes[0]) &&
+-            e.own.every((id) => s.ids.includes(id)),
+-        )
+-      )
+-        entries[i] = { ...e, resolved: true };
+-    }
+     for (const [pack, start] of this.upgrades) {
+       if (start.confirmed > at.frame) continue;
+       const i = entries.findIndex(
+@@ -610,67 +467,13 @@
+         actionMs: proof.actionMs,
+         proof,
+       };
+-      // A tile briefly classified as a new discard can turn out to be
+-      // one of the recipient's own contributions. Require its exact track
+-      // in the confirmed group, and never override a manual correction.
+-      if (
+-        proof.basis === "group_track" &&
+-        group.ids.includes(origin.id) &&
+-        new Set(group.codes).size === 1 &&
+-        !a
+-      ) {
+-        for (const [j, drop] of entries.entries()) {
+-          if (
+-            drop.type === "play" &&
+-            drop.seat === group.seat &&
+-            drop.frame > proof.actionFrame &&
+-            drop.frame < group.frame &&
+-            drop.codes[0] === proof.code &&
+-            group.ids.includes(drop.id) &&
+-            !edits.has(drop.key) &&
+-            !at.publicTiles.some(
+-              (t) => t.id === drop.id && t.zone === "river",
+-            ) &&
+-            this.frames
+-              .get(drop.frame)
+-              ?.publicTiles.filter(
+-                (t) =>
+-                  t.zone === "meld" &&
+-                  t.seat === group.seat &&
+-                  t.code === proof.code &&
+-                  group.ids.includes(t.id),
+-              ).length >= 2
+-          )
+-            entries[j] = { ...drop, resolved: true, incorporated: group.key };
+-        }
+-      }
+     }
+   }
+ 
+-  decision(key, rule, missing) {
+-    const d = super.decision(key, rule, missing);
+-    if (!d.view || d.play.correctedHand || d.play.basis !== "river_reads")
+-      return d;
+-    // A re-read after a long loss of the whole hand may be an older
+-    // discard. A matching face alone cannot date that observation.
+-    const stop = d.play.ref ?? d.play;
+-    let last = d.at.ms;
+-    for (let f = d.at.frame + 1; f < stop.frame; f++) {
+-      const frame = this.frames.get(f);
+-      if (!["ready", "pending"].includes(frame?.turn?.state)) break;
+-      last = frame.ms;
+-    }
+-    if (stop.ms - last > 1500) {
+-      delete d.view;
+-      d.blocked = "整手牌失去连续依据，落牌时间待核对";
+-    }
+-    return d;
+-  }
+   export() {
+     return {
+       ...super.export(),
+       revision: "18.2",
+-      edition: 2,
+       rule: this.rule,
+       reveals: this.reveals,
+       confirmedExits: this.exits.filter((e) => this.edits.has(e.key)),
+--- a/brain/vision/tiles/turn_blind.py
++++ b/brain/vision/tiles/turn_blind.py
+@@ -14,9 +14,9 @@
+ from stay_rounds import choose, generate, wall_id
+ from turn_score import ARCHIVE, predict, report, score
+ 
+-STUDY = Study(ROOT / "brain/evidence/vision-turn-order/revision", "v18", "v182", 233)
++STUDY = Study(ROOT / "brain/evidence/vision-turn-order", "v18", "v182", 219)
+ SLOTS = {"rounds": tuple(range(8)), "stress": (1, 3, 0, 4, 5, 6)}
+-STARTS = {"rounds": 2120000, "stress": 2220000}
++STARTS = {"rounds": 1920000, "stress": 2020000}
+ 
+ 
+ def challenge(index, plan):
+@@ -73,9 +73,6 @@
+     walls = previous_walls()
+     for path in ("selection.json", "safety-selection.json"):
+         walls.update(read(ARCHIVE.parent / path))
+-    walls.update(
+-        row["wall"] for row in read(STUDY.sources.parent / "new/selection.json")
+-    )
+     require(len(walls) == STUDY.earlier_walls, "历史牌墙清单不完整")
+     return walls
+ 

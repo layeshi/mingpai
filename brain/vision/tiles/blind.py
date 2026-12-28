@@ -138,6 +138,8 @@ PROFILES["v18"] = (
     PROFILES["v17"][1] + ("turn_memory.py", "v18.py"),
 )
 
+PROFILES["v182"] = ("v182.py", PROFILES["v18"][1] + ("v182.py",))
+
 
 @cache
 def profiles_from(earliest):

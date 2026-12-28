@@ -1,0 +1,329 @@
+diff --git b/brain/vision/tiles/blind.py a/brain/vision/tiles/blind.py
+index 63af527..369e89d 100644
+--- b/brain/vision/tiles/blind.py
++++ a/brain/vision/tiles/blind.py
+@@ -138,8 +138,6 @@ PROFILES["v18"] = (
+     PROFILES["v17"][1] + ("turn_memory.py", "v18.py"),
+ )
+ 
+-PROFILES["v182"] = ("v182.py", PROFILES["v18"][1] + ("v182.py",))
+-
+ 
+ @cache
+ def profiles_from(earliest):
+diff --git b/brain/vision/tiles/ledger.py a/brain/vision/tiles/ledger.py
+index b547aff..cfc5f7c 100644
+--- b/brain/vision/tiles/ledger.py
++++ a/brain/vision/tiles/ledger.py
+@@ -106,16 +106,12 @@ class Ledger:
+ 
+ 
+ def replay(tracks: Path, dest: Path, profile="v06"):
+-    if profile in ("v18", "v182"):
++    if profile == "v18":
+         from turn_memory import TurnMemory
+         from verification import VerifiedInventory
+ 
+         state = VerifiedInventory()
+         turns = TurnMemory()
+-        if profile == "v182":
+-            from v182 import RiverEvidence
+-
+-            review = RiverEvidence()
+     elif profile == "v17":
+         from verification import VerifiedInventory
+ 
+@@ -173,10 +169,8 @@ def replay(tracks: Path, dest: Path, profile="v06"):
+             ms, segment = r["t_ms"], r["segment"]
+             if profile in profiles_from("v08"):
+                 memory = state.step(r)
+-                if profile in ("v18", "v182"):
++                if profile == "v18":
+                     memory = turns.step(dict(r, memory=memory))["memory"]
+-                    if profile == "v182":
+-                        memory = review.step(dict(r, memory=memory))["memory"]
+                 items = memory["items"]
+                 if (
+                     memory != r.get("memory")
+diff --git b/brain/vision/tiles/replay_score.py a/brain/vision/tiles/replay_score.py
+index 33218b7..87b62b8 100644
+--- b/brain/vision/tiles/replay_score.py
++++ a/brain/vision/tiles/replay_score.py
+@@ -187,12 +187,6 @@ def score_game(root, group, clip, history, regression=None):
+         else:
+             with gzip.open(root / "sealed/v18" / clip / "tracks.jsonl.gz") as direct:
+                 observations = observe(source, direct)
+-    return score_observed(job, group, history, observations)
+-
+-
+-def score_observed(job, group, history, observations, versions=VERSIONS):
+-    """Only open answers after the stream and all decision branches are final."""
+-    clip = job.name
+     states, over, emitted, records, plays = observations
+     plan, spec, actions, wall, full = check_meta(job)
+     cfg = plan["config"]
+@@ -230,7 +224,7 @@ def score_observed(job, group, history, observations, versions=VERSIONS):
+             right=clear["visible_correct"],
+             reports=len(emitted),
+         )
+-        for v in versions
++        for v in VERSIONS
+     }
+     expected = {}
+     wanted = set(points) | {t[k] for t in turns for k in ("frame", "anchor")}
+@@ -248,9 +242,9 @@ def score_observed(job, group, history, observations, versions=VERSIONS):
+                 dict(t, seat=side(t["seat"], viewer)) for t in frame["tiles"]
+             )
+             if i in points:
+-                for v in versions:
++                for v in VERSIONS:
+                     stats[v].update(score_state(expected[i], states[v][i]))
+-    if history and "v17" in versions:
++    if history:
+         require(
+             all(
+                 stats["v17"][k] == report["state"]["counts"][k]
+@@ -282,7 +276,7 @@ def score_observed(job, group, history, observations, versions=VERSIONS):
+             anchor=anchor,
+             actual=turn["code"],
+         )
+-        for v in versions:
++        for v in VERSIONS:
+             got = states[v][f]
+             q = records[f][v]
+             public_ok = public(q) == truth - hand(truth)
+@@ -321,7 +315,7 @@ def score_observed(job, group, history, observations, versions=VERSIONS):
+         for j, p in enumerate(plays)
+         if j not in matches.values()
+     ]
+-    stats[versions[-1]].update(
++    stats["v18"].update(
+         located=len(matches),
+         unmatched=len(extras),
+         comparisons=sum("best" in d for d in details + extras),
+diff --git b/brain/vision/tiles/web.py a/brain/vision/tiles/web.py
+index 49387b6..582d3df 100644
+--- b/brain/vision/tiles/web.py
++++ a/brain/vision/tiles/web.py
+@@ -36,7 +36,6 @@ from v15c import Observer as PositionObserver
+ from v16 import Observer as RecoveryObserver
+ from v17 import Observer as VerificationObserver
+ from v18 import Observer as ReplayObserver
+-from v182 import Observer as OrderObserver
+ 
+ WEB = Path(__file__).resolve().parent / "web"
+ TYPES = {
+@@ -45,8 +44,6 @@ TYPES = {
+     "tiles.js": "text/javascript",
+     "practice.js": "text/javascript",
+     "replay.js": "text/javascript",
+-    "turn_order.js": "text/javascript",
+-    "turn_review.js": "text/javascript",
+     "teaching.js": "text/javascript",
+     "teaching.css": "text/css",
+     "example.jpg": "image/jpeg",
+@@ -126,7 +123,7 @@ class Handler(BaseHTTPRequestHandler):
+         if name not in TYPES:
+             return self.send_error(404)
+         content = (WEB / name).read_bytes()
+-        if name == "index.html" and self.server.profile in ("v18", "v182"):
++        if name == "index.html" and self.server.profile == "v18":
+             content = content.replace(
+                 b"<!-- practice-script -->",
+                 b'<link rel="stylesheet" href="/teaching.css">'
+@@ -134,16 +131,6 @@ class Handler(BaseHTTPRequestHandler):
+                 b'<script defer src="/replay.js"></script>'
+                 b'<script defer src="/teaching.js"></script>',
+             ).replace(b"<!-- teaching -->", (WEB / "teaching.html").read_bytes())
+-            if self.server.profile == "v182":
+-                content = content.replace(
+-                    b'<script defer src="/teaching.js"></script>',
+-                    b'<script defer src="/teaching.js"></script>'
+-                    b'<script defer src="/turn_order.js"></script>'
+-                    b'<script defer src="/turn_review.js"></script>',
+-                ).replace(
+-                    b'<div id="lessonBody"',
+-                    (WEB / "exits.html").read_bytes() + b'<div id="lessonBody"',
+-                )
+         elif name == "index.html" and self.server.profile == "v17":
+             content = content.replace(
+                 b"<!-- practice-script -->",
+@@ -161,7 +148,7 @@ class Handler(BaseHTTPRequestHandler):
+         ):
+             return self.send_error(403)
+         if self.path == "/lesson":
+-            if self.server.profile not in ("v18", "v182"):
++            if self.server.profile != "v18":
+                 return self.send_error(404)
+             try:
+                 length = int(self.headers.get("Content-Length", "0"))
+@@ -232,7 +219,6 @@ def serve(port, finder, faces, profile):
+             "v16": RecoveryObserver,
+             "v17": VerificationObserver,
+             "v18": ReplayObserver,
+-            "v182": OrderObserver,
+         }[profile]
+         server.grip = Moving()
+         server.sessions = {}
+diff --git b/brain/vision/tiles/web/replay.js a/brain/vision/tiles/web/replay.js
+index a0fceed..99b7d75 100644
+--- b/brain/vision/tiles/web/replay.js
++++ a/brain/vision/tiles/web/replay.js
+@@ -84,7 +84,6 @@ class ReplayBook extends BaseBook {
+     const memory = row.memory;
+     for (const u of memory.updates)
+       if (u.kind === "seat_rechecked") this.seatRechecks.push(u);
+-    this.observeTurn?.(row);
+     const publicTiles = memory.items.filter((t) => t.zone !== "hand");
+ 
+     this.current = {
+@@ -166,7 +165,7 @@ class ReplayBook extends BaseBook {
+     this.edit(key, { accepted: true });
+     return key;
+   }
+-  replay(at = this.current, raw = false, rule = this.rule) {
++  replay(at = this.current, raw = false) {
+     const edits = raw ? new Map() : this.edits;
+     const entries = [
+       ...this.entries,
+@@ -193,12 +192,10 @@ class ReplayBook extends BaseBook {
+           rechecked: u.observation,
+         };
+     }
+-    this.linkCalls?.(entries, edits, at);
+     const result = super.replay({ entries, warning: at?.blocked || "", edits });
+     result.differences = differences(at?.publicTiles || [], result);
+     if (result.differences.length && !result.blocked)
+       result.blocked = "视觉与牌谱不一致";
+-    if (this.checkOrder) return this.checkOrder(result, at, edits, rule);
+     // A confirmed call takes the next turn. A jump might also mean a
+     // retirement or a missed call. Do not guess which of these occurred.
+     const gaps = [];
+@@ -276,7 +273,7 @@ class ReplayBook extends BaseBook {
+     });
+   }
+   confirmRecord(key) {
+-    const { play, confirmation } = this.decision(key, this.rule || "", "");
++    const { play, confirmation } = this.decision(key, "", "");
+     if (!confirmation) throw new Error("请先解决尚未核对的动作与来源");
+     this.edit(play.editKey ?? key, { verified: confirmation });
+   }
+@@ -309,20 +306,18 @@ class ReplayBook extends BaseBook {
+     if (play.correctedHand) at = this.frames.get(play.correctedHand.frame);
+     const actual = play.codes[0];
+     if (!at) return { play, actual, blocked: "未找到出牌前看清的整手牌" };
+-    const q = this.replay(at, false, rule);
++    const q = this.replay(at);
+     const hand = play.correctedHand?.codes ?? at.hand.map((t) => t.code);
+     const { rivers } = q,
+       melds = q.melds.map((groups) => groups.map((g) => g.codes));
+     const data = { play, actual, at, hand, rivers, melds, record: q };
+     const stopWith = (blocked) => ({ ...data, blocked });
+-    if (q.pending || q.invalidOrder || at.blocked === "换牌尚未确认")
+-      return stopWith(q.blocked);
++    if (q.pending || at.blocked === "换牌尚未确认") return stopWith(q.blocked);
+     const prior = q.items.findLast(
+       (e) => !e.ignored && !e.resolved && ["play", "set"].includes(e.type),
+     );
+-    const jump = q.activeSeats
+-      ? q.expected != null && q.expected !== 0
+-      : prior && (prior.type === "play" ? prior.seat !== 3 : prior.seat !== 0);
++    const jump =
++      prior && (prior.type === "play" ? prior.seat !== 3 : prior.seat !== 0);
+     if (q.blocked || jump) {
+       const confirmation = JSON.stringify([
+         at.frame,
+@@ -332,7 +327,6 @@ class ReplayBook extends BaseBook {
+         q.differences,
+         q.gaps,
+         prior?.key,
+-        ...(q.activeSeats ? [rule, q.exits, q.order, play.codes] : []),
+       ]);
+       if (confirmation !== play.verified) {
+         data.confirmation = confirmation;
+@@ -340,18 +334,9 @@ class ReplayBook extends BaseBook {
+       }
+     }
+     const before = this.frames.get(stop - 1);
+-    const final = before && this.replay(before, false, rule);
+     if (
+-      q.activeSeats &&
+-      final &&
+-      (final.exits.length !== q.exits.length ||
+-        final.invalidOrder ||
+-        this.seatRechecks.some((u) => u.frame > at.frame && u.frame < stop))
+-    )
+-      return stopWith("看清手牌后回合证据已改变，请重新核对");
+-    if (
+-      final &&
+-      final.items.some(
++      before &&
++      this.replay(before).items.some(
+         (e) =>
+           !e.ignored &&
+           !e.resolved &&
+@@ -418,7 +403,7 @@ class ReplayBook extends BaseBook {
+       decisions: this.plays().map((p) => {
+         const { at, actual, hand, rivers, melds } = this.decision(
+           p.key,
+-          this.rule || "",
++          "",
+           "",
+         );
+         return {
+diff --git b/brain/vision/tiles/web/tiles.js a/brain/vision/tiles/web/tiles.js
+index a636bcb..cc61914 100644
+--- b/brain/vision/tiles/web/tiles.js
++++ a/brain/vision/tiles/web/tiles.js
+@@ -1094,19 +1094,13 @@ function showInventory(data) {
+   }
+ }
+ const practice =
+-  typeof TurnBook !== "undefined"
+-    ? new TurnBook()
+-    : typeof ReplayBook !== "undefined"
+-      ? new ReplayBook()
+-      : typeof PracticeBook === "undefined"
+-        ? null
+-        : new PracticeBook();
+-const teaching =
+-  typeof TurnReview !== "undefined"
+-    ? new TurnReview(practice)
+-    : typeof Teaching === "undefined"
++  typeof ReplayBook !== "undefined"
++    ? new ReplayBook()
++    : typeof PracticeBook === "undefined"
+       ? null
+-      : new Teaching(practice);
++      : new PracticeBook();
++const teaching =
++  typeof Teaching === "undefined" ? null : new Teaching(practice);
+ let lastBoard = "";
+ function closePracticeEditor() {
+   $("practiceEditor").hidden = true;
+@@ -1397,13 +1391,8 @@ function renderPractice() {
+     list.textContent = "没有待核对的记录。";
+ }
+ function recordPractice(row) {
+-  if (
+-    !practice ||
+-    !["v17", "v18", "v182"].includes(row.profile) ||
+-    row.duplicate
+-  )
++  if (!practice || !["v17", "v18"].includes(row.profile) || row.duplicate)
+     return;
+-  if (practice.rule != null && teaching?.request) teaching.invalidate();
+   const before = practice.entries;
+   practice.ingest(row);
+   if (practice.entries !== before) resetPractice(false);
+@@ -2107,9 +2096,7 @@ async function infer(source) {
+     $("version").textContent =
+       data.profile === "v07"
+         ? "V07 · 本机双模型"
+-        : data.profile === "v182"
+-          ? "V18.2 · 本机识别"
+-          : (data.profile || "v06").toUpperCase() + " · 本机识别";
++        : (data.profile || "v06").toUpperCase() + " · 本机识别";
+     $("status").textContent = data.ms + " ms · 本机推理";
+     if (running) {
+       if (nextSample() >= video.duration - 0.0005) pause();

@@ -187,6 +187,12 @@ def score_game(root, group, clip, history, regression=None):
         else:
             with gzip.open(root / "sealed/v18" / clip / "tracks.jsonl.gz") as direct:
                 observations = observe(source, direct)
+    return score_observed(job, group, history, observations)
+
+
+def score_observed(job, group, history, observations, versions=VERSIONS):
+    """Only open answers after the stream and all decision branches are final."""
+    clip = job.name
     states, over, emitted, records, plays = observations
     plan, spec, actions, wall, full = check_meta(job)
     cfg = plan["config"]
@@ -224,7 +230,7 @@ def score_game(root, group, clip, history, regression=None):
             right=clear["visible_correct"],
             reports=len(emitted),
         )
-        for v in VERSIONS
+        for v in versions
     }
     expected = {}
     wanted = set(points) | {t[k] for t in turns for k in ("frame", "anchor")}
@@ -242,9 +248,9 @@ def score_game(root, group, clip, history, regression=None):
                 dict(t, seat=side(t["seat"], viewer)) for t in frame["tiles"]
             )
             if i in points:
-                for v in VERSIONS:
+                for v in versions:
                     stats[v].update(score_state(expected[i], states[v][i]))
-    if history:
+    if history and "v17" in versions:
         require(
             all(
                 stats["v17"][k] == report["state"]["counts"][k]
@@ -276,7 +282,7 @@ def score_game(root, group, clip, history, regression=None):
             anchor=anchor,
             actual=turn["code"],
         )
-        for v in VERSIONS:
+        for v in versions:
             got = states[v][f]
             q = records[f][v]
             public_ok = public(q) == truth - hand(truth)
@@ -315,7 +321,7 @@ def score_game(root, group, clip, history, regression=None):
         for j, p in enumerate(plays)
         if j not in matches.values()
     ]
-    stats["v18"].update(
+    stats[versions[-1]].update(
         located=len(matches),
         unmatched=len(extras),
         comparisons=sum("best" in d for d in details + extras),

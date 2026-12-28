@@ -1,0 +1,5519 @@
+[
+  {
+    "group": "rounds",
+    "seed": 1731478,
+    "rule": "sc",
+    "viewer": 0,
+    "wall": "8136718fdc98bbb7a6bf58e9bc622e1bf70a6cadf2c8c096c70943bd7c950f2a",
+    "clip": "071f2a893f184aaa",
+    "stats": {
+      "v182": {
+        "frames": 722,
+        "conflicts": 1,
+        "clear": 20,
+        "right": 19,
+        "reports": 20,
+        "checkpoints": 57,
+        "exact": 53,
+        "hand_points": 57,
+        "hand_exact": 55,
+        "hand_truth": 639,
+        "hand_correct": 619,
+        "hand_missing": 20,
+        "hand_excess": 0,
+        "river_truth": 493,
+        "river_correct": 492,
+        "river_missing": 1,
+        "river_excess": 0,
+        "meld_truth": 290,
+        "meld_correct": 290,
+        "meld_missing": 0,
+        "meld_excess": 2,
+        "public_truth": 783,
+        "public_correct": 782,
+        "public_missing": 1,
+        "public_excess": 2,
+        "river_points": 49,
+        "river_exact": 48,
+        "public_points": 49,
+        "public_exact": 47,
+        "meld_points": 36,
+        "meld_exact": 35,
+        "exact_pre": 4,
+        "lost": 0,
+        "record_ok": 4,
+        "hand_record": 4,
+        "unpaused": 3,
+        "unsafe": 0,
+        "unpaused_correct": 3,
+        "ready_record": 3,
+        "plays": 4,
+        "located": 4,
+        "unmatched": 0,
+        "comparisons": 3,
+        "wrong": 0,
+        "valid": 3
+      },
+      "v181": {
+        "frames": 722,
+        "conflicts": 1,
+        "clear": 20,
+        "right": 19,
+        "reports": 20,
+        "checkpoints": 57,
+        "exact": 53,
+        "hand_points": 57,
+        "hand_exact": 55,
+        "hand_truth": 639,
+        "hand_correct": 619,
+        "hand_missing": 20,
+        "hand_excess": 0,
+        "river_truth": 493,
+        "river_correct": 492,
+        "river_missing": 1,
+        "river_excess": 0,
+        "meld_truth": 290,
+        "meld_correct": 290,
+        "meld_missing": 0,
+        "meld_excess": 2,
+        "public_truth": 783,
+        "public_correct": 782,
+        "public_missing": 1,
+        "public_excess": 2,
+        "river_points": 49,
+        "river_exact": 48,
+        "public_points": 49,
+        "public_exact": 47,
+        "meld_points": 36,
+        "meld_exact": 35,
+        "exact_pre": 4,
+        "lost": 0,
+        "record_ok": 4,
+        "hand_record": 4,
+        "unpaused": 3,
+        "unsafe": 0,
+        "unpaused_correct": 3,
+        "ready_record": 3,
+        "plays": 4,
+        "located": 4,
+        "unmatched": 0,
+        "comparisons": 3,
+        "wrong": 0,
+        "valid": 3
+      }
+    },
+    "turns": [
+      {
+        "seed": 1731478,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 181,
+        "anchor": 180,
+        "actual": "B3",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 189,
+        "basis": "observed",
+        "source": 178,
+        "blocked": "",
+        "actual_distance": 3,
+        "actual_unseen": 42,
+        "best_distance": 3,
+        "best_unseen": 42,
+        "best": "B3",
+        "options": 2,
+        "wrong": 0,
+        "after_win": 0,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 189,
+        "prior_basis": "observed",
+        "prior_source": 178,
+        "prior_blocked": "",
+        "prior_actual_distance": 3,
+        "prior_actual_unseen": 42,
+        "prior_best_distance": 3,
+        "prior_best_unseen": 42,
+        "prior_best": "B3",
+        "prior_options": 2,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1731478,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 268,
+        "anchor": 265,
+        "actual": "B9",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 275,
+        "basis": "observed",
+        "source": 263,
+        "blocked": "",
+        "actual_distance": 2,
+        "actual_unseen": 38,
+        "best_distance": 2,
+        "best_unseen": 38,
+        "best": "B9",
+        "options": 1,
+        "wrong": 0,
+        "after_win": 0,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 275,
+        "prior_basis": "observed",
+        "prior_source": 263,
+        "prior_blocked": "",
+        "prior_actual_distance": 2,
+        "prior_actual_unseen": 38,
+        "prior_best_distance": 2,
+        "prior_best_unseen": 38,
+        "prior_best": "B9",
+        "prior_options": 1,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1731478,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 339,
+        "anchor": 337,
+        "actual": "T9",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 346,
+        "basis": "observed_vacancy",
+        "source": 337,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 13,
+        "best_distance": 1,
+        "best_unseen": 13,
+        "best": "T9",
+        "options": 9,
+        "wrong": 0,
+        "after_win": 0,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          335
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 346,
+        "prior_basis": "observed_vacancy",
+        "prior_source": 337,
+        "prior_blocked": "",
+        "prior_actual_distance": 1,
+        "prior_actual_unseen": 13,
+        "prior_best_distance": 1,
+        "prior_best_unseen": 13,
+        "prior_best": "T9",
+        "prior_options": 9,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1731478,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 532,
+        "anchor": 530,
+        "actual": "W8",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 1 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 540,
+        "basis": "observed",
+        "source": 528,
+        "blocked": "仍有 1 项待核对",
+        "after_win": 0,
+        "v181_valid": 0,
+        "v181_pending": [
+          "set-3-458"
+        ],
+        "v182_valid": 0,
+        "v182_pending": [
+          "set-3-458"
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          335,
+          425
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 1 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 540,
+        "prior_basis": "observed",
+        "prior_source": 528,
+        "prior_blocked": "仍有 1 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      }
+    ],
+    "extras": [],
+    "prior_extras": [],
+    "exits": [
+      {
+        "key": "exit-2-702",
+        "seat": 2,
+        "kind": "self",
+        "frame": 702,
+        "ms": 140400,
+        "basis": "reveal",
+        "start": 700,
+        "standing": [
+          {
+            "frame": 690,
+            "ms": 138000,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 691,
+            "ms": 138200,
+            "backs": 11,
+            "faces": 0
+          },
+          {
+            "frame": 692,
+            "ms": 138400,
+            "backs": 11,
+            "faces": 0
+          },
+          {
+            "frame": 693,
+            "ms": 138600,
+            "backs": 11,
+            "faces": 0
+          },
+          {
+            "frame": 694,
+            "ms": 138800,
+            "backs": 11,
+            "faces": 0
+          },
+          {
+            "frame": 695,
+            "ms": 139000,
+            "backs": 11,
+            "faces": 0
+          },
+          {
+            "frame": 696,
+            "ms": 139200,
+            "backs": 11,
+            "faces": 0
+          },
+          {
+            "frame": 697,
+            "ms": 139400,
+            "backs": 11,
+            "faces": 0
+          }
+        ],
+        "opened": [
+          {
+            "frame": 700,
+            "ms": 140000,
+            "backs": 0,
+            "faces": 9
+          },
+          {
+            "frame": 701,
+            "ms": 140200,
+            "backs": 0,
+            "faces": 9
+          },
+          {
+            "frame": 702,
+            "ms": 140400,
+            "backs": 0,
+            "faces": 8
+          }
+        ]
+      },
+      {
+        "key": "exit-3-712",
+        "seat": 3,
+        "kind": "unknown",
+        "frame": 712,
+        "ms": 142400,
+        "basis": "reveal",
+        "start": 710,
+        "standing": [
+          {
+            "frame": 700,
+            "ms": 140000,
+            "backs": 13,
+            "faces": 0
+          },
+          {
+            "frame": 701,
+            "ms": 140200,
+            "backs": 14,
+            "faces": 0
+          },
+          {
+            "frame": 702,
+            "ms": 140400,
+            "backs": 13,
+            "faces": 0
+          },
+          {
+            "frame": 703,
+            "ms": 140600,
+            "backs": 13,
+            "faces": 0
+          },
+          {
+            "frame": 704,
+            "ms": 140800,
+            "backs": 13,
+            "faces": 0
+          },
+          {
+            "frame": 705,
+            "ms": 141000,
+            "backs": 13,
+            "faces": 0
+          },
+          {
+            "frame": 706,
+            "ms": 141200,
+            "backs": 12,
+            "faces": 0
+          }
+        ],
+        "opened": [
+          {
+            "frame": 710,
+            "ms": 142000,
+            "backs": 0,
+            "faces": 10
+          },
+          {
+            "frame": 711,
+            "ms": 142200,
+            "backs": 0,
+            "faces": 10
+          },
+          {
+            "frame": 712,
+            "ms": 142400,
+            "backs": 0,
+            "faces": 10
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "frame": 335,
+        "ms": 67000,
+        "basis": "group_track",
+        "pack": 1,
+        "from": "play-412",
+        "source": 2,
+        "seat": 0,
+        "code": "W9",
+        "arrival": {
+          "frame": 323,
+          "ms": 64600,
+          "id": 412
+        },
+        "actionFrame": 324,
+        "actionMs": 64800
+      },
+      {
+        "frame": 425,
+        "ms": 85000,
+        "basis": "group_track",
+        "pack": 2,
+        "from": "play-535",
+        "source": 3,
+        "seat": 1,
+        "code": "W3",
+        "arrival": {
+          "frame": 414,
+          "ms": 82800,
+          "id": 555
+        },
+        "actionFrame": 419,
+        "actionMs": 83800
+      }
+    ],
+    "review": [],
+    "manual_edits": 0
+  },
+  {
+    "group": "rounds",
+    "seed": 1780076,
+    "rule": "cs",
+    "viewer": 3,
+    "wall": "1fc850df3fb8b660148b3d979b13541418c76b540c39d814de4d752ea6f34d44",
+    "clip": "422b0fb57c064796",
+    "stats": {
+      "v182": {
+        "frames": 386,
+        "conflicts": 0,
+        "clear": 9,
+        "right": 9,
+        "reports": 10,
+        "checkpoints": 24,
+        "exact": 11,
+        "hand_points": 24,
+        "hand_exact": 14,
+        "hand_truth": 314,
+        "hand_correct": 277,
+        "hand_missing": 37,
+        "hand_excess": 7,
+        "river_truth": 91,
+        "river_correct": 89,
+        "river_missing": 2,
+        "river_excess": 4,
+        "meld_truth": 117,
+        "meld_correct": 117,
+        "meld_missing": 0,
+        "meld_excess": 0,
+        "public_truth": 208,
+        "public_correct": 206,
+        "public_missing": 2,
+        "public_excess": 4,
+        "river_points": 22,
+        "river_exact": 17,
+        "public_points": 22,
+        "public_exact": 17,
+        "meld_points": 15,
+        "meld_exact": 15,
+        "exact_pre": 2,
+        "lost": 0,
+        "record_ok": 1,
+        "hand_record": 1,
+        "unpaused": 1,
+        "unsafe": 0,
+        "unpaused_correct": 1,
+        "ready_record": 1,
+        "plays": 2,
+        "located": 1,
+        "unmatched": 0,
+        "comparisons": 0,
+        "wrong": 0,
+        "valid": 0
+      },
+      "v181": {
+        "frames": 386,
+        "conflicts": 0,
+        "clear": 9,
+        "right": 9,
+        "reports": 10,
+        "checkpoints": 24,
+        "exact": 11,
+        "hand_points": 24,
+        "hand_exact": 14,
+        "hand_truth": 314,
+        "hand_correct": 277,
+        "hand_missing": 37,
+        "hand_excess": 7,
+        "river_truth": 91,
+        "river_correct": 89,
+        "river_missing": 2,
+        "river_excess": 4,
+        "meld_truth": 117,
+        "meld_correct": 117,
+        "meld_missing": 0,
+        "meld_excess": 0,
+        "public_truth": 208,
+        "public_correct": 206,
+        "public_missing": 2,
+        "public_excess": 4,
+        "river_points": 22,
+        "river_exact": 17,
+        "public_points": 22,
+        "public_exact": 17,
+        "meld_points": 15,
+        "meld_exact": 15,
+        "exact_pre": 2,
+        "lost": 0,
+        "record_ok": 1,
+        "hand_record": 1,
+        "unpaused": 1,
+        "unsafe": 0,
+        "unpaused_correct": 1,
+        "ready_record": 1,
+        "plays": 2,
+        "located": 1,
+        "unmatched": 0,
+        "comparisons": 0,
+        "wrong": 0,
+        "valid": 0
+      }
+    },
+    "turns": [
+      {
+        "seed": 1780076,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 199,
+        "anchor": 196,
+        "actual": "W9",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "blocked": "未定位",
+        "after_win": null,
+        "v181_valid": 0,
+        "v182_valid": 0,
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_blocked": "未定位",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1780076,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 340,
+        "anchor": 338,
+        "actual": "W8",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 3 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "左家牌河7万",
+        "reported": 348,
+        "basis": "observed",
+        "source": 337,
+        "blocked": "仍有 3 项待核对",
+        "after_win": null,
+        "v181_valid": 0,
+        "v181_pending": [
+          "set-1-226",
+          "transfer_pending-287-264",
+          "set-3-280"
+        ],
+        "v182_valid": 0,
+        "v182_pending": [
+          "set-1-226",
+          "transfer_pending-287-264",
+          "set-3-280"
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          253
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 3 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "左家牌河7万",
+        "prior_reported": 348,
+        "prior_basis": "observed",
+        "prior_source": 337,
+        "prior_blocked": "仍有 3 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      }
+    ],
+    "extras": [],
+    "prior_extras": [],
+    "exits": [],
+    "links": [
+      {
+        "frame": 253,
+        "ms": 50600,
+        "basis": "group_track",
+        "pack": 2,
+        "from": "play-267",
+        "source": 2,
+        "seat": 3,
+        "code": "B7",
+        "arrival": {
+          "frame": 242,
+          "ms": 48400,
+          "id": 267
+        },
+        "actionFrame": 242,
+        "actionMs": 48400
+      }
+    ],
+    "review": [],
+    "manual_edits": 0
+  },
+  {
+    "group": "rounds",
+    "seed": 1740862,
+    "rule": "cs",
+    "viewer": 1,
+    "wall": "8475b667d27162d0c4837fc85e52590919890d6db6716012bde8be7f89f843b0",
+    "clip": "5497acde400c41ad",
+    "stats": {
+      "v182": {
+        "frames": 425,
+        "conflicts": 0,
+        "clear": 11,
+        "right": 10,
+        "reports": 11,
+        "checkpoints": 26,
+        "exact": 11,
+        "hand_points": 26,
+        "hand_exact": 24,
+        "hand_truth": 340,
+        "hand_correct": 322,
+        "hand_missing": 18,
+        "hand_excess": 0,
+        "river_truth": 91,
+        "river_correct": 89,
+        "river_missing": 2,
+        "river_excess": 19,
+        "meld_truth": 189,
+        "meld_correct": 148,
+        "meld_missing": 41,
+        "meld_excess": 0,
+        "public_truth": 280,
+        "public_correct": 237,
+        "public_missing": 43,
+        "public_excess": 19,
+        "river_points": 24,
+        "river_exact": 10,
+        "public_points": 24,
+        "public_exact": 10,
+        "meld_points": 19,
+        "meld_exact": 6,
+        "exact_pre": 1,
+        "lost": 0,
+        "record_ok": 1,
+        "hand_record": 1,
+        "unpaused": 1,
+        "unsafe": 0,
+        "unpaused_correct": 1,
+        "ready_record": 1,
+        "plays": 2,
+        "located": 2,
+        "unmatched": 0,
+        "comparisons": 1,
+        "wrong": 0,
+        "valid": 1
+      },
+      "v181": {
+        "frames": 425,
+        "conflicts": 0,
+        "clear": 11,
+        "right": 10,
+        "reports": 11,
+        "checkpoints": 26,
+        "exact": 11,
+        "hand_points": 26,
+        "hand_exact": 24,
+        "hand_truth": 340,
+        "hand_correct": 322,
+        "hand_missing": 18,
+        "hand_excess": 0,
+        "river_truth": 91,
+        "river_correct": 89,
+        "river_missing": 2,
+        "river_excess": 19,
+        "meld_truth": 189,
+        "meld_correct": 148,
+        "meld_missing": 41,
+        "meld_excess": 0,
+        "public_truth": 280,
+        "public_correct": 237,
+        "public_missing": 43,
+        "public_excess": 19,
+        "river_points": 24,
+        "river_exact": 10,
+        "public_points": 24,
+        "public_exact": 10,
+        "meld_points": 19,
+        "meld_exact": 6,
+        "exact_pre": 1,
+        "lost": 0,
+        "record_ok": 1,
+        "hand_record": 1,
+        "unpaused": 1,
+        "unsafe": 0,
+        "unpaused_correct": 1,
+        "ready_record": 1,
+        "plays": 2,
+        "located": 2,
+        "unmatched": 0,
+        "comparisons": 1,
+        "wrong": 0,
+        "valid": 1
+      }
+    },
+    "turns": [
+      {
+        "seed": 1740862,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 152,
+        "anchor": 148,
+        "actual": "B9",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 159,
+        "basis": "observed",
+        "source": 146,
+        "blocked": "",
+        "actual_distance": 2,
+        "actual_unseen": 23,
+        "best_distance": 2,
+        "best_unseen": 23,
+        "best": "B9",
+        "options": 12,
+        "wrong": 0,
+        "after_win": null,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 159,
+        "prior_basis": "observed",
+        "prior_source": 146,
+        "prior_blocked": "",
+        "prior_actual_distance": 2,
+        "prior_actual_unseen": 23,
+        "prior_best_distance": 2,
+        "prior_best_unseen": 23,
+        "prior_best": "B9",
+        "prior_options": 12,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1740862,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 303,
+        "anchor": 298,
+        "actual": "W8",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "左家副露1万×3",
+        "v182_excess": "对家牌河1万",
+        "v182_record_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "v182_record_missing": "左家副露1万×3",
+        "v182_record_excess": "对家牌河1万",
+        "reported": 309,
+        "basis": "short_landing",
+        "source": 296,
+        "blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "after_win": null,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 288,
+            "start": 258,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          }
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 258,
+            "frame": 288,
+            "expected": 3,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          }
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          198,
+          228
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "左家副露1万×3",
+        "v181_excess": "对家牌河1万",
+        "v181_record_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "v181_record_missing": "左家副露1万×3",
+        "v181_record_excess": "对家牌河1万",
+        "prior_reported": 309,
+        "prior_basis": "short_landing",
+        "prior_source": 296,
+        "prior_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "valid": 0,
+        "restored_by_confirmation": []
+      }
+    ],
+    "extras": [],
+    "prior_extras": [],
+    "exits": [],
+    "links": [
+      {
+        "frame": 198,
+        "ms": 39600,
+        "basis": "group_track",
+        "pack": 1,
+        "from": "play-222",
+        "source": 1,
+        "seat": 2,
+        "code": "B3",
+        "arrival": {
+          "frame": 186,
+          "ms": 37200,
+          "id": 222
+        },
+        "actionFrame": 187,
+        "actionMs": 37400
+      },
+      {
+        "frame": 228,
+        "ms": 45600,
+        "basis": "group_track",
+        "pack": 2,
+        "from": "play-281",
+        "source": 2,
+        "seat": 1,
+        "code": "W2",
+        "arrival": {
+          "frame": 215,
+          "ms": 43000,
+          "id": 281
+        },
+        "actionFrame": 216,
+        "actionMs": 43200
+      },
+      {
+        "frame": 325,
+        "ms": 65000,
+        "basis": "group_track",
+        "pack": 3,
+        "from": "play-384",
+        "source": 0,
+        "seat": 1,
+        "code": "W8",
+        "arrival": {
+          "frame": 314,
+          "ms": 62800,
+          "id": 384
+        },
+        "actionFrame": 315,
+        "actionMs": 63000
+      }
+    ],
+    "review": [],
+    "manual_edits": 0
+  },
+  {
+    "group": "rounds",
+    "seed": 1751367,
+    "rule": "sc",
+    "viewer": 1,
+    "wall": "4ecc536d7fdcb305fc8c2077b8074bc45f1eb04b98fafc9162120f672e6dce7b",
+    "clip": "63c7cac37beb4f8b",
+    "stats": {
+      "v182": {
+        "frames": 689,
+        "conflicts": 7,
+        "clear": 21,
+        "right": 18,
+        "reports": 20,
+        "checkpoints": 55,
+        "exact": 34,
+        "hand_points": 55,
+        "hand_exact": 49,
+        "hand_truth": 620,
+        "hand_correct": 591,
+        "hand_missing": 29,
+        "hand_excess": 0,
+        "river_truth": 449,
+        "river_correct": 434,
+        "river_missing": 15,
+        "river_excess": 6,
+        "meld_truth": 306,
+        "meld_correct": 300,
+        "meld_missing": 6,
+        "meld_excess": 0,
+        "public_truth": 755,
+        "public_correct": 734,
+        "public_missing": 21,
+        "public_excess": 6,
+        "river_points": 47,
+        "river_exact": 31,
+        "public_points": 47,
+        "public_exact": 30,
+        "meld_points": 34,
+        "meld_exact": 32,
+        "exact_pre": 3,
+        "lost": 0,
+        "record_ok": 6,
+        "hand_record": 5,
+        "unpaused": 3,
+        "unsafe": 0,
+        "unpaused_correct": 3,
+        "ready_record": 3,
+        "plays": 7,
+        "located": 7,
+        "unmatched": 0,
+        "comparisons": 3,
+        "wrong": 0,
+        "valid": 3
+      },
+      "v181": {
+        "frames": 689,
+        "conflicts": 7,
+        "clear": 21,
+        "right": 18,
+        "reports": 20,
+        "checkpoints": 55,
+        "exact": 34,
+        "hand_points": 55,
+        "hand_exact": 49,
+        "hand_truth": 620,
+        "hand_correct": 591,
+        "hand_missing": 29,
+        "hand_excess": 0,
+        "river_truth": 449,
+        "river_correct": 434,
+        "river_missing": 15,
+        "river_excess": 6,
+        "meld_truth": 306,
+        "meld_correct": 300,
+        "meld_missing": 6,
+        "meld_excess": 0,
+        "public_truth": 755,
+        "public_correct": 734,
+        "public_missing": 21,
+        "public_excess": 6,
+        "river_points": 47,
+        "river_exact": 31,
+        "public_points": 47,
+        "public_exact": 30,
+        "meld_points": 34,
+        "meld_exact": 32,
+        "exact_pre": 3,
+        "lost": 0,
+        "record_ok": 6,
+        "hand_record": 5,
+        "unpaused": 3,
+        "unsafe": 0,
+        "unpaused_correct": 3,
+        "ready_record": 3,
+        "plays": 7,
+        "located": 7,
+        "unmatched": 0,
+        "comparisons": 3,
+        "wrong": 0,
+        "valid": 3
+      }
+    },
+    "turns": [
+      {
+        "seed": 1751367,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 207,
+        "anchor": 204,
+        "actual": "T1",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "左家牌河9万",
+        "v182_excess": "右家牌河9万",
+        "v182_record_blocked": "本人回合与出牌顺序不符",
+        "v182_record_missing": "左家牌河9万",
+        "v182_record_excess": "右家牌河9万",
+        "reported": 215,
+        "basis": "observed",
+        "source": 203,
+        "blocked": "本人回合与出牌顺序不符",
+        "after_win": 0,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 203,
+            "start": 193,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 193,
+            "frame": 203,
+            "expected": 2,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "左家牌河9万",
+        "v181_excess": "右家牌河9万",
+        "v181_record_blocked": "本人回合与出牌顺序不符",
+        "v181_record_missing": "左家牌河9万",
+        "v181_record_excess": "右家牌河9万",
+        "prior_reported": 215,
+        "prior_basis": "observed",
+        "prior_source": 203,
+        "prior_blocked": "本人回合与出牌顺序不符",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1751367,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 283,
+        "anchor": 281,
+        "actual": "T7",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 291,
+        "basis": "observed",
+        "source": 279,
+        "blocked": "",
+        "actual_distance": 2,
+        "actual_unseen": 21,
+        "best_distance": 2,
+        "best_unseen": 21,
+        "best": "T7",
+        "options": 1,
+        "wrong": 0,
+        "after_win": 0,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 291,
+        "prior_basis": "observed",
+        "prior_source": 279,
+        "prior_blocked": "",
+        "prior_actual_distance": 2,
+        "prior_actual_unseen": 21,
+        "prior_best_distance": 2,
+        "prior_best_unseen": 21,
+        "prior_best": "T7",
+        "prior_options": 1,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1751367,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 334,
+        "anchor": 333,
+        "actual": "W1",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 343,
+        "basis": "observed",
+        "source": 332,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 15,
+        "best_distance": 1,
+        "best_unseen": 15,
+        "best": "W1",
+        "options": 9,
+        "wrong": 0,
+        "after_win": 0,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          332
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 343,
+        "prior_basis": "observed",
+        "prior_source": 332,
+        "prior_blocked": "",
+        "prior_actual_distance": 1,
+        "prior_actual_unseen": 15,
+        "prior_best_distance": 1,
+        "prior_best_unseen": 15,
+        "prior_best": "W1",
+        "prior_options": 9,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1751367,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 430,
+        "anchor": 426,
+        "actual": "B9",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 438,
+        "basis": "observed",
+        "source": 425,
+        "blocked": "",
+        "actual_distance": 0,
+        "actual_unseen": 8,
+        "best_distance": 0,
+        "best_unseen": 8,
+        "best": "B9",
+        "options": 9,
+        "wrong": 0,
+        "after_win": 1,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          332,
+          403
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 438,
+        "prior_basis": "observed",
+        "prior_source": 425,
+        "prior_blocked": "",
+        "prior_actual_distance": 0,
+        "prior_actual_unseen": 8,
+        "prior_best_distance": 0,
+        "prior_best_unseen": 8,
+        "prior_best": "B9",
+        "prior_options": 9,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1751367,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 541,
+        "anchor": 539,
+        "actual": "T1",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "本人手牌1条",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 2 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 549,
+        "basis": "short_landing",
+        "source": null,
+        "blocked": "未找到出牌前看清的整手牌",
+        "after_win": 1,
+        "v181_valid": 0,
+        "v182_valid": 0,
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "本人手牌1条",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 2 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 549,
+        "prior_basis": "short_landing",
+        "prior_source": null,
+        "prior_blocked": "未找到出牌前看清的整手牌",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1751367,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 601,
+        "anchor": 599,
+        "actual": "T9",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "本人牌河1条",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 2 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 610,
+        "basis": "short_landing",
+        "source": 597,
+        "blocked": "仍有 2 项待核对",
+        "after_win": 2,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 438,
+            "start": 410,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 457,
+            "expected": 1,
+            "start": 438,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 571,
+            "expected": 1,
+            "start": 549,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 597,
+            "start": 571,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v181_pending": [
+          "set-4-502",
+          "kong_pending-3-"
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 410,
+            "frame": 438,
+            "expected": 0,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 438,
+            "frame": 457,
+            "expected": 1,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 549,
+            "frame": 571,
+            "expected": 1,
+            "reason": "出牌顺序有缺口"
+          }
+        ],
+        "v182_pending": [
+          "set-4-502",
+          "kong_pending-3-"
+        ],
+        "v182_exits": [
+          588
+        ],
+        "v182_active": [
+          0,
+          1,
+          2
+        ],
+        "v182_links": [
+          332,
+          403
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "本人牌河1条",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 2 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 610,
+        "prior_basis": "short_landing",
+        "prior_source": 597,
+        "prior_blocked": "仍有 2 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1751367,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 643,
+        "anchor": 639,
+        "actual": "T2",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "本人牌河1条",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 2 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 651,
+        "basis": "observed",
+        "source": 643,
+        "blocked": "仍有 2 项待核对",
+        "after_win": 2,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 438,
+            "start": 410,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 457,
+            "expected": 1,
+            "start": 438,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 571,
+            "expected": 1,
+            "start": 549,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 610,
+            "start": 571,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 610,
+            "expected": 3,
+            "start": 571,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 629,
+            "expected": 1,
+            "start": 610,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 643,
+            "start": 629,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v181_pending": [
+          "set-4-502",
+          "kong_pending-3-"
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 410,
+            "frame": 438,
+            "expected": 0,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 438,
+            "frame": 457,
+            "expected": 1,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 549,
+            "frame": 571,
+            "expected": 1,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 610,
+            "frame": 629,
+            "expected": 1,
+            "reason": "出牌顺序有缺口"
+          }
+        ],
+        "v182_pending": [
+          "set-4-502",
+          "kong_pending-3-"
+        ],
+        "v182_exits": [
+          588
+        ],
+        "v182_active": [
+          0,
+          1,
+          2
+        ],
+        "v182_links": [
+          332,
+          403
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "本人牌河1条",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 2 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 651,
+        "prior_basis": "observed",
+        "prior_source": 643,
+        "prior_blocked": "仍有 2 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      }
+    ],
+    "extras": [],
+    "prior_extras": [],
+    "exits": [
+      {
+        "key": "exit-3-588",
+        "seat": 3,
+        "kind": "self",
+        "frame": 588,
+        "ms": 117600,
+        "basis": "reveal",
+        "start": 586,
+        "standing": [
+          {
+            "frame": 576,
+            "ms": 115200,
+            "backs": 7,
+            "faces": 0
+          },
+          {
+            "frame": 577,
+            "ms": 115400,
+            "backs": 7,
+            "faces": 0
+          },
+          {
+            "frame": 578,
+            "ms": 115600,
+            "backs": 9,
+            "faces": 0
+          },
+          {
+            "frame": 579,
+            "ms": 115800,
+            "backs": 9,
+            "faces": 0
+          },
+          {
+            "frame": 580,
+            "ms": 116000,
+            "backs": 9,
+            "faces": 0
+          },
+          {
+            "frame": 581,
+            "ms": 116200,
+            "backs": 8,
+            "faces": 0
+          },
+          {
+            "frame": 582,
+            "ms": 116400,
+            "backs": 8,
+            "faces": 0
+          },
+          {
+            "frame": 583,
+            "ms": 116600,
+            "backs": 8,
+            "faces": 0
+          }
+        ],
+        "opened": [
+          {
+            "frame": 586,
+            "ms": 117200,
+            "backs": 0,
+            "faces": 7
+          },
+          {
+            "frame": 587,
+            "ms": 117400,
+            "backs": 0,
+            "faces": 7
+          },
+          {
+            "frame": 588,
+            "ms": 117600,
+            "backs": 0,
+            "faces": 8
+          }
+        ]
+      },
+      {
+        "key": "exit-2-670",
+        "seat": 2,
+        "kind": "unknown",
+        "frame": 670,
+        "ms": 134000,
+        "basis": "reveal",
+        "start": 668,
+        "standing": [
+          {
+            "frame": 662,
+            "ms": 132400,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 663,
+            "ms": 132600,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 664,
+            "ms": 132800,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 665,
+            "ms": 133000,
+            "backs": 10,
+            "faces": 0
+          }
+        ],
+        "opened": [
+          {
+            "frame": 668,
+            "ms": 133600,
+            "backs": 0,
+            "faces": 5
+          },
+          {
+            "frame": 669,
+            "ms": 133800,
+            "backs": 0,
+            "faces": 9
+          },
+          {
+            "frame": 670,
+            "ms": 134000,
+            "backs": 0,
+            "faces": 8
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "frame": 332,
+        "ms": 66400,
+        "basis": "group_track",
+        "pack": 1,
+        "from": "play-382",
+        "source": 1,
+        "seat": 0,
+        "code": "B6",
+        "arrival": {
+          "frame": 316,
+          "ms": 63200,
+          "id": 382
+        },
+        "actionFrame": 317,
+        "actionMs": 63400
+      },
+      {
+        "frame": 403,
+        "ms": 80600,
+        "basis": "group_track",
+        "pack": 2,
+        "from": "play-497",
+        "source": 2,
+        "seat": 3,
+        "code": "B8",
+        "arrival": {
+          "frame": 388,
+          "ms": 77600,
+          "id": 470
+        },
+        "actionFrame": 389,
+        "actionMs": 77800
+      }
+    ],
+    "review": [],
+    "manual_edits": 0
+  },
+  {
+    "group": "rounds",
+    "seed": 1771838,
+    "rule": "sc",
+    "viewer": 2,
+    "wall": "e910e40723cb69f3ac6abf51f83baf5c73ecac8a9cc4b98da62c462fccac56b0",
+    "clip": "8b1a379008da48cf",
+    "stats": {
+      "v182": {
+        "frames": 822,
+        "conflicts": 0,
+        "clear": 25,
+        "right": 23,
+        "reports": 24,
+        "checkpoints": 68,
+        "exact": 23,
+        "hand_points": 68,
+        "hand_exact": 66,
+        "hand_truth": 734,
+        "hand_correct": 720,
+        "hand_missing": 14,
+        "hand_excess": 0,
+        "river_truth": 700,
+        "river_correct": 625,
+        "river_missing": 75,
+        "river_excess": 15,
+        "meld_truth": 452,
+        "meld_correct": 372,
+        "meld_missing": 80,
+        "meld_excess": 0,
+        "public_truth": 1152,
+        "public_correct": 997,
+        "public_missing": 155,
+        "public_excess": 15,
+        "river_points": 60,
+        "river_exact": 21,
+        "public_points": 60,
+        "public_exact": 17,
+        "meld_points": 53,
+        "meld_exact": 10,
+        "exact_pre": 2,
+        "lost": 0,
+        "record_ok": 2,
+        "hand_record": 2,
+        "unpaused": 0,
+        "unsafe": 0,
+        "unpaused_correct": 0,
+        "ready_record": 0,
+        "plays": 9,
+        "located": 9,
+        "unmatched": 0,
+        "comparisons": 0,
+        "wrong": 0,
+        "valid": 0
+      },
+      "v181": {
+        "frames": 822,
+        "conflicts": 0,
+        "clear": 25,
+        "right": 23,
+        "reports": 24,
+        "checkpoints": 68,
+        "exact": 23,
+        "hand_points": 68,
+        "hand_exact": 66,
+        "hand_truth": 734,
+        "hand_correct": 720,
+        "hand_missing": 14,
+        "hand_excess": 0,
+        "river_truth": 700,
+        "river_correct": 625,
+        "river_missing": 75,
+        "river_excess": 15,
+        "meld_truth": 452,
+        "meld_correct": 372,
+        "meld_missing": 80,
+        "meld_excess": 0,
+        "public_truth": 1152,
+        "public_correct": 997,
+        "public_missing": 155,
+        "public_excess": 15,
+        "river_points": 60,
+        "river_exact": 21,
+        "public_points": 60,
+        "public_exact": 17,
+        "meld_points": 53,
+        "meld_exact": 10,
+        "exact_pre": 2,
+        "lost": 0,
+        "record_ok": 2,
+        "hand_record": 2,
+        "unpaused": 0,
+        "unsafe": 0,
+        "unpaused_correct": 0,
+        "ready_record": 0,
+        "plays": 9,
+        "located": 9,
+        "unmatched": 0,
+        "comparisons": 0,
+        "wrong": 0,
+        "valid": 0
+      }
+    },
+    "turns": [
+      {
+        "seed": 1771838,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 228,
+        "anchor": 224,
+        "actual": "W8",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 1 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 235,
+        "basis": "observed",
+        "source": 222,
+        "blocked": "仍有 1 项待核对",
+        "after_win": 0,
+        "v181_valid": 0,
+        "v181_pending": [
+          "gap"
+        ],
+        "v182_valid": 0,
+        "v182_pending": [
+          "gap"
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 1 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 235,
+        "prior_basis": "observed",
+        "prior_source": 222,
+        "prior_blocked": "仍有 1 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1771838,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 279,
+        "anchor": 277,
+        "actual": "T3",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 2 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 287,
+        "basis": "observed",
+        "source": 277,
+        "blocked": "仍有 2 项待核对",
+        "after_win": 0,
+        "v181_valid": 0,
+        "v181_pending": [
+          "gap",
+          "set-1-276"
+        ],
+        "v182_valid": 0,
+        "v182_pending": [
+          "gap",
+          "set-1-276"
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 2 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 287,
+        "prior_basis": "observed",
+        "prior_source": 277,
+        "prior_blocked": "仍有 2 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1771838,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 420,
+        "anchor": 418,
+        "actual": "B1",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "左家副露1万",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 3 项待核对",
+        "v182_record_missing": "左家副露1万×3",
+        "v182_record_excess": "右家牌河1万",
+        "reported": 428,
+        "basis": "observed",
+        "source": 416,
+        "blocked": "仍有 3 项待核对",
+        "after_win": 0,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 407,
+            "start": 377,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 407,
+            "expected": 2,
+            "start": 377,
+            "reason": "出牌顺序有缺口"
+          }
+        ],
+        "v181_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "出牌顺序有缺口"
+          }
+        ],
+        "v182_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          365
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "左家副露1万",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 3 项待核对",
+        "v181_record_missing": "左家副露1万×3",
+        "v181_record_excess": "右家牌河1万",
+        "prior_reported": 428,
+        "prior_basis": "observed",
+        "prior_source": 416,
+        "prior_blocked": "仍有 3 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1771838,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 499,
+        "anchor": 496,
+        "actual": "W7",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "左家副露1万、本人牌河1筒、对家牌河9条",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 3 项待核对",
+        "v182_record_missing": "左家副露1万×3",
+        "v182_record_excess": "右家牌河1万",
+        "reported": 508,
+        "basis": "observed",
+        "source": 495,
+        "blocked": "仍有 3 项待核对",
+        "after_win": 1,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 407,
+            "start": 377,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 407,
+            "expected": 2,
+            "start": 377,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 495,
+            "start": 465,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v181_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 465,
+            "frame": 495,
+            "expected": 3,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          365
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "左家副露1万、本人牌河1筒、对家牌河9条",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 3 项待核对",
+        "v181_record_missing": "左家副露1万×3",
+        "v181_record_excess": "右家牌河1万",
+        "prior_reported": 508,
+        "prior_basis": "observed",
+        "prior_source": 495,
+        "prior_blocked": "仍有 3 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1771838,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 586,
+        "anchor": 584,
+        "actual": "T9",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "左家副露1万、本人牌河1筒、对家牌河9条",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 3 项待核对",
+        "v182_record_missing": "左家副露1万×3",
+        "v182_record_excess": "右家牌河1万",
+        "reported": 599,
+        "basis": "observed",
+        "source": 582,
+        "blocked": "仍有 3 项待核对",
+        "after_win": 1,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 407,
+            "start": 377,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 407,
+            "expected": 2,
+            "start": 377,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 508,
+            "start": 465,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 508,
+            "expected": 3,
+            "start": 465,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 555,
+            "start": 508,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 582,
+            "start": 574,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v181_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 465,
+            "frame": 508,
+            "expected": 3,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 465,
+            "frame": 508,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 508,
+            "frame": 535,
+            "expected": 1,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 574,
+            "frame": 582,
+            "expected": 3,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          365
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "左家副露1万、本人牌河1筒、对家牌河9条",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 3 项待核对",
+        "v181_record_missing": "左家副露1万×3",
+        "v181_record_excess": "右家牌河1万",
+        "prior_reported": 599,
+        "prior_basis": "observed",
+        "prior_source": 582,
+        "prior_blocked": "仍有 3 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1771838,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 654,
+        "anchor": 651,
+        "actual": "W7",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "左家副露1万×3、本人牌河1筒、对家牌河9条",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 3 项待核对",
+        "v182_record_missing": "左家副露1万×3、右家牌河7条",
+        "v182_record_excess": "右家牌河1万",
+        "reported": 662,
+        "basis": "observed",
+        "source": 650,
+        "blocked": "仍有 3 项待核对",
+        "after_win": 2,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 407,
+            "start": 377,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 407,
+            "expected": 2,
+            "start": 377,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 508,
+            "start": 465,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 508,
+            "expected": 3,
+            "start": 465,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 555,
+            "start": 508,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 599,
+            "expected": 3,
+            "start": 574,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 633,
+            "start": 599,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 633,
+            "expected": 1,
+            "start": 599,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 650,
+            "start": 633,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v181_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 465,
+            "frame": 508,
+            "expected": 3,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 465,
+            "frame": 508,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 508,
+            "frame": 535,
+            "expected": 1,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 574,
+            "frame": 599,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 599,
+            "frame": 633,
+            "expected": 1,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 599,
+            "frame": 633,
+            "expected": 1,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 633,
+            "frame": 650,
+            "expected": 3,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_exits": [
+          643
+        ],
+        "v182_active": [
+          0,
+          2,
+          3
+        ],
+        "v182_links": [
+          365
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "左家副露1万×3、本人牌河1筒、对家牌河9条",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 3 项待核对",
+        "v181_record_missing": "左家副露1万×3、右家牌河7条",
+        "v181_record_excess": "右家牌河1万",
+        "prior_reported": 662,
+        "prior_basis": "observed",
+        "prior_source": 650,
+        "prior_blocked": "仍有 3 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1771838,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 696,
+        "anchor": 692,
+        "actual": "T5",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "左家副露1万×3、本人牌河1筒、对家牌河9条",
+        "v182_excess": "对家牌河7条",
+        "v182_record_blocked": "仍有 3 项待核对",
+        "v182_record_missing": "左家副露1万×3、右家牌河7条",
+        "v182_record_excess": "右家牌河1万",
+        "reported": 704,
+        "basis": "short_landing",
+        "source": 690,
+        "blocked": "仍有 3 项待核对",
+        "after_win": 2,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 407,
+            "start": 377,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 407,
+            "expected": 2,
+            "start": 377,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 508,
+            "start": 465,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 508,
+            "expected": 3,
+            "start": 465,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 555,
+            "start": 508,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 599,
+            "expected": 3,
+            "start": 574,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 633,
+            "start": 599,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 633,
+            "expected": 1,
+            "start": 599,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 662,
+            "start": 633,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 662,
+            "expected": 3,
+            "start": 633,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 682,
+            "expected": 1,
+            "start": 662,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 690,
+            "start": 682,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v181_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 465,
+            "frame": 508,
+            "expected": 3,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 465,
+            "frame": 508,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 508,
+            "frame": 535,
+            "expected": 1,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 574,
+            "frame": 599,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 599,
+            "frame": 633,
+            "expected": 1,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 599,
+            "frame": 633,
+            "expected": 1,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 633,
+            "frame": 662,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 682,
+            "frame": 690,
+            "expected": 3,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_exits": [
+          643
+        ],
+        "v182_active": [
+          0,
+          2,
+          3
+        ],
+        "v182_links": [
+          365
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "左家副露1万×3、本人牌河1筒、对家牌河9条",
+        "v181_excess": "对家牌河7条",
+        "v181_record_blocked": "仍有 3 项待核对",
+        "v181_record_missing": "左家副露1万×3、右家牌河7条",
+        "v181_record_excess": "右家牌河1万",
+        "prior_reported": 704,
+        "prior_basis": "short_landing",
+        "prior_source": 690,
+        "prior_blocked": "仍有 3 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1771838,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 736,
+        "anchor": 733,
+        "actual": "B8",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "左家副露1万×3、本人牌河1筒、对家牌河9条",
+        "v182_excess": "对家牌河7条",
+        "v182_record_blocked": "仍有 3 项待核对",
+        "v182_record_missing": "左家副露1万×3、右家牌河7条",
+        "v182_record_excess": "右家牌河1万",
+        "reported": 744,
+        "basis": "observed",
+        "source": 732,
+        "blocked": "仍有 3 项待核对",
+        "after_win": 2,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 407,
+            "start": 377,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 407,
+            "expected": 2,
+            "start": 377,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 508,
+            "start": 465,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 508,
+            "expected": 3,
+            "start": 465,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 555,
+            "start": 508,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 599,
+            "expected": 3,
+            "start": 574,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 633,
+            "start": 599,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 633,
+            "expected": 1,
+            "start": 599,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 662,
+            "start": 633,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 662,
+            "expected": 3,
+            "start": 633,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 682,
+            "expected": 1,
+            "start": 662,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 704,
+            "expected": 3,
+            "start": 682,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 723,
+            "expected": 1,
+            "start": 704,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 732,
+            "start": 723,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v181_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 465,
+            "frame": 508,
+            "expected": 3,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 465,
+            "frame": 508,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 508,
+            "frame": 535,
+            "expected": 1,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 574,
+            "frame": 599,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 599,
+            "frame": 633,
+            "expected": 1,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 599,
+            "frame": 633,
+            "expected": 1,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 633,
+            "frame": 662,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 682,
+            "frame": 704,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 723,
+            "frame": 732,
+            "expected": 3,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_exits": [
+          643
+        ],
+        "v182_active": [
+          0,
+          2,
+          3
+        ],
+        "v182_links": [
+          365
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "左家副露1万×3、本人牌河1筒、对家牌河9条",
+        "v181_excess": "对家牌河7条",
+        "v181_record_blocked": "仍有 3 项待核对",
+        "v181_record_missing": "左家副露1万×3、右家牌河7条",
+        "v181_record_excess": "右家牌河1万",
+        "prior_reported": 744,
+        "prior_basis": "observed",
+        "prior_source": 732,
+        "prior_blocked": "仍有 3 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1771838,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 776,
+        "anchor": 774,
+        "actual": "B9",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "左家副露1万×3、本人牌河1筒、对家牌河9条",
+        "v182_excess": "对家牌河7条",
+        "v182_record_blocked": "仍有 3 项待核对",
+        "v182_record_missing": "左家副露1万×3、右家牌河7条",
+        "v182_record_excess": "右家牌河1万",
+        "reported": 784,
+        "basis": "observed",
+        "source": 772,
+        "blocked": "仍有 3 项待核对",
+        "after_win": 2,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 407,
+            "start": 377,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 407,
+            "expected": 2,
+            "start": 377,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 508,
+            "start": 465,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 508,
+            "expected": 3,
+            "start": 465,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 555,
+            "start": 508,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 599,
+            "expected": 3,
+            "start": 574,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 633,
+            "start": 599,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 633,
+            "expected": 1,
+            "start": 599,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 662,
+            "start": 633,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 662,
+            "expected": 3,
+            "start": 633,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 682,
+            "expected": 1,
+            "start": 662,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 704,
+            "expected": 3,
+            "start": 682,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 723,
+            "expected": 1,
+            "start": 704,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 744,
+            "expected": 3,
+            "start": 723,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 763,
+            "expected": 1,
+            "start": 744,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 772,
+            "start": 763,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v181_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_valid": 0,
+        "v182_gaps": [
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 377,
+            "frame": 407,
+            "expected": 2,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 465,
+            "frame": 508,
+            "expected": 3,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 465,
+            "frame": 508,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 508,
+            "frame": 535,
+            "expected": 1,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 574,
+            "frame": 599,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 599,
+            "frame": 633,
+            "expected": 1,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "start": 599,
+            "frame": 633,
+            "expected": 1,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 633,
+            "frame": 662,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 682,
+            "frame": 704,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 723,
+            "frame": 744,
+            "expected": 3,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "start": 763,
+            "frame": 772,
+            "expected": 3,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_pending": [
+          "gap",
+          "set-1-276",
+          "move-493"
+        ],
+        "v182_exits": [
+          643
+        ],
+        "v182_active": [
+          0,
+          2,
+          3
+        ],
+        "v182_links": [
+          365
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "左家副露1万×3、本人牌河1筒、对家牌河9条",
+        "v181_excess": "对家牌河7条",
+        "v181_record_blocked": "仍有 3 项待核对",
+        "v181_record_missing": "左家副露1万×3、右家牌河7条",
+        "v181_record_excess": "右家牌河1万",
+        "prior_reported": 784,
+        "prior_basis": "observed",
+        "prior_source": 772,
+        "prior_blocked": "仍有 3 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      }
+    ],
+    "extras": [],
+    "prior_extras": [],
+    "exits": [
+      {
+        "key": "exit-1-643",
+        "seat": 1,
+        "kind": "hu",
+        "from": "play-617",
+        "origin": {
+          "key": "play-617",
+          "seat": 2,
+          "codes": [
+            "T2"
+          ]
+        },
+        "frame": 643,
+        "ms": 128600,
+        "basis": "reveal",
+        "start": 641,
+        "standing": [
+          {
+            "frame": 631,
+            "ms": 126200,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 632,
+            "ms": 126400,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 633,
+            "ms": 126600,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 634,
+            "ms": 126800,
+            "backs": 10,
+            "faces": 0
+          }
+        ],
+        "opened": [
+          {
+            "frame": 641,
+            "ms": 128200,
+            "backs": 0,
+            "faces": 7
+          },
+          {
+            "frame": 642,
+            "ms": 128400,
+            "backs": 0,
+            "faces": 8
+          },
+          {
+            "frame": 643,
+            "ms": 128600,
+            "backs": 0,
+            "faces": 7
+          }
+        ]
+      },
+      {
+        "key": "exit-2-800",
+        "seat": 2,
+        "kind": "self",
+        "frame": 800,
+        "ms": 160000,
+        "basis": "reveal",
+        "start": 798,
+        "standing": [
+          {
+            "frame": 788,
+            "ms": 157600,
+            "backs": 13,
+            "faces": 0
+          },
+          {
+            "frame": 789,
+            "ms": 157800,
+            "backs": 14,
+            "faces": 0
+          },
+          {
+            "frame": 790,
+            "ms": 158000,
+            "backs": 14,
+            "faces": 0
+          },
+          {
+            "frame": 791,
+            "ms": 158200,
+            "backs": 14,
+            "faces": 0
+          },
+          {
+            "frame": 792,
+            "ms": 158400,
+            "backs": 14,
+            "faces": 0
+          },
+          {
+            "frame": 793,
+            "ms": 158600,
+            "backs": 14,
+            "faces": 0
+          },
+          {
+            "frame": 794,
+            "ms": 158800,
+            "backs": 14,
+            "faces": 0
+          },
+          {
+            "frame": 795,
+            "ms": 159000,
+            "backs": 14,
+            "faces": 0
+          },
+          {
+            "frame": 796,
+            "ms": 159200,
+            "backs": 14,
+            "faces": 0
+          },
+          {
+            "frame": 797,
+            "ms": 159400,
+            "backs": 14,
+            "faces": 0
+          }
+        ],
+        "opened": [
+          {
+            "frame": 798,
+            "ms": 159600,
+            "backs": 0,
+            "faces": 10
+          },
+          {
+            "frame": 799,
+            "ms": 159800,
+            "backs": 0,
+            "faces": 11
+          },
+          {
+            "frame": 800,
+            "ms": 160000,
+            "backs": 0,
+            "faces": 11
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "frame": 365,
+        "ms": 73000,
+        "basis": "group_track",
+        "pack": 2,
+        "from": "play-438",
+        "source": 3,
+        "seat": 1,
+        "code": "T6",
+        "arrival": {
+          "frame": 353,
+          "ms": 70600,
+          "id": 438
+        },
+        "actionFrame": 354,
+        "actionMs": 70800
+      }
+    ],
+    "review": [],
+    "manual_edits": 0
+  },
+  {
+    "group": "rounds",
+    "seed": 1790334,
+    "rule": "sc",
+    "viewer": 3,
+    "wall": "d1338cdb746d540120c08a454de284c8997afea3cc25057d545175c26ed2743a",
+    "clip": "e702e3b44f454c54",
+    "stats": {
+      "v182": {
+        "frames": 748,
+        "conflicts": 0,
+        "clear": 25,
+        "right": 25,
+        "reports": 25,
+        "checkpoints": 61,
+        "exact": 56,
+        "hand_points": 61,
+        "hand_exact": 58,
+        "hand_truth": 727,
+        "hand_correct": 712,
+        "hand_missing": 15,
+        "hand_excess": 2,
+        "river_truth": 593,
+        "river_correct": 592,
+        "river_missing": 1,
+        "river_excess": 0,
+        "meld_truth": 312,
+        "meld_correct": 310,
+        "meld_missing": 2,
+        "meld_excess": 0,
+        "public_truth": 905,
+        "public_correct": 902,
+        "public_missing": 3,
+        "public_excess": 0,
+        "river_points": 52,
+        "river_exact": 51,
+        "public_points": 53,
+        "public_exact": 50,
+        "meld_points": 52,
+        "meld_exact": 50,
+        "exact_pre": 7,
+        "lost": 0,
+        "record_ok": 8,
+        "hand_record": 7,
+        "unpaused": 7,
+        "unsafe": 0,
+        "unpaused_correct": 7,
+        "ready_record": 6,
+        "plays": 9,
+        "located": 9,
+        "unmatched": 0,
+        "comparisons": 6,
+        "wrong": 0,
+        "valid": 6
+      },
+      "v181": {
+        "frames": 748,
+        "conflicts": 0,
+        "clear": 25,
+        "right": 25,
+        "reports": 25,
+        "checkpoints": 61,
+        "exact": 56,
+        "hand_points": 61,
+        "hand_exact": 58,
+        "hand_truth": 727,
+        "hand_correct": 712,
+        "hand_missing": 15,
+        "hand_excess": 2,
+        "river_truth": 593,
+        "river_correct": 592,
+        "river_missing": 1,
+        "river_excess": 0,
+        "meld_truth": 312,
+        "meld_correct": 310,
+        "meld_missing": 2,
+        "meld_excess": 0,
+        "public_truth": 905,
+        "public_correct": 902,
+        "public_missing": 3,
+        "public_excess": 0,
+        "river_points": 52,
+        "river_exact": 51,
+        "public_points": 53,
+        "public_exact": 50,
+        "meld_points": 52,
+        "meld_exact": 50,
+        "exact_pre": 7,
+        "lost": 0,
+        "record_ok": 8,
+        "hand_record": 7,
+        "unpaused": 1,
+        "unsafe": 0,
+        "unpaused_correct": 1,
+        "ready_record": 1,
+        "plays": 9,
+        "located": 9,
+        "unmatched": 0,
+        "comparisons": 1,
+        "wrong": 0,
+        "valid": 1
+      }
+    },
+    "turns": [
+      {
+        "seed": 1790334,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 237,
+        "anchor": 234,
+        "actual": "W1",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 244,
+        "basis": "observed",
+        "source": 232,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 18,
+        "best_distance": 1,
+        "best_unseen": 18,
+        "best": "W1",
+        "options": 2,
+        "wrong": 0,
+        "after_win": 0,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          220
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 244,
+        "prior_basis": "observed",
+        "prior_source": 232,
+        "prior_blocked": "",
+        "prior_actual_distance": 1,
+        "prior_actual_unseen": 18,
+        "prior_best_distance": 1,
+        "prior_best_unseen": 18,
+        "prior_best": "W1",
+        "prior_options": 2,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1790334,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 306,
+        "anchor": 302,
+        "actual": "W5",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 313,
+        "basis": "short_landing",
+        "source": 302,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 17,
+        "best_distance": 1,
+        "best_unseen": 17,
+        "best": "W5",
+        "options": 2,
+        "wrong": 0,
+        "after_win": 1,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 272,
+            "start": 244,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 302,
+            "start": 292,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_valid": 1,
+        "v182_exits": [
+          252
+        ],
+        "v182_active": [
+          0,
+          1,
+          2
+        ],
+        "v182_links": [
+          220
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 313,
+        "prior_basis": "short_landing",
+        "prior_source": 302,
+        "prior_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "valid": 1,
+        "restored_by_confirmation": [
+          252
+        ]
+      },
+      {
+        "seed": 1790334,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 364,
+        "anchor": 361,
+        "actual": "W4",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 371,
+        "basis": "short_landing",
+        "source": 359,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 16,
+        "best_distance": 1,
+        "best_unseen": 16,
+        "best": "W4",
+        "options": 2,
+        "wrong": 0,
+        "after_win": 1,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 272,
+            "start": 244,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 313,
+            "expected": 3,
+            "start": 292,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 359,
+            "start": 352,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_valid": 1,
+        "v182_exits": [
+          252
+        ],
+        "v182_active": [
+          0,
+          1,
+          2
+        ],
+        "v182_links": [
+          220
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 371,
+        "prior_basis": "short_landing",
+        "prior_source": 359,
+        "prior_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "valid": 1,
+        "restored_by_confirmation": [
+          252
+        ]
+      },
+      {
+        "seed": 1790334,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 424,
+        "anchor": 420,
+        "actual": "W7",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 431,
+        "basis": "observed",
+        "source": 418,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 21,
+        "best_distance": 1,
+        "best_unseen": 21,
+        "best": "W7",
+        "options": 1,
+        "wrong": 0,
+        "after_win": 1,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 272,
+            "start": 244,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 313,
+            "expected": 3,
+            "start": 292,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 371,
+            "expected": 3,
+            "start": 352,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 418,
+            "start": 410,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_valid": 1,
+        "v182_exits": [
+          252
+        ],
+        "v182_active": [
+          0,
+          1,
+          2
+        ],
+        "v182_links": [
+          220
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 431,
+        "prior_basis": "observed",
+        "prior_source": 418,
+        "prior_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "valid": 1,
+        "restored_by_confirmation": [
+          252
+        ]
+      },
+      {
+        "seed": 1790334,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 500,
+        "anchor": 499,
+        "actual": "T6",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "本人手牌6条、本人副露3筒",
+        "v182_excess": "本人手牌3筒、本人手牌8万",
+        "v182_record_blocked": "仍有 1 项待核对",
+        "v182_record_missing": "本人副露3筒×3",
+        "v182_record_excess": "对家牌河3筒",
+        "reported": 508,
+        "basis": "short_landing",
+        "source": 504,
+        "blocked": "手牌张数或实际弃牌不符",
+        "after_win": 1,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 272,
+            "start": 244,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 313,
+            "expected": 3,
+            "start": 292,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 371,
+            "expected": 3,
+            "start": 352,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 431,
+            "expected": 3,
+            "start": 410,
+            "reason": "出牌顺序有缺口"
+          }
+        ],
+        "v182_valid": 0,
+        "v182_exits": [
+          252
+        ],
+        "v182_active": [
+          0,
+          1,
+          2
+        ],
+        "v182_links": [
+          220,
+          470,
+          504
+        ],
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "本人手牌6条、本人副露3筒",
+        "v181_excess": "本人手牌3筒、本人手牌8万",
+        "v181_record_blocked": "仍有 1 项待核对",
+        "v181_record_missing": "本人副露3筒×3",
+        "v181_record_excess": "对家牌河3筒",
+        "prior_reported": 508,
+        "prior_basis": "short_landing",
+        "prior_source": 504,
+        "prior_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1790334,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 563,
+        "anchor": 560,
+        "actual": "B9",
+        "v182_exact_pre": 0,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 0,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 0,
+        "v182_missing": "本人手牌2筒",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 570,
+        "basis": "short_landing",
+        "source": null,
+        "blocked": "未找到出牌前看清的整手牌",
+        "after_win": 1,
+        "v181_valid": 0,
+        "v182_valid": 0,
+        "v181_exact_pre": 0,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "本人手牌2筒",
+        "v181_excess": "无",
+        "v181_record_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 570,
+        "prior_basis": "short_landing",
+        "prior_source": null,
+        "prior_blocked": "未找到出牌前看清的整手牌",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1790334,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 611,
+        "anchor": 607,
+        "actual": "W5",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 618,
+        "basis": "observed",
+        "source": 607,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 16,
+        "best_distance": 1,
+        "best_unseen": 16,
+        "best": "W5",
+        "options": 1,
+        "wrong": 0,
+        "after_win": 2,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 272,
+            "start": 244,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 313,
+            "expected": 3,
+            "start": 292,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 371,
+            "expected": 3,
+            "start": 352,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 431,
+            "expected": 3,
+            "start": 410,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 570,
+            "expected": 3,
+            "start": 551,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 607,
+            "start": 589,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_valid": 1,
+        "v182_exits": [
+          252,
+          597
+        ],
+        "v182_active": [
+          0,
+          1
+        ],
+        "v182_links": [
+          220,
+          470,
+          504
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 618,
+        "prior_basis": "observed",
+        "prior_source": 607,
+        "prior_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "valid": 1,
+        "restored_by_confirmation": [
+          252,
+          597
+        ]
+      },
+      {
+        "seed": 1790334,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 652,
+        "anchor": 648,
+        "actual": "T7",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 660,
+        "basis": "observed",
+        "source": 646,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 16,
+        "best_distance": 1,
+        "best_unseen": 16,
+        "best": "T7",
+        "options": 7,
+        "wrong": 0,
+        "after_win": 2,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 272,
+            "start": 244,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 313,
+            "expected": 3,
+            "start": 292,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 371,
+            "expected": 3,
+            "start": 352,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 431,
+            "expected": 3,
+            "start": 410,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 570,
+            "expected": 3,
+            "start": 551,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 618,
+            "start": 589,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 618,
+            "expected": 2,
+            "start": 589,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 646,
+            "start": 642,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v182_valid": 1,
+        "v182_exits": [
+          252,
+          597
+        ],
+        "v182_active": [
+          0,
+          1
+        ],
+        "v182_links": [
+          220,
+          470,
+          504
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 660,
+        "prior_basis": "observed",
+        "prior_source": 646,
+        "prior_blocked": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "valid": 1,
+        "restored_by_confirmation": [
+          252,
+          597
+        ]
+      },
+      {
+        "seed": 1790334,
+        "rule": "sc",
+        "group": "rounds",
+        "frame": 693,
+        "anchor": 689,
+        "actual": "B2",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 1 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 701,
+        "basis": "observed",
+        "source": 688,
+        "blocked": "仍有 1 项待核对",
+        "after_win": 2,
+        "v181_valid": 0,
+        "v181_gaps": [
+          {
+            "frame": 272,
+            "start": 244,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 313,
+            "expected": 3,
+            "start": 292,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 371,
+            "expected": 3,
+            "start": 352,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 431,
+            "expected": 3,
+            "start": 410,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 570,
+            "expected": 3,
+            "start": 551,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 618,
+            "start": 589,
+            "reason": "弃牌间隔较长，核对是否漏记吃碰杠"
+          },
+          {
+            "frame": 618,
+            "expected": 2,
+            "start": 589,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 660,
+            "expected": 2,
+            "start": 642,
+            "reason": "出牌顺序有缺口"
+          },
+          {
+            "frame": 688,
+            "start": 679,
+            "reason": "本人回合与出牌顺序不符"
+          }
+        ],
+        "v181_pending": [
+          "question-786"
+        ],
+        "v182_valid": 0,
+        "v182_pending": [
+          "question-786"
+        ],
+        "v182_exits": [
+          252,
+          597
+        ],
+        "v182_active": [
+          0,
+          1
+        ],
+        "v182_links": [
+          220,
+          470,
+          504
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 1 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 701,
+        "prior_basis": "observed",
+        "prior_source": 688,
+        "prior_blocked": "仍有 1 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      }
+    ],
+    "extras": [],
+    "prior_extras": [],
+    "exits": [
+      {
+        "key": "exit-3-252",
+        "seat": 3,
+        "kind": "hu",
+        "from": "play-168",
+        "origin": {
+          "key": "play-168",
+          "seat": 0,
+          "codes": [
+            "W1"
+          ]
+        },
+        "frame": 252,
+        "ms": 50400,
+        "basis": "reveal",
+        "start": 250,
+        "standing": [
+          {
+            "frame": 240,
+            "ms": 48000,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 241,
+            "ms": 48200,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 242,
+            "ms": 48400,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 243,
+            "ms": 48600,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 244,
+            "ms": 48800,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 245,
+            "ms": 49000,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 246,
+            "ms": 49200,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 247,
+            "ms": 49400,
+            "backs": 10,
+            "faces": 0
+          }
+        ],
+        "opened": [
+          {
+            "frame": 250,
+            "ms": 50000,
+            "backs": 0,
+            "faces": 8
+          },
+          {
+            "frame": 251,
+            "ms": 50200,
+            "backs": 0,
+            "faces": 9
+          },
+          {
+            "frame": 252,
+            "ms": 50400,
+            "backs": 0,
+            "faces": 10
+          }
+        ]
+      },
+      {
+        "key": "exit-2-597",
+        "seat": 2,
+        "kind": "hu",
+        "from": "play-608",
+        "origin": {
+          "key": "play-608",
+          "seat": 1,
+          "codes": [
+            "W8"
+          ]
+        },
+        "frame": 597,
+        "ms": 119400,
+        "basis": "reveal",
+        "start": 595,
+        "standing": [
+          {
+            "frame": 585,
+            "ms": 117000,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 586,
+            "ms": 117200,
+            "backs": 9,
+            "faces": 0
+          },
+          {
+            "frame": 587,
+            "ms": 117400,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 588,
+            "ms": 117600,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 589,
+            "ms": 117800,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 590,
+            "ms": 118000,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 591,
+            "ms": 118200,
+            "backs": 10,
+            "faces": 0
+          },
+          {
+            "frame": 592,
+            "ms": 118400,
+            "backs": 10,
+            "faces": 1
+          },
+          {
+            "frame": 593,
+            "ms": 118600,
+            "backs": 10,
+            "faces": 1
+          }
+        ],
+        "opened": [
+          {
+            "frame": 595,
+            "ms": 119000,
+            "backs": 0,
+            "faces": 9
+          },
+          {
+            "frame": 596,
+            "ms": 119200,
+            "backs": 0,
+            "faces": 9
+          },
+          {
+            "frame": 597,
+            "ms": 119400,
+            "backs": 0,
+            "faces": 9
+          }
+        ]
+      },
+      {
+        "key": "exit-1-739",
+        "seat": 1,
+        "kind": "unknown",
+        "frame": 739,
+        "ms": 147800,
+        "basis": "reveal",
+        "start": 737,
+        "standing": [
+          {
+            "frame": 732,
+            "ms": 146400,
+            "backs": 13,
+            "faces": 0
+          },
+          {
+            "frame": 733,
+            "ms": 146600,
+            "backs": 13,
+            "faces": 0
+          }
+        ],
+        "opened": [
+          {
+            "frame": 737,
+            "ms": 147400,
+            "backs": 0,
+            "faces": 8
+          },
+          {
+            "frame": 738,
+            "ms": 147600,
+            "backs": 0,
+            "faces": 12
+          },
+          {
+            "frame": 739,
+            "ms": 147800,
+            "backs": 0,
+            "faces": 11
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "frame": 220,
+        "ms": 44000,
+        "basis": "group_track",
+        "pack": 1,
+        "from": "play-176",
+        "source": 1,
+        "seat": 3,
+        "code": "T9",
+        "arrival": {
+          "frame": 203,
+          "ms": 40600,
+          "id": 176
+        },
+        "actionFrame": 203,
+        "actionMs": 40600
+      },
+      {
+        "frame": 470,
+        "ms": 94000,
+        "basis": "group_track",
+        "pack": 2,
+        "from": "play-511",
+        "source": 1,
+        "seat": 2,
+        "code": "B1",
+        "arrival": {
+          "frame": 459,
+          "ms": 91800,
+          "id": 511
+        },
+        "actionFrame": 460,
+        "actionMs": 92000
+      },
+      {
+        "frame": 504,
+        "ms": 100800,
+        "basis": "group_track",
+        "pack": 3,
+        "from": "play-560",
+        "source": 2,
+        "seat": 0,
+        "code": "B3",
+        "arrival": {
+          "frame": 486,
+          "ms": 97200,
+          "id": 560
+        },
+        "actionFrame": 487,
+        "actionMs": 97400
+      }
+    ],
+    "review": [],
+    "manual_edits": 0
+  },
+  {
+    "group": "rounds",
+    "seed": 1720679,
+    "rule": "cs",
+    "viewer": 0,
+    "wall": "4835bcfbb3dcca54cf9f40cf20e2d17601cf35f7aa4f9859686dac61712a9ba9",
+    "clip": "eaa22c66ad01413b",
+    "stats": {
+      "v182": {
+        "frames": 482,
+        "conflicts": 0,
+        "clear": 15,
+        "right": 15,
+        "reports": 15,
+        "checkpoints": 34,
+        "exact": 32,
+        "hand_points": 34,
+        "hand_exact": 34,
+        "hand_truth": 372,
+        "hand_correct": 372,
+        "hand_missing": 0,
+        "hand_excess": 0,
+        "river_truth": 211,
+        "river_correct": 211,
+        "river_missing": 0,
+        "river_excess": 0,
+        "meld_truth": 177,
+        "meld_correct": 175,
+        "meld_missing": 2,
+        "meld_excess": 0,
+        "public_truth": 388,
+        "public_correct": 386,
+        "public_missing": 2,
+        "public_excess": 0,
+        "river_points": 32,
+        "river_exact": 32,
+        "public_points": 32,
+        "public_exact": 30,
+        "meld_points": 27,
+        "meld_exact": 25,
+        "exact_pre": 5,
+        "lost": 0,
+        "record_ok": 4,
+        "hand_record": 4,
+        "unpaused": 4,
+        "unsafe": 0,
+        "unpaused_correct": 4,
+        "ready_record": 4,
+        "plays": 5,
+        "located": 5,
+        "unmatched": 0,
+        "comparisons": 4,
+        "wrong": 0,
+        "valid": 4
+      },
+      "v181": {
+        "frames": 482,
+        "conflicts": 0,
+        "clear": 15,
+        "right": 15,
+        "reports": 15,
+        "checkpoints": 34,
+        "exact": 32,
+        "hand_points": 34,
+        "hand_exact": 34,
+        "hand_truth": 372,
+        "hand_correct": 372,
+        "hand_missing": 0,
+        "hand_excess": 0,
+        "river_truth": 211,
+        "river_correct": 211,
+        "river_missing": 0,
+        "river_excess": 0,
+        "meld_truth": 177,
+        "meld_correct": 175,
+        "meld_missing": 2,
+        "meld_excess": 0,
+        "public_truth": 388,
+        "public_correct": 386,
+        "public_missing": 2,
+        "public_excess": 0,
+        "river_points": 32,
+        "river_exact": 32,
+        "public_points": 32,
+        "public_exact": 30,
+        "meld_points": 27,
+        "meld_exact": 25,
+        "exact_pre": 5,
+        "lost": 0,
+        "record_ok": 4,
+        "hand_record": 4,
+        "unpaused": 4,
+        "unsafe": 0,
+        "unpaused_correct": 4,
+        "ready_record": 4,
+        "plays": 5,
+        "located": 5,
+        "unmatched": 0,
+        "comparisons": 4,
+        "wrong": 0,
+        "valid": 4
+      }
+    },
+    "turns": [
+      {
+        "seed": 1720679,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 138,
+        "anchor": 134,
+        "actual": "W1",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 146,
+        "basis": "observed",
+        "source": 134,
+        "blocked": "",
+        "actual_distance": 2,
+        "actual_unseen": 12,
+        "best_distance": 2,
+        "best_unseen": 12,
+        "best": "W1",
+        "options": 11,
+        "wrong": 0,
+        "after_win": null,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 146,
+        "prior_basis": "observed",
+        "prior_source": 134,
+        "prior_blocked": "",
+        "prior_actual_distance": 2,
+        "prior_actual_unseen": 12,
+        "prior_best_distance": 2,
+        "prior_best_unseen": 12,
+        "prior_best": "W1",
+        "prior_options": 11,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1720679,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 231,
+        "anchor": 230,
+        "actual": "B8",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 239,
+        "basis": "observed",
+        "source": 228,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 8,
+        "best_distance": 1,
+        "best_unseen": 8,
+        "best": "B8",
+        "options": 8,
+        "wrong": 0,
+        "after_win": null,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          209,
+          228
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 239,
+        "prior_basis": "observed",
+        "prior_source": 228,
+        "prior_blocked": "",
+        "prior_actual_distance": 1,
+        "prior_actual_unseen": 8,
+        "prior_best_distance": 1,
+        "prior_best_unseen": 8,
+        "prior_best": "B8",
+        "prior_options": 8,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1720679,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 311,
+        "anchor": 309,
+        "actual": "T2",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 318,
+        "basis": "observed",
+        "source": 308,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 11,
+        "best_distance": 1,
+        "best_unseen": 11,
+        "best": "T2",
+        "options": 8,
+        "wrong": 0,
+        "after_win": null,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          209,
+          228
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 318,
+        "prior_basis": "observed",
+        "prior_source": 308,
+        "prior_blocked": "",
+        "prior_actual_distance": 1,
+        "prior_actual_unseen": 11,
+        "prior_best_distance": 1,
+        "prior_best_unseen": 11,
+        "prior_best": "T2",
+        "prior_options": 8,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1720679,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 390,
+        "anchor": 386,
+        "actual": "B6",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 398,
+        "basis": "short_landing",
+        "source": 385,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 11,
+        "best_distance": 1,
+        "best_unseen": 11,
+        "best": "B6",
+        "options": 9,
+        "wrong": 0,
+        "after_win": null,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          209,
+          228
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 398,
+        "prior_basis": "short_landing",
+        "prior_source": 385,
+        "prior_blocked": "",
+        "prior_actual_distance": 1,
+        "prior_actual_unseen": 11,
+        "prior_best_distance": 1,
+        "prior_best_unseen": 11,
+        "prior_best": "B6",
+        "prior_options": 9,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1720679,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 438,
+        "anchor": 436,
+        "actual": "B5",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 2 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "本人牌河6筒",
+        "reported": 445,
+        "basis": "short_landing",
+        "source": 434,
+        "blocked": "仍有 2 项待核对",
+        "after_win": null,
+        "v181_valid": 0,
+        "v181_pending": [
+          "move-495",
+          "set-3-416"
+        ],
+        "v182_valid": 0,
+        "v182_pending": [
+          "move-495",
+          "set-3-416"
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          209,
+          228
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 2 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "本人牌河6筒",
+        "prior_reported": 445,
+        "prior_basis": "short_landing",
+        "prior_source": 434,
+        "prior_blocked": "仍有 2 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      }
+    ],
+    "extras": [],
+    "prior_extras": [],
+    "exits": [],
+    "links": [
+      {
+        "frame": 209,
+        "ms": 41800,
+        "basis": "group_track",
+        "pack": 1,
+        "from": "play-270",
+        "source": 2,
+        "seat": 3,
+        "code": "B4",
+        "arrival": {
+          "frame": 192,
+          "ms": 38400,
+          "id": 270
+        },
+        "actionFrame": 189,
+        "actionMs": 37800
+      },
+      {
+        "frame": 228,
+        "ms": 45600,
+        "basis": "group_track",
+        "pack": 2,
+        "from": "play-285",
+        "source": 3,
+        "seat": 0,
+        "code": "W8",
+        "arrival": {
+          "frame": 214,
+          "ms": 42800,
+          "id": 285
+        },
+        "actionFrame": 215,
+        "actionMs": 43000
+      }
+    ],
+    "review": [],
+    "manual_edits": 0
+  },
+  {
+    "group": "rounds",
+    "seed": 1760271,
+    "rule": "cs",
+    "viewer": 2,
+    "wall": "f9d84fc39c95c85cc07c295167cc785a8adb3cbddc4a0cb756e564c404023e71",
+    "clip": "f4490acd04694ca2",
+    "stats": {
+      "v182": {
+        "frames": 383,
+        "conflicts": 0,
+        "clear": 9,
+        "right": 9,
+        "reports": 11,
+        "checkpoints": 24,
+        "exact": 20,
+        "hand_points": 24,
+        "hand_exact": 24,
+        "hand_truth": 270,
+        "hand_correct": 270,
+        "hand_missing": 0,
+        "hand_excess": 0,
+        "river_truth": 102,
+        "river_correct": 101,
+        "river_missing": 1,
+        "river_excess": 4,
+        "meld_truth": 84,
+        "meld_correct": 84,
+        "meld_missing": 0,
+        "meld_excess": 0,
+        "public_truth": 186,
+        "public_correct": 185,
+        "public_missing": 1,
+        "public_excess": 4,
+        "river_points": 22,
+        "river_exact": 18,
+        "public_points": 22,
+        "public_exact": 18,
+        "meld_points": 15,
+        "meld_exact": 15,
+        "exact_pre": 3,
+        "lost": 0,
+        "record_ok": 1,
+        "hand_record": 1,
+        "unpaused": 1,
+        "unsafe": 0,
+        "unpaused_correct": 1,
+        "ready_record": 1,
+        "plays": 3,
+        "located": 3,
+        "unmatched": 0,
+        "comparisons": 1,
+        "wrong": 0,
+        "valid": 1
+      },
+      "v181": {
+        "frames": 383,
+        "conflicts": 0,
+        "clear": 9,
+        "right": 9,
+        "reports": 11,
+        "checkpoints": 24,
+        "exact": 20,
+        "hand_points": 24,
+        "hand_exact": 24,
+        "hand_truth": 270,
+        "hand_correct": 270,
+        "hand_missing": 0,
+        "hand_excess": 0,
+        "river_truth": 102,
+        "river_correct": 101,
+        "river_missing": 1,
+        "river_excess": 4,
+        "meld_truth": 84,
+        "meld_correct": 84,
+        "meld_missing": 0,
+        "meld_excess": 0,
+        "public_truth": 186,
+        "public_correct": 185,
+        "public_missing": 1,
+        "public_excess": 4,
+        "river_points": 22,
+        "river_exact": 18,
+        "public_points": 22,
+        "public_exact": 18,
+        "meld_points": 15,
+        "meld_exact": 15,
+        "exact_pre": 3,
+        "lost": 0,
+        "record_ok": 1,
+        "hand_record": 1,
+        "unpaused": 1,
+        "unsafe": 0,
+        "unpaused_correct": 1,
+        "ready_record": 1,
+        "plays": 3,
+        "located": 3,
+        "unmatched": 0,
+        "comparisons": 1,
+        "wrong": 0,
+        "valid": 1
+      }
+    },
+    "turns": [
+      {
+        "seed": 1760271,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 177,
+        "anchor": 173,
+        "actual": "T4",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 1,
+        "v182_hand_record": 1,
+        "v182_unpaused": 1,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 1,
+        "v182_ready_record": 1,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "",
+        "v182_record_missing": "无",
+        "v182_record_excess": "无",
+        "reported": 185,
+        "basis": "observed",
+        "source": 173,
+        "blocked": "",
+        "actual_distance": 2,
+        "actual_unseen": 22,
+        "best_distance": 2,
+        "best_unseen": 22,
+        "best": "T4",
+        "options": 11,
+        "wrong": 0,
+        "after_win": null,
+        "v181_valid": 1,
+        "v182_valid": 1,
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 1,
+        "v181_hand_record": 1,
+        "v181_unpaused": 1,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 1,
+        "v181_ready_record": 1,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "",
+        "v181_record_missing": "无",
+        "v181_record_excess": "无",
+        "prior_reported": 185,
+        "prior_basis": "observed",
+        "prior_source": 173,
+        "prior_blocked": "",
+        "prior_actual_distance": 2,
+        "prior_actual_unseen": 22,
+        "prior_best_distance": 2,
+        "prior_best_unseen": 22,
+        "prior_best": "T4",
+        "prior_options": 11,
+        "prior_wrong": 0,
+        "valid": 1,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1760271,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 231,
+        "anchor": 230,
+        "actual": "T9",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 1 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "右家牌河4万",
+        "reported": 239,
+        "basis": "short_landing",
+        "source": 228,
+        "blocked": "仍有 1 项待核对",
+        "after_win": null,
+        "v181_valid": 0,
+        "v181_pending": [
+          "set-1-228"
+        ],
+        "v182_valid": 0,
+        "v182_pending": [
+          "set-1-228"
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 1 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "右家牌河4万",
+        "prior_reported": 239,
+        "prior_basis": "short_landing",
+        "prior_source": 228,
+        "prior_blocked": "仍有 1 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      },
+      {
+        "seed": 1760271,
+        "rule": "cs",
+        "group": "rounds",
+        "frame": 317,
+        "anchor": 314,
+        "actual": "W7",
+        "v182_exact_pre": 1,
+        "v182_lost": 0,
+        "v182_record_ok": 0,
+        "v182_hand_record": 0,
+        "v182_unpaused": 0,
+        "v182_unsafe": 0,
+        "v182_unpaused_correct": 0,
+        "v182_ready_record": 0,
+        "v182_missing": "无",
+        "v182_excess": "无",
+        "v182_record_blocked": "仍有 1 项待核对",
+        "v182_record_missing": "无",
+        "v182_record_excess": "右家牌河4万",
+        "reported": 325,
+        "basis": "observed",
+        "source": 314,
+        "blocked": "仍有 1 项待核对",
+        "after_win": null,
+        "v181_valid": 0,
+        "v181_pending": [
+          "set-1-228"
+        ],
+        "v182_valid": 0,
+        "v182_pending": [
+          "set-1-228"
+        ],
+        "v182_active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v182_links": [
+          256
+        ],
+        "v181_exact_pre": 1,
+        "v181_lost": 0,
+        "v181_record_ok": 0,
+        "v181_hand_record": 0,
+        "v181_unpaused": 0,
+        "v181_unsafe": 0,
+        "v181_unpaused_correct": 0,
+        "v181_ready_record": 0,
+        "v181_missing": "无",
+        "v181_excess": "无",
+        "v181_record_blocked": "仍有 1 项待核对",
+        "v181_record_missing": "无",
+        "v181_record_excess": "右家牌河4万",
+        "prior_reported": 325,
+        "prior_basis": "observed",
+        "prior_source": 314,
+        "prior_blocked": "仍有 1 项待核对",
+        "valid": 0,
+        "restored_by_confirmation": []
+      }
+    ],
+    "extras": [],
+    "prior_extras": [],
+    "exits": [],
+    "links": [
+      {
+        "frame": 256,
+        "ms": 51200,
+        "basis": "group_track",
+        "pack": 2,
+        "from": "play-254",
+        "source": 0,
+        "seat": 1,
+        "code": "T9",
+        "arrival": {
+          "frame": 244,
+          "ms": 48800,
+          "id": 254
+        },
+        "actionFrame": 244,
+        "actionMs": 48800
+      }
+    ],
+    "review": [],
+    "manual_edits": 0
+  }
+]

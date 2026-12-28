@@ -71,7 +71,10 @@ const fs = require("node:fs");
       await page.click("#practiceSave");
       const data = JSON.parse(fs.readFileSync(await (await download).path()));
       assert.equal(data.profile, "v18");
-      assert.equal(data.revision, "18.1");
+      assert.equal(
+        data.revision,
+        process.argv.includes("--v182") ? "18.2" : "18.1",
+      );
       assert.equal(data.decisions.length, items.length);
       assert.equal(data.corrections, data.activity.edits);
       return data;

@@ -1,0 +1,644 @@
+[
+  {
+    "seed": 1921926,
+    "rule": "cs",
+    "slot": 0,
+    "group": "rounds",
+    "all": {
+      "actual": 4,
+      "v181": 4,
+      "v182": 4
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": []
+  },
+  {
+    "seed": 1931827,
+    "rule": "sc",
+    "slot": 1,
+    "group": "rounds",
+    "all": {
+      "actual": 4,
+      "v181": 2,
+      "v182": 3
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 4,
+        "v181": 2,
+        "v182": 3
+      },
+      "1": {
+        "actual": 0,
+        "v181": 0,
+        "v182": 0
+      },
+      "2": {
+        "actual": 0,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [
+      {
+        "frame": 336,
+        "prior": "仍有 1 项待核对",
+        "current": "",
+        "prior_valid": 0,
+        "valid": 1
+      }
+    ],
+    "confirmations": [],
+    "late_links": [],
+    "misses": []
+  },
+  {
+    "seed": 1940760,
+    "rule": "cs",
+    "slot": 2,
+    "group": "rounds",
+    "all": {
+      "actual": 3,
+      "v181": 3,
+      "v182": 3
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": []
+  },
+  {
+    "seed": 1950097,
+    "rule": "sc",
+    "slot": 3,
+    "group": "rounds",
+    "all": {
+      "actual": 5,
+      "v181": 1,
+      "v182": 1
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 1,
+        "v181": 1,
+        "v182": 1
+      },
+      "1": {
+        "actual": 4,
+        "v181": 0,
+        "v182": 0
+      },
+      "2": {
+        "actual": 0,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [],
+    "confirmations": [
+      {
+        "frame": 313,
+        "seat": 3,
+        "kind": "self",
+        "restored": 0,
+        "error": ""
+      }
+    ],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 119.38639,
+        "seat": 1,
+        "code": "B3",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ]
+  },
+  {
+    "seed": 1962011,
+    "rule": "cs",
+    "slot": 4,
+    "group": "rounds",
+    "all": {
+      "actual": 3,
+      "v181": 3,
+      "v182": 3
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": []
+  },
+  {
+    "seed": 1970478,
+    "rule": "sc",
+    "slot": 5,
+    "group": "rounds",
+    "all": {
+      "actual": 10,
+      "v181": 2,
+      "v182": 2
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 3,
+        "v181": 2,
+        "v182": 2
+      },
+      "1": {
+        "actual": 5,
+        "v181": 0,
+        "v182": 0
+      },
+      "2": {
+        "actual": 2,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [],
+    "confirmations": [
+      {
+        "frame": 444,
+        "seat": 2,
+        "kind": "hu",
+        "restored": 0,
+        "error": ""
+      }
+    ],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 152.2282,
+        "seat": 0,
+        "code": "W6",
+        "visibility": "visible",
+        "outcome": "missed"
+      },
+      {
+        "time": 164.73693,
+        "seat": 0,
+        "code": "B1",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ]
+  },
+  {
+    "seed": 1980550,
+    "rule": "cs",
+    "slot": 6,
+    "group": "rounds",
+    "all": {
+      "actual": 3,
+      "v181": 0,
+      "v182": 0
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 32.42764,
+        "seat": 2,
+        "code": "W1",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ]
+  },
+  {
+    "seed": 1990806,
+    "rule": "sc",
+    "slot": 7,
+    "group": "rounds",
+    "all": {
+      "actual": 8,
+      "v181": 2,
+      "v182": 2
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 3,
+        "v181": 2,
+        "v182": 2
+      },
+      "1": {
+        "actual": 3,
+        "v181": 0,
+        "v182": 0
+      },
+      "2": {
+        "actual": 2,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [],
+    "confirmations": [
+      {
+        "frame": 604,
+        "seat": 2,
+        "kind": "self",
+        "restored": 0,
+        "error": ""
+      }
+    ],
+    "late_links": [
+      {
+        "seat": 2,
+        "from": "play-461",
+        "take": 325,
+        "discard": 336,
+        "effective": 341
+      }
+    ],
+    "misses": [
+      {
+        "time": 72.38456,
+        "seat": 3,
+        "code": "W3",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ]
+  },
+  {
+    "seed": 2030477,
+    "rule": "sc",
+    "slot": 1,
+    "group": "stress",
+    "all": {
+      "actual": 7,
+      "v181": 4,
+      "v182": 5
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 4,
+        "v181": 4,
+        "v182": 4
+      },
+      "1": {
+        "actual": 2,
+        "v181": 0,
+        "v182": 1
+      },
+      "2": {
+        "actual": 1,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [
+      {
+        "frame": 490,
+        "prior": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "current": "",
+        "prior_valid": 0,
+        "valid": 1
+      }
+    ],
+    "confirmations": [
+      {
+        "frame": 457,
+        "seat": 3,
+        "kind": "hu",
+        "restored": 1,
+        "error": ""
+      },
+      {
+        "frame": 617,
+        "seat": 1,
+        "kind": "hu",
+        "restored": 0,
+        "error": ""
+      }
+    ],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 110.8157,
+        "seat": 0,
+        "code": "W2",
+        "visibility": "unseen",
+        "outcome": "unreported"
+      }
+    ]
+  },
+  {
+    "seed": 2051926,
+    "rule": "sc",
+    "slot": 3,
+    "group": "stress",
+    "all": {
+      "actual": 8,
+      "v181": 0,
+      "v182": 0
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 0,
+        "v181": 0,
+        "v182": 0
+      },
+      "1": {
+        "actual": 7,
+        "v181": 0,
+        "v182": 0
+      },
+      "2": {
+        "actual": 1,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 57.58893,
+        "seat": 0,
+        "code": "W8",
+        "visibility": "visible",
+        "outcome": "missed"
+      },
+      {
+        "time": 113.49217,
+        "seat": 3,
+        "code": "T6",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ]
+  },
+  {
+    "seed": 2021031,
+    "rule": "cs",
+    "slot": 0,
+    "group": "stress",
+    "all": {
+      "actual": 2,
+      "v181": 0,
+      "v182": 0
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": [],
+    "target": {
+      "action": "PENG",
+      "seat": 1,
+      "start": 40.27503,
+      "end": 43.9599,
+      "code": "B1",
+      "book": [
+        {
+          "frame": 225,
+          "type": "set",
+          "seat": 1,
+          "codes": [
+            "B1",
+            "B1",
+            "B1"
+          ],
+          "pack": 2
+        },
+        {
+          "frame": 231,
+          "type": "play",
+          "seat": 1,
+          "codes": [
+            "T7"
+          ],
+          "pack": null
+        },
+        {
+          "frame": 313,
+          "type": "play",
+          "seat": 1,
+          "codes": [
+            "W6"
+          ],
+          "pack": null
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2060159,
+    "rule": "cs",
+    "slot": 4,
+    "group": "stress",
+    "all": {
+      "actual": 3,
+      "v181": 1,
+      "v182": 1
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": [],
+    "target": {
+      "action": "CHI",
+      "seat": 2,
+      "start": 34.78011,
+      "end": 38.14905,
+      "code": "W2",
+      "book": [
+        {
+          "frame": 192,
+          "type": "set",
+          "seat": 2,
+          "codes": [
+            "W1",
+            "W2",
+            "W3"
+          ],
+          "pack": 2
+        },
+        {
+          "frame": 201,
+          "type": "play",
+          "seat": 2,
+          "codes": [
+            "W1"
+          ],
+          "pack": null
+        },
+        {
+          "frame": 278,
+          "type": "play",
+          "seat": 2,
+          "codes": [
+            "B9"
+          ],
+          "pack": null
+        },
+        {
+          "frame": 359,
+          "type": "play",
+          "seat": 2,
+          "codes": [
+            "B7"
+          ],
+          "pack": null
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2071423,
+    "rule": "sc",
+    "slot": 5,
+    "group": "stress",
+    "all": {
+      "actual": 6,
+      "v181": 2,
+      "v182": 2
+    },
+    "manual_edits": 0,
+    "after_win": {
+      "0": {
+        "actual": 3,
+        "v181": 2,
+        "v182": 2
+      },
+      "1": {
+        "actual": 3,
+        "v181": 0,
+        "v182": 0
+      },
+      "2": {
+        "actual": 0,
+        "v181": 0,
+        "v182": 0
+      }
+    },
+    "changed": [],
+    "confirmations": [
+      {
+        "frame": 383,
+        "seat": 3,
+        "kind": "hu",
+        "restored": 0,
+        "error": ""
+      }
+    ],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 70.89608,
+        "seat": 0,
+        "code": "W1",
+        "visibility": "visible",
+        "outcome": "missed"
+      }
+    ],
+    "target": {
+      "action": "GANG",
+      "seat": 2,
+      "start": 96.22461,
+      "end": 100.07193,
+      "code": "B1",
+      "book": [
+        {
+          "frame": 495,
+          "type": "set",
+          "seat": 2,
+          "codes": [
+            "B1",
+            "B1",
+            "B1"
+          ],
+          "pack": 3
+        },
+        {
+          "frame": 500,
+          "type": "change",
+          "seat": 2,
+          "codes": [
+            "B1",
+            "B1",
+            "B1",
+            "B1"
+          ],
+          "pack": 3
+        },
+        {
+          "frame": 520,
+          "type": "play",
+          "seat": 2,
+          "codes": [
+            "T8"
+          ],
+          "pack": null
+        },
+        {
+          "frame": 562,
+          "type": "play",
+          "seat": 2,
+          "codes": [
+            "W6"
+          ],
+          "pack": null
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2080809,
+    "rule": "cs",
+    "slot": 6,
+    "group": "stress",
+    "all": {
+      "actual": 4,
+      "v181": 0,
+      "v182": 0
+    },
+    "manual_edits": 0,
+    "after_win": {},
+    "changed": [],
+    "confirmations": [],
+    "late_links": [],
+    "misses": [
+      {
+        "time": 27.98154,
+        "seat": 1,
+        "code": "B1",
+        "visibility": "unseen",
+        "outcome": "unreported"
+      }
+    ],
+    "target": {
+      "action": "PLAY",
+      "seat": 1,
+      "start": 27.11195,
+      "end": 27.98154,
+      "code": "B1",
+      "outcome": "unreported"
+    }
+  }
+]

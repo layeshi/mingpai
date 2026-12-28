@@ -5,12 +5,14 @@ cd "${0:A:h}"
 profile=v15c
 root="$PWD/outputs/vision-reconcile/final"
 case "${1:-}" in
-  --v18)
-    profile=v18
+  --v18|--v182)
+    profile=${1#--}
     root="$PWD/outputs/vision-replay"
     shift
     if [[ "$#" -eq 0 || "${1:-}" == "--check" ]]; then
-      report=$("$PWD/.venv/bin/python" -B brain/vision/tiles/replay_report.py)
+      flags=()
+      if [[ "$profile" == v182 ]]; then flags=(--v182); fi
+      report=$("$PWD/.venv/bin/python" -B brain/vision/tiles/replay_report.py "${flags[@]}")
       if [[ "${1:-}" == "--check" ]]; then
         test -s "$report"
         print -r -- "$report"

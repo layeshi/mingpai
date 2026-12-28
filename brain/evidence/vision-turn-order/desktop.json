@@ -1,0 +1,31 @@
+{
+  "1520520": {
+    "input": "mp4",
+    "lastFrame": 478,
+    "located": 4,
+    "turn": 1,
+    "source": 136,
+    "actual": "T8",
+    "activity": {
+      "edits": 0,
+      "undo": 0,
+      "redo": 0,
+      "active": 0
+    }
+  },
+  "1830933": {
+    "input": "v18.1 observations",
+    "through": 733,
+    "automatic": 5,
+    "absent": 1,
+    "confirmed": 5,
+    "restored": 4,
+    "activity": {
+      "edits": 2,
+      "undo": 0,
+      "redo": 0,
+      "active": 2
+    },
+    "stale": 0
+  }
+}

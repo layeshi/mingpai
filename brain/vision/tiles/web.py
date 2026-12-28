@@ -36,6 +36,7 @@ from v15c import Observer as PositionObserver
 from v16 import Observer as RecoveryObserver
 from v17 import Observer as VerificationObserver
 from v18 import Observer as ReplayObserver
+from v182 import Observer as OrderObserver
 
 WEB = Path(__file__).resolve().parent / "web"
 TYPES = {
@@ -44,6 +45,8 @@ TYPES = {
     "tiles.js": "text/javascript",
     "practice.js": "text/javascript",
     "replay.js": "text/javascript",
+    "turn_order.js": "text/javascript",
+    "turn_review.js": "text/javascript",
     "teaching.js": "text/javascript",
     "teaching.css": "text/css",
     "example.jpg": "image/jpeg",
@@ -123,7 +126,7 @@ class Handler(BaseHTTPRequestHandler):
         if name not in TYPES:
             return self.send_error(404)
         content = (WEB / name).read_bytes()
-        if name == "index.html" and self.server.profile == "v18":
+        if name == "index.html" and self.server.profile in ("v18", "v182"):
             content = content.replace(
                 b"<!-- practice-script -->",
                 b'<link rel="stylesheet" href="/teaching.css">'
@@ -131,6 +134,16 @@ class Handler(BaseHTTPRequestHandler):
                 b'<script defer src="/replay.js"></script>'
                 b'<script defer src="/teaching.js"></script>',
             ).replace(b"<!-- teaching -->", (WEB / "teaching.html").read_bytes())
+            if self.server.profile == "v182":
+                content = content.replace(
+                    b'<script defer src="/teaching.js"></script>',
+                    b'<script defer src="/teaching.js"></script>'
+                    b'<script defer src="/turn_order.js"></script>'
+                    b'<script defer src="/turn_review.js"></script>',
+                ).replace(
+                    b'<div id="lessonBody"',
+                    (WEB / "exits.html").read_bytes() + b'<div id="lessonBody"',
+                )
         elif name == "index.html" and self.server.profile == "v17":
             content = content.replace(
                 b"<!-- practice-script -->",
@@ -148,7 +161,7 @@ class Handler(BaseHTTPRequestHandler):
         ):
             return self.send_error(403)
         if self.path == "/lesson":
-            if self.server.profile != "v18":
+            if self.server.profile not in ("v18", "v182"):
                 return self.send_error(404)
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -219,6 +232,7 @@ def serve(port, finder, faces, profile):
             "v16": RecoveryObserver,
             "v17": VerificationObserver,
             "v18": ReplayObserver,
+            "v182": OrderObserver,
         }[profile]
         server.grip = Moving()
         server.sessions = {}
