@@ -1094,19 +1094,23 @@ function showInventory(data) {
   }
 }
 const practice =
-  typeof TurnBook !== "undefined"
-    ? new TurnBook()
-    : typeof ReplayBook !== "undefined"
-      ? new ReplayBook()
-      : typeof PracticeBook === "undefined"
-        ? null
-        : new PracticeBook();
+  typeof RecheckedBook !== "undefined"
+    ? new RecheckedBook()
+    : typeof TurnBook !== "undefined"
+      ? new TurnBook()
+      : typeof ReplayBook !== "undefined"
+        ? new ReplayBook()
+        : typeof PracticeBook === "undefined"
+          ? null
+          : new PracticeBook();
 const teaching =
-  typeof TurnReview !== "undefined"
-    ? new TurnReview(practice)
-    : typeof Teaching === "undefined"
-      ? null
-      : new Teaching(practice);
+  typeof ContinuityReview !== "undefined"
+    ? new ContinuityReview(practice)
+    : typeof TurnReview !== "undefined"
+      ? new TurnReview(practice)
+      : typeof Teaching === "undefined"
+        ? null
+        : new Teaching(practice);
 let lastBoard = "";
 function closePracticeEditor() {
   $("practiceEditor").hidden = true;
@@ -1137,6 +1141,10 @@ function resetPractice(clearRecords = true) {
 function actionName(e) {
   const who = sides[e.seat] ?? "";
   const codes = showCodes(e.codes || []);
+  if (e.basis === "chow_source")
+    return "从右家吃牌追认本人打出 " + codes + "（时点待核对）";
+  if (e.basis === "paired_pan")
+    return who + "打出 " + codes + "（转头前后相邻两张复核）";
   if (e.type === "play")
     return (
       who +
@@ -1399,7 +1407,7 @@ function renderPractice() {
 function recordPractice(row) {
   if (
     !practice ||
-    !["v17", "v18", "v182"].includes(row.profile) ||
+    !["v17", "v18", "v182", "v183"].includes(row.profile) ||
     row.duplicate
   )
     return;
@@ -2107,9 +2115,11 @@ async function infer(source) {
     $("version").textContent =
       data.profile === "v07"
         ? "V07 · 本机双模型"
-        : data.profile === "v182"
-          ? "V18.2 · 本机识别"
-          : (data.profile || "v06").toUpperCase() + " · 本机识别";
+        : data.profile === "v183"
+          ? "V18.3 · 本机识别"
+          : data.profile === "v182"
+            ? "V18.2 · 本机识别"
+            : (data.profile || "v06").toUpperCase() + " · 本机识别";
     $("status").textContent = data.ms + " ms · 本机推理";
     if (running) {
       if (nextSample() >= video.duration - 0.0005) pause();

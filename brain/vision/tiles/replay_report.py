@@ -37,7 +37,10 @@ def cohort(
                     transfers=[
                         [start, f]
                         for start, f in sorted(sources)
-                        if f in row.get("v182_links", [])
+                        if f
+                        in row.get(
+                            "v183_links" if version == "V18.3" else "v182_links", []
+                        )
                     ],
                 )
             )
@@ -81,6 +84,70 @@ def turn_reports():
     write(data, output)
 
 
+def continuity_reports():
+    evidence = EVIDENCE.parent / "vision-continuity"
+    output = OUTPUT.parent.parent / "vision-continuity/index.html"
+    data = {}
+    for batch, label, videos in (
+        ("revision/holdout", "修订独立", "v183/revision"),
+        ("revision/validation", "首轮新盘修订回归", "v183/validation"),
+        ("validation", "首轮独立", "v183/validation"),
+        ("new", "V18.2 修订组回归", "v182/revision"),
+        ("first", "V18.2 首轮回归", "v182/validation"),
+        ("independent", "V18.1 原独立组回归", "v18-safety"),
+        ("known", "V18 首测回归", "v18"),
+        ("history", "V17 历史回归", "v17"),
+        ("archive", "V16 安全修订回归", "v16"),
+    ):
+        if not (evidence / batch / "games.json").is_file():
+            continue
+        for stress in (False, True):
+            if stress and batch in ("independent", "known"):
+                continue
+            suffix = "专项" if stress else "常规"
+            group = cohort(
+                batch,
+                "V18.3 · " + label + suffix,
+                "V18.3",
+                videos,
+                stress,
+                evidence=evidence,
+                output=output,
+            )
+            if batch == "archive":
+                safety = json.loads(
+                    (evidence / "safety/results/archive.json").read_text()
+                )
+                apply_safety_checks(group, safety, stress)
+            data[batch + ("-stress" if stress else "")] = group
+    if not data:
+        raise ValueError("还没有 V18.3 的评测记录")
+    write(data, output)
+
+
+def apply_safety_checks(group, safety, stress):
+    """Keep the pre-fix audit cause alongside each verified replacement."""
+    by_turn = {(r["seed"], r["frame"]): r for r in group["rows"]}
+    for change in safety["changes"]:
+        old, new = change["old"], change["new"]
+        if (old["group"] == "stress") != stress:
+            continue
+        key = (change["seed"], change["frame"])
+        row = by_turn[key]
+        if {k: row[k] for k in old} != old or (new["seed"], new["frame"]) != key:
+            raise ValueError("安全修订与原始弃牌不符")
+        if old["v183_unsafe"]:
+            reason = "公开牌错误且未暂停"
+        elif old.get("wrong"):
+            reason = "采用帧过晚" if old["source"] > old["frame"] else "比较手牌有误"
+        else:
+            raise ValueError("安全修订没有对应的原始错误")
+        by_turn[key] = dict(
+            new, video=row["video"], transfers=row["transfers"], safety=reason
+        )
+    group["rows"] = list(by_turn.values())
+
+
 def build():
     data = {}
     if (EVIDENCE / "revision/independent/results.json").is_file():
@@ -111,7 +178,11 @@ def write(data, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--v182", action="store_true")
-    if parser.parse_args().v182:
+    parser.add_argument("--v183", action="store_true")
+    args = parser.parse_args()
+    if args.v183:
+        continuity_reports()
+    elif args.v182:
         turn_reports()
     else:
         build()

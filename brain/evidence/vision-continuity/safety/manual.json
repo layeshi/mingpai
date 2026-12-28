@@ -1,0 +1,190 @@
+[
+  {
+    "seed": 2770338,
+    "edits": {
+      "gap": {
+        "checked": true
+      }
+    },
+    "undo_redo": true,
+    "before": [
+      {
+        "frame": 233,
+        "reported": 240,
+        "basis": "observed",
+        "source": 230,
+        "blocked": "仍有 1 项待核对"
+      },
+      {
+        "frame": 337,
+        "reported": 345,
+        "basis": "observed",
+        "source": 333,
+        "blocked": "仍有 1 项待核对"
+      },
+      {
+        "frame": 415,
+        "reported": 422,
+        "basis": "observed",
+        "source": 411,
+        "blocked": "仍有 1 项待核对"
+      }
+    ],
+    "after": [
+      {
+        "frame": 233,
+        "reported": 240,
+        "basis": "observed",
+        "source": 230,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 12,
+        "best_distance": 1,
+        "best_unseen": 12,
+        "best": "T8",
+        "options": 9,
+        "wrong": 0
+      },
+      {
+        "frame": 337,
+        "reported": 345,
+        "basis": "observed",
+        "source": 333,
+        "blocked": "弃牌间隔较长，核对是否漏记吃碰杠"
+      },
+      {
+        "frame": 415,
+        "reported": 422,
+        "basis": "observed",
+        "source": 411,
+        "blocked": "弃牌间隔较长，核对是否漏记吃碰杠"
+      }
+    ]
+  },
+  {
+    "seed": 2820014,
+    "edits": {
+      "question-103": {
+        "seat": 3,
+        "codes": [
+          "W2"
+        ],
+        "accepted": true,
+        "ignored": false
+      },
+      "set-3-282": {
+        "seat": 0,
+        "codes": [
+          "W2",
+          "W3",
+          "W4"
+        ],
+        "from": "play-103",
+        "ignored": false
+      }
+    },
+    "undo_redo": true,
+    "before": [
+      {
+        "frame": 137,
+        "reported": 145,
+        "basis": "short_landing",
+        "source": 133,
+        "blocked": "",
+        "actual_distance": 2,
+        "actual_unseen": 24,
+        "best_distance": 2,
+        "best_unseen": 24,
+        "best": "T2",
+        "options": 11,
+        "wrong": 0
+      },
+      {
+        "frame": 224,
+        "reported": 231,
+        "basis": "observed",
+        "source": 219,
+        "blocked": "",
+        "actual_distance": 2,
+        "actual_unseen": 35,
+        "best_distance": 2,
+        "best_unseen": 35,
+        "best": "W9",
+        "options": 10,
+        "wrong": 0
+      },
+      {
+        "frame": 285,
+        "reported": 293,
+        "basis": "observed",
+        "source": 282,
+        "blocked": "仍有 2 项待核对"
+      },
+      {
+        "frame": 374,
+        "reported": 382,
+        "basis": "short_landing",
+        "source": 372,
+        "blocked": "仍有 2 项待核对"
+      }
+    ],
+    "after": [
+      {
+        "frame": 137,
+        "reported": 145,
+        "basis": "short_landing",
+        "source": 133,
+        "blocked": "",
+        "actual_distance": 2,
+        "actual_unseen": 24,
+        "best_distance": 2,
+        "best_unseen": 24,
+        "best": "T2",
+        "options": 11,
+        "wrong": 0
+      },
+      {
+        "frame": 224,
+        "reported": 231,
+        "basis": "observed",
+        "source": 219,
+        "blocked": "",
+        "actual_distance": 2,
+        "actual_unseen": 35,
+        "best_distance": 2,
+        "best_unseen": 35,
+        "best": "W9",
+        "options": 10,
+        "wrong": 0
+      },
+      {
+        "frame": 285,
+        "reported": 293,
+        "basis": "observed",
+        "source": 282,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 13,
+        "best_distance": 1,
+        "best_unseen": 13,
+        "best": "B6",
+        "options": 7,
+        "wrong": 0
+      },
+      {
+        "frame": 374,
+        "reported": 382,
+        "basis": "short_landing",
+        "source": 372,
+        "blocked": "",
+        "actual_distance": 1,
+        "actual_unseen": 12,
+        "best_distance": 1,
+        "best_unseen": 12,
+        "best": "B6",
+        "options": 7,
+        "wrong": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,265 @@
+--- a/brain/vision/tiles/continuity_blind.py
++++ b/brain/vision/tiles/continuity_blind.py
+@@ -11,14 +11,14 @@
+ from continuity_score import predict, report, score
+ from recovery_report import Study, checked, guard, predict_one, require
+ 
+-STUDY = Study(ROOT / "brain/evidence/vision-continuity/revision", "v182", "v183", 266)
++STUDY = Study(ROOT / "brain/evidence/vision-continuity", "v182", "v183", 247)
+ 
+ 
+ def batch(root):
+     guard(STUDY)
+     rows = read(root / "selection.json")
+     require(rows == read(STUDY.sources / "selection.json"), "与锁定选样不同")
+-    validate(rows, revision=True)
++    validate(rows)
+     return rows
+ 
+ 
+--- a/brain/vision/tiles/continuity_rounds.py
++++ b/brain/vision/tiles/continuity_rounds.py
+@@ -3,7 +3,7 @@
+ import argparse
+ from pathlib import Path
+ 
+-from assessment import ROOT, read, saved
++from assessment import read, saved
+ from blind import digest
+ from recovery_report import require
+ from stay_rounds import choose, generate, wall_id
+@@ -40,35 +40,27 @@
+     return None
+ 
+ 
+-def previous(revision=False):
++def previous():
+     walls = prior() | {r["wall"] for r in read(STUDY.sources / "new/selection.json")}
+     require(len(walls) == 247, "历史墙清单不完整")
+-    if revision:
+-        walls.update(
+-            r["wall"]
+-            for r in read(ROOT / "brain/evidence/vision-continuity/selection.json")
+-        )
+-        require(len(walls) == 266, "首轮墙清单不完整")
+     return walls
+ 
+ 
+-def validate(rows, revision=False):
++def validate(rows):
+     require(
+         [(r["group"], r["slot"]) for r in rows]
+         == [(g, i) for g, (_, slots) in GROUPS.items() for i in slots],
+         "样本槽位不完整",
+     )
+     walls = {r["wall"] for r in rows}
+-    require(len(walls) == len(rows) and not walls & previous(revision), "牌墙重合")
++    require(len(walls) == len(rows) and not walls & previous(), "牌墙重合")
+     require(len({r["clip"] for r in rows}) == len(rows), "匿名编号重复")
+ 
+ 
+-def select(root, revision=False):
++def select(root):
+     rows = []
+     generate.FORMATS["evaluation"] = [1024, 576, 5]
+     for group, (start, slots) in GROUPS.items():
+-        if revision:
+-            start += 300000
+         generate.JOBS = (root / group).resolve()
+         generate.JOBS.mkdir(parents=True, exist_ok=True)
+         for i in slots:
+@@ -86,16 +78,16 @@
+                 job = generate.create(plan, spec)
+             require(read(job / "settings.json") == spec, "影片规格已改变")
+             rows.append(
+-                {
+-                    "group": group,
+-                    "slot": i,
+-                    "clip": job.name,
+-                    "wall": wall_id(plan["record"]["wall"]),
+-                    "plan": digest(job / "plan.json"),
+-                }
++                dict(
++                    group=group,
++                    slot=i,
++                    clip=job.name,
++                    wall=wall_id(plan["record"]["wall"]),
++                    plan=digest(job / "plan.json"),
++                )
+             )
+             print("selected", group, i, job.name, flush=True)
+-    validate(rows, revision)
++    validate(rows)
+     path = root / "selection.json"
+     if path.exists():
+         require(rows == read(path), "已锁定选样有变")
+@@ -106,5 +98,4 @@
+ if __name__ == "__main__":
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument("root", type=Path)
+-    p.add_argument("--revision", action="store_true")
+-    select(**vars(p.parse_args()))
++    select(p.parse_args().root)
+--- a/brain/vision/tiles/continuity_score.py
++++ b/brain/vision/tiles/continuity_score.py
+@@ -16,12 +16,7 @@
+ from v182 import RiverEvidence
+ 
+ PRIOR = ROOT / "brain/evidence/vision-turn-order/revision"
+-CACHES = {
+-    "validation": "v183/validation",
+-    **BATCHES,
+-    "first": "v182/validation",
+-    "new": "v182/revision",
+-}
++CACHES = {**BATCHES, "first": "v182/validation", "new": "v182/revision"}
+ VERSIONS = ("v182", "v183")
+ 
+ 
+@@ -86,7 +81,6 @@
+     new["stats"].update(old["stats"])
+     new["prior_extras"] = old["extras"]
+     new["automatic_edits"] = dec["edits"]
+-    new["recovered"] = dec["recovered"]
+     for key in (
+         "exits",
+         "previews",
+@@ -222,25 +216,14 @@
+ 
+ def regression(batch, out):
+     games = []
+-    archive = (
+-        ROOT / "brain/evidence/vision-continuity" if batch == "validation" else PRIOR
+-    )
+-    for before in read(archive / batch / "games.json"):
++    for before in read(PRIOR / batch / "games.json"):
+         clip = before["clip"]
+         root = ROOT / "build" / CACHES[batch]
+         job = root / before["group"] / clip
+         legacy = batch in BATCHES
+         version = "v17" if legacy else "v182"
+         src = root / "sealed" / ("current" if batch == "history" else version) / clip
+-        receipt = checked(job / "video.mp4", src, version)
+-        if batch == "validation":
+-            proof = read(archive / batch / "predictions.json")
+-            pair = next(p for p in proof["pairs"] if p["clip"] == clip)
+-            require(
+-                receipt["output"] == pair["observations"]
+-                and receipt["input"] == pair["input"],
+-                "首轮观测不符",
+-            )
++        checked(job / "video.mp4", src, version)
+         with gzip.open(src / "tracks.jsonl.gz") as stream:
+             data = predict(stream, legacy)
+         g = score(job, before["group"], data, batch == "history")
+@@ -253,8 +236,7 @@
+             require(
+                 a["frame"] == b["frame"]
+                 and all(
+-                    a.get(("prior_" if batch == "validation" else "") + k)
+-                    == b.get("prior_" + k)
++                    a.get(k) == b.get("prior_" + k)
+                     for k in ("reported", "source", "wrong", "best", "blocked")
+                 ),
+                 "基线逐手变化 " + clip,
+--- a/brain/vision/tiles/continuity_stream.cjs
++++ b/brain/vision/tiles/continuity_stream.cjs
+@@ -1,6 +1,6 @@
+ "use strict";
+ const Baseline = require("./web/turn_order.js");
+-const Candidate = require("./web/continuity_recheck.js");
++const Candidate = require("./web/continuity.js");
+ const input = require("node:readline").createInterface({
+   input: process.stdin,
+ });
+@@ -60,12 +60,6 @@
+     restored: v183.restored,
+     fourths: v183.entries.filter((e) => e.simultaneous),
+     reappeared: [...v183.reappearances],
+-    recovered: {
+-      riverPairs: v183.riverPairs,
+-      packReturns: [...v183.packReturns],
+-      chowOrigins: v183.chowOrigins,
+-      directKongs: [...v183.kongs],
+-    },
+     partial: v183.entries.filter((e) => e.basis === "chow_forming"),
+     checks: [],
+   };
+--- a/brain/vision/tiles/web/continuity_review.js
++++ b/brain/vision/tiles/web/continuity_review.js
+@@ -97,13 +97,9 @@
+         !e.current ||
+         e.pending ||
+         e.ignored ||
+-        ![
+-          "short_transfer",
+-          "chow_reacquired",
+-          "paired_landing",
+-          "observed_triple",
+-          "chow_source",
+-        ].includes(p.basis)
++        !["short_transfer", "chow_reacquired", "paired_landing"].includes(
++          p.basis,
++        )
+       )
+         continue;
+       const from = record.items.find((x) => x.key === p.from);
+@@ -119,14 +115,8 @@
+         showCodes([p.code]);
+       const f = from.ref?.frame ?? from.frame;
+       line.append(
+-        practiceButton(
+-          (p.basis === "chow_source" ? "入组 " : "来源 ") + f + " 帧",
+-          () => this.preview(f),
+-        ),
+-        practiceButton(
+-          (p.basis === "chow_source" ? "余牌核对 " : "成组 ") + p.frame + " 帧",
+-          () => this.preview(p.frame),
+-        ),
++        practiceButton("来源 " + f + " 帧", () => this.preview(f)),
++        practiceButton("成组 " + p.frame + " 帧", () => this.preview(p.frame)),
+       );
+       $("beforeTable").append(line);
+     }
+--- a/brain/vision/tiles/web/tiles.js
++++ b/brain/vision/tiles/web/tiles.js
+@@ -1094,8 +1094,8 @@
+   }
+ }
+ const practice =
+-  typeof RecheckedBook !== "undefined"
+-    ? new RecheckedBook()
++  typeof ContinuityBook !== "undefined"
++    ? new ContinuityBook()
+     : typeof TurnBook !== "undefined"
+       ? new TurnBook()
+       : typeof ReplayBook !== "undefined"
+@@ -1141,10 +1141,6 @@
+ function actionName(e) {
+   const who = sides[e.seat] ?? "";
+   const codes = showCodes(e.codes || []);
+-  if (e.basis === "chow_source")
+-    return "从右家吃牌追认本人打出 " + codes + "（时点待核对）";
+-  if (e.basis === "paired_pan")
+-    return who + "打出 " + codes + "（转头前后相邻两张复核）";
+   if (e.type === "play")
+     return (
+       who +
+--- a/brain/vision/tiles/web.py
++++ b/brain/vision/tiles/web.py
+@@ -41,7 +41,6 @@
+ WEB = Path(__file__).resolve().parent / "web"
+ REPLAY = ("v18", "v182", "v183")
+ TYPES = {
+-    "continuity_recheck.js": "text/javascript",
+     "continuity.js": "text/javascript",
+     "continuity_review.js": "text/javascript",
+     "index.html": "text/html; charset=utf-8",
+@@ -153,7 +152,6 @@
+                     b'<script defer src="/turn_review.js"></script>',
+                     b'<script defer src="/turn_review.js"></script>'
+                     b'<script defer src="/continuity.js"></script>'
+-                    b'<script defer src="/continuity_recheck.js"></script>'
+                     b'<script defer src="/continuity_review.js"></script>',
+                 )
+         elif name == "index.html" and self.server.profile == "v17":

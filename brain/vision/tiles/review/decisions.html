@@ -245,6 +245,7 @@
       </p>
       <section id="metrics"></section>
       <p id="coverage"></p>
+      <div class="controls" id="misses" hidden aria-label="未比较原因"></div>
       <div id="extras"></div>
       <div class="grid">
         <aside>
@@ -286,12 +287,25 @@
       "use strict";
       const studies = JSON.parse(document.getElementById("data").textContent);
       const $ = (id) => document.getElementById(id);
-      const paired = Object.values(studies)[0].version === "V18.2";
-      const prior = paired ? "v181" : "v17",
-        current = paired ? "v182" : "v18";
+      const release = Object.values(studies)[0].version;
+      const continuity = release === "V18.3";
+      const paired = continuity || release === "V18.2";
+      const baseline = continuity ? "V18.2" : "V18.1";
+      const prior = continuity ? "v182" : paired ? "v181" : "v17",
+        current = continuity ? "v183" : paired ? "v182" : "v18";
+      const reasons = [
+        ["publicError", "公开牌有误"],
+        ["handError", "仅手牌有误"],
+        ["held", "两者全对仍未比较"],
+      ];
+      if (continuity) {
+        for (const [key, label] of reasons)
+          $("filter").add(new Option("未比较 · " + label, key));
+        $("filter").add(new Option("安全修订拦截", "safety"));
+      }
       if (paired) {
         $("filter").querySelector('[value="lost"]').textContent =
-          "V18.1 临出牌丢失";
+          baseline + " 临出牌丢失";
         for (const [key, label] of [
           ["gain", "新增合格比较"],
           ["loss", "失去合格比较"],
@@ -310,8 +324,8 @@
         unsafe: (r) => r[current + "_unsafe"],
         lost: (r) => r[prior + "_lost"],
         currentLost: (r) => r[current + "_lost"],
-        gain: (r) => !r.v181_valid && r.v182_valid,
-        loss: (r) => r.v181_valid && !r.v182_valid,
+        gain: (r) => !r[prior + "_valid"] && r[current + "_valid"],
+        loss: (r) => r[prior + "_valid"] && !r[current + "_valid"],
         early: (r) => r.after_win === 0,
         late: (r) => r.after_win > 0,
         twice: (r) => r.after_win === 2,
@@ -319,6 +333,10 @@
         skip: (r) => r.reported == null,
         blocked: (r) => r.reported != null && r.blocked,
         success: (r) => r.best && !r.wrong,
+        publicError: (r) => !r.best && !r.v183_record_ok,
+        handError: (r) => !r.best && r.v183_record_ok && !r.v183_hand_record,
+        held: (r) => !r.best && r.v183_hand_record,
+        safety: (r) => r.safety,
       };
       const element = (name, text) => {
         const e = document.createElement(name);
@@ -404,7 +422,7 @@
           return;
         }
         for (const [key, name] of [
-          [prior, paired ? "V18.1" : "V17"],
+          [prior, paired ? baseline : "V17"],
           [current, studies[$("study").value].version],
         ]) {
           const parts = [
@@ -424,6 +442,10 @@
           $("detail").append(element("div", parts.join("　")));
         }
         if (paired) {
+          if (r.safety)
+            $("detail").append(
+              element("div", "安全修订前 · " + r.safety + "。当前已暂停核对。"),
+            );
           const frameButton = (label, f) => {
             const btn = element("button", label + " " + f + " 帧");
             btn.disabled = !r.video;
@@ -435,8 +457,18 @@
               "div",
               "事后核对 · 当时已有 " + r.after_win + " 家离场　",
             );
-            for (const f of r.v182_exits || [])
+            for (const f of r[current + "_exits"] || [])
               line.append(frameButton("识别", f));
+            $("detail").append(line);
+          }
+          if (r.v183_restored) {
+            const proof = r.v183_restored;
+            const line = element("div", "吃碰后整手核对　");
+            line.append(
+              frameButton("吃碰前", proof.standing),
+              " → ",
+              frameButton("确认余牌", proof.frame),
+            );
             $("detail").append(line);
           }
           for (const [start, end] of r.transfers) {
@@ -448,7 +480,7 @@
             );
             $("detail").append(line);
           }
-          for (const gap of r.v182_gaps || []) {
+          for (const gap of r[current + "_gaps"] || []) {
             const line = element("div", gap.reason + "　");
             line.append(
               frameButton("起点", gap.start),
@@ -490,11 +522,11 @@
           `临出牌由对转错 ${rows.filter(groups.currentLost).length} 次。牌谱未暂停 ${unpaused.length} 次，其中公开牌错误 ${unpaused.filter(groups.unsafe).length} 次。额外报出 ${extras.length} 次，单独列出并核查比较输入。`;
         if (paired)
           $("coverage").textContent =
-            "合格自动比较　V18.1 " +
-            rows.filter((r) => r.v181_valid).length +
+            "合格自动比较　" + baseline + " " +
+            rows.filter((r) => r[prior + "_valid"]).length +
             "/" +
             rows.length +
-            " → V18.2 " +
+            " → " + release + " " +
             rows.filter(groups.success).length +
             "/" +
             rows.length +
@@ -504,6 +536,30 @@
             rows.filter(groups.loss).length +
             " 次。" +
             $("coverage").textContent;
+        if (continuity) {
+          const box = $("misses");
+          box.hidden = false;
+          box.replaceChildren(element("small", "未比较 · 按出牌前末帧筛选"));
+          const options = [...reasons];
+          const safety = $("filter").querySelector('[value="safety"]');
+          safety.hidden = !cohort.rows.some(groups.safety);
+          if (safety.hidden && $("filter").value === "safety")
+            $("filter").value = "all";
+          if (!safety.hidden) options.push(["safety", "其中安全修订拦截"]);
+          for (const [index, [key, label]] of options.entries()) {
+            const n = rows.filter(groups[key]).length;
+            const btn = element("button", label + " " + n);
+            const selected = $("filter").value === key;
+            btn.disabled = n === 0 && !selected;
+            btn.setAttribute("aria-pressed", selected);
+            btn.onclick = () => {
+              $("filter").value = selected ? "all" : key;
+              render();
+              box.querySelectorAll("button")[index].focus();
+            };
+            box.append(btn);
+          }
+        }
         $("extras").replaceChildren();
         for (const r of extras) {
           const text =

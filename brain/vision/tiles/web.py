@@ -39,7 +39,11 @@ from v18 import Observer as ReplayObserver
 from v182 import Observer as OrderObserver
 
 WEB = Path(__file__).resolve().parent / "web"
+REPLAY = ("v18", "v182", "v183")
 TYPES = {
+    "continuity_recheck.js": "text/javascript",
+    "continuity.js": "text/javascript",
+    "continuity_review.js": "text/javascript",
     "index.html": "text/html; charset=utf-8",
     "tiles.css": "text/css",
     "tiles.js": "text/javascript",
@@ -79,7 +83,7 @@ class Viewer(ThreadingHTTPServer):
         )
         result = (
             tracker.step(row, image, self.reader)
-            if self.profile in profiles_from("v09")
+            if self.profile == "v183" or self.profile in profiles_from("v09")
             else tracker.step(row)
         )
         if key:
@@ -126,7 +130,7 @@ class Handler(BaseHTTPRequestHandler):
         if name not in TYPES:
             return self.send_error(404)
         content = (WEB / name).read_bytes()
-        if name == "index.html" and self.server.profile in ("v18", "v182"):
+        if name == "index.html" and self.server.profile in REPLAY:
             content = content.replace(
                 b"<!-- practice-script -->",
                 b'<link rel="stylesheet" href="/teaching.css">'
@@ -134,7 +138,7 @@ class Handler(BaseHTTPRequestHandler):
                 b'<script defer src="/replay.js"></script>'
                 b'<script defer src="/teaching.js"></script>',
             ).replace(b"<!-- teaching -->", (WEB / "teaching.html").read_bytes())
-            if self.server.profile == "v182":
+            if self.server.profile in ("v182", "v183"):
                 content = content.replace(
                     b'<script defer src="/teaching.js"></script>',
                     b'<script defer src="/teaching.js"></script>'
@@ -143,6 +147,14 @@ class Handler(BaseHTTPRequestHandler):
                 ).replace(
                     b'<div id="lessonBody"',
                     (WEB / "exits.html").read_bytes() + b'<div id="lessonBody"',
+                )
+            if self.server.profile == "v183":
+                content = content.replace(
+                    b'<script defer src="/turn_review.js"></script>',
+                    b'<script defer src="/turn_review.js"></script>'
+                    b'<script defer src="/continuity.js"></script>'
+                    b'<script defer src="/continuity_recheck.js"></script>'
+                    b'<script defer src="/continuity_review.js"></script>',
                 )
         elif name == "index.html" and self.server.profile == "v17":
             content = content.replace(
@@ -161,7 +173,7 @@ class Handler(BaseHTTPRequestHandler):
         ):
             return self.send_error(403)
         if self.path == "/lesson":
-            if self.server.profile not in ("v18", "v182"):
+            if self.server.profile not in REPLAY:
                 return self.send_error(404)
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -211,7 +223,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(port, finder, faces, profile):
-    current = profile in profiles_from("v07")
+    current = profile == "v183" or profile in profiles_from("v07")
     cv2.setNumThreads(3 if current else 4)
     with Viewer(("127.0.0.1", port), Handler) as server:
         server.profile = profile
@@ -233,6 +245,7 @@ def serve(port, finder, faces, profile):
             "v17": VerificationObserver,
             "v18": ReplayObserver,
             "v182": OrderObserver,
+            "v183": OrderObserver,
         }[profile]
         server.grip = Moving()
         server.sessions = {}

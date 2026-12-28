@@ -1,0 +1,170 @@
+[
+  {
+    "group": "rounds",
+    "clip": "063db847c8d34a79",
+    "video": "ff4946e112f6e375bdbc3b130642cea0bcba2ae2fd8a4ae7e0e06c12abc4967b",
+    "observation": "5cbc1429543e48abaa354ad3dc17fe9affbc75cd0766df0fedc776a90d613f84",
+    "replay": "c849d86f7ee16412110c84fe2c1d111ea9a1d4690900a283c5565965768feaee"
+  },
+  {
+    "group": "rounds",
+    "clip": "2bbb162b06584e20",
+    "video": "e4c310c7f7e383dd46342f9781773fa8d42d7084ad92c4bbdc3ab7d39ec6e097",
+    "observation": "d132509cfb5ae7c274d5b3f72e3e4b5183112caaa166b91916c8495f4ee9753a",
+    "replay": "f774c29f4fcea5ab4acaf3bebdf5fe149438bb95045467c5b75fb1beb7bb091c"
+  },
+  {
+    "group": "rounds",
+    "clip": "2e725092ff2d4a9c",
+    "video": "3b98bd71fd11b1b8a04efb523d7af1fae17725b2033904aa04def7973e82341a",
+    "observation": "fae2c0b6df629eca068afc3d2b0cc605cce9b7770bb188f3d082187d6b098add",
+    "replay": "e25e5741759f65ab1f0b5f50cdc507ade40ed220605fbb40b3484eb2f66a62b8"
+  },
+  {
+    "group": "rounds",
+    "clip": "34335e5a09934c34",
+    "video": "bbd5462d31f8a7fa3e28283bd6e61c4e92e7f602c490bfa0cfc5a0aaa330367b",
+    "observation": "42d5b5346ad79ab11a7b14006b337c17922fe80bccdde895527dc9d8c19357f0",
+    "replay": "6c7b96f72bf588f6a1ba8f58f1892dc70f4f9fb80bf0c3ce6700735208cdc98e"
+  },
+  {
+    "group": "rounds",
+    "clip": "43c9af5ea0bf4408",
+    "video": "26526a3c3032704212edad82525581607dcd051ecbbb030062e04d58d2778240",
+    "observation": "149e35454a2df3535e44a4788aaed825012f840157190f56363cb54c4f2c3e1f",
+    "replay": "37efc18e2cfb24386776a37d870bc828573e8fbe87a000eb661f02bbd9f733a8"
+  },
+  {
+    "group": "rounds",
+    "clip": "4549a9ae21a641d5",
+    "video": "73e6f58be9b55d441ea50d90e81467879ef8075fcf3d174b0eddc6101a0400f4",
+    "observation": "3ff767875855dd12609e5641f42b9e0b5a1b5c065a65adc6c707a7914f3c5b3b",
+    "replay": "88c9145c3a2b29b32aff64ae1c803b0e60b9d0d07cf720ddfbac06bd0bf96a8b"
+  },
+  {
+    "group": "rounds",
+    "clip": "df0222904b8a4f5a",
+    "video": "cff6ea818c73ebe64a2317368ee497c6944a8c9dd26bead872adf18ba7e80460",
+    "observation": "ce3ea3c4d10e39ac8eeaf514e2754aed5f3d84d7674542f82c200bde5c8df0b4",
+    "replay": "cdbd545f983e6b14ca8c4f10030468e56c2198f79fbf53acbf14e9308f41347d"
+  },
+  {
+    "group": "rounds",
+    "clip": "fcf4708023024393",
+    "video": "aa8efd754faa08a50b62f71f6c65a7fc5a7f8dee6e724754d351f33ddcf9b700",
+    "observation": "2b49b58583d2aa2f996ee69f8d92befe8380400ea30c5dd97d763599af3fd088",
+    "replay": "8d35e40d76a4afa199707907d9077512e00f3ac7ea954154e81d3072a26d6971"
+  },
+  {
+    "group": "repeat",
+    "clip": "122eecee6add4339",
+    "video": "416f3b0f46db79198eb8002ee0e9ccbb874cbb1fdf995fe0926d118cf61b5934",
+    "observation": "02ee129303226b72f5693214fd54ea970fbf146ffcac903436121eecdc62f3a0",
+    "replay": "2476e22f043d7bbe7058dc6b9bb00ab60fedfe5181a346466571919232ddb721"
+  },
+  {
+    "group": "repeat",
+    "clip": "290e967b1eb949c5",
+    "video": "97c5acacf75a000fbf551a5dc17e0c61f0d8b0d18225f1abec253055348ce56b",
+    "observation": "e62b1a1e01da74741121126c48eb96acd2777199dff87aefccb482633055304f",
+    "replay": "05291244260e06b32ce8d8bfe995b2acec5cd7727a729e4f3fcf349521d87a64"
+  },
+  {
+    "group": "repeat",
+    "clip": "2b71da962fe94b6f",
+    "video": "95f761b8f241d4e7e7823f3a4675c51b29234f17972cd2846596bb6257e4575f",
+    "observation": "4c2a4b6aa295fea3b64c694fe5fbc22c37264bf1bc313c1f13ea28ee51d3f215",
+    "replay": "014b6885d0d63df50fd4c136268c41b8017ad62f65991401dfd2cf4c6a966ae3"
+  },
+  {
+    "group": "repeat",
+    "clip": "4b10b41e2d3a4711",
+    "video": "0ecbede6e0e358014bdd19326098f4aa046d717902e2edfe4f68e96db1e1648b",
+    "observation": "c3e3dd3f44d4b18d1a088b027971b621d823a7d7c88f140b72582ca51a7f053b",
+    "replay": "eed0602501229896076d020013391d97179508ec0c7d82b59f7bc381a2aabd2a"
+  },
+  {
+    "group": "repeat",
+    "clip": "76daab6479444818",
+    "video": "1b50acf2d4901820eaf6db96741813dfbe0cba11ae3e49bf14dcf8d0e1e36d75",
+    "observation": "1a392f394e62cbd4bef6f0c7f5e448be975fe0310efd5f8795f04d15306f983e",
+    "replay": "22cea981db9ccf6b0c4e54b7c30e01377307475bea10adc8bd4c7a3564351a68"
+  },
+  {
+    "group": "repeat",
+    "clip": "b5a5766708254eb2",
+    "video": "e08634d2bd83515c2da1803e4af6146d2df6f2ecc5d13a8900aaf6f0ef8aa65a",
+    "observation": "12d114c01d2d4b573a123db63db35627d2d9a8652078af4626de0db4f82c86d0",
+    "replay": "deeef426d3e793be12b36c94102405066c95cb026f3beb0a4513c3693c4d4acc"
+  },
+  {
+    "group": "repeat",
+    "clip": "dbd6f04f8b684a68",
+    "video": "5490e2d56348d810748574abdb218a3961e5b6c67ba119453585ec01c0951928",
+    "observation": "3324a513b9afd7ca1b4957dc24835f76ad14842fdf66f66b55ec3351abc1f44b",
+    "replay": "a756030b7ab0a4e93499ea5aaed697f99e5921a17e4dab6b102237a66dfaf795"
+  },
+  {
+    "group": "repeat",
+    "clip": "fa3169c69faa464a",
+    "video": "df9911c176dddec551358ae6e2d3619f04db62b521a50d2a9ef922a7319947e0",
+    "observation": "a5cb7504732981638723f478e4d866a8b5522af153f341939caad72177d51fa7",
+    "replay": "76a27963cce7d9fc4e04148fe50b04c819720f36d58a8924a15eafe77fa5b88b"
+  },
+  {
+    "group": "stress",
+    "clip": "2e3c008700c645b8",
+    "video": "27e0915424092ca1bff27378a73ef6755e8f506ad462d9010450cf977cd76b89",
+    "observation": "3a7dd0463ebb8d3b77c43f6db7f55973e0675363d1b651d912b4f8b4dd341553",
+    "replay": "a518b12fb509c77089541a42aaf0964efa5f9aa9ca307488ca07c55484e2cc27"
+  },
+  {
+    "group": "stress",
+    "clip": "363dd80cd8de4316",
+    "video": "baede2852cede4b00849679e4bf970d44663afd82b43233ffb69709c6ebb35bc",
+    "observation": "64ff404caeef346d964f215c92d89e7b1a1f5e958dce6a3f5b95a8d768b9fc64",
+    "replay": "f56bf9f1feab20471073002961734b2bb9b3077a7602a04ccb29529d2cf9e6b7"
+  },
+  {
+    "group": "stress",
+    "clip": "6803f2696ee8478b",
+    "video": "85c06f1885a3d3c468095c4e2855abba8363530917cdb15452491e87d1f3a9ae",
+    "observation": "8caf152f22cc063da9aed65fc3d7c5bf46dff8590633297f744b776e7cbe0617",
+    "replay": "956e3ca6c2648727f010ac488348d665b8ab009314fca15e6909f0b2386c5b2e"
+  },
+  {
+    "group": "stress",
+    "clip": "7b18f3cc66ab4af8",
+    "video": "22dcaeedadafbfa8d17900d34f0bdf8c7e20a46c8e9d0d578c3690e0b5b5b2bf",
+    "observation": "0a30b430890a232b98500063976a6871881f8151c381ee7e30513d95ce7d5732",
+    "replay": "6ee21ffa9e5d777f5a48ed6705fd8574c5d45f018651e9a77e3460f2c5c88bae"
+  },
+  {
+    "group": "stress",
+    "clip": "83242f9ef10a4187",
+    "video": "a9e22cb4d3e41eca50c0fff1e79af14ba39da6e2bb83b123478a36741803e07b",
+    "observation": "cd57100200f4c85140640b661dbf07b6ba2e07072d2d43b66f87cd3d7a18c929",
+    "replay": "a906eb910c6f6c04915e373f32eca1888d76eb3d9e9b7cb505cb2ebe47236ec0"
+  },
+  {
+    "group": "stress",
+    "clip": "89193edbdbe24574",
+    "video": "401c84eb354bcb267e516ea32bdd565d8cb660e19733ce6b9d839f05583ce73e",
+    "observation": "f8235cc2dac5e0f848978feb03eb7692fe11d4b8905eac8919bce8b147748e67",
+    "replay": "641d967086a3793d203ee42f9d16a243d7eacde2bc46ace42b85aa615a7f7799"
+  },
+  {
+    "group": "stress",
+    "clip": "c81f88ce6b284f8c",
+    "video": "4fa3e1f0017e6d6c8d6df52f3840d51ac6f12970fabaa0915085d80961a1072f",
+    "observation": "cc620d202d073d7efc52d54cca4985999437a995c2e2dc3bb23dd7c8513022fe",
+    "replay": "b7cb8345cd6b2f4a8e35bd41a539e2b5ef322a1d2cf916ccc089bdc4f2d7037a"
+  },
+  {
+    "group": "stress",
+    "clip": "e1c44a33e93f4ee4",
+    "video": "116c9a5c6a4358ecedbf9304c7e8543fc9aa817522d2caa688a5943fcc557ece",
+    "observation": "ea85af07f5762cd8a393917f4063e4bf516b5e35c65552f28374e2c506602fe8",
+    "replay": "dcc8edb23521b498297df99e3506d28ec1978f0a52791e7da1d5253509b33f71"
+  }
+]

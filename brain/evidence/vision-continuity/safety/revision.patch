@@ -1,0 +1,153 @@
+--- a/brain/vision/tiles/web/continuity_recheck.js
++++ b/brain/vision/tiles/web/continuity_recheck.js
+@@ -40,8 +40,6 @@
+     this.chowOrigins = [];
+     this.drawnRows = [[], [], [], []];
+     this.kongs = new Map();
+-    this.holds = new Map();
+-    this.visibleHand = new Map();
+     this.returns = new Map();
+     this.contributionsBySeat = new Map();
+   }
+@@ -66,120 +64,6 @@
+     this.checkTriple(row);
+     this.checkChow(row);
+     this.directKong(row);
+-    this.inspectHand(row);
+-    this.visibleHand = new Map(
+-      row.tiles
+-        .filter((t) => t.zone === "hand" && t.seat === 0 && strong(t))
+-        .map((t) => [t.id, t.code]),
+-    );
+-  }
+-
+-  checkFormation(row) {
+-    super.checkFormation(row);
+-    const { frame, t_ms: ms, tiles, memory } = row;
+-    const source = this.entries.findLast(stepEntry);
+-    if (
+-      source?.type !== "play" ||
+-      source.seat !== 3 ||
+-      ms - source.ms > 5000 ||
+-      this.ids.has("chow-" + source.key) ||
+-      this.links.some((l) => l.from === source.key)
+-    )
+-      return;
+-    // Two contributed IDs may have split zone votes while the actual
+-    // upstream tile is already visible. Keep the uncertain face out of
+-    // the counts. A later confirmed pack can resolve this check.
+-    const arrival = tiles.find(
+-      (t) =>
+-        t.id === source.id &&
+-        t.zone === "meld" &&
+-        t.seat === 0 &&
+-        t.code === source.codes[0] &&
+-        strong(t) &&
+-        t.zone_score >= 0.9,
+-    );
+-    if (!arrival) return;
+-    const own = tiles.filter(
+-      (t) =>
+-        strong(t) &&
+-        !t.event_uncertain &&
+-        this.current?.hand.some(
+-          (r) => r.id === t.id && r.code === t.code && ms - r.ms <= 4500,
+-        ) &&
+-        !memory.packs.some((p) => p.ids.includes(t.id)),
+-    );
+-    const moved = own.filter(
+-      (t) => t.zone === "meld" && t.seat === 0 && t.zone_score >= 0.9,
+-    );
+-    const pending = own.filter((t) => t.zone === "unknown" && t.seat == null);
+-    for (const a of moved)
+-      for (const b of pending) {
+-        if (FirstBook.meld([a.code, b.code, arrival.code]) !== "吃") continue;
+-        if (
+-          ![a, arrival].every((x) =>
+-            this.reads.some(
+-              (r) =>
+-                r.zone === "meld" &&
+-                r.seat === 0 &&
+-                r.frame === frame - 1 &&
+-                r.id === x.id &&
+-                r.code === x.code,
+-            ),
+-          )
+-        )
+-          continue;
+-        this.add({
+-          key: "chow-" + source.key,
+-          basis: "forming",
+-          type: "check",
+-          seat: 0,
+-          frame,
+-          ms,
+-          own: [a.id, b.id],
+-          ids: [a.id, b.id, arrival.id],
+-          codes: [arrival.code],
+-          from: source.key,
+-          ref: { frame, ms, id: a.id },
+-          reason: "上家弃牌进入本人副露，另有手牌分区待核对",
+-        });
+-        return;
+-      }
+-  }
+-
+-  inspectHand({ memory, frame, t_ms: ms, tiles }) {
+-    if (memory.turn?.state !== "ready") return;
+-    const set = this.entries.findLast(stepEntry);
+-    if (set?.type !== "set" || set.seat !== 0 || ms - set.ms > 900) return;
+-    const hand = memory.items.filter((t) => t.zone === "hand");
+-    const before = this.current;
+-    if (
+-      before?.turn?.state === "ready" &&
+-      before.hand.length === hand.length &&
+-      !sameFaces(
+-        before.hand.map((t) => t.code),
+-        hand.map((t) => t.code),
+-      )
+-    ) {
+-      this.holds.set(frame, "吃碰后连续整手读数不一致，请回看余牌");
+-    } else if (
+-      set.frame === frame &&
+-      hand.length &&
+-      hand.every((t) => t.ms < ms) &&
+-      tiles.some(
+-        (t) =>
+-          t.zone === "hand" &&
+-          t.seat === 0 &&
+-          !t.code &&
+-          // Only the onset of a new loss of visibility marks a possible
+-          // throw. An existing occlusion during a transfer is not a new one.
+-          hand.some(
+-            (x) => x.id === t.id && x.code === this.visibleHand.get(x.id),
+-          ) &&
+-          this.moving.get(t.id)?.ms >= ms - 1000,
+-      )
+-    ) {
+-      this.holds.set(frame, "成组时手牌已移动且牌面不清，请核对出牌前时点");
+-    }
+   }
+ 
+   pairedRiver({ frame, t_ms: ms, tiles, memory }) {
+@@ -869,18 +753,12 @@
+           blocked: "仅从下家吃牌和手牌变化追认来源，请核对弃牌时点",
+         };
+     }
+-    const d = super.decision(key, rule, missing);
+-    if (d.view && !d.play.correctedHand && this.holds.has(d.at.frame)) {
+-      delete d.view;
+-      d.blocked = this.holds.get(d.at.frame);
+-    }
+-    return d;
++    return super.decision(key, rule, missing);
+   }
+   export() {
+     return {
+       ...super.export(),
+-      edition: 3,
+-      handChecks: [...this.holds],
++      edition: 2,
+       riverPairs: this.riverPairs,
+       packReturns: [...this.packReturns],
+       chowOrigins: this.chowOrigins,

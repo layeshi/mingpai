@@ -1,0 +1,14 @@
+{
+  "input": "mp4",
+  "lastFrame": 478,
+  "located": 4,
+  "turn": 1,
+  "source": 136,
+  "actual": "T8",
+  "activity": {
+    "edits": 0,
+    "undo": 0,
+    "redo": 0,
+    "active": 0
+  }
+}

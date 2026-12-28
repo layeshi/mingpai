@@ -5,13 +5,13 @@ cd "${0:A:h}"
 profile=v15c
 root="$PWD/outputs/vision-reconcile/final"
 case "${1:-}" in
-  --v18|--v182)
+  --v18|--v182|--v183)
     profile=${1#--}
     root="$PWD/outputs/vision-replay"
     shift
     if [[ "$#" -eq 0 || "${1:-}" == "--check" ]]; then
       flags=()
-      if [[ "$profile" == v182 ]]; then flags=(--v182); fi
+      if [[ "$profile" == v182 || "$profile" == v183 ]]; then flags=("--$profile"); fi
       report=$("$PWD/.venv/bin/python" -B brain/vision/tiles/replay_report.py "${flags[@]}")
       if [[ "${1:-}" == "--check" ]]; then
         test -s "$report"
@@ -20,6 +20,13 @@ case "${1:-}" in
         open "$report"
       fi
       exit 0
+    fi
+    # A single studio job uses the shared vision observer. V18.3 changes
+    # the desktop book, and has no separate entry in blind.py.
+    if [[ "$profile" == v183 ]]; then
+      root="$PWD/outputs/vision-continuity"
+      profile=v182
+      echo "单盘开发报告核对 V18.2 与 V18.3 共用的逐帧视觉。查看两版弃牌比较请运行 ./打开记牌评测.command --v183"
     fi
     ;;
   --v06) profile=v06; shift ;;
@@ -94,10 +101,15 @@ if [[ "$#" -gt 0 ]]; then
   fi
   mkdir -p "$root"
   output=$(mktemp -d "$root/replay-XXXXXXXX")
-  echo "正在逐帧识别。完成后自动打开本机开发回归报告。"
+  echo "正在逐帧识别并生成本机开发回归报告。"
   .venv/bin/python -B brain/vision/tiles/blind.py "$job/video.mp4" "$output/predictions/${job:t}" --profile "$profile"
   .venv/bin/python -B brain/vision/tiles/assessment.py "$job" --development --predictions "$output/predictions" --out "$output/report"
   target="$output/report/index.html"
+  if [[ "${2:-}" == "--check" ]]; then
+    test -s "$target"
+    print -r -- "$target"
+    exit 0
+  fi
 fi
 if [[ ! -s "$target" ]]; then
   echo "本机尚未生成整盘报告。可把摄影台录像目录作为参数传入，或按操作说明重建整盘测试。"

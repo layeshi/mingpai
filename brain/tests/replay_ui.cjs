@@ -73,7 +73,11 @@ const fs = require("node:fs");
       assert.equal(data.profile, "v18");
       assert.equal(
         data.revision,
-        process.argv.includes("--v182") ? "18.2" : "18.1",
+        process.argv.includes("--v183")
+          ? "18.3"
+          : process.argv.includes("--v182")
+            ? "18.2"
+            : "18.1",
       );
       assert.equal(data.decisions.length, items.length);
       assert.equal(data.corrections, data.activity.edits);
