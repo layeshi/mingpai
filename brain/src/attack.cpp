@@ -62,7 +62,7 @@ struct Judge {
                 if (!p.offer) pool[p.tile] -= 4;
     }
 
-    Rating rate(Counts h, const vector<Pack> &packs) const {
+    Rating rate(Counts h, const vector<Pack> &packs, Counts *draws = nullptr) const {
         mahjong::tile_t cards[13]{}, tiles[34]{};
         int n = 0, eyes = 0, pairs = 0, pairLive = 0, links = 0;
         for (int i = 0; i < 34; i++) {
@@ -95,7 +95,10 @@ struct Judge {
             if (count <= 0) continue;
             if (!(distance == normal && useful[tiles[t]]) && !(distance == seven && h[t] % 2)) continue;
             live += count;
-            if (distance) continue;
+            if (distance) {
+                if (draws) (*draws)[t] = count;
+                continue;
+            }
             int self, claim;
             if (standard) {
                 // Only the last publicly exposed copy counts as fourth.
@@ -109,6 +112,7 @@ struct Judge {
                 self = claim = regional::points(h, packs, m, v.gold);
                 --h[t];
             }
+            if (self && draws) (*draws)[t] = count;
             if (self) r.liveSelf += count;
             if (claim) r.liveClaim += count;
             gain += count * (standard ? (self ? 3 * (8 + self) : 0) + (claim ? 2 * (24 + claim) : 0)
@@ -190,6 +194,15 @@ Decision opening(const View &v) {
     return {pick, "优先保留对子、刻子和相邻牌"};
 }
 } // namespace
+
+DiscardInfo discardInfo(const View &v, int missing, int discard) {
+    auto h = v.hand;
+    if (discard < 0 || discard >= 27 || !h[discard]) throw std::invalid_argument("discard");
+    --h[discard];
+    DiscardInfo info{};
+    info.distance = Judge(v, false, missing).rate(h, v.packs, &info.draws).distance;
+    return info;
+}
 
 // Count unseen ways to form a pung or chow with this discard. A single
 // wait remains possible even without a chow. No furiten in these rules.

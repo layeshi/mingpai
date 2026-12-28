@@ -1,0 +1,534 @@
+--- a/brain/vision/tiles/turn_memory.py
++++ b/brain/vision/tiles/turn_memory.py
+@@ -24,6 +24,6 @@
+             and not t.get("event_uncertain")
+             and t["confidence"] >= 0.95
+-            and (t.get("seat_score") or 0) >= 0.95
+-            and (t.get("zone_score") or 0) >= 0.95
++            and t["seat_score"] >= 0.95
++            and t["zone_score"] >= 0.95
+             for t in visible
+         )
+@@ -54,203 +54,4 @@
+ 
+ 
+-class RiverTransfers:
+-    """Recheck an observed departure after the recipient's tracks settle."""
+-
+-    def __init__(self):
+-        self.actions = []
+-        self.last_river = {}
+-        self.claimed = {}
+-
+-    def step(self, row, public):
+-        now = row["t_ms"]
+-        self.actions = [(ms, e) for ms, e in self.actions if now - ms <= 6500]
+-        self.actions.extend(
+-            (now, e)
+-            for e in row["changes"]
+-            if e["kind"] == "discard"
+-            or (e.get("previous") == "river" and e.get("zone") == "meld")
+-        )
+-        self.last_river = {
+-            i: ms for i, ms in self.last_river.items() if now - ms <= 6500
+-        }
+-        for t in row["tiles"]:
+-            if t["zone"] == "river" and t["code"]:
+-                self.last_river[t["id"]] = now
+-
+-        river = {t["id"]: t for t in public if t["zone"] == "river"}
+-        updates = list(row["memory"]["updates"])
+-        for pack in row["memory"]["updates"]:
+-            if (
+-                pack["kind"] != "pack_confirmed"
+-                or len(pack["codes"]) != 3
+-                or len(set(pack["codes"])) != 1
+-            ):
+-                continue
+-            ids = set(pack["ids"])
+-            code = pack["codes"][0]
+-            target = pack["seat"]
+-            # Two readings in the receiving river must themselves have moved
+-            # into this specific group. Matching names alone never suffice.
+-            eligible = []
+-            for j, (ms, play) in enumerate(self.actions):
+-                i = play["id"]
+-                old = river.get(i)
+-                if (
+-                    play["kind"] != "discard"
+-                    or i in ids
+-                    or not old
+-                    or old["seat"] == target
+-                    or old["seat"] != play["seat"]
+-                    or old["code"] != code
+-                    or play["code"] != code
+-                ):
+-                    continue
+-                later = self.actions[j + 1 :]
+-                left = next(
+-                    (t for t, e in later if e["id"] == i and e["kind"] == "transfer"),
+-                    None,
+-                )
+-                if (
+-                    left is None
+-                    or left - ms > 1600
+-                    or self.last_river.get(i, -1) >= left
+-                    or old["ms"] >= left
+-                    or any(
+-                        e["kind"] == "discard"
+-                        and (
+-                            e["id"] not in ids
+-                            or e["seat"] != target
+-                            or e["code"] != code
+-                        )
+-                        for _, e in later
+-                    )
+-                ):
+-                    continue
+-                crossings = {
+-                    e["id"]
+-                    for t, e in later
+-                    if t >= left
+-                    and e["kind"] == "transfer"
+-                    and e["id"] in ids
+-                    and e["code"] == code
+-                    and e["seat"] == target
+-                }
+-                if len(crossings) >= 2:
+-                    eligible.append((old, left, sorted(crossings)))
+-            if len(eligible) == 1:
+-                old, left, crossings = eligible[0]
+-                self.claimed[old["id"]] = (old, pack["pack"])
+-                updates.append(
+-                    dict(
+-                        kind="relinked_set",
+-                        frame=row["frame"],
+-                        ms=now,
+-                        removed=old,
+-                        seat=target,
+-                        pack=pack["pack"],
+-                        departed_ms=left,
+-                        crossings=crossings,
+-                    )
+-                )
+-
+-        # Suppress only the exact stale observation. A fresh read, another
+-        # location, or a correction to the group must be evaluated anew.
+-        packs = {p["pack"]: p for p in row["memory"]["packs"]}
+-        self.claimed = {
+-            i: (old, k)
+-            for i, (old, k) in self.claimed.items()
+-            if river.get(i) == old and k in packs and old["code"] in packs[k]["codes"]
+-        }
+-        return [t for t in public if t["id"] not in self.claimed], updates
+-
+-
+-class RiverSeatReview:
+-    """A sustained contrary face track and a separate turn-order witness."""
+-
+-    def __init__(self):
+-        self.last = None
+-        self.reads = {}
+-        self.revised = {}
+-        self.streak = {}
+-
+-    def step(self, row, public, updates):
+-        now = row["t_ms"]
+-        if any(
+-            u["kind"]
+-            in ("pack_confirmed", "river_to_meld", "river_taken", "relinked_set")
+-            for u in updates
+-        ):
+-            self.last = None
+-            self.reads.clear()
+-            self.streak.clear()
+-        plays = [e for e in row["changes"] if e["kind"] == "discard"]
+-        if plays:
+-            single = (
+-                len(plays) == 1
+-                and plays[0]["seat"] in range(4)
+-                and bool(plays[0]["code"])
+-            )
+-            if self.last and single and now - self.last["ms"] <= 8000:
+-                successor = plays[0]["seat"]
+-                if (self.last["seat"] + 1) % 4 != successor:
+-                    self.reads[self.last["id"]] = (self.last, successor)
+-            self.last = dict(plays[0], ms=now) if single else None
+-        raw = {t["id"]: t for t in row["tiles"] if t["zone"] == "river"}
+-        active = {t["id"] for t in public if t["zone"] == "river"}
+-        self.revised = {i: v for i, v in self.revised.items() if i in active}
+-        self.reads = {
+-            i: v
+-            for i, v in self.reads.items()
+-            if i in active and now - v[0]["ms"] <= 8000
+-        }
+-        seen = {}
+-        for j, old in enumerate(public):
+-            i = old["id"]
+-            if old["zone"] != "river":
+-                continue
+-            t = raw.get(i)
+-            if (
+-                t
+-                and clear_face(t)
+-                and t["code"] == old["code"]
+-                and not t.get("inferred_link")
+-                and t["seat"] is not None
+-                and t["seat"] != old["seat"]
+-                and (t.get("seat_score") or 0) >= 0.95
+-                and (t.get("zone_score") or 0) >= 0.95
+-            ):
+-                key = (i, t["seat"], t["code"])
+-                start, count = self.streak.get(key, (now, 0))
+-                seen[key] = start, count + 1
+-                if i in self.reads and count >= 5 and now - start >= 1000:
+-                    first, successor = self.reads[i]
+-                    if (
+-                        first["code"] == t["code"]
+-                        and first["seat"] == old["seat"]
+-                        and (t["seat"] + 1) % 4 == successor
+-                    ):
+-                        observation = evidence(t, row)
+-                        self.revised[i] = observation
+-                        del self.reads[i]
+-                        updates.append(
+-                            dict(
+-                                kind="seat_rechecked",
+-                                frame=row["frame"],
+-                                ms=now,
+-                                origin=old,
+-                                observation=observation,
+-                                successor=successor,
+-                                first_ms=start,
+-                            )
+-                        )
+-            if i in self.revised:
+-                witness = self.revised[i]
+-                if old["ms"] >= witness["ms"] or old["code"] != witness["code"]:
+-                    del self.revised[i]
+-                else:
+-                    public[j] = witness
+-        self.streak = seen
+-
+-
+ class TurnMemory:
+     def __init__(self):
+@@ -262,6 +63,4 @@
+         self.river = Counter()
+         self.anchor_river = Counter()
+-        self.transfers = RiverTransfers()
+-        self.seats = RiverSeatReview()
+         self.claim = None
+         self.standing = []
+@@ -319,6 +118,4 @@
+         own = [t for t in memory["items"] if t["zone"] == "hand"]
+         public = [t for t in memory["items"] if t["zone"] != "hand"]
+-        public, updates = self.transfers.step(row, public)
+-        self.seats.step(row, public, updates)
+         occupied = {t["id"] for t in public}
+         size = 14 - 3 * sum(p["seat"] == 0 for p in memory["packs"])
+@@ -407,30 +204,16 @@
+         if state == "ready":
+             self.anchor_river = self.river
+-        # Preserve all conflicting observations, but do not make one the
+-        # source of a new decision or carry it into later corrected frames.
+-        items = public + own
+-        conflicts = {c for c, n in codes(items).items() if n > 4}
+-        if conflicts:
+-            # A dispute entirely between public positions is not a reason
+-            # to forget a different, correctly observed hand.
+-            if any(t["code"] in conflicts for t in own):
+-                self.anchor = []
+-                self.standing = []
+-                self.claim = None
+-            elif state == "ready":
+-                self.anchor_river = self.river
+-            state = "conflict"
+-        elif len(own) == size and state == "observing":
++        if len(own) == size and state == "observing":
+             state = "stale"
+         turn = {"state": state}
+         if state in ("ready", "pending"):
+             turn.update(frame=self.at[0], ms=self.at[1])
++        items = public + own
+         self.last_result = dict(
+             memory,
+             items=items,
+-            updates=updates,
+             turn=turn,
+             stale=sum(t["ms"] < now for t in items),
+-            conflict=bool(conflicts),
++            conflict=any(n > 4 for n in codes(items).values()),
+         )
+         return dict(row, memory=self.last_result)
+--- a/brain/vision/tiles/replay_rounds.py
++++ b/brain/vision/tiles/replay_rounds.py
+@@ -9,6 +9,3 @@
+     cli = argparse.ArgumentParser(description=__doc__)
+     cli.add_argument("folder", type=Path)
+-    cli.add_argument("--safety", action="store_true", help="独立的复盘修订检查")
+-    args = cli.parse_args()
+-    start = 1820000 if args.safety else 1720000
+-    main(args.folder, range(8), lambda i: choose(i, start))
++    main(cli.parse_args().folder, range(8), lambda i: choose(i, 1720000))
+--- a/brain/vision/tiles/replay_score.py
++++ b/brain/vision/tiles/replay_score.py
+@@ -171,17 +171,11 @@
+ 
+ 
+-def score_game(root, group, clip, history, regression=None):
++def score_game(root, group, clip, history):
+     job = root / group / clip
+     src = root / "sealed" / ("current" if history else "v17") / clip
+-    if history or regression:
+-        receipt = checked(job / "video.mp4", src, "v17")
+-        if regression:
+-            require(
+-                receipt["input"] == regression["input"]
+-                and receipt["output"] == regression["v17"],
+-                "开发回放与原观测不符",
+-            )
++    if history:
++        checked(job / "video.mp4", src, "v17")
+     with gzip.open(src / "tracks.jsonl.gz") as source:
+-        if history or regression:
++        if history:
+             observations = observe(source)
+         else:
+@@ -378,9 +372,7 @@
+ 
+ 
+-def run(root, out, history=False, regression=False):
++def run(root, out, history=False):
+     if history:
+         batches = read(HISTORY / "prediction-pairs.json")
+-    elif regression:
+-        batches = {"rounds": read(STUDY.sources / "blind/predictions.json")["pairs"]}
+     else:
+         for line in (STUDY.sources / "scoring.sha256").read_text().splitlines():
+@@ -392,7 +384,5 @@
+     for group, rows in batches.items():
+         for r in rows:
+-            game = score_game(
+-                root, group, r["clip"], history, r if regression else None
+-            )
++            game = score_game(root, group, r["clip"], history)
+             games.append(game)
+     walls = {g["wall"] for g in games}
+@@ -400,10 +390,6 @@
+     if not history:
+         prior = previous_walls()
++        require(not walls & prior, "新盘与历史牌墙重合")
+         selected = read(STUDY.sources / "selection.json")
+-        if not regression:
+-            prior.update(selected)
+-            require(len(prior) == STUDY.earlier_walls + 8, "首轮独立牌墙清单不符")
+-            selected = read(STUDY.sources / "safety-selection.json")
+-        require(not walls & prior, "新盘与历史牌墙重合")
+         require(
+             all(
+@@ -440,14 +426,5 @@
+     saved(out / "results.json", groups)
+     saved(out / "games.json", games)
+-    if history or regression:
+-        saved(
+-            out / "evaluation.json",
+-            dict(
+-                development=True,
+-                source="V18" if regression else "V17",
+-                basis="V17 observation replay",
+-            ),
+-        )
+-    else:
++    if not history:
+         saved(
+             out / "predictions.json", dict(previous=len(prior), overlap=[], pairs=pairs)
+@@ -468,8 +445,4 @@
+     parser.add_argument("root", type=Path)
+     parser.add_argument("out", type=Path)
+-    mode = parser.add_mutually_exclusive_group()
+-    mode.add_argument("--history", action="store_true")
+-    mode.add_argument(
+-        "--regression", action="store_true", help="仅作 V18 已开分八盘的开发回归"
+-    )
++    parser.add_argument("--history", action="store_true")
+     run(**vars(parser.parse_args()))
+--- a/brain/vision/tiles/web/practice.js
++++ b/brain/vision/tiles/web/practice.js
+@@ -78,5 +78,4 @@
+           "river_to_meld",
+           "river_taken",
+-          "relinked_set",
+           "chow_taken",
+           "source_vacated",
+@@ -87,5 +86,5 @@
+       const source = u.removed ?? u;
+       const id = source.id;
+-      const dst = u.arrival || u.arrivals?.[0] || ref(u.crossings?.[0] ?? u.id);
++      const dst = u.arrival || u.arrivals?.[0] || ref(u.id);
+       this.add({
+         ...at,
+@@ -98,5 +97,4 @@
+         id,
+         arrival: dst.id,
+-        ...(u.crossings ? { crossings: u.crossings.slice() } : {}),
+         ...(this.compare && u.arrivals
+           ? { arrivals: u.arrivals.map((t) => t.id) }
+@@ -309,28 +307,4 @@
+               m.used = true;
+               delete m.pending;
+-              // Two apparent drops in the recipient's river have now
+-              // been independently traced into the same confirmed set.
+-              if (
+-                compare &&
+-                m.basis === "relinked_set" &&
+-                m.pack === e.pack &&
+-                m.seat === e.seat
+-              ) {
+-                for (const id of m.crossings) {
+-                  const drop = river.get("play-" + id);
+-                  if (
+-                    drop &&
+-                    !edits.has(drop.editKey ?? drop.key) &&
+-                    drop.seat === e.seat &&
+-                    drop.frame > origin.frame &&
+-                    drop.frame <= m.frame &&
+-                    drop.codes[0] === origin.codes[0] &&
+-                    e.ids.includes(id)
+-                  ) {
+-                    river.delete(drop.key);
+-                    drop.resolved = true;
+-                  }
+-                }
+-              }
+             }
+         }
+--- a/brain/vision/tiles/web/replay.js
++++ b/brain/vision/tiles/web/replay.js
+@@ -4,10 +4,4 @@
+   typeof module === "undefined" ? PracticeBook : require("./practice.js");
+ const locationKey = (t) => [t.zone, t.seat, t.code].join("/");
+-const samePosition = (a, b) => {
+-  // Ignore tracking-number churn but never merge different public layouts.
+-  const signature = (f) =>
+-    [...f.publicTiles, ...f.hand].map(locationKey).sort().join(",");
+-  return signature(a) === signature(b);
+-};
+ const refOf = ({ id, frame, ms }) => ({ id, frame, ms });
+ 
+@@ -77,5 +71,4 @@
+     this.candidates = new Map();
+     this.riverSeats = new Map();
+-    this.seatRechecks = [];
+   }
+   ingest(row) {
+@@ -83,6 +76,4 @@
+     super.ingest(row);
+     const memory = row.memory;
+-    for (const u of memory.updates)
+-      if (u.kind === "seat_rechecked") this.seatRechecks.push(u);
+     const publicTiles = memory.items.filter((t) => t.zone !== "hand");
+ 
+@@ -174,23 +165,4 @@
+       .filter((e) => at && e.frame <= at.frame)
+       .sort((a, b) => a.frame - b.frame);
+-    // Later evidence may revise the current public count, never a prefix
+-    // ending before the evidence. BaseBook applies manual edits last.
+-    for (const u of this.seatRechecks) {
+-      if (u.frame > at.frame) break;
+-      const i = entries.findIndex(
+-        (e) =>
+-          e.type === "play" &&
+-          e.id === u.origin.id &&
+-          e.seat === u.origin.seat &&
+-          e.codes[0] === u.origin.code &&
+-          e.frame <= u.frame,
+-      );
+-      if (i >= 0)
+-        entries[i] = {
+-          ...entries[i],
+-          seat: u.observation.seat,
+-          rechecked: u.observation,
+-        };
+-    }
+     const result = super.replay({ entries, warning: at?.blocked || "", edits });
+     result.differences = differences(at?.publicTiles || [], result);
+@@ -207,10 +179,4 @@
+         const expected =
+           previous.type === "set" ? previous.seat : (previous.seat + 1) % 4;
+-        if (previous.type === "play" && e.ms - previous.ms > 5000)
+-          gaps.push({
+-            frame: e.frame,
+-            start: previous.frame,
+-            reason: "弃牌间隔较长，核对是否漏记吃碰杠",
+-          });
+         if (e.seat !== expected)
+           gaps.push({
+@@ -232,14 +198,4 @@
+         start: previous.frame,
+         reason: "较长时间未确认新动作",
+-      });
+-    if (
+-      previous &&
+-      ["ready", "pending"].includes(at.turn?.state) &&
+-      (previous.type === "play" ? previous.seat !== 3 : previous.seat !== 0)
+-    )
+-      gaps.push({
+-        frame: at.frame,
+-        start: previous.frame,
+-        reason: "本人回合与出牌顺序不符",
+       });
+     result.gaps = gaps;
+@@ -290,16 +246,7 @@
+       if (!f) continue;
+       if (ms - f.ms > 3500) break;
+-      // A late edge re-read can be reported during the throw. Walk back
+-      // through this uninterrupted position to the first complete snapshot.
+-      if (
+-        at &&
+-        (!["ready", "pending"].includes(f.turn?.state) ||
+-          f.blocked ||
+-          !samePosition(at, f))
+-      )
+-        break;
+       if (f.turn?.state === "ready") {
+         at = f;
+-        if (f.blocked) break;
++        break;
+       }
+     }
+@@ -396,6 +343,4 @@
+       ...super.export(),
+       profile: "v18",
+-      revision: "18.1",
+-      seatRechecks: this.seatRechecks,
+       supplements: this.insertions.filter((e) => this.edits.has(e.key)),
+       corrections: this.activity.edits,
+--- a/brain/vision/tiles/web/teaching.js
++++ b/brain/vision/tiles/web/teaching.js
+@@ -9,6 +9,5 @@
+     $("sampling").value = "200";
+     $("version").textContent = "V18 · 本机识别";
+-    document.title = "明局 · V18.1 录像复盘";
+-    $("lessonTitle").textContent = "本人弃牌复盘 · V18.1";
++    document.title = "明局 · V18 录像复盘";
+     document.querySelector("h1").textContent = "录像复盘";
+     document.querySelector(".tools p").textContent =
+@@ -183,17 +182,4 @@
+           ),
+         );
+-      this.checks.append(line);
+-    }
+-    for (const e of record.items.filter(
+-      (e) =>
+-        e.rechecked && !e.ignored && !e.resolved && !this.book.edits.has(e.key),
+-    )) {
+-      const line = document.createElement("div");
+-      line.textContent =
+-        "座位复核 · " + showCodes(e.codes) + " 更新为" + sides[e.seat];
+-      line.append(
+-        practiceButton("原画面", () => this.preview(e.frame)),
+-        practiceButton("复核画面", () => this.preview(e.rechecked.frame)),
+-      );
+       this.checks.append(line);
+     }

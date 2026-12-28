@@ -5,6 +5,21 @@ cd "${0:A:h}"
 profile=v15c
 root="$PWD/outputs/vision-reconcile/final"
 case "${1:-}" in
+  --v18)
+    profile=v18
+    root="$PWD/outputs/vision-replay"
+    shift
+    if [[ "$#" -eq 0 || "${1:-}" == "--check" ]]; then
+      report=$("$PWD/.venv/bin/python" -B brain/vision/tiles/replay_report.py)
+      if [[ "${1:-}" == "--check" ]]; then
+        test -s "$report"
+        print -r -- "$report"
+      else
+        open "$report"
+      fi
+      exit 0
+    fi
+    ;;
   --v06) profile=v06; shift ;;
   --v07) profile=v07; root="$PWD/outputs/vision-retrain"; shift ;;
   --v08) profile=v08; root="$PWD/outputs/vision-actions"; shift ;;

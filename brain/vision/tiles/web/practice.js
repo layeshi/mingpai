@@ -77,6 +77,7 @@ class PracticeBook {
         ![
           "river_to_meld",
           "river_taken",
+          "relinked_set",
           "chow_taken",
           "source_vacated",
           "group_arrival",
@@ -85,7 +86,7 @@ class PracticeBook {
         continue;
       const source = u.removed ?? u;
       const id = source.id;
-      const dst = u.arrival || u.arrivals?.[0] || ref(u.id);
+      const dst = u.arrival || u.arrivals?.[0] || ref(u.crossings?.[0] ?? u.id);
       this.add({
         ...at,
         key: "move-" + id,
@@ -96,6 +97,10 @@ class PracticeBook {
         pack: u.pack,
         id,
         arrival: dst.id,
+        ...(u.crossings ? { crossings: u.crossings.slice() } : {}),
+        ...(this.compare && u.arrivals
+          ? { arrivals: u.arrivals.map((t) => t.id) }
+          : {}),
         ref: dst,
         basis: u.kind,
       });
@@ -192,10 +197,15 @@ class PracticeBook {
       ? "吃"
       : "";
   }
-  replay() {
-    const items = this.entries.map((raw) => ({
+  replay({
+    entries = this.entries,
+    warning = this.blocked,
+    edits = this.edits,
+  } = {}) {
+    const compare = this.compare;
+    const items = entries.map((raw) => ({
       ...raw,
-      ...this.edits.get(raw.key),
+      ...edits.get(raw.key),
     }));
     // A manually confirmed seat candidate and a later automatic report are
     // two views of the same throw. Keep both raw sources and count it once.
@@ -261,7 +271,10 @@ class PracticeBook {
               (m.pack === e.pack ||
                 (m.pack == null &&
                   e.ms - m.ms <= 8500 &&
-                  e.ids.includes(m.arrival) &&
+                  (e.ids.includes(m.arrival) ||
+                    (compare &&
+                      (m.arrivals?.some((id) => e.ids.includes(id)) ||
+                        (m.basis === "river_to_meld" && kind === "碰")))) &&
                   e.codes.includes(m.codes[0]))),
           );
           if (choices.length === 1) e.from = choices[0].from;
@@ -270,6 +283,12 @@ class PracticeBook {
         if (e.from === "self" && kind === "杠") {
           // An unclaimed kong needs explicit confirmation by the reviewer.
         } else if (!origin || (!prior && !river.has(e.from))) {
+          // A confirmed group is evidence of its faces even when its
+          // source is missing. Never consume a river entry on that basis.
+          if (compare && !e.from) {
+            e.kind = kind;
+            sets.set(e.pack, e);
+          }
           e.pending = "来源弃牌未确认";
           continue;
         } else if (
@@ -289,6 +308,30 @@ class PracticeBook {
             if (m.from === e.from) {
               m.used = true;
               delete m.pending;
+              // Two apparent drops in the recipient's river have now
+              // been independently traced into the same confirmed set.
+              if (
+                compare &&
+                m.basis === "relinked_set" &&
+                m.pack === e.pack &&
+                m.seat === e.seat
+              ) {
+                for (const id of m.crossings) {
+                  const drop = river.get("play-" + id);
+                  if (
+                    drop &&
+                    !edits.has(drop.editKey ?? drop.key) &&
+                    drop.seat === e.seat &&
+                    drop.frame > origin.frame &&
+                    drop.frame <= m.frame &&
+                    drop.codes[0] === origin.codes[0] &&
+                    e.ids.includes(id)
+                  ) {
+                    river.delete(drop.key);
+                    drop.resolved = true;
+                  }
+                }
+              }
             }
         }
       }
@@ -319,9 +362,11 @@ class PracticeBook {
     for (const e of [...river.values(), ...sets.values()]) {
       for (const code of e.codes) counts[code] = (counts[code] || 0) + 1;
     }
+    if (compare)
+      for (const e of [...river.values(), ...sets.values()]) e.current = true;
     const pending = items.filter((e) => e.pending).length;
     const blocked =
-      this.blocked ||
+      warning ||
       (Object.values(counts).some((n) => n > 4)
         ? "牌谱同种牌超过四张"
         : pending

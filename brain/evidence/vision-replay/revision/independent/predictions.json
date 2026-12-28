@@ -1,0 +1,54 @@
+{
+  "previous": 211,
+  "overlap": [],
+  "pairs": [
+    {
+      "clip": "2301d59024a44a4b",
+      "input": "8e37c79d84dcab34398716c929c1cfe8929d5e587b6aac67525d60ddb368e432",
+      "v17": "035fd2754c30545e14632a4fd6741010e6faedf0ab4cd7be0884797d2c85f88c",
+      "v18": "23ca3d98ced1c7922357d0f1f541007ef5d6656992ce940290de4fb63a832735"
+    },
+    {
+      "clip": "2e87806798e74c9b",
+      "input": "c46c870cbc3083171f09fec56b63ca0e953b9f624ff7427a157ecd24903ca0f5",
+      "v17": "5859a4d3924f810cc6d7d9587edb86aa0b0037bbd46d5251651b766fb7ef322e",
+      "v18": "371e0d4d0ac7cfa0437f7d6e269ac8c930a8d008a08bb352d4fd3d2718eebd4d"
+    },
+    {
+      "clip": "6ff8af5b7fd84928",
+      "input": "3f8b702c39d798596c0530ff713d9cf7a92c150a8cd8182fb070bd75973eccdf",
+      "v17": "9269850067eb24c9b56187dd35e2e801d0b7fa0daadbe531a44a0d7c3557dbd3",
+      "v18": "18cc98ab71f025e83cb997b30395787059807adcfd324da5a08e3a032a729a2e"
+    },
+    {
+      "clip": "7191e5f806bb4445",
+      "input": "8d324c7c9790bfb234064140230615e0ad182f9f509001905d014c21b87ccd2b",
+      "v17": "6ac89455e801d3b9d4b78a764a0927f41fb00e1fdde71ecd545a49b105eec10a",
+      "v18": "27da87ad174702eeb8d47a214a147351a36ca12bbe41413899208400c960c7c8"
+    },
+    {
+      "clip": "9f8e92d240b94ba6",
+      "input": "a71d108df644007091eebf93d14ae6d7747645094c47c9bacb9ebab57afb53db",
+      "v17": "3b8c61f41fa1ed9bfe1d7eebb849c98f62a3c5b2e3b67fd6e0398ea60ab341d1",
+      "v18": "540a52d83591134dc1cefec5ffab340fd8b645ec105e7e5961b03c214e9841c4"
+    },
+    {
+      "clip": "c3489428ec764dd3",
+      "input": "4cf41eea0a0cf1724c200f24a59bbb462852f74f6e972255b20d4994c10287cf",
+      "v17": "cae48ec7af2ffb08e7af5fa5991a8e72c61e56b19cc42368225e7b33dac4cbab",
+      "v18": "3c843de29f89526ae89ac2bc111dbb460ad05c3750f1a858ad8e8774f666bd01"
+    },
+    {
+      "clip": "cd7c78e1892a47f4",
+      "input": "3a46a6cb44cdc73ff9bd759f7ac6917f8a1658cfacce875379604d91237fff66",
+      "v17": "4656153521b67273464be0cb83234b75b8b16bd8c4abb112db7b8e8013269189",
+      "v18": "3266bf77d1b99d75166848ab28a760d0a49eceebb848646f98f2a55b6276121e"
+    },
+    {
+      "clip": "dd876191e2244ee6",
+      "input": "c2fd914b5087737df5ddc6f4d2af1f4ebc7238b9a0dabecba1dc24ba728439d5",
+      "v17": "c4fa3950e15d12b315ce4c9779e36091e8086c88b3aaae3414a3acf605fe50ea",
+      "v18": "66ef9782f3f79a1e812c2093c9e82a276403a4e705b96c8c6df7e4cf343acdea"
+    }
+  ]
+}

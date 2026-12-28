@@ -977,6 +977,11 @@ function showInventory(data) {
     }
   }
   $("reviewNotice").textContent = [
+    m.turn?.state === "pending"
+      ? "手牌暂时被遮挡，保留上次整手，等待离手依据。"
+      : m.turn?.state === "stale"
+        ? "旧手牌未能再次确认，暂不用于教学。"
+        : "",
     notice,
     data.tiles.some((t) => uncertainDraws.has(t.id))
       ? "带问号的编号无法确认牌墙来源"
@@ -1089,7 +1094,13 @@ function showInventory(data) {
   }
 }
 const practice =
-  typeof PracticeBook === "undefined" ? null : new PracticeBook();
+  typeof ReplayBook !== "undefined"
+    ? new ReplayBook()
+    : typeof PracticeBook === "undefined"
+      ? null
+      : new PracticeBook();
+const teaching =
+  typeof Teaching === "undefined" ? null : new Teaching(practice);
 let lastBoard = "";
 function closePracticeEditor() {
   $("practiceEditor").hidden = true;
@@ -1098,6 +1109,7 @@ function closePracticeEditor() {
 }
 function resetPractice(clearRecords = true) {
   if (clearRecords) practice?.reset();
+  teaching?.reset();
   lastBoard = "";
   closePracticeEditor();
   $("practice").hidden = true;
@@ -1119,7 +1131,17 @@ function resetPractice(clearRecords = true) {
 function actionName(e) {
   const who = sides[e.seat] ?? "";
   const codes = showCodes(e.codes || []);
-  if (e.type === "play") return who + "打出 " + codes;
+  if (e.type === "play")
+    return (
+      who +
+      "打出 " +
+      codes +
+      (e.basis === "river_reads"
+        ? "（牌河复读补记）"
+        : e.basis === "manual"
+          ? "（人工补记）"
+          : "")
+    );
   if (e.type === "move") return who + "取牌 " + codes;
   if (e.type === "gap" || e.type === "check")
     return [who, codes, e.reason].filter(Boolean).join(" · ");
@@ -1145,6 +1167,7 @@ function practiceChange(msg) {
 }
 function editPractice(item, items) {
   pause();
+  teaching?.invalidate();
   closePracticeEditor();
   const form = $("practiceEditor");
   form.hidden = false;
@@ -1264,11 +1287,14 @@ function editPractice(item, items) {
   form.scrollIntoView({ block: "nearest" });
 }
 function renderPractice() {
-  const { items, pending, blocked, counts, rivers, melds } = practice.replay();
+  const record = practice.replay();
+  teaching?.reconcile(record);
+  teaching?.refresh();
+  const { items, pending, blocked, counts, rivers, melds } = record;
   $("practice").hidden = false;
   $("practiceUndo").disabled = !practice.undoStack.length;
   $("practiceRedo").disabled = !practice.redoStack.length;
-  $("practiceSave").disabled = !items.length;
+  $("practiceSave").disabled = !items.length && !teaching;
   const visible = items.filter((e) => !e.resolved && !e.used);
   const plays = visible.filter(
     (e) => e.type === "play" && !e.ignored && !e.pending,
@@ -1365,12 +1391,16 @@ function renderPractice() {
     list.textContent = "没有待核对的记录。";
 }
 function recordPractice(row) {
-  if (!practice || row.profile !== "v17" || row.duplicate) return;
+  if (!practice || !["v17", "v18"].includes(row.profile) || row.duplicate)
+    return;
   const before = practice.entries;
   practice.ingest(row);
   if (practice.entries !== before) resetPractice(false);
   const signature = [practice.entries.length, practice.blocked].join("/");
-  if (signature !== lastBoard) {
+  if (
+    signature !== lastBoard ||
+    (teaching && (!running || row.frame % 5 === 0))
+  ) {
     $("practiceFeedback").textContent = "";
     renderPractice();
     lastBoard = signature;
@@ -1398,7 +1428,9 @@ $("practiceSave").onclick = () => {
       type: "application/json",
     }),
   );
-  link.download = "mingju-practice-v17.json";
+  link.download = teaching
+    ? "mingju-practice-v18.json"
+    : "mingju-practice-v17.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
@@ -1963,6 +1995,7 @@ canvas.onclick = (e) => {
   if (found) select(found[1]);
 };
 function pause() {
+  const wasRunning = running;
   if (running && (task || video.seeking)) {
     // Finish the requested frame before making the paused log downloadable.
     $("status").textContent = "正在完成当前帧…";
@@ -1972,6 +2005,7 @@ function pause() {
   video.pause();
   clearTimeout(timer);
   $("play").textContent = "连续识别";
+  if (wasRunning && teaching && practice.last) renderPractice();
 }
 function cancel() {
   revision++;
@@ -2149,6 +2183,10 @@ $("play").onclick = () => {
   clearSource();
   closePracticeEditor();
   running = true;
+  if (teaching) {
+    $("adjust").open = false;
+    teaching.refresh();
+  }
   $("play").textContent = "暂停识别";
   if (task || video.seeking) return;
   if (nextSample() >= video.duration - 0.0005) {

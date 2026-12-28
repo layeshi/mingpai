@@ -273,7 +273,7 @@ class Positions(unittest.TestCase):
             set(PROFILES["v15c"][1]) - set(PROFILES["v15b"][1]),
             {"position_review.py", "position_check.py", "v15c.py"},
         )
-        self.assertEqual(profiles_from("v15"), ("v15", "v15b", "v15c", "v16", "v17"))
+        self.assertEqual(profiles_from("v15"), ("v15", "v15b", "v15c", "v16", "v17", "v18"))
         obs = Observer()
         obs.step(sample(0))
         prior = obs.check

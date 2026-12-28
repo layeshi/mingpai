@@ -8,6 +8,8 @@ int openingKinds(const Counts &);
 int handScore(const Counts &, const vector<Pack> &, int missing, bool gold = true);
 int points(const Counts &, const vector<Pack> &, int missing, bool gold = true);
 int ready(Counts, const vector<Pack> &, int missing, bool gold = true);
+// Append legal PLAY actions, optionally restricted to a single drawn tile.
+void appendDiscards(View &, int missing, int restricted = -1);
 Decision choose(const View &, int missing, bool shared = false);
 struct Transfer {
     int from, to, amount;

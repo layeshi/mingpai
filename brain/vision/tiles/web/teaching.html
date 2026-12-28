@@ -1,0 +1,98 @@
+<section id="teaching" aria-labelledby="lessonTitle">
+  <div class="lessonHeader">
+    <h2 id="lessonTitle">本人弃牌复盘</h2>
+    <span id="lessonTotal">等待录像</span>
+  </div>
+  <p id="lessonGuide">
+    打开一盘练习录像，从头连续识别。暂停后可选取本人弃牌，查看当时的打法。
+  </p>
+  <div class="practiceFields">
+    <label
+      >录像规则
+      <select id="rule">
+        <option value="">选择版本</option>
+        <option value="cs-v1">长沙 · cs-v1（历史录像）</option>
+        <option value="cs-v2">长沙 · cs-v2</option>
+        <option value="sc-v1">四川 · sc-v1</option>
+      </select>
+    </label>
+    <label id="lackField" hidden
+      >本人定缺
+      <select id="lack">
+        <option value="">请选择</option>
+        <option value="W">万</option>
+        <option value="B">筒</option>
+        <option value="T">条</option>
+      </select>
+    </label>
+    <label
+      >本人出牌<select id="turn" disabled>
+        <option>暂无记录</option>
+      </select></label
+    >
+  </div>
+  <div id="lessonBody" hidden>
+    <div class="lessonHeader">
+      <b id="lessonAt"></b>
+      <button id="showBefore">查看出牌前画面</button>
+    </div>
+    <div id="heldTiles"></div>
+    <details id="lessonPublic">
+      <summary>当时的牌河与副露</summary>
+      <div id="beforeTable"></div>
+    </details>
+    <p id="lessonStatus" role="status"></p>
+    <div class="practiceFields">
+      <label
+        ><input
+          id="ordinary"
+          type="checkbox"
+        />已核对当时局面，确认是普通弃牌（不含海底和锁牌）</label
+      >
+      <button id="compare" class="primary" disabled>比较打法</button>
+      <button id="verifyRecord" hidden>已回看差异，本次以更正牌谱为准</button>
+    </div>
+    <div id="lessonResult" aria-live="polite"></div>
+  </div>
+  <details id="adjust">
+    <summary>回看画面、补记动作与更正手牌</summary>
+    <p>
+      选取本段帧号，回看不会打断识别记录。补记副露后，请在练习牌谱里更正来源。
+    </p>
+    <div class="practiceFields">
+      <label>帧号 <input type="number" id="atFrame" min="0" step="1" /></label>
+      <button id="previewFrame">回看本帧</button>
+      <output id="previewTime"></output>
+    </div>
+    <video id="beforeVideo" muted playsinline hidden></video>
+    <form id="adjustForm">
+      <div class="practiceFields">
+        <select id="adjustKind" aria-label="更正类型">
+          <option value="play">补记弃牌</option>
+          <option value="set">补记副露</option>
+          <option value="hand">更正本次出牌前手牌</option>
+        </select>
+        <select id="adjustSeat" aria-label="补记座位">
+          <option value="0">本人</option>
+          <option value="1">右家</option>
+          <option value="2">对家</option>
+          <option value="3">左家</option>
+        </select>
+        <input
+          type="text"
+          id="adjustTiles"
+          aria-label="牌面"
+          placeholder="如 1万 2万 3万"
+          required
+          autocomplete="off"
+        />
+        <button class="primary" type="submit">保存重算</button>
+      </div>
+      <p>
+        按画面输入牌名，用空格分开。也可输入 W1、B2、T3 分别表示 1 万、2 筒、3
+        条。
+      </p>
+    </form>
+    <p id="adjustMessage" role="status"></p>
+  </details>
+</section>

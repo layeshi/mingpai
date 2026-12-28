@@ -1,0 +1,61 @@
+{
+  "revision": "18.1",
+  "mode": "scripted desktop review of one selected turn per game",
+  "test": "brain/tests/replay_ui.cjs",
+  "tasks": [
+    {
+      "seed": 1520520,
+      "rule": "cs-v1",
+      "clip": "e7947689732c480c",
+      "prePlayFrame": 141,
+      "input": "mp4",
+      "lastFrame": 478,
+      "located": 4,
+      "turn": 1,
+      "source": 136,
+      "actual": "T8",
+      "activity": {
+        "edits": 0,
+        "undo": 0,
+        "redo": 0,
+        "active": 0
+      }
+    },
+    {
+      "seed": 1420435,
+      "rule": "cs-v1",
+      "clip": "4f3b878dd127405d",
+      "prePlayFrame": 296,
+      "input": "observations",
+      "lastFrame": 340,
+      "located": 3,
+      "turn": 3,
+      "source": 294,
+      "actual": "B6",
+      "activity": {
+        "edits": 1,
+        "undo": 0,
+        "redo": 0,
+        "active": 1
+      }
+    },
+    {
+      "seed": 1490708,
+      "rule": "sc-v1",
+      "clip": "cd639ee4db5f4028",
+      "prePlayFrame": 318,
+      "input": "observations",
+      "lastFrame": 795,
+      "located": 6,
+      "turn": 2,
+      "source": 313,
+      "actual": "W1",
+      "activity": {
+        "edits": 0,
+        "undo": 0,
+        "redo": 0,
+        "active": 0
+      }
+    }
+  ]
+}

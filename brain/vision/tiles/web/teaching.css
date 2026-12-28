@@ -1,0 +1,145 @@
+#teaching {
+  padding: 18px;
+  border-top: 1px solid var(--edge);
+  background: #f7faf5;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+#teaching [hidden] {
+  display: none;
+}
+#teaching .practiceFields,
+.lessonHeader,
+#heldTiles,
+#checks > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.lessonHeader {
+  justify-content: space-between;
+}
+#teaching h2 {
+  font-size: 21px;
+}
+#lessonTotal,
+#teaching p {
+  font-size: 13px;
+  color: var(--mute);
+}
+#teaching .practiceFields,
+#teaching details,
+#lessonResult:not(:empty),
+#heldTiles:not(:empty),
+#lessonBody {
+  margin-top: 12px;
+}
+#teaching summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+#teaching label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+}
+#teaching select,
+#teaching input:not([type="checkbox"]) {
+  padding: 6px;
+  border: 1px solid #adc7b9;
+  border-radius: 6px;
+  color: var(--ink);
+  background: #fff;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+#teaching button {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+#atFrame {
+  width: 6em;
+}
+#adjustTiles {
+  flex: 1 1 135px;
+}
+#teaching #beforeVideo:not([hidden]) {
+  width: 100%;
+  max-height: 440px;
+  background: #173d35;
+  display: block;
+  margin-top: 10px;
+}
+#teaching #lessonStatus,
+#adjustMessage:not(:empty) {
+  color: #734618;
+  margin-top: 10px;
+}
+#checks > div {
+  padding: 6px 0;
+  color: #824112;
+}
+#heldTiles {
+  gap: 4px;
+}
+#heldTiles span {
+  border: 1px solid #d0dcd1;
+  border-bottom: 3px solid #aec6b5;
+  border-radius: 4px;
+  background: white;
+  padding: 6px 7px;
+  font-weight: 600;
+}
+#heldTiles span.actual {
+  border-color: #db8836;
+  background: #fff1d7;
+}
+#lessonResult strong {
+  font-size: 17px;
+}
+#lessonResult table {
+  border-collapse: collapse;
+  margin: 10px 0;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#lessonResult td,
+#lessonResult th {
+  padding: 7px 9px;
+  border-bottom: 1px solid #d9e4dc;
+  text-align: left;
+}
+#lessonResult .best {
+  background: #dcefe2;
+  color: #104b3b;
+}
+#lessonResult th:first-child {
+  width: 22%;
+}
+#lessonResult th:last-child {
+  width: 48%;
+}
+#lessonResult td:nth-child(2),
+#lessonResult td:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 540px) {
+  #teaching {
+    padding: 12px;
+  }
+  #lessonResult td,
+  #lessonResult th {
+    padding: 5px 3px;
+  }
+  #teaching label {
+    flex-wrap: nowrap;
+  }
+  #lessonResult th:last-child {
+    width: 40%;
+  }
+}

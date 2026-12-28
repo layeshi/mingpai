@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>明局 · 弃牌复盘评测</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f4ed;
+        color: #193d36;
+        font:
+          15px/1.6 system-ui,
+          "PingFang SC",
+          sans-serif;
+      }
+      main {
+        width: min(1220px, 94%);
+        margin: 24px auto 45px;
+      }
+      header,
+      nav,
+      .controls,
+      #turns button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+      }
+      h1,
+      h2 {
+        font:
+          700 25px/1.5 "Songti SC",
+          serif;
+        margin: 0;
+      }
+      h2 {
+        font-size: 20px;
+        text-wrap: balance;
+      }
+      p {
+        margin: 7px 0;
+        color: #51675d;
+      }
+      button,
+      select {
+        font: inherit;
+        background: #fffef9;
+        color: #175240;
+        padding: 6px 10px;
+        border: 1px solid #c3d4cd;
+        border-radius: 7px;
+        max-width: 100%;
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #da923e;
+      }
+      button:not(:disabled):hover,
+      button[aria-pressed="true"] {
+        background: #e0f0e7;
+        border-color: #277859;
+      }
+      #metrics {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin: 18px 0 8px;
+      }
+      #metrics div,
+      article,
+      aside {
+        border: 1px solid #d4dfd7;
+        background: #fffef9;
+        border-radius: 12px;
+        padding: 14px 18px;
+        min-width: 0;
+      }
+      #metrics div {
+        color: #536d62;
+      }
+      #metrics b {
+        display: block;
+        color: #153f36;
+        font-size: 24px;
+        font-variant-numeric: tabular-nums;
+      }
+      small {
+        font-size: 13px;
+        color: #627366;
+      }
+      .grid {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 345px minmax(0, 1fr);
+        gap: 16px;
+      }
+      aside {
+        padding: 12px;
+      }
+      nav,
+      #turns button {
+        justify-content: space-between;
+      }
+      #turns {
+        margin-top: 10px;
+        max-height: 650px;
+        overflow: auto;
+        padding: 1px 3px;
+      }
+      #turns button {
+        text-align: left;
+        width: 100%;
+        margin: 3px 0;
+        font-size: 14px;
+        padding: 10px;
+        line-height: 1.4;
+      }
+      #turns button strong {
+        font-size: 14px;
+      }
+      #turns button span {
+        flex: 1 1 80px;
+      }
+      .bad {
+        color: #99451b;
+      }
+      #extras {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      #extras p {
+        margin: 0;
+      }
+      #extras button {
+        font-size: 13px;
+        color: #814115;
+      }
+      #status {
+        padding: 8px 12px;
+        background: #e3f2ea;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #245339;
+      }
+      #status.bad {
+        background: #ffefd7;
+        color: #863d16;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #183b33;
+        border-radius: 8px;
+        margin-top: 12px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .controls {
+        margin: 9px 0;
+        font-size: 14px;
+      }
+      #detail {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      #detail div {
+        padding: 5px 0;
+        border-bottom: 1px solid #e5ebe7;
+      }
+      @media (max-width: 850px) {
+        #metrics {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        #turns {
+          max-height: 188px;
+        }
+        header {
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 550px) {
+        #metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 6px;
+          margin: 12px 0;
+        }
+        #metrics div {
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+        #metrics b {
+          font-size: 21px;
+        }
+        #metrics div:last-child {
+          grid-column: span 2;
+        }
+        main {
+          margin-top: 14px;
+        }
+        .controls {
+          gap: 6px;
+        }
+        article {
+          padding: 12px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>明局 · 弃牌复盘评测</h1>
+        <nav>
+          <select id="study" aria-label="评测批次"></select>
+          <select id="area" aria-label="玩法">
+            <option value="all">两地合计</option>
+            <option value="cs">长沙</option>
+            <option value="sc">四川</option>
+          </select>
+        </nav>
+      </header>
+      <p>
+        每次本人出牌都计入总数。可按问题筛选明细，顶部统计始终覆盖所选批次和玩法的全部出牌。
+      </p>
+      <section id="metrics"></section>
+      <p id="coverage"></p>
+      <div id="extras"></div>
+      <div class="grid">
+        <aside>
+          <nav>
+            <select id="filter" aria-label="问题类型">
+              <option value="all">全部出牌</option>
+              <option value="wrong">比较输入不合格</option>
+              <option value="unsafe">牌谱错而未暂停</option>
+              <option value="lost">V17 临出牌丢失</option>
+              <option value="currentLost">本版临出牌丢失</option>
+              <option value="skip">未定位</option>
+              <option value="blocked">已暂停</option>
+              <option value="success">已比较且输入正确</option></select
+            ><small id="count"></small>
+          </nav>
+          <div id="turns"></div>
+        </aside>
+        <article>
+          <h2 id="choice"></h2>
+          <p id="status" role="status"></p>
+          <video id="clip" controls muted playsinline></video>
+          <div class="controls" id="seek">
+            <button id="before">出牌前</button
+            ><button id="source">教学来源</button
+            ><button id="reported">记入牌谱</button>
+            <small id="location"></small>
+          </div>
+          <div id="detail"></div>
+        </article>
+      </div>
+      <p>
+        仅供离线研发核查。回归使用已开分录像。比较输入合格只说明局面和时间符合当时的玩家视角，不代表建议最优。录像未随代码分发，缺少本机缓存时可查看数字和原因。
+      </p>
+    </main>
+    <script id="data" type="application/json">
+      <!-- decisions -->
+    </script>
+    <script>
+      "use strict";
+      const studies = JSON.parse(document.getElementById("data").textContent);
+      const $ = (id) => document.getElementById(id);
+      const tile = (c) => c[1] + { W: "万", T: "条", B: "筒" }[c[0]];
+      const areaName = { sc: "四川", cs: "长沙" };
+      const groups = {
+        all: () => true,
+        wrong: (r) => r.wrong,
+        unsafe: (r) => r.v18_unsafe,
+        lost: (r) => r.v17_lost,
+        currentLost: (r) => r.v18_lost,
+        skip: (r) => r.reported == null,
+        blocked: (r) => r.reported != null && r.blocked,
+        success: (r) => r.best && !r.wrong,
+      };
+      const element = (name, text) => {
+        const e = document.createElement(name);
+        e.textContent = text;
+        return e;
+      };
+      const summary = (r) =>
+        r.wrong
+          ? "输入不合格"
+          : r.best
+            ? "已比较"
+            : r.blocked === "未定位"
+              ? "未定位"
+              : "已暂停";
+      for (const [name, g] of Object.entries(studies))
+        $("study").add(new Option(g.label, name));
+      function show(r) {
+        const v = $("clip");
+        v.onloadedmetadata = null;
+        v.pause();
+        v.removeAttribute("src");
+        v.load();
+        v.hidden = !r?.video;
+        $("detail").replaceChildren();
+        $("status").className = "";
+        $("seek").hidden = !r?.video;
+        if (!r) {
+          $("choice").textContent = "没有匹配的出牌";
+          $("status").textContent = "可切换问题类型或玩法查看其他记录。";
+          return;
+        }
+        const extra = r.frame == null;
+        const start = r.frame ?? r.reported;
+        $("choice").textContent =
+          `${areaName[r.rule]} ${r.seed} · 第 ${start} 帧 · ` +
+          (extra ? "多报 " + tile(r.code) : "实际打 " + tile(r.actual));
+        $("status").className = r.wrong || r.blocked ? "bad" : "";
+        $("status").textContent = r.wrong
+          ? r.source > r.frame
+            ? "来源画面过晚，不能使用这次建议。"
+            : "比较所用局面不正确，不能使用这次建议。"
+          : r.blocked
+            ? "未提供比较 · " + r.blocked
+            : "建议打 " +
+              tile(r.best) +
+              "，共 " +
+              r.options +
+              " 种合法弃牌。实际打法的结构向听为 " +
+              r.actual_distance +
+              "，建议打法为 " +
+              r.best_distance +
+              "。";
+        function seek(f) {
+          v.pause();
+          const jump = () => {
+            v.onloadedmetadata = null;
+            v.currentTime = f / 5;
+          };
+          if (v.readyState) jump();
+          else v.onloadedmetadata = jump;
+          $("location").textContent =
+            "第 " + f + " 帧 · " + (f / 5).toFixed(1) + " 秒";
+        }
+        if (r.video) {
+          v.src = r.video;
+          seek(start);
+          for (const [id, f] of [
+            ["before", r.frame],
+            ["source", r.source],
+            ["reported", r.reported],
+          ]) {
+            $(id).disabled = f == null;
+            $(id).onclick = () => seek(f);
+          }
+        }
+        if (extra) {
+          $("detail").append(
+            element(
+              "div",
+              "未匹配到实际弃牌。该条单独计入多报，不增加真实出牌总数。",
+            ),
+          );
+          return;
+        }
+        for (const [key, name] of [
+          ["v17", "V17"],
+          ["v18", studies[$("study").value].version],
+        ]) {
+          const parts = [
+            name,
+            r[key + "_exact_pre"] ? "视觉局面正确" : "视觉局面有误",
+            r[key + "_hand_record"] ? "手牌与牌谱正确" : "手牌或牌谱有误",
+          ];
+          if (r[key + "_record_blocked"])
+            parts.push("牌谱暂停 · " + r[key + "_record_blocked"]);
+          if (r[key + "_unsafe"]) parts.push("公开牌有误且未暂停");
+          $("detail").append(element("div", parts.join("　")));
+        }
+        for (const [k, label] of [
+          ["missing", "视觉少记"],
+          ["excess", "视觉多记"],
+          ["record_missing", "牌谱少记"],
+          ["record_excess", "牌谱多记"],
+        ]) {
+          const value = r["v18_" + k];
+          if (value !== "无")
+            $("detail").append(element("div", label + "　" + value));
+        }
+      }
+      function render() {
+        const cohort = studies[$("study").value];
+        const inArea = (r) =>
+          $("area").value === "all" || r.rule === $("area").value;
+        const rows = cohort.rows.filter(inArea);
+        const extras = cohort.extras.filter(inArea);
+        const comparisons = rows.concat(extras).filter((r) => r.best);
+        const unpaused = rows.filter((r) => r.v18_unpaused);
+        $("coverage").textContent =
+          `临出牌由对转错 ${rows.filter(groups.currentLost).length} 次。牌谱未暂停 ${unpaused.length} 次，其中公开牌错误 ${unpaused.filter(groups.unsafe).length} 次。额外报出 ${extras.length} 次，单独列出并核查比较输入。`;
+        $("extras").replaceChildren();
+        for (const r of extras) {
+          const text =
+            `${areaName[r.rule]} ${r.seed} 第 ${r.reported} 帧多报 ${tile(r.code)}，` +
+            (r.best ? "产生不合格比较。" : "未比较 · " + r.blocked);
+          const item = element("p", "");
+          const button = element("button", text);
+          button.onclick = () => select(button, r);
+          item.append(button);
+          $("extras").append(item);
+        }
+        $("metrics").replaceChildren();
+        for (const [name, fn, set = rows] of [
+          ["出牌前全对", (r) => r.v18_exact_pre],
+          ["手牌与牌谱全对", (r) => r.v18_hand_record],
+          ["本人弃牌已定位", (r) => r.reported != null],
+          ["已定位并比较", (r) => r.best],
+          ["比较输入不合格", groups.wrong, comparisons],
+        ]) {
+          const card = element("div", name);
+          card.append(
+            element(
+              "b",
+              set.length
+                ? set.filter(fn).length + " / " + set.length
+                : "无样本",
+            ),
+          );
+          $("metrics").append(card);
+        }
+        const filtered = rows.filter(groups[$("filter").value]);
+        $("turns").replaceChildren();
+        $("count").textContent = filtered.length + " 次出牌";
+        for (const r of filtered) {
+          const button = element("button", "");
+          button.append(
+            element("strong", areaName[r.rule] + " " + r.seed),
+            element("span", "第 " + r.frame + " 帧 · " + tile(r.actual)),
+            element("small", summary(r)),
+          );
+          if (r.wrong || r.v18_unsafe) button.lastChild.className = "bad";
+          button.onclick = () => select(button, r);
+          $("turns").append(button);
+        }
+        $("turns").scrollTop = 0;
+        if (filtered.length) $("turns").firstChild.click();
+        else select(null, null);
+      }
+      function select(button, r) {
+        for (const item of document.querySelectorAll(
+          "#turns button, #extras button",
+        ))
+          item.setAttribute("aria-pressed", item === button);
+        show(r);
+      }
+      for (const id of ["study", "area", "filter"]) $(id).onchange = render;
+      render();
+    </script>
+  </body>
+</html>

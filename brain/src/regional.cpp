@@ -32,6 +32,12 @@ bool contains(const vector<string> &v, const string &a) {
     return std::find(v.begin(), v.end(), a) != v.end();
 }
 } // namespace
+void appendDiscards(View &v, int missing, int restricted) {
+    const bool forced = has(v.hand, missing);
+    for (int i = 0; i < 27; ++i)
+        if (v.hand[i] && (!forced || i / 9 == missing) && (restricted < 0 || i == restricted))
+            v.legal.push_back("PLAY " + code(i));
+}
 int handScore(const Counts &h, const vector<Pack> &packs, int missing, bool gold) {
     bool jiang = gold && missing < 0, allOpen = jiang && packs.size() == 4;
     if (has(h, missing)) return 0;
@@ -201,10 +207,7 @@ View Table::snapshot(int s) const {
         v.fan.total = gold ? goldValue(s, tile) : points(test, packs[s], m, false);
         if (v.fan.total > passedValue[s]) a.push_back("HU");
     }
-    if (mine)
-        for (int i = 0; i < 27; i++)
-            if (h[i] && (!forced || i / 9 == m) && ((!locked[s] && seaTile < 0) || i == tile))
-                a.push_back("PLAY " + code(i));
+    if (mine) appendDiscards(v, m, locked[s] || seaTile >= 0 ? tile : -1);
     if (discard || phase == "ROB" || forced || (locked[s] && !gold) || left() <= 0) return v;
     auto add = [&](int t, int n) {
         auto p = packs[s];

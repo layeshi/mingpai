@@ -22,6 +22,8 @@ endif()
 
 if(NOT ANDROID)
     add_executable(mingju_check src/main.cpp)
+    add_executable(mingju_review vision/tiles/lesson.cpp)
+    target_link_libraries(mingju_review PRIVATE mingju_core)
     add_executable(defense_audit lab/defense_audit.cpp)
     target_link_libraries(defense_audit PRIVATE mingju_core)
     add_executable(bank_audit bank/audit.cpp)

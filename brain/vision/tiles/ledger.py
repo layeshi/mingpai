@@ -106,7 +106,13 @@ class Ledger:
 
 
 def replay(tracks: Path, dest: Path, profile="v06"):
-    if profile == "v17":
+    if profile == "v18":
+        from turn_memory import TurnMemory
+        from verification import VerifiedInventory
+
+        state = VerifiedInventory()
+        turns = TurnMemory()
+    elif profile == "v17":
         from verification import VerifiedInventory
 
         state = VerifiedInventory()
@@ -163,6 +169,8 @@ def replay(tracks: Path, dest: Path, profile="v06"):
             ms, segment = r["t_ms"], r["segment"]
             if profile in profiles_from("v08"):
                 memory = state.step(r)
+                if profile == "v18":
+                    memory = turns.step(dict(r, memory=memory))["memory"]
                 items = memory["items"]
                 if (
                     memory != r.get("memory")

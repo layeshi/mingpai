@@ -3,7 +3,7 @@ set -eu
 cd "${0:A:h}"
 profile=v14
 case "${1:-}" in
-  --v14|--v15|--v15b|--v15c|--v16|--v17) profile=${1#--}; shift ;;
+  --v14|--v15|--v15b|--v15c|--v16|--v17|--v18) profile=${1#--}; shift ;;
 esac
 name="local.mingju.tiles.$profile.$UID"
 if [[ "$profile" == v14 ]]; then name="local.mingju.tiles.$UID"; fi
@@ -14,7 +14,7 @@ check_mingju_tiles() {
 }
 # Prefer the running version even if an earlier port has since become free.
 available=""
-for port in 8779 8780 8781 8782 8783 8784; do
+for port in 8779 8780 8781 8782 8783 8784 8785 8786; do
   if check_mingju_tiles; then break; fi
   if [[ -z "$available" ]] && ! lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
     available="$port"
@@ -22,12 +22,18 @@ for port in 8779 8780 8781 8782 8783 8784; do
 done
 if ! check_mingju_tiles; then
   if [[ -z "$available" ]]; then
-    echo "本机 8779 至 8784 端口已占用，旧会话仍可继续使用。"
+    echo "本机 8779 至 8786 端口已占用，旧会话仍可继续使用。"
     exit 1
   fi
   port="$available"
+  viewer=("$PWD/brain/vision/tiles/web.py" --profile "$profile")
+  if [[ "$profile" == v18 ]]; then
+    cmake -S brain -B build/v18/core -DCMAKE_BUILD_TYPE=Release >&2
+    cmake --build build/v18/core --target mingju_review --parallel 4 >&2
+    viewer=("$PWD/brain/vision/tiles/replay_server.py")
+  fi
   mkdir -p build/vision
-  launchctl submit -l "$name" -o "$PWD/build/vision/tiles-$profile.log" -e "$PWD/build/vision/tiles-$profile-error.log" -- "$PWD/.venv/bin/python" -B "$PWD/brain/vision/tiles/web.py" --port "$port" --profile "$profile"
+  launchctl submit -l "$name" -o "$PWD/build/vision/tiles-$profile.log" -e "$PWD/build/vision/tiles-$profile-error.log" -- "$PWD/.venv/bin/python" -B "${viewer[@]}" --port "$port"
   for n in {1..40}; do
     if check_mingju_tiles; then break; fi
     sleep .25

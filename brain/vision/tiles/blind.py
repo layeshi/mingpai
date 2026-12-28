@@ -133,6 +133,12 @@ PROFILES["v17"] = (
 )
 
 
+PROFILES["v18"] = (
+    "v18.py",
+    PROFILES["v17"][1] + ("turn_memory.py", "v18.py"),
+)
+
+
 @cache
 def profiles_from(earliest):
     """The profile registry follows release order. Each observer extends its predecessor."""

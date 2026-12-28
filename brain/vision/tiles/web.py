@@ -17,6 +17,7 @@ import numpy as np
 from blind import profiles_from
 from dual_reader import DualReader, layout
 from flow import Flow
+from lesson import compare
 from live_review import LiveObserver
 from moving import Moving
 from observe import observe
@@ -34,6 +35,7 @@ from v15b import Observer as RecheckedObserver
 from v15c import Observer as PositionObserver
 from v16 import Observer as RecoveryObserver
 from v17 import Observer as VerificationObserver
+from v18 import Observer as ReplayObserver
 
 WEB = Path(__file__).resolve().parent / "web"
 TYPES = {
@@ -41,6 +43,9 @@ TYPES = {
     "tiles.css": "text/css",
     "tiles.js": "text/javascript",
     "practice.js": "text/javascript",
+    "replay.js": "text/javascript",
+    "teaching.js": "text/javascript",
+    "teaching.css": "text/css",
     "example.jpg": "image/jpeg",
     "blue.jpg": "image/jpeg",
 }
@@ -118,20 +123,45 @@ class Handler(BaseHTTPRequestHandler):
         if name not in TYPES:
             return self.send_error(404)
         content = (WEB / name).read_bytes()
-        if name == "index.html" and self.server.profile == "v17":
+        if name == "index.html" and self.server.profile == "v18":
             content = content.replace(
-                b"<!-- practice-script -->", b'<script defer src="/practice.js"></script>'
+                b"<!-- practice-script -->",
+                b'<link rel="stylesheet" href="/teaching.css">'
+                b'<script defer src="/practice.js"></script>'
+                b'<script defer src="/replay.js"></script>'
+                b'<script defer src="/teaching.js"></script>',
+            ).replace(b"<!-- teaching -->", (WEB / "teaching.html").read_bytes())
+        elif name == "index.html" and self.server.profile == "v17":
+            content = content.replace(
+                b"<!-- practice-script -->",
+                b'<script defer src="/practice.js"></script>',
             )
         self.reply(content, TYPES[name])
 
     def do_POST(self):
         if (
             not self.allowed()
-            or self.path not in ("/read", "/forget")
+            or self.path not in ("/read", "/forget", "/lesson")
             or self.headers.get("Origin") != "http://" + self.headers["Host"]
-            or self.headers.get("Content-Type") != "image/jpeg"
+            or self.headers.get("Content-Type")
+            != ("application/json" if self.path == "/lesson" else "image/jpeg")
         ):
             return self.send_error(403)
+        if self.path == "/lesson":
+            if self.server.profile != "v18":
+                return self.send_error(404)
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 4096:
+                    raise ValueError("复盘请求长度无效")
+                view = json.loads(self.rfile.read(length))
+                return self.reply(compare(view))
+            except (ValueError, RecursionError):
+                return self.reply(
+                    {"error": "请核对规则、手牌、定缺、公开牌和副露组合。"}, status=400
+                )
+            except RuntimeError as exc:
+                return self.reply({"error": str(exc)}, status=503)
         try:
             key = self.headers.get("X-Session", "")
             if key and not re.fullmatch("[a-zA-Z0-9-]{24,64}", key):
@@ -188,6 +218,7 @@ def serve(port, finder, faces, profile):
             "v15c": PositionObserver,
             "v16": RecoveryObserver,
             "v17": VerificationObserver,
+            "v18": ReplayObserver,
         }[profile]
         server.grip = Moving()
         server.sessions = {}
