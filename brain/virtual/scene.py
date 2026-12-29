@@ -25,7 +25,7 @@ s.cycles.use_animated_seed = False
 s.view_settings.look = "AgX - Medium High Contrast"
 cd.clip_start = 7
 cd.clip_end = 1800
-cd.lens = 21.6
+cd.lens = 18.0 if variant.get("v19_profile") == "wide" else 21.6
 world("fff3df", 0.30)
 
 
@@ -377,6 +377,11 @@ def room():
 def pieces():
     white = mat("fff8e9", 0, 0.26, 0.19)
     jade = mat("134282" if ocean else "006953", 0, 0.25, 0.28)
+    style = variant.get("v19_style")
+    if style is not None:
+        if style not in ("ink", "ivory"):
+            raise ValueError("未知试验牌具")
+        jade = mat("84352b" if style == "ink" else "3b405d", 0.3, 0.32, 0.18)
     pool = {}
     out = {}
     for i in table:
@@ -384,6 +389,10 @@ def pieces():
         if name not in pool:
             tile = box((0, 0, 0), (D, B - 0.38, H), white, 0.155)
             path = work / ("ocean" if ocean else "faces") / (name + ".png")
+            if style:
+                path = root / "build/v19" / style / (name + ".png")
+                if not path.is_file():
+                    raise ValueError("缺少 V19 牌面")
             if path.exists():
                 a = mat("fff9ea", 0, 0.32, 0.14)
                 img = tex(a, path)

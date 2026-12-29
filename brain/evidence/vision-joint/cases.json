@@ -1,0 +1,164 @@
+[
+  {
+    "scenario": "short_source",
+    "action": "PENG",
+    "seat": 3,
+    "code": "B9",
+    "start": 161,
+    "end_exclusive": 220,
+    "v183": {
+      "visible_source": [
+        167,
+        168,
+        169,
+        170,
+        171
+      ],
+      "read_source": [
+        168,
+        169,
+        170
+      ],
+      "max_simultaneous": 3,
+      "overlapping_pairs": true,
+      "all_four_named": [],
+      "fourth_unassigned": [],
+      "evidence": []
+    },
+    "v19": {
+      "visible_source": [
+        167,
+        168,
+        169,
+        170,
+        171
+      ],
+      "read_source": [
+        168,
+        169,
+        170
+      ],
+      "max_simultaneous": 3,
+      "overlapping_pairs": true,
+      "all_four_named": [],
+      "fourth_unassigned": [],
+      "evidence": []
+    },
+    "seed": 3120368
+  },
+  {
+    "scenario": "split_peng",
+    "action": "PENG",
+    "seat": 1,
+    "code": "W1",
+    "start": 238,
+    "end_exclusive": 293,
+    "v183": {
+      "visible_source": [
+        244,
+        245,
+        246,
+        247
+      ],
+      "read_source": [
+        244,
+        245,
+        246
+      ],
+      "max_simultaneous": 3,
+      "overlapping_pairs": false,
+      "all_four_named": [],
+      "fourth_unassigned": [],
+      "evidence": []
+    },
+    "v19": {
+      "visible_source": [
+        244,
+        245,
+        246,
+        247
+      ],
+      "read_source": [
+        244,
+        245,
+        246
+      ],
+      "max_simultaneous": 3,
+      "overlapping_pairs": false,
+      "all_four_named": [],
+      "fourth_unassigned": [],
+      "evidence": []
+    },
+    "seed": 3141708
+  },
+  {
+    "scenario": "fourth",
+    "action": "UPGRADE",
+    "seat": 1,
+    "code": "T7",
+    "start": 673,
+    "end_exclusive": 716,
+    "v183": {
+      "visible_source": [],
+      "read_source": [],
+      "max_simultaneous": 4,
+      "overlapping_pairs": false,
+      "all_four_named": [
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        711,
+        713,
+        714,
+        715
+      ],
+      "fourth_unassigned": [],
+      "evidence": []
+    },
+    "v19": {
+      "visible_source": [],
+      "read_source": [],
+      "max_simultaneous": 4,
+      "overlapping_pairs": false,
+      "all_four_named": [
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        715
+      ],
+      "fourth_unassigned": [],
+      "evidence": []
+    },
+    "seed": 3171457
+  },
+  {
+    "scenario": "after_exit",
+    "wins": 1,
+    "turns_after_exit": 2,
+    "long_gaps": {
+      "baseline": [],
+      "resume": [],
+      "v19": [],
+      "joint": []
+    },
+    "seed": 3130390
+  }
+]

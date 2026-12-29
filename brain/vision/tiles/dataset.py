@@ -35,7 +35,7 @@ def split(key):
 
 def scenes(count, frames, seed, test_only=False):
     sys.path.insert(0, str(ROOT / "brain/virtual"))
-    from plan import build, wall
+    from plan import build_legacy as build, wall
 
     # Deterministic quotas. Only the unmodified shuffled wall determines membership.
     n = seed

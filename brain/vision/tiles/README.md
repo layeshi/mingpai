@@ -8,6 +8,8 @@
 
 [V08 动作与记忆局面](V08.md) · [新旧同盘测试](../../evidence/vision-actions/README.md)
 
+[V18.4 来源与间隔复核](V18.4.md) · [V19 取景和读牌](V19.md) · [V20 多候选与事后回看](V20.md) · [三版联合验证](../../evidence/vision-joint/README.md)
+
 [V18.3 连续复盘](V18.3.md) · [V18.3 同盘对照](../../evidence/vision-continuity/README.md)
 
 [V18.2 在场座位与迟到副露](V18.2.md) · [V18.2 同盘对照](../../evidence/vision-turn-order/README.md) · [V18.1 复盘](V18.md) · [V18.1 验收](../../evidence/vision-replay/README.md)

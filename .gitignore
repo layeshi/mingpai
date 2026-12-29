@@ -21,6 +21,8 @@ local.properties
 *.onnx
 !/brain/vision/tiles/weights/finder.onnx
 !/brain/vision/tiles/weights/v07/finder.onnx
+!/brain/vision/tiles/weights/v19/faces.onnx
+!/brain/vision/tiles/weights/v19/finder.onnx
 !/brain/vision/tiles/weights/motion.onnx
 !/brain/vision/tiles/weights/faces.onnx
 !/brain/vision/tiles/weights/distant.onnx

@@ -1,0 +1,157 @@
+{
+  "wall": "604b4e2bfdaf9751903427dd884e19c4a84e3455516d77cfc72f73b58472957a",
+  "walls": 1,
+  "actions_identical": true,
+  "clips": [
+    {
+      "group": "shots",
+      "profile": "reference",
+      "clip": "3bfeae7440044e65",
+      "sha256": "497a88885b3a732f2d2fb27b63d04bba4aee01a1787046aaf430151ebc4c1cf3",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 0,
+      "changed_projection_frames": 0
+    },
+    {
+      "group": "shots",
+      "profile": "reading",
+      "clip": "421de7f717bb4b83",
+      "sha256": "620144541b684b1f6db918368eaa8e9832e6acaa20585404f4ce85b26f1fbcf5",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 66,
+      "changed_projection_frames": 66
+    },
+    {
+      "group": "shots",
+      "profile": "wide",
+      "clip": "4edfc899c079491d",
+      "sha256": "b7adaac7c72b07c3f66704ae60bc97abbef64846bc6a5e00267060ec19c57ece",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 66,
+      "changed_projection_frames": 69
+    },
+    {
+      "group": "shots",
+      "profile": "occlusion",
+      "clip": "4f174b9b18c74ba8",
+      "sha256": "9eb6db8d83570f4ca391d8ee496a340048f708aa74b5299ff29632e1ef48ca15",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 66,
+      "changed_projection_frames": 66
+    },
+    {
+      "group": "shots",
+      "profile": "turn",
+      "clip": "6e2783958bbc42d9",
+      "sha256": "53daa4d9575516b646f0c6d296efad184a4fb5f075ef9781ed99e32a6fe3e1e1",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 66,
+      "changed_projection_frames": 66
+    },
+    {
+      "group": "controls",
+      "profile": "turn_only",
+      "clip": "07136e21b64f4e7d",
+      "sha256": "5e48c51d8573d84dfb52a8e7fb9f175f6b127afbca501168eed51de4565a743b",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 66,
+      "changed_projection_frames": 66
+    },
+    {
+      "group": "controls",
+      "profile": "hold_only",
+      "clip": "1686fcf1a8e84bed",
+      "sha256": "9ff3b0cb1edaa5d9cead2d3afd93f5022187f2214ba73c2011be24d9d3982c06",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 0,
+      "changed_projection_frames": 0
+    },
+    {
+      "group": "controls",
+      "profile": "glare_only",
+      "clip": "595aa291853f4845",
+      "sha256": "84ae4d5e993a511c12ed0bd43c045a2a6643196b80b9e1ce464a939fe6669ab4",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 0,
+      "changed_projection_frames": 0
+    },
+    {
+      "group": "controls",
+      "profile": "ink_only",
+      "clip": "6904fba7e8814a2b",
+      "sha256": "d110245085fc9997c9cea887dc73d9da3c44c61c599a6aca71786ac1f47ae771",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 0,
+      "changed_projection_frames": 0
+    },
+    {
+      "group": "controls",
+      "profile": "wide_only",
+      "clip": "84680c392ee74b11",
+      "sha256": "5fc9b78695e8c40b255247b18de7ae0d15bf1f4aab7a63538f187b6e77e038ae",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 0,
+      "changed_projection_frames": 69
+    },
+    {
+      "group": "controls",
+      "profile": "ivory_only",
+      "clip": "9fbf3223ee344aba",
+      "sha256": "1957f729281394530fec30db2232df536e513f83f600681e4453a5cf6ad72a7c",
+      "start": 25.1,
+      "frames": 69,
+      "changed_camera_frames": 0,
+      "changed_projection_frames": 0
+    },
+    {
+      "group": "mid",
+      "profile": "turn_only",
+      "clip": "1a95969b6a80481f",
+      "sha256": "45b2fd10d8dd69ff505ef16352efbbad3afa15f91f97efa849dd2d52d8849ea3",
+      "start": 119.8,
+      "frames": 84,
+      "changed_camera_frames": 68,
+      "changed_projection_frames": 68
+    },
+    {
+      "group": "mid",
+      "profile": "reading_only",
+      "clip": "370e7b0a949c405e",
+      "sha256": "13fd0aea3fb59b2d7aef4c5c426b1ebe0ebcd62f81d38e54d51a35a0f3975631",
+      "start": 119.8,
+      "frames": 84,
+      "changed_camera_frames": 68,
+      "changed_projection_frames": 68
+    },
+    {
+      "group": "mid",
+      "profile": "wide_only",
+      "clip": "664d68a2c27b4837",
+      "sha256": "b58f1b0aaf7467c855031506422da2c8cf6b0e82813bf9aa7d4261d45c0a97f1",
+      "start": 119.8,
+      "frames": 84,
+      "changed_camera_frames": 0,
+      "changed_projection_frames": 84
+    },
+    {
+      "group": "mid",
+      "profile": "reference",
+      "clip": "d3af96074a26427f",
+      "sha256": "21d6c8af229cf1bd7d7d2e29697c499f9143ea65ff1cb6fe76d5759379cdeb20",
+      "start": 119.8,
+      "frames": 84,
+      "changed_camera_frames": 0,
+      "changed_projection_frames": 0
+    }
+  ]
+}

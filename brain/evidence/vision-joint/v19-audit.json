@@ -1,0 +1,9 @@
+{
+  "face_samples": 134400,
+  "detector_samples": 11000,
+  "determinants": 755882,
+  "warnings": 1,
+  "tensors": 40,
+  "all_finite": true,
+  "all_area_cuts_equal": true
+}

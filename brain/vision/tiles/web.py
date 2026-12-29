@@ -39,8 +39,11 @@ from v18 import Observer as ReplayObserver
 from v182 import Observer as OrderObserver
 
 WEB = Path(__file__).resolve().parent / "web"
-REPLAY = ("v18", "v182", "v183")
+EXPERIMENTS = ("v184", "v19", "v20")
+REPLAY = ("v18", "v182", "v183", *EXPERIMENTS)
 TYPES = {
+    "resume.js": "text/javascript",
+    "resume_review.js": "text/javascript",
     "continuity_recheck.js": "text/javascript",
     "continuity.js": "text/javascript",
     "continuity_review.js": "text/javascript",
@@ -83,7 +86,7 @@ class Viewer(ThreadingHTTPServer):
         )
         result = (
             tracker.step(row, image, self.reader)
-            if self.profile == "v183" or self.profile in profiles_from("v09")
+            if self.profile in REPLAY or self.profile in profiles_from("v09")
             else tracker.step(row)
         )
         if key:
@@ -138,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
                 b'<script defer src="/replay.js"></script>'
                 b'<script defer src="/teaching.js"></script>',
             ).replace(b"<!-- teaching -->", (WEB / "teaching.html").read_bytes())
-            if self.server.profile in ("v182", "v183"):
+            if self.server.profile in ("v182", "v183", *EXPERIMENTS):
                 content = content.replace(
                     b'<script defer src="/teaching.js"></script>',
                     b'<script defer src="/teaching.js"></script>'
@@ -148,13 +151,23 @@ class Handler(BaseHTTPRequestHandler):
                     b'<div id="lessonBody"',
                     (WEB / "exits.html").read_bytes() + b'<div id="lessonBody"',
                 )
-            if self.server.profile == "v183":
+            if self.server.profile in ("v183", *EXPERIMENTS):
                 content = content.replace(
                     b'<script defer src="/turn_review.js"></script>',
                     b'<script defer src="/turn_review.js"></script>'
                     b'<script defer src="/continuity.js"></script>'
                     b'<script defer src="/continuity_recheck.js"></script>'
                     b'<script defer src="/continuity_review.js"></script>',
+                )
+            if self.server.profile in EXPERIMENTS:
+                content = content.replace(
+                    b'<script defer src="/continuity_review.js"></script>',
+                    b'<script defer src="/continuity_review.js"></script>'
+                    b'<script defer src="/resume.js"></script>'
+                    b'<script defer src="/resume_review.js"></script>',
+                ).replace(
+                    b"<body>",
+                    b'<body data-profile="' + self.server.profile.encode() + b'">',
                 )
         elif name == "index.html" and self.server.profile == "v17":
             content = content.replace(
@@ -166,10 +179,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if (
             not self.allowed()
-            or self.path not in ("/read", "/forget", "/lesson")
+            or self.path not in ("/read", "/forget", "/lesson", "/after")
             or self.headers.get("Origin") != "http://" + self.headers["Host"]
             or self.headers.get("Content-Type")
-            != ("application/json" if self.path == "/lesson" else "image/jpeg")
+            != (
+                "application/json"
+                if self.path in ("/lesson", "/after")
+                else "image/jpeg"
+            )
         ):
             return self.send_error(403)
         if self.path == "/lesson":
@@ -191,6 +208,21 @@ class Handler(BaseHTTPRequestHandler):
             key = self.headers.get("X-Session", "")
             if key and not re.fullmatch("[a-zA-Z0-9-]{24,64}", key):
                 raise ValueError
+            if self.path == "/after":
+                if (
+                    self.server.profile != "v20"
+                    or not key
+                    or int(self.headers.get("Content-Length", "0"))
+                ):
+                    return self.send_error(400)
+                from joint_observer import changes
+
+                with self.server.lock:
+                    entry = self.server.sessions.get(key)
+                    snapshots = list(entry[2].snapshots) if entry else []
+                if not snapshots:
+                    return self.send_error(410)
+                return self.reply(changes(snapshots))
             if self.path == "/forget":
                 with self.server.lock:
                     self.server.sessions.pop(key, None)
@@ -223,12 +255,22 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(port, finder, faces, profile):
-    current = profile == "v183" or profile in profiles_from("v07")
+    current = profile in REPLAY or profile in profiles_from("v07")
     cv2.setNumThreads(3 if current else 4)
     with Viewer(("127.0.0.1", port), Handler) as server:
         server.profile = profile
         server.regions = layout() if current else Regions()
+        candidates = {}
+        if profile in EXPERIMENTS:
+            from joint_observer import JointObserver, ReviewObserver
+
+            candidates = {
+                "v184": ReviewObserver,
+                "v19": ReviewObserver,
+                "v20": JointObserver,
+            }
         server.tracker_type = {
+            **candidates,
             "v06": Tracker,
             "v07": Flow,
             "v08": Observer,
@@ -250,7 +292,12 @@ def serve(port, finder, faces, profile):
         server.grip = Moving()
         server.sessions = {}
         server.lock = threading.Lock()
-        server.reader = DualReader() if current else Reader(finder, faces)
+        if profile in ("v19", "v20"):
+            from v19 import VisionReader
+
+            server.reader = VisionReader()
+        else:
+            server.reader = DualReader() if current else Reader(finder, faces)
         print(f"http://127.0.0.1:{server.server_port}/", flush=True)
         server.serve_forever()
 
@@ -260,13 +307,13 @@ if __name__ == "__main__":
     p.add_argument("--port", type=int, default=8779)
     p.add_argument(
         "--profile",
-        choices=profiles_from("v06"),
+        choices=(*profiles_from("v06"), *EXPERIMENTS),
     )
     p.add_argument("--finder", type=Path)
     p.add_argument("--faces", type=Path)
     args = p.parse_args()
     custom = args.finder or args.faces
-    if custom and args.profile in profiles_from("v07"):
+    if custom and args.profile in (*profiles_from("v07"), *EXPERIMENTS):
         p.error("自定义模型参数仅适用于单检测器模式")
     serve(
         args.port,

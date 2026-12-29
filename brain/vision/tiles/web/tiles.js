@@ -1094,23 +1094,27 @@ function showInventory(data) {
   }
 }
 const practice =
-  typeof RecheckedBook !== "undefined"
-    ? new RecheckedBook()
-    : typeof TurnBook !== "undefined"
-      ? new TurnBook()
-      : typeof ReplayBook !== "undefined"
-        ? new ReplayBook()
-        : typeof PracticeBook === "undefined"
-          ? null
-          : new PracticeBook();
+  typeof DesktopResumeBook !== "undefined"
+    ? new DesktopResumeBook()
+    : typeof RecheckedBook !== "undefined"
+      ? new RecheckedBook()
+      : typeof TurnBook !== "undefined"
+        ? new TurnBook()
+        : typeof ReplayBook !== "undefined"
+          ? new ReplayBook()
+          : typeof PracticeBook === "undefined"
+            ? null
+            : new PracticeBook();
 const teaching =
-  typeof ContinuityReview !== "undefined"
-    ? new ContinuityReview(practice)
-    : typeof TurnReview !== "undefined"
-      ? new TurnReview(practice)
-      : typeof Teaching === "undefined"
-        ? null
-        : new Teaching(practice);
+  typeof ResumeReview !== "undefined"
+    ? new ResumeReview(practice)
+    : typeof ContinuityReview !== "undefined"
+      ? new ContinuityReview(practice)
+      : typeof TurnReview !== "undefined"
+        ? new TurnReview(practice)
+        : typeof Teaching === "undefined"
+          ? null
+          : new Teaching(practice);
 let lastBoard = "";
 function closePracticeEditor() {
   $("practiceEditor").hidden = true;
@@ -1376,7 +1380,10 @@ function renderPractice() {
               : e.taken
                 ? "已取走"
                 : "";
-      main.textContent = actionName(e) + (state ? " · " + state : "");
+      main.textContent =
+        (e.sourceOnly ? "追认来源 · " : "") +
+        actionName(e) +
+        (state ? " · " + state : "");
       li.append(time, main);
       const src = items.find((p) => p.key === e.from && !p.resolved);
       if (e.ref)
@@ -1392,7 +1399,7 @@ function renderPractice() {
             );
           }),
         );
-      if (e.type !== "gap")
+      if (e.type !== "gap" && !e.sourceOnly)
         li.append(
           practiceButton(e.type === "check" ? "核对" : "更正", () =>
             editPractice(e, items),
@@ -1407,7 +1414,9 @@ function renderPractice() {
 function recordPractice(row) {
   if (
     !practice ||
-    !["v17", "v18", "v182", "v183"].includes(row.profile) ||
+    !["v17", "v18", "v182", "v183", "v184", "v19", "v20"].includes(
+      row.profile,
+    ) ||
     row.duplicate
   )
     return;
@@ -1415,6 +1424,7 @@ function recordPractice(row) {
   const before = practice.entries;
   practice.ingest(row);
   if (practice.entries !== before) resetPractice(false);
+  teaching?.observeEstimate?.(row);
   const signature = [practice.entries.length, practice.blocked].join("/");
   if (
     signature !== lastBoard ||
@@ -2115,11 +2125,13 @@ async function infer(source) {
     $("version").textContent =
       data.profile === "v07"
         ? "V07 · 本机双模型"
-        : data.profile === "v183"
-          ? "V18.3 · 本机识别"
-          : data.profile === "v182"
-            ? "V18.2 · 本机识别"
-            : (data.profile || "v06").toUpperCase() + " · 本机识别";
+        : data.profile === "v184"
+          ? "V18.4 · 本机识别"
+          : data.profile === "v183"
+            ? "V18.3 · 本机识别"
+            : data.profile === "v182"
+              ? "V18.2 · 本机识别"
+              : (data.profile || "v06").toUpperCase() + " · 本机识别";
     $("status").textContent = data.ms + " ms · 本机推理";
     if (running) {
       if (nextSample() >= video.duration - 0.0005) pause();
@@ -2186,9 +2198,13 @@ $("file").onchange = async () => {
 // Advance by video time only after the previous observation has arrived.
 // Busy hosts can slow down playback without dropping the middle of a transfer.
 function nextSample() {
-  return (
-    Math.round(video.currentTime * 1000 + Number($("sampling").value)) / 1000
-  );
+  const interval = Number($("sampling").value);
+  if (interval < 100)
+    return (
+      ((Math.round((video.currentTime * 1000) / interval) + 1) * interval) /
+      1000
+    );
+  return Math.round(video.currentTime * 1000 + interval) / 1000;
 }
 function advance() {
   if (!running) return;

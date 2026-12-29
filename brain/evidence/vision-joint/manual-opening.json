@@ -1,0 +1,50 @@
+{
+  "seed": 2950102,
+  "opening": 134,
+  "first_action_seconds": 36.65841,
+  "edits": 1,
+  "before": [
+    {
+      "frame": 200,
+      "source": 197,
+      "valid": false
+    },
+    {
+      "frame": 278,
+      "source": 274,
+      "valid": false
+    },
+    {
+      "frame": 356,
+      "source": 351,
+      "valid": false
+    },
+    {
+      "frame": 433,
+      "source": 429,
+      "valid": false
+    }
+  ],
+  "after": [
+    {
+      "frame": 200,
+      "source": 197,
+      "valid": true
+    },
+    {
+      "frame": 278,
+      "source": 274,
+      "valid": true
+    },
+    {
+      "frame": 356,
+      "source": 351,
+      "valid": true
+    },
+    {
+      "frame": 433,
+      "source": 429,
+      "valid": true
+    }
+  ]
+}

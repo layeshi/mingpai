@@ -1,0 +1,9 @@
+{
+  "model": "gemini-4-neon-xhigh",
+  "status": "SUCCESS",
+  "duration": 840.442884,
+  "original_engine_sha256": "05062b8400c7a0a6c20cbbdce78902677861f3cdd5781c07c5fbce062a367921",
+  "original_tests_sha256": "092f722e8323a9bc4ce5eab8dc4c5c0a2b2cc23fdafa5e76228d5bc85ca993ad",
+  "metrics_sha256": "0d13aac73934b93d3d3a508534a16cb3a56186f959b39f474d35ca3572a4824a",
+  "metrics_status": "SUCCESS"
+}

@@ -1,0 +1,556 @@
+{
+  "v183": {
+    "turn_only": {
+      "check": {
+        "frames": 84,
+        "tiles": 9072,
+        "rule": "cs",
+        "seconds": 2.8,
+        "public_actions": [
+          "DRAW",
+          "PLAY"
+        ],
+        "wall_faces": 0,
+        "clear_centers": 1533,
+        "median_center_value": 177.0
+      },
+      "rates": {
+        "5": {
+          "counts": {
+            "public_seen": 220,
+            "public_clear": 188,
+            "public_detected": 185,
+            "public_correct": 181,
+            "standing_seen": 53,
+            "standing_clear": 49,
+            "standing_detected": 49,
+            "draw_seen": 5,
+            "standing_correct": 47,
+            "public_wrong": 1
+          },
+          "frames": 14,
+          "advance_ms": null
+        },
+        "15": {
+          "counts": {
+            "public_seen": 637,
+            "public_clear": 558,
+            "public_detected": 550,
+            "public_correct": 536,
+            "draw_seen": 13,
+            "standing_seen": 157,
+            "standing_clear": 146,
+            "standing_detected": 146,
+            "standing_correct": 141,
+            "public_wrong": 2
+          },
+          "frames": 42,
+          "advance_ms": null
+        },
+        "30": {
+          "counts": {
+            "public_seen": 1275,
+            "public_clear": 1125,
+            "public_detected": 1110,
+            "public_correct": 1083,
+            "draw_seen": 26,
+            "standing_seen": 319,
+            "standing_clear": 293,
+            "standing_detected": 293,
+            "standing_correct": 286,
+            "public_wrong": 2
+          },
+          "frames": 84,
+          "advance_ms": null
+        }
+      }
+    },
+    "reading_only": {
+      "check": {
+        "frames": 84,
+        "tiles": 9072,
+        "rule": "cs",
+        "seconds": 2.8,
+        "public_actions": [
+          "DRAW",
+          "PLAY"
+        ],
+        "wall_faces": 0,
+        "clear_centers": 2928,
+        "median_center_value": 166.0
+      },
+      "rates": {
+        "5": {
+          "counts": {
+            "standing_seen": 161,
+            "standing_clear": 156,
+            "standing_detected": 156,
+            "standing_correct": 155,
+            "public_seen": 335,
+            "public_clear": 313,
+            "public_detected": 307,
+            "public_correct": 299,
+            "draw_seen": 9,
+            "public_wrong": 1
+          },
+          "frames": 14,
+          "advance_ms": null
+        },
+        "15": {
+          "counts": {
+            "standing_seen": 473,
+            "standing_clear": 459,
+            "standing_detected": 459,
+            "standing_correct": 455,
+            "public_seen": 978,
+            "public_clear": 930,
+            "public_detected": 916,
+            "public_correct": 888,
+            "draw_seen": 25,
+            "draw_clear": 2,
+            "draw_detected": 2,
+            "draw_correct": 1,
+            "public_wrong": 1
+          },
+          "frames": 42,
+          "advance_ms": 1384.95
+        },
+        "30": {
+          "counts": {
+            "standing_seen": 946,
+            "standing_clear": 917,
+            "standing_detected": 917,
+            "standing_correct": 912,
+            "public_seen": 1957,
+            "public_clear": 1867,
+            "public_detected": 1845,
+            "public_correct": 1794,
+            "public_wrong": 3,
+            "draw_seen": 51,
+            "draw_clear": 4,
+            "draw_detected": 4,
+            "draw_correct": 3
+          },
+          "frames": 84,
+          "advance_ms": 1418.28
+        }
+      }
+    },
+    "wide_only": {
+      "check": {
+        "frames": 84,
+        "tiles": 9072,
+        "rule": "cs",
+        "seconds": 2.8,
+        "public_actions": [
+          "DRAW",
+          "PLAY"
+        ],
+        "wall_faces": 0,
+        "clear_centers": 2965,
+        "median_center_value": 166.0
+      },
+      "rates": {
+        "5": {
+          "counts": {
+            "standing_seen": 161,
+            "standing_clear": 156,
+            "standing_detected": 156,
+            "standing_correct": 152,
+            "public_seen": 335,
+            "public_clear": 219,
+            "public_detected": 219,
+            "public_correct": 216,
+            "draw_seen": 9
+          },
+          "frames": 14,
+          "advance_ms": null
+        },
+        "15": {
+          "counts": {
+            "standing_seen": 473,
+            "standing_clear": 459,
+            "standing_detected": 459,
+            "standing_correct": 447,
+            "public_seen": 978,
+            "public_clear": 650,
+            "public_detected": 649,
+            "public_correct": 637,
+            "draw_seen": 25,
+            "draw_clear": 2,
+            "draw_detected": 2,
+            "draw_correct": 2
+          },
+          "frames": 42,
+          "advance_ms": 1451.61
+        },
+        "30": {
+          "counts": {
+            "standing_seen": 946,
+            "standing_clear": 917,
+            "standing_detected": 917,
+            "standing_correct": 898,
+            "public_seen": 1957,
+            "public_clear": 1311,
+            "public_detected": 1310,
+            "public_correct": 1289,
+            "draw_seen": 51,
+            "draw_clear": 4,
+            "draw_detected": 4,
+            "draw_correct": 4
+          },
+          "frames": 84,
+          "advance_ms": 1451.61
+        }
+      }
+    },
+    "reference": {
+      "check": {
+        "frames": 84,
+        "tiles": 9072,
+        "rule": "cs",
+        "seconds": 2.8,
+        "public_actions": [
+          "DRAW",
+          "PLAY"
+        ],
+        "wall_faces": 0,
+        "clear_centers": 2954,
+        "median_center_value": 165.0
+      },
+      "rates": {
+        "5": {
+          "counts": {
+            "standing_seen": 161,
+            "standing_clear": 156,
+            "standing_detected": 156,
+            "standing_correct": 156,
+            "public_seen": 335,
+            "public_clear": 316,
+            "public_detected": 308,
+            "public_correct": 303,
+            "draw_seen": 9,
+            "public_wrong": 1
+          },
+          "frames": 14,
+          "advance_ms": null
+        },
+        "15": {
+          "counts": {
+            "standing_seen": 473,
+            "standing_clear": 459,
+            "standing_detected": 459,
+            "standing_correct": 456,
+            "public_seen": 978,
+            "public_clear": 938,
+            "public_detected": 915,
+            "public_correct": 897,
+            "public_wrong": 3,
+            "draw_seen": 25,
+            "draw_clear": 2,
+            "draw_detected": 2,
+            "draw_correct": 2
+          },
+          "frames": 42,
+          "advance_ms": 1451.61
+        },
+        "30": {
+          "counts": {
+            "standing_seen": 946,
+            "standing_clear": 917,
+            "standing_detected": 917,
+            "standing_correct": 914,
+            "public_seen": 1957,
+            "public_clear": 1885,
+            "public_detected": 1840,
+            "public_correct": 1790,
+            "public_wrong": 4,
+            "draw_seen": 51,
+            "draw_clear": 4,
+            "draw_detected": 4,
+            "draw_correct": 4
+          },
+          "frames": 84,
+          "advance_ms": 1451.61
+        }
+      }
+    }
+  },
+  "v19": {
+    "turn_only": {
+      "check": {
+        "frames": 84,
+        "tiles": 9072,
+        "rule": "cs",
+        "seconds": 2.8,
+        "public_actions": [
+          "DRAW",
+          "PLAY"
+        ],
+        "wall_faces": 0,
+        "clear_centers": 1533,
+        "median_center_value": 177.0
+      },
+      "rates": {
+        "5": {
+          "counts": {
+            "public_seen": 220,
+            "public_clear": 188,
+            "public_detected": 185,
+            "public_correct": 181,
+            "standing_seen": 53,
+            "standing_clear": 49,
+            "standing_detected": 49,
+            "draw_seen": 5,
+            "standing_correct": 47,
+            "public_wrong": 1
+          },
+          "frames": 14,
+          "advance_ms": null
+        },
+        "15": {
+          "counts": {
+            "public_seen": 637,
+            "public_clear": 558,
+            "public_detected": 550,
+            "public_correct": 536,
+            "draw_seen": 13,
+            "standing_seen": 157,
+            "standing_clear": 146,
+            "standing_detected": 146,
+            "standing_correct": 141,
+            "public_wrong": 2
+          },
+          "frames": 42,
+          "advance_ms": null
+        },
+        "30": {
+          "counts": {
+            "public_seen": 1275,
+            "public_clear": 1125,
+            "public_detected": 1110,
+            "public_correct": 1083,
+            "draw_seen": 26,
+            "standing_seen": 319,
+            "standing_clear": 293,
+            "standing_detected": 293,
+            "standing_correct": 286,
+            "public_wrong": 2
+          },
+          "frames": 84,
+          "advance_ms": null
+        }
+      }
+    },
+    "reading_only": {
+      "check": {
+        "frames": 84,
+        "tiles": 9072,
+        "rule": "cs",
+        "seconds": 2.8,
+        "public_actions": [
+          "DRAW",
+          "PLAY"
+        ],
+        "wall_faces": 0,
+        "clear_centers": 2928,
+        "median_center_value": 166.0
+      },
+      "rates": {
+        "5": {
+          "counts": {
+            "standing_seen": 161,
+            "standing_clear": 156,
+            "standing_detected": 156,
+            "standing_correct": 155,
+            "public_seen": 335,
+            "public_clear": 313,
+            "public_detected": 307,
+            "public_correct": 299,
+            "draw_seen": 9,
+            "public_wrong": 1
+          },
+          "frames": 14,
+          "advance_ms": null
+        },
+        "15": {
+          "counts": {
+            "standing_seen": 473,
+            "standing_clear": 459,
+            "standing_detected": 459,
+            "standing_correct": 455,
+            "public_seen": 978,
+            "public_clear": 930,
+            "public_detected": 916,
+            "public_correct": 888,
+            "draw_seen": 25,
+            "draw_clear": 2,
+            "draw_detected": 2,
+            "draw_correct": 1,
+            "public_wrong": 1
+          },
+          "frames": 42,
+          "advance_ms": 1384.95
+        },
+        "30": {
+          "counts": {
+            "standing_seen": 946,
+            "standing_clear": 917,
+            "standing_detected": 917,
+            "standing_correct": 913,
+            "public_seen": 1957,
+            "public_clear": 1867,
+            "public_detected": 1845,
+            "public_correct": 1795,
+            "public_wrong": 3,
+            "draw_seen": 51,
+            "draw_clear": 4,
+            "draw_detected": 4,
+            "draw_correct": 3
+          },
+          "frames": 84,
+          "advance_ms": 1418.28
+        }
+      }
+    },
+    "wide_only": {
+      "check": {
+        "frames": 84,
+        "tiles": 9072,
+        "rule": "cs",
+        "seconds": 2.8,
+        "public_actions": [
+          "DRAW",
+          "PLAY"
+        ],
+        "wall_faces": 0,
+        "clear_centers": 2965,
+        "median_center_value": 166.0
+      },
+      "rates": {
+        "5": {
+          "counts": {
+            "standing_seen": 161,
+            "standing_clear": 156,
+            "standing_detected": 156,
+            "standing_correct": 152,
+            "public_seen": 335,
+            "public_clear": 219,
+            "public_detected": 219,
+            "public_correct": 216,
+            "draw_seen": 9
+          },
+          "frames": 14,
+          "advance_ms": null
+        },
+        "15": {
+          "counts": {
+            "standing_seen": 473,
+            "standing_clear": 459,
+            "standing_detected": 459,
+            "standing_correct": 450,
+            "public_seen": 978,
+            "public_clear": 650,
+            "public_detected": 649,
+            "public_correct": 637,
+            "draw_seen": 25,
+            "draw_clear": 2,
+            "draw_detected": 2,
+            "draw_correct": 2
+          },
+          "frames": 42,
+          "advance_ms": 1451.61
+        },
+        "30": {
+          "counts": {
+            "standing_seen": 946,
+            "standing_clear": 917,
+            "standing_detected": 917,
+            "standing_correct": 901,
+            "public_seen": 1957,
+            "public_clear": 1311,
+            "public_detected": 1310,
+            "public_correct": 1289,
+            "draw_seen": 51,
+            "draw_clear": 4,
+            "draw_detected": 4,
+            "draw_correct": 4
+          },
+          "frames": 84,
+          "advance_ms": 1451.61
+        }
+      }
+    },
+    "reference": {
+      "check": {
+        "frames": 84,
+        "tiles": 9072,
+        "rule": "cs",
+        "seconds": 2.8,
+        "public_actions": [
+          "DRAW",
+          "PLAY"
+        ],
+        "wall_faces": 0,
+        "clear_centers": 2954,
+        "median_center_value": 165.0
+      },
+      "rates": {
+        "5": {
+          "counts": {
+            "standing_seen": 161,
+            "standing_clear": 156,
+            "standing_detected": 156,
+            "standing_correct": 156,
+            "public_seen": 335,
+            "public_clear": 316,
+            "public_detected": 308,
+            "public_correct": 303,
+            "draw_seen": 9,
+            "public_wrong": 2
+          },
+          "frames": 14,
+          "advance_ms": null
+        },
+        "15": {
+          "counts": {
+            "standing_seen": 473,
+            "standing_clear": 459,
+            "standing_detected": 459,
+            "standing_correct": 456,
+            "public_seen": 978,
+            "public_clear": 938,
+            "public_detected": 915,
+            "public_correct": 898,
+            "public_wrong": 4,
+            "draw_seen": 25,
+            "draw_clear": 2,
+            "draw_detected": 2,
+            "draw_correct": 2
+          },
+          "frames": 42,
+          "advance_ms": 1451.61
+        },
+        "30": {
+          "counts": {
+            "standing_seen": 946,
+            "standing_clear": 917,
+            "standing_detected": 917,
+            "standing_correct": 914,
+            "public_seen": 1957,
+            "public_clear": 1885,
+            "public_detected": 1840,
+            "public_correct": 1792,
+            "public_wrong": 5,
+            "draw_seen": 51,
+            "draw_clear": 4,
+            "draw_detected": 4,
+            "draw_correct": 4
+          },
+          "frames": 84,
+          "advance_ms": 1451.61
+        }
+      }
+    }
+  }
+}

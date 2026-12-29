@@ -1,0 +1,118 @@
+{
+  "resume": {
+    "regular": {
+      "all": {
+        "draws": 352,
+        "visible": 323,
+        "clear": 313,
+        "detected": 320,
+        "read": 310,
+        "assigned": 310,
+        "in_memory": 303,
+        "complete": 302,
+        "valid": 182
+      },
+      "visible": {
+        "draws": 323,
+        "visible": 323,
+        "clear": 313,
+        "detected": 320,
+        "read": 310,
+        "assigned": 310,
+        "in_memory": 303,
+        "complete": 302,
+        "valid": 182
+      },
+      "clear": {
+        "draws": 313,
+        "visible": 313,
+        "clear": 313,
+        "detected": 313,
+        "read": 309,
+        "assigned": 309,
+        "in_memory": 302,
+        "complete": 301,
+        "valid": 181
+      },
+      "read": {
+        "draws": 310,
+        "visible": 310,
+        "clear": 309,
+        "detected": 310,
+        "read": 310,
+        "assigned": 310,
+        "in_memory": 303,
+        "complete": 302,
+        "valid": 182
+      },
+      "unseen": {
+        "draws": 29,
+        "visible": 0,
+        "clear": 0,
+        "detected": 0,
+        "read": 0,
+        "assigned": 0,
+        "in_memory": 0,
+        "complete": 0,
+        "valid": 0
+      }
+    },
+    "stress": {
+      "all": {
+        "draws": 123,
+        "visible": 111,
+        "clear": 102,
+        "detected": 110,
+        "read": 102,
+        "assigned": 102,
+        "in_memory": 99,
+        "complete": 99,
+        "valid": 58
+      },
+      "visible": {
+        "draws": 111,
+        "visible": 111,
+        "clear": 102,
+        "detected": 110,
+        "read": 102,
+        "assigned": 102,
+        "in_memory": 99,
+        "complete": 99,
+        "valid": 58
+      },
+      "clear": {
+        "draws": 102,
+        "visible": 102,
+        "clear": 102,
+        "detected": 102,
+        "read": 100,
+        "assigned": 100,
+        "in_memory": 98,
+        "complete": 98,
+        "valid": 57
+      },
+      "read": {
+        "draws": 102,
+        "visible": 102,
+        "clear": 100,
+        "detected": 102,
+        "read": 102,
+        "assigned": 102,
+        "in_memory": 99,
+        "complete": 99,
+        "valid": 58
+      },
+      "unseen": {
+        "draws": 12,
+        "visible": 0,
+        "clear": 0,
+        "detected": 0,
+        "read": 0,
+        "assigned": 0,
+        "in_memory": 0,
+        "complete": 0,
+        "valid": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "seed": 2770338,
+    "modes": {
+      "auto": {
+        "edits": 0,
+        "valid": [],
+        "wrong": []
+      },
+      "intervalOnly": {
+        "edits": 1,
+        "valid": [],
+        "wrong": []
+      },
+      "openingOnly": {
+        "edits": 1,
+        "valid": [
+          233
+        ],
+        "wrong": []
+      },
+      "both": {
+        "edits": 2,
+        "valid": [
+          233,
+          337,
+          415
+        ],
+        "wrong": []
+      }
+    }
+  },
+  {
+    "seed": 2820014,
+    "modes": {
+      "auto": {
+        "edits": 0,
+        "valid": [
+          137,
+          224
+        ],
+        "wrong": []
+      },
+      "correctSource": {
+        "edits": 2,
+        "valid": [
+          137,
+          224,
+          285,
+          374
+        ],
+        "wrong": []
+      }
+    }
+  },
+  {
+    "seed": 1640169,
+    "modes": {
+      "auto": {
+        "edits": 0,
+        "valid": [
+          172,
+          240
+        ],
+        "wrong": []
+      },
+      "intentionalWrongConfirmation": {
+        "edits": 1,
+        "valid": [
+          172,
+          240
+        ],
+        "wrong": []
+      }
+    }
+  },
+  {
+    "seed": 1740862,
+    "modes": {
+      "auto": {
+        "edits": 0,
+        "valid": [
+          152
+        ],
+        "wrong": []
+      },
+      "intentionalWrongConfirmation": {
+        "edits": 1,
+        "valid": [
+          152
+        ],
+        "wrong": [
+          303
+        ]
+      }
+    }
+  }
+]

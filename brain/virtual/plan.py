@@ -449,6 +449,24 @@ def code_at(cards, i):
     return CODES[cards[i]]
 
 
+def build_legacy(user, source=None):
+    """Record the B11 studio policy explicitly for the versioned vision datasets."""
+    plan = build(user, source)
+    # Preserve the serialized field order used by the sealed vision plans.
+    cfg, record = plan["config"], plan["record"]
+    header = {k: cfg[k] for k in ("seed", "motion", "camera", "visual", "rule")}
+    policy = "replay" if source is not None else "B11"
+    plan["config"] = {**header, "version": record["version"], "policy": policy, **cfg}
+    if source is None:
+        plan["record"] = {
+            "rule": record["rule"],
+            "version": record["version"],
+            "players": [policy] * 4,
+            **record,
+        }
+    return plan
+
+
 def build(user, source=None):
     cfg = options(user)
     game, boards = simulate(cfg["rule"], cfg["seed"], source)
