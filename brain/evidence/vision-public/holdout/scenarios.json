@@ -1,0 +1,41 @@
+[
+  {
+    "seed": 3721269,
+    "slot": 0,
+    "index": 20,
+    "triggered": false,
+    "start": 164,
+    "stop": 187,
+    "simultaneous": 24,
+    "distinct_melds_seen": 3
+  },
+  {
+    "seed": 3740192,
+    "slot": 2,
+    "index": 30,
+    "triggered": true,
+    "start": 265,
+    "stop": 327,
+    "simultaneous": 31,
+    "distinct_melds_seen": 3
+  },
+  {
+    "seed": 3771407,
+    "slot": 5,
+    "index": 46,
+    "triggered": false,
+    "start": 453,
+    "stop": 462,
+    "simultaneous": 0,
+    "distinct_melds_seen": 0,
+    "fourth_hidden": 0
+  },
+  {
+    "seed": 3730543,
+    "slot": 1,
+    "index": 64,
+    "triggered": true,
+    "interval_seconds": 5.52076,
+    "candidate_alert": false
+  }
+]

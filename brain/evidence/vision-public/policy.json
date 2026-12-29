@@ -1,0 +1,37 @@
+{
+  "cs-v2/CS2": {
+    "games": 16,
+    "comparable": 120,
+    "different": 88,
+    "affected": 16,
+    "legal_mismatch": 0,
+    "enabled": false,
+    "reason": "incomplete_view",
+    "missing": [
+      "phase",
+      "tile",
+      "left",
+      "river",
+      "dealer",
+      "lockedSeats",
+      "passedValue"
+    ]
+  },
+  "sc-v1/B15": {
+    "games": 16,
+    "comparable": 116,
+    "different": 39,
+    "affected": 12,
+    "legal_mismatch": 0,
+    "enabled": false,
+    "reason": "incomplete_view",
+    "missing": [
+      "phase",
+      "tile",
+      "left",
+      "river",
+      "lackBySeat",
+      "retired"
+    ]
+  }
+}

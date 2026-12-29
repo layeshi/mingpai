@@ -1,0 +1,61 @@
+{
+  "occupancy": {
+    "model": "gemini-4-neon-xhigh",
+    "effort": "xhigh",
+    "status": "SUCCESS",
+    "seconds": 1382.243,
+    "files": {
+      "brain/vision/tiles/occupancy_review.py": {
+        "at_review": "11d1b708b416fc60d5dca5babe7808b9b23a5b8a1ff3051c47e028b64b3e8f96",
+        "completed": "63d786447eaa0a0d5ecca51e366d86e9b22f134c7c99b74eff50e759a7e8371c",
+        "integrated": "2a5882766afb8af1a6880a874bf6fe22118eac93d4d23c6fc2d2c6de52cbe4c9"
+      },
+      "brain/tests/test_occupancy_review.py": {
+        "at_review": "455d7992abb98c07f478a9ea69e5c6384c11a2777ecb4f6872ded86db358a6da",
+        "completed": "e3c37b3f698ade9a22a77e1cb0a3fac1539617727f995eee16ffc5cae220e56d",
+        "integrated": "c604ed6c639bf6bbee2cca7e94388ab8a02c9bd8420e84759aebca0398552d40"
+      }
+    }
+  },
+  "meld": {
+    "model": "gemini-4-neon-xhigh",
+    "effort": "xhigh",
+    "status": "SUCCESS",
+    "seconds": 2884.341,
+    "files": {
+      "brain/vision/tiles/meld_evidence.py": {
+        "at_review": "3f133796fc6172dd40bdc2abfa92cbdada4ca940c7a9b930ff2c22323d9d081e",
+        "completed": "f671737e854168ced2e26d5ad43a56b967741a93fa0b88612fc53bf4d17b8c72",
+        "integrated": "c9caa9ba02ece48412db1ebd6fb50fb786fb3b190e06fb9ec3c17e5e10e77a3d"
+      },
+      "brain/tests/test_meld_evidence.py": {
+        "at_review": "35f11fdbe6267e57c939c799e0f7acde2cb122efb3540233e6d2c7a6b8c12c0e",
+        "completed": "3a897bb30e1350a7529ac190f30f7e1ea06c376f42e079e807e1f5dccef34979",
+        "integrated": "5da856b766ccda3a868fda6f0f61049cf2502348d5c19f61ba9d22c90c1bc735"
+      }
+    }
+  },
+  "adaptive": {
+    "model": "gemini-4-neon-xhigh",
+    "effort": "xhigh",
+    "status": "SUCCESS",
+    "seconds": 2767.453,
+    "files": {
+      "brain/vision/tiles/adaptive_eval.py": {
+        "at_review": "74194710d574cc6b7d2590155ada529c633d7efb37de0f801de4cbbe7f2a6767",
+        "completed": "d63b18f4a71af0bfad14ed7216e11ac51b32f24c547807be0b45024babbd407d",
+        "integrated": "bb25d3ec51beebe647066f86c3a586ebba0d98e5fb8e36c8619812ca0dcb309f"
+      },
+      "brain/vision/tiles/adaptive_sample.py": {
+        "at_review": "1bba05b96440ab6601c21bdd63887b11913cf9689b17fa101d2fbb4d0db665f7",
+        "completed": "ee0b2db9d014cae690406adcc104635f3295cf06ed6a21b9d33cb0b92543bd9b",
+        "integrated": "0b161296e039f9a842f1efdfa36ea3d23e1ff01d41d02957cf252eb9145857a9"
+      },
+      "brain/tests/test_adaptive_sample.py": {
+        "at_review": "b8ab33379e1b4869a4c1dec7ab95dcdae800e3123f728429b55f7b5368d987c7",
+        "completed": "be05f069a29f49b7367c4e6bbef35fdd79fa7c980fde7f9ee734a0bd44484102",
+        "integrated": "fc5cc46b1906be3d18f205be1b5d35f6dd9edb6a16ff6907398ddeed3d5eb4ee"
+      }
+    }
+  }
+}

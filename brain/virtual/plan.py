@@ -12,7 +12,9 @@ from live_table import CODES, judge, wall, present
 from external.exam import validate_sources
 
 
-def binary():
+def binary(version="cs-v1"):
+    if version not in ("cs-v1", "sc-v1"):
+        raise ValueError("视觉基准仅支持 cs-v1 和 sc-v1")
     for d in ("virtual/judge", "b13", "brain", "b14", "arena-live"):
         p = ROOT / "build" / d / "region_exam"
         if p.is_file():

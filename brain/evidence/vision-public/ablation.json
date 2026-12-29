@@ -1,0 +1,2277 @@
+{
+  "excluded": 306,
+  "chosen": "combined",
+  "enabled": [
+    "meld",
+    "occupancy"
+  ],
+  "blocked": [],
+  "control": {
+    "regular": {
+      "conflict": 156,
+      "seats": {
+        "1": {
+          "total": 9,
+          "formed": 9,
+          "first_2s": 9
+        },
+        "2": {
+          "total": 6,
+          "formed": 6,
+          "first_2s": 5
+        },
+        "3": {
+          "total": 9,
+          "formed": 2,
+          "first_2s": 1
+        }
+      },
+      "control": {
+        "games": 16,
+        "plays": 72,
+        "valid": 26,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 3,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 28,
+            "valid": 12,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 12,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 9,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 3,
+        "full": 2,
+        "longest": 8,
+        "stopped": {
+          "无候选": 10,
+          "局面不符": 19,
+          "局面与时点吻合": 15,
+          "未定位": 2
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "无候选": 10,
+          "合格": 26,
+          "局面不符": 19,
+          "吻合仍暂停": 15,
+          "未定位": 2
+        },
+        "vision": {
+          "frames": 9016,
+          "conflicts": 156,
+          "clear": 266,
+          "right": 258,
+          "reports": 270,
+          "checkpoints": 679,
+          "exact": 455,
+          "hand_points": 679,
+          "hand_exact": 588,
+          "hand_truth": 8093,
+          "hand_correct": 7489,
+          "hand_missing": 604,
+          "hand_excess": 34,
+          "river_truth": 5856,
+          "river_correct": 5763,
+          "river_missing": 93,
+          "river_excess": 44,
+          "meld_truth": 3094,
+          "meld_correct": 2909,
+          "meld_missing": 185,
+          "meld_excess": 51,
+          "public_truth": 8950,
+          "public_correct": 8672,
+          "public_missing": 278,
+          "public_excess": 95,
+          "river_points": 595,
+          "river_exact": 484,
+          "public_points": 599,
+          "public_exact": 428,
+          "meld_points": 446,
+          "meld_exact": 349,
+          "exact_pre": 47,
+          "lost": 1,
+          "record_ok": 48,
+          "hand_record": 39,
+          "unpaused": 34,
+          "unsafe": 0,
+          "unpaused_correct": 34,
+          "ready_record": 26,
+          "plays": 72,
+          "located": 70,
+          "unmatched": 3,
+          "comparisons": 26,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      },
+      "source": {
+        "games": 16,
+        "plays": 72,
+        "valid": 33,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 3,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 28,
+            "valid": 14,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 12,
+            "valid": 7,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 9,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 3,
+        "full": 3,
+        "longest": 8,
+        "stopped": {
+          "无候选": 10,
+          "局面不符": 11,
+          "局面与时点吻合": 16,
+          "未定位": 2
+        },
+        "paired": {
+          "added": [
+            [
+              2930631,
+              314
+            ],
+            [
+              2930631,
+              401
+            ],
+            [
+              3020534,
+              288
+            ],
+            [
+              3091242,
+              545
+            ],
+            [
+              3091242,
+              604
+            ],
+            [
+              3091242,
+              661
+            ],
+            [
+              3091242,
+              738
+            ]
+          ],
+          "lost": [],
+          "gained_games": 3,
+          "without_best": 3
+        },
+        "statuses": {
+          "无候选": 10,
+          "合格": 33,
+          "局面不符": 11,
+          "吻合仍暂停": 16,
+          "未定位": 2
+        },
+        "vision": {
+          "frames": 9016,
+          "conflicts": 156,
+          "clear": 266,
+          "right": 258,
+          "reports": 270,
+          "checkpoints": 679,
+          "exact": 455,
+          "hand_points": 679,
+          "hand_exact": 588,
+          "hand_truth": 8093,
+          "hand_correct": 7489,
+          "hand_missing": 604,
+          "hand_excess": 34,
+          "river_truth": 5856,
+          "river_correct": 5763,
+          "river_missing": 93,
+          "river_excess": 44,
+          "meld_truth": 3094,
+          "meld_correct": 2909,
+          "meld_missing": 185,
+          "meld_excess": 51,
+          "public_truth": 8950,
+          "public_correct": 8672,
+          "public_missing": 278,
+          "public_excess": 95,
+          "river_points": 595,
+          "river_exact": 484,
+          "public_points": 599,
+          "public_exact": 428,
+          "meld_points": 446,
+          "meld_exact": 349,
+          "exact_pre": 47,
+          "lost": 1,
+          "record_ok": 56,
+          "hand_record": 47,
+          "unpaused": 41,
+          "unsafe": 0,
+          "unpaused_correct": 41,
+          "ready_record": 33,
+          "plays": 72,
+          "located": 70,
+          "unmatched": 3,
+          "comparisons": 33,
+          "wrong": 0
+        },
+        "pickups": 5,
+        "turnovers": 1,
+        "unverified": []
+      }
+    },
+    "stress": {
+      "conflict": 0,
+      "seats": {
+        "1": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 2
+        },
+        "2": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 2
+        },
+        "3": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 1
+        }
+      },
+      "control": {
+        "games": 4,
+        "plays": 21,
+        "valid": 17,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 0,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 7,
+            "valid": 5,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 2,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 5,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 0,
+        "full": 3,
+        "longest": 1,
+        "stopped": {
+          "时点过晚": 1,
+          "无候选": 2,
+          "局面与时点吻合": 1
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 17,
+          "时点过晚": 1,
+          "无候选": 2,
+          "吻合仍暂停": 1
+        },
+        "vision": {
+          "frames": 2342,
+          "conflicts": 0,
+          "clear": 71,
+          "right": 70,
+          "reports": 71,
+          "checkpoints": 182,
+          "exact": 166,
+          "hand_points": 182,
+          "hand_exact": 172,
+          "hand_truth": 2388,
+          "hand_correct": 2338,
+          "hand_missing": 50,
+          "hand_excess": 1,
+          "river_truth": 1659,
+          "river_correct": 1656,
+          "river_missing": 3,
+          "river_excess": 0,
+          "meld_truth": 553,
+          "meld_correct": 545,
+          "meld_missing": 8,
+          "meld_excess": 0,
+          "public_truth": 2212,
+          "public_correct": 2201,
+          "public_missing": 11,
+          "public_excess": 0,
+          "river_points": 162,
+          "river_exact": 159,
+          "public_points": 162,
+          "public_exact": 155,
+          "meld_points": 140,
+          "meld_exact": 136,
+          "exact_pre": 19,
+          "lost": 0,
+          "record_ok": 21,
+          "hand_record": 19,
+          "unpaused": 20,
+          "unsafe": 0,
+          "unpaused_correct": 20,
+          "ready_record": 18,
+          "plays": 21,
+          "located": 21,
+          "unmatched": 0,
+          "comparisons": 17,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      },
+      "source": {
+        "games": 4,
+        "plays": 21,
+        "valid": 17,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 0,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 7,
+            "valid": 5,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 2,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 5,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 0,
+        "full": 3,
+        "longest": 1,
+        "stopped": {
+          "时点过晚": 1,
+          "无候选": 2,
+          "局面与时点吻合": 1
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 17,
+          "时点过晚": 1,
+          "无候选": 2,
+          "吻合仍暂停": 1
+        },
+        "vision": {
+          "frames": 2342,
+          "conflicts": 0,
+          "clear": 71,
+          "right": 70,
+          "reports": 71,
+          "checkpoints": 182,
+          "exact": 166,
+          "hand_points": 182,
+          "hand_exact": 172,
+          "hand_truth": 2388,
+          "hand_correct": 2338,
+          "hand_missing": 50,
+          "hand_excess": 1,
+          "river_truth": 1659,
+          "river_correct": 1656,
+          "river_missing": 3,
+          "river_excess": 0,
+          "meld_truth": 553,
+          "meld_correct": 545,
+          "meld_missing": 8,
+          "meld_excess": 0,
+          "public_truth": 2212,
+          "public_correct": 2201,
+          "public_missing": 11,
+          "public_excess": 0,
+          "river_points": 162,
+          "river_exact": 159,
+          "public_points": 162,
+          "public_exact": 155,
+          "meld_points": 140,
+          "meld_exact": 136,
+          "exact_pre": 19,
+          "lost": 0,
+          "record_ok": 21,
+          "hand_record": 19,
+          "unpaused": 20,
+          "unsafe": 0,
+          "unpaused_correct": 20,
+          "ready_record": 18,
+          "plays": 21,
+          "located": 21,
+          "unmatched": 0,
+          "comparisons": 17,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      }
+    },
+    "history": false,
+    "modes": []
+  },
+  "occupancy": {
+    "regular": {
+      "conflict": 0,
+      "seats": {
+        "1": {
+          "total": 9,
+          "formed": 9,
+          "first_2s": 9
+        },
+        "2": {
+          "total": 6,
+          "formed": 6,
+          "first_2s": 5
+        },
+        "3": {
+          "total": 9,
+          "formed": 2,
+          "first_2s": 1
+        }
+      },
+      "positions": {
+        "frames": 156,
+        "removed": 208,
+        "added": 0,
+        "lost_real": 0,
+        "added_extra": 0,
+        "gained_exact": 4,
+        "lost_exact": 0
+      },
+      "control": {
+        "games": 16,
+        "plays": 72,
+        "valid": 26,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 3,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 28,
+            "valid": 12,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 12,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 9,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 3,
+        "full": 2,
+        "longest": 8,
+        "stopped": {
+          "无候选": 9,
+          "局面不符": 20,
+          "局面与时点吻合": 15,
+          "未定位": 2
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "无候选": 9,
+          "合格": 26,
+          "局面不符": 20,
+          "吻合仍暂停": 15,
+          "未定位": 2
+        },
+        "vision": {
+          "frames": 9016,
+          "conflicts": 0,
+          "clear": 266,
+          "right": 258,
+          "reports": 270,
+          "checkpoints": 679,
+          "exact": 456,
+          "hand_points": 679,
+          "hand_exact": 589,
+          "hand_truth": 8093,
+          "hand_correct": 7489,
+          "hand_missing": 604,
+          "hand_excess": 22,
+          "river_truth": 5856,
+          "river_correct": 5763,
+          "river_missing": 93,
+          "river_excess": 44,
+          "meld_truth": 3094,
+          "meld_correct": 2909,
+          "meld_missing": 185,
+          "meld_excess": 41,
+          "public_truth": 8950,
+          "public_correct": 8672,
+          "public_missing": 278,
+          "public_excess": 85,
+          "river_points": 595,
+          "river_exact": 484,
+          "public_points": 599,
+          "public_exact": 428,
+          "meld_points": 446,
+          "meld_exact": 349,
+          "exact_pre": 49,
+          "lost": 1,
+          "record_ok": 48,
+          "hand_record": 40,
+          "unpaused": 35,
+          "unsafe": 0,
+          "unpaused_correct": 35,
+          "ready_record": 27,
+          "plays": 72,
+          "located": 70,
+          "unmatched": 3,
+          "comparisons": 26,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      },
+      "source": {
+        "games": 16,
+        "plays": 72,
+        "valid": 33,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 3,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 28,
+            "valid": 14,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 12,
+            "valid": 7,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 9,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 3,
+        "full": 3,
+        "longest": 8,
+        "stopped": {
+          "无候选": 9,
+          "局面不符": 12,
+          "局面与时点吻合": 16,
+          "未定位": 2
+        },
+        "paired": {
+          "added": [
+            [
+              2930631,
+              314
+            ],
+            [
+              2930631,
+              401
+            ],
+            [
+              3020534,
+              288
+            ],
+            [
+              3091242,
+              545
+            ],
+            [
+              3091242,
+              604
+            ],
+            [
+              3091242,
+              661
+            ],
+            [
+              3091242,
+              738
+            ]
+          ],
+          "lost": [],
+          "gained_games": 3,
+          "without_best": 3
+        },
+        "statuses": {
+          "无候选": 9,
+          "合格": 33,
+          "局面不符": 12,
+          "吻合仍暂停": 16,
+          "未定位": 2
+        },
+        "vision": {
+          "frames": 9016,
+          "conflicts": 0,
+          "clear": 266,
+          "right": 258,
+          "reports": 270,
+          "checkpoints": 679,
+          "exact": 456,
+          "hand_points": 679,
+          "hand_exact": 589,
+          "hand_truth": 8093,
+          "hand_correct": 7489,
+          "hand_missing": 604,
+          "hand_excess": 22,
+          "river_truth": 5856,
+          "river_correct": 5763,
+          "river_missing": 93,
+          "river_excess": 44,
+          "meld_truth": 3094,
+          "meld_correct": 2909,
+          "meld_missing": 185,
+          "meld_excess": 41,
+          "public_truth": 8950,
+          "public_correct": 8672,
+          "public_missing": 278,
+          "public_excess": 85,
+          "river_points": 595,
+          "river_exact": 484,
+          "public_points": 599,
+          "public_exact": 428,
+          "meld_points": 446,
+          "meld_exact": 349,
+          "exact_pre": 49,
+          "lost": 1,
+          "record_ok": 56,
+          "hand_record": 48,
+          "unpaused": 42,
+          "unsafe": 0,
+          "unpaused_correct": 42,
+          "ready_record": 34,
+          "plays": 72,
+          "located": 70,
+          "unmatched": 3,
+          "comparisons": 33,
+          "wrong": 0
+        },
+        "pickups": 5,
+        "turnovers": 1,
+        "unverified": []
+      }
+    },
+    "stress": {
+      "conflict": 0,
+      "seats": {
+        "1": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 2
+        },
+        "2": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 2
+        },
+        "3": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 1
+        }
+      },
+      "control": {
+        "games": 4,
+        "plays": 21,
+        "valid": 17,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 0,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 7,
+            "valid": 5,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 2,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 5,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 0,
+        "full": 3,
+        "longest": 1,
+        "stopped": {
+          "时点过晚": 1,
+          "无候选": 2,
+          "局面与时点吻合": 1
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 17,
+          "时点过晚": 1,
+          "无候选": 2,
+          "吻合仍暂停": 1
+        },
+        "vision": {
+          "frames": 2342,
+          "conflicts": 0,
+          "clear": 71,
+          "right": 70,
+          "reports": 71,
+          "checkpoints": 182,
+          "exact": 166,
+          "hand_points": 182,
+          "hand_exact": 172,
+          "hand_truth": 2388,
+          "hand_correct": 2338,
+          "hand_missing": 50,
+          "hand_excess": 1,
+          "river_truth": 1659,
+          "river_correct": 1656,
+          "river_missing": 3,
+          "river_excess": 0,
+          "meld_truth": 553,
+          "meld_correct": 545,
+          "meld_missing": 8,
+          "meld_excess": 0,
+          "public_truth": 2212,
+          "public_correct": 2201,
+          "public_missing": 11,
+          "public_excess": 0,
+          "river_points": 162,
+          "river_exact": 159,
+          "public_points": 162,
+          "public_exact": 155,
+          "meld_points": 140,
+          "meld_exact": 136,
+          "exact_pre": 19,
+          "lost": 0,
+          "record_ok": 21,
+          "hand_record": 19,
+          "unpaused": 20,
+          "unsafe": 0,
+          "unpaused_correct": 20,
+          "ready_record": 18,
+          "plays": 21,
+          "located": 21,
+          "unmatched": 0,
+          "comparisons": 17,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      },
+      "source": {
+        "games": 4,
+        "plays": 21,
+        "valid": 17,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 0,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 7,
+            "valid": 5,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 2,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 5,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 0,
+        "full": 3,
+        "longest": 1,
+        "stopped": {
+          "时点过晚": 1,
+          "无候选": 2,
+          "局面与时点吻合": 1
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 17,
+          "时点过晚": 1,
+          "无候选": 2,
+          "吻合仍暂停": 1
+        },
+        "vision": {
+          "frames": 2342,
+          "conflicts": 0,
+          "clear": 71,
+          "right": 70,
+          "reports": 71,
+          "checkpoints": 182,
+          "exact": 166,
+          "hand_points": 182,
+          "hand_exact": 172,
+          "hand_truth": 2388,
+          "hand_correct": 2338,
+          "hand_missing": 50,
+          "hand_excess": 1,
+          "river_truth": 1659,
+          "river_correct": 1656,
+          "river_missing": 3,
+          "river_excess": 0,
+          "meld_truth": 553,
+          "meld_correct": 545,
+          "meld_missing": 8,
+          "meld_excess": 0,
+          "public_truth": 2212,
+          "public_correct": 2201,
+          "public_missing": 11,
+          "public_excess": 0,
+          "river_points": 162,
+          "river_exact": 159,
+          "public_points": 162,
+          "public_exact": 155,
+          "meld_points": 140,
+          "meld_exact": 136,
+          "exact_pre": 19,
+          "lost": 0,
+          "record_ok": 21,
+          "hand_record": 19,
+          "unpaused": 20,
+          "unsafe": 0,
+          "unpaused_correct": 20,
+          "ready_record": 18,
+          "plays": 21,
+          "located": 21,
+          "unmatched": 0,
+          "comparisons": 17,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      }
+    },
+    "history": false,
+    "modes": [
+      "occupancy"
+    ]
+  },
+  "meld": {
+    "regular": {
+      "conflict": 156,
+      "seats": {
+        "1": {
+          "total": 9,
+          "formed": 9,
+          "first_2s": 9
+        },
+        "2": {
+          "total": 6,
+          "formed": 6,
+          "first_2s": 5
+        },
+        "3": {
+          "total": 9,
+          "formed": 4,
+          "first_2s": 1
+        }
+      },
+      "positions": {
+        "frames": 176,
+        "removed": 0,
+        "added": 234,
+        "lost_real": 0,
+        "added_extra": 0,
+        "gained_exact": 20,
+        "lost_exact": 0
+      },
+      "control": {
+        "games": 16,
+        "plays": 72,
+        "valid": 27,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 3,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 28,
+            "valid": 12,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 12,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 9,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 3,
+        "full": 3,
+        "longest": 8,
+        "stopped": {
+          "无候选": 10,
+          "局面不符": 12,
+          "局面与时点吻合": 21,
+          "未定位": 2
+        },
+        "paired": {
+          "added": [
+            [
+              3020534,
+              288
+            ]
+          ],
+          "lost": [],
+          "gained_games": 1,
+          "without_best": 0
+        },
+        "statuses": {
+          "无候选": 10,
+          "合格": 27,
+          "局面不符": 12,
+          "吻合仍暂停": 21,
+          "未定位": 2
+        },
+        "vision": {
+          "frames": 9016,
+          "conflicts": 156,
+          "clear": 266,
+          "right": 258,
+          "reports": 270,
+          "checkpoints": 679,
+          "exact": 457,
+          "hand_points": 679,
+          "hand_exact": 588,
+          "hand_truth": 8093,
+          "hand_correct": 7489,
+          "hand_missing": 604,
+          "hand_excess": 34,
+          "river_truth": 5856,
+          "river_correct": 5763,
+          "river_missing": 93,
+          "river_excess": 44,
+          "meld_truth": 3094,
+          "meld_correct": 2932,
+          "meld_missing": 162,
+          "meld_excess": 51,
+          "public_truth": 8950,
+          "public_correct": 8695,
+          "public_missing": 255,
+          "public_excess": 95,
+          "river_points": 595,
+          "river_exact": 484,
+          "public_points": 599,
+          "public_exact": 430,
+          "meld_points": 446,
+          "meld_exact": 351,
+          "exact_pre": 47,
+          "lost": 1,
+          "record_ok": 55,
+          "hand_record": 46,
+          "unpaused": 35,
+          "unsafe": 0,
+          "unpaused_correct": 35,
+          "ready_record": 27,
+          "plays": 72,
+          "located": 70,
+          "unmatched": 3,
+          "comparisons": 27,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      },
+      "source": {
+        "games": 16,
+        "plays": 72,
+        "valid": 33,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 3,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 28,
+            "valid": 14,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 12,
+            "valid": 7,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 9,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 3,
+        "full": 3,
+        "longest": 8,
+        "stopped": {
+          "无候选": 10,
+          "局面不符": 9,
+          "局面与时点吻合": 18,
+          "未定位": 2
+        },
+        "paired": {
+          "added": [
+            [
+              2930631,
+              314
+            ],
+            [
+              2930631,
+              401
+            ],
+            [
+              3020534,
+              288
+            ],
+            [
+              3091242,
+              545
+            ],
+            [
+              3091242,
+              604
+            ],
+            [
+              3091242,
+              661
+            ],
+            [
+              3091242,
+              738
+            ]
+          ],
+          "lost": [],
+          "gained_games": 3,
+          "without_best": 3
+        },
+        "statuses": {
+          "无候选": 10,
+          "合格": 33,
+          "局面不符": 9,
+          "吻合仍暂停": 18,
+          "未定位": 2
+        },
+        "vision": {
+          "frames": 9016,
+          "conflicts": 156,
+          "clear": 266,
+          "right": 258,
+          "reports": 270,
+          "checkpoints": 679,
+          "exact": 457,
+          "hand_points": 679,
+          "hand_exact": 588,
+          "hand_truth": 8093,
+          "hand_correct": 7489,
+          "hand_missing": 604,
+          "hand_excess": 34,
+          "river_truth": 5856,
+          "river_correct": 5763,
+          "river_missing": 93,
+          "river_excess": 44,
+          "meld_truth": 3094,
+          "meld_correct": 2932,
+          "meld_missing": 162,
+          "meld_excess": 51,
+          "public_truth": 8950,
+          "public_correct": 8695,
+          "public_missing": 255,
+          "public_excess": 95,
+          "river_points": 595,
+          "river_exact": 484,
+          "public_points": 599,
+          "public_exact": 430,
+          "meld_points": 446,
+          "meld_exact": 351,
+          "exact_pre": 47,
+          "lost": 1,
+          "record_ok": 58,
+          "hand_record": 49,
+          "unpaused": 41,
+          "unsafe": 0,
+          "unpaused_correct": 41,
+          "ready_record": 33,
+          "plays": 72,
+          "located": 70,
+          "unmatched": 3,
+          "comparisons": 33,
+          "wrong": 0
+        },
+        "pickups": 4,
+        "turnovers": 1,
+        "unverified": []
+      }
+    },
+    "stress": {
+      "conflict": 0,
+      "seats": {
+        "1": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 2
+        },
+        "2": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 2
+        },
+        "3": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 1
+        }
+      },
+      "control": {
+        "games": 4,
+        "plays": 21,
+        "valid": 17,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 0,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 7,
+            "valid": 5,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 2,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 5,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 0,
+        "full": 3,
+        "longest": 1,
+        "stopped": {
+          "时点过晚": 1,
+          "无候选": 2,
+          "局面与时点吻合": 1
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 17,
+          "时点过晚": 1,
+          "无候选": 2,
+          "吻合仍暂停": 1
+        },
+        "vision": {
+          "frames": 2342,
+          "conflicts": 0,
+          "clear": 71,
+          "right": 70,
+          "reports": 71,
+          "checkpoints": 182,
+          "exact": 166,
+          "hand_points": 182,
+          "hand_exact": 172,
+          "hand_truth": 2388,
+          "hand_correct": 2338,
+          "hand_missing": 50,
+          "hand_excess": 1,
+          "river_truth": 1659,
+          "river_correct": 1656,
+          "river_missing": 3,
+          "river_excess": 0,
+          "meld_truth": 553,
+          "meld_correct": 545,
+          "meld_missing": 8,
+          "meld_excess": 0,
+          "public_truth": 2212,
+          "public_correct": 2201,
+          "public_missing": 11,
+          "public_excess": 0,
+          "river_points": 162,
+          "river_exact": 159,
+          "public_points": 162,
+          "public_exact": 155,
+          "meld_points": 140,
+          "meld_exact": 136,
+          "exact_pre": 19,
+          "lost": 0,
+          "record_ok": 21,
+          "hand_record": 19,
+          "unpaused": 20,
+          "unsafe": 0,
+          "unpaused_correct": 20,
+          "ready_record": 18,
+          "plays": 21,
+          "located": 21,
+          "unmatched": 0,
+          "comparisons": 17,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      },
+      "source": {
+        "games": 4,
+        "plays": 21,
+        "valid": 17,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 0,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 7,
+            "valid": 5,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 2,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 5,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 0,
+        "full": 3,
+        "longest": 1,
+        "stopped": {
+          "时点过晚": 1,
+          "无候选": 2,
+          "局面与时点吻合": 1
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 17,
+          "时点过晚": 1,
+          "无候选": 2,
+          "吻合仍暂停": 1
+        },
+        "vision": {
+          "frames": 2342,
+          "conflicts": 0,
+          "clear": 71,
+          "right": 70,
+          "reports": 71,
+          "checkpoints": 182,
+          "exact": 166,
+          "hand_points": 182,
+          "hand_exact": 172,
+          "hand_truth": 2388,
+          "hand_correct": 2338,
+          "hand_missing": 50,
+          "hand_excess": 1,
+          "river_truth": 1659,
+          "river_correct": 1656,
+          "river_missing": 3,
+          "river_excess": 0,
+          "meld_truth": 553,
+          "meld_correct": 545,
+          "meld_missing": 8,
+          "meld_excess": 0,
+          "public_truth": 2212,
+          "public_correct": 2201,
+          "public_missing": 11,
+          "public_excess": 0,
+          "river_points": 162,
+          "river_exact": 159,
+          "public_points": 162,
+          "public_exact": 155,
+          "meld_points": 140,
+          "meld_exact": 136,
+          "exact_pre": 19,
+          "lost": 0,
+          "record_ok": 21,
+          "hand_record": 19,
+          "unpaused": 20,
+          "unsafe": 0,
+          "unpaused_correct": 20,
+          "ready_record": 18,
+          "plays": 21,
+          "located": 21,
+          "unmatched": 0,
+          "comparisons": 17,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      }
+    },
+    "history": false,
+    "modes": [
+      "meld"
+    ]
+  },
+  "combined": {
+    "regular": {
+      "conflict": 0,
+      "seats": {
+        "1": {
+          "total": 9,
+          "formed": 9,
+          "first_2s": 9
+        },
+        "2": {
+          "total": 6,
+          "formed": 6,
+          "first_2s": 5
+        },
+        "3": {
+          "total": 9,
+          "formed": 4,
+          "first_2s": 1
+        }
+      },
+      "positions": {
+        "frames": 332,
+        "removed": 208,
+        "added": 234,
+        "lost_real": 0,
+        "added_extra": 0,
+        "gained_exact": 24,
+        "lost_exact": 0
+      },
+      "control": {
+        "games": 16,
+        "plays": 72,
+        "valid": 27,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 3,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 28,
+            "valid": 12,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 12,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 9,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 3,
+        "full": 3,
+        "longest": 8,
+        "stopped": {
+          "无候选": 9,
+          "局面不符": 13,
+          "局面与时点吻合": 21,
+          "未定位": 2
+        },
+        "paired": {
+          "added": [
+            [
+              3020534,
+              288
+            ]
+          ],
+          "lost": [],
+          "gained_games": 1,
+          "without_best": 0
+        },
+        "statuses": {
+          "无候选": 9,
+          "合格": 27,
+          "局面不符": 13,
+          "吻合仍暂停": 21,
+          "未定位": 2
+        },
+        "vision": {
+          "frames": 9016,
+          "conflicts": 0,
+          "clear": 266,
+          "right": 258,
+          "reports": 270,
+          "checkpoints": 679,
+          "exact": 458,
+          "hand_points": 679,
+          "hand_exact": 589,
+          "hand_truth": 8093,
+          "hand_correct": 7489,
+          "hand_missing": 604,
+          "hand_excess": 22,
+          "river_truth": 5856,
+          "river_correct": 5763,
+          "river_missing": 93,
+          "river_excess": 44,
+          "meld_truth": 3094,
+          "meld_correct": 2932,
+          "meld_missing": 162,
+          "meld_excess": 41,
+          "public_truth": 8950,
+          "public_correct": 8695,
+          "public_missing": 255,
+          "public_excess": 85,
+          "river_points": 595,
+          "river_exact": 484,
+          "public_points": 599,
+          "public_exact": 430,
+          "meld_points": 446,
+          "meld_exact": 351,
+          "exact_pre": 49,
+          "lost": 1,
+          "record_ok": 55,
+          "hand_record": 47,
+          "unpaused": 36,
+          "unsafe": 0,
+          "unpaused_correct": 36,
+          "ready_record": 28,
+          "plays": 72,
+          "located": 70,
+          "unmatched": 3,
+          "comparisons": 27,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      },
+      "source": {
+        "games": 16,
+        "plays": 72,
+        "valid": 33,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 3,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 28,
+            "valid": 14,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 12,
+            "valid": 7,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 9,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 3,
+        "full": 3,
+        "longest": 8,
+        "stopped": {
+          "无候选": 9,
+          "局面不符": 10,
+          "局面与时点吻合": 18,
+          "未定位": 2
+        },
+        "paired": {
+          "added": [
+            [
+              2930631,
+              314
+            ],
+            [
+              2930631,
+              401
+            ],
+            [
+              3020534,
+              288
+            ],
+            [
+              3091242,
+              545
+            ],
+            [
+              3091242,
+              604
+            ],
+            [
+              3091242,
+              661
+            ],
+            [
+              3091242,
+              738
+            ]
+          ],
+          "lost": [],
+          "gained_games": 3,
+          "without_best": 3
+        },
+        "statuses": {
+          "无候选": 9,
+          "合格": 33,
+          "局面不符": 10,
+          "吻合仍暂停": 18,
+          "未定位": 2
+        },
+        "vision": {
+          "frames": 9016,
+          "conflicts": 0,
+          "clear": 266,
+          "right": 258,
+          "reports": 270,
+          "checkpoints": 679,
+          "exact": 458,
+          "hand_points": 679,
+          "hand_exact": 589,
+          "hand_truth": 8093,
+          "hand_correct": 7489,
+          "hand_missing": 604,
+          "hand_excess": 22,
+          "river_truth": 5856,
+          "river_correct": 5763,
+          "river_missing": 93,
+          "river_excess": 44,
+          "meld_truth": 3094,
+          "meld_correct": 2932,
+          "meld_missing": 162,
+          "meld_excess": 41,
+          "public_truth": 8950,
+          "public_correct": 8695,
+          "public_missing": 255,
+          "public_excess": 85,
+          "river_points": 595,
+          "river_exact": 484,
+          "public_points": 599,
+          "public_exact": 430,
+          "meld_points": 446,
+          "meld_exact": 351,
+          "exact_pre": 49,
+          "lost": 1,
+          "record_ok": 58,
+          "hand_record": 50,
+          "unpaused": 42,
+          "unsafe": 0,
+          "unpaused_correct": 42,
+          "ready_record": 34,
+          "plays": 72,
+          "located": 70,
+          "unmatched": 3,
+          "comparisons": 33,
+          "wrong": 0
+        },
+        "pickups": 4,
+        "turnovers": 1,
+        "unverified": []
+      }
+    },
+    "stress": {
+      "conflict": 0,
+      "seats": {
+        "1": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 2
+        },
+        "2": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 2
+        },
+        "3": {
+          "total": 2,
+          "formed": 2,
+          "first_2s": 1
+        }
+      },
+      "control": {
+        "games": 4,
+        "plays": 21,
+        "valid": 17,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 0,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 7,
+            "valid": 5,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 2,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 5,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 0,
+        "full": 3,
+        "longest": 1,
+        "stopped": {
+          "时点过晚": 1,
+          "无候选": 2,
+          "局面与时点吻合": 1
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 17,
+          "时点过晚": 1,
+          "无候选": 2,
+          "吻合仍暂停": 1
+        },
+        "vision": {
+          "frames": 2342,
+          "conflicts": 0,
+          "clear": 71,
+          "right": 70,
+          "reports": 71,
+          "checkpoints": 182,
+          "exact": 166,
+          "hand_points": 182,
+          "hand_exact": 172,
+          "hand_truth": 2388,
+          "hand_correct": 2338,
+          "hand_missing": 50,
+          "hand_excess": 1,
+          "river_truth": 1659,
+          "river_correct": 1656,
+          "river_missing": 3,
+          "river_excess": 0,
+          "meld_truth": 553,
+          "meld_correct": 545,
+          "meld_missing": 8,
+          "meld_excess": 0,
+          "public_truth": 2212,
+          "public_correct": 2201,
+          "public_missing": 11,
+          "public_excess": 0,
+          "river_points": 162,
+          "river_exact": 159,
+          "public_points": 162,
+          "public_exact": 155,
+          "meld_points": 140,
+          "meld_exact": 136,
+          "exact_pre": 19,
+          "lost": 0,
+          "record_ok": 21,
+          "hand_record": 19,
+          "unpaused": 20,
+          "unsafe": 0,
+          "unpaused_correct": 20,
+          "ready_record": 18,
+          "plays": 21,
+          "located": 21,
+          "unmatched": 0,
+          "comparisons": 17,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      },
+      "source": {
+        "games": 4,
+        "plays": 21,
+        "valid": 17,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 0,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 7,
+            "valid": 5,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 2,
+            "valid": 2,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 5,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 0,
+        "full": 3,
+        "longest": 1,
+        "stopped": {
+          "时点过晚": 1,
+          "无候选": 2,
+          "局面与时点吻合": 1
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 17,
+          "时点过晚": 1,
+          "无候选": 2,
+          "吻合仍暂停": 1
+        },
+        "vision": {
+          "frames": 2342,
+          "conflicts": 0,
+          "clear": 71,
+          "right": 70,
+          "reports": 71,
+          "checkpoints": 182,
+          "exact": 166,
+          "hand_points": 182,
+          "hand_exact": 172,
+          "hand_truth": 2388,
+          "hand_correct": 2338,
+          "hand_missing": 50,
+          "hand_excess": 1,
+          "river_truth": 1659,
+          "river_correct": 1656,
+          "river_missing": 3,
+          "river_excess": 0,
+          "meld_truth": 553,
+          "meld_correct": 545,
+          "meld_missing": 8,
+          "meld_excess": 0,
+          "public_truth": 2212,
+          "public_correct": 2201,
+          "public_missing": 11,
+          "public_excess": 0,
+          "river_points": 162,
+          "river_exact": 159,
+          "public_points": 162,
+          "public_exact": 155,
+          "meld_points": 140,
+          "meld_exact": 136,
+          "exact_pre": 19,
+          "lost": 0,
+          "record_ok": 21,
+          "hand_record": 19,
+          "unpaused": 20,
+          "unsafe": 0,
+          "unpaused_correct": 20,
+          "ready_record": 18,
+          "plays": 21,
+          "located": 21,
+          "unmatched": 0,
+          "comparisons": 17,
+          "wrong": 0
+        },
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      }
+    },
+    "history": false,
+    "modes": [
+      "meld",
+      "occupancy"
+    ]
+  },
+  "history": {
+    "regular": {
+      "conflict": 221,
+      "seats": {
+        "1": {
+          "total": 53,
+          "formed": 53,
+          "first_2s": 52
+        },
+        "2": {
+          "total": 51,
+          "formed": 49,
+          "first_2s": 45
+        },
+        "3": {
+          "total": 59,
+          "formed": 43,
+          "first_2s": 35
+        }
+      },
+      "positions": {
+        "frames": 574,
+        "removed": 0,
+        "added": 1576,
+        "lost_real": 0,
+        "added_extra": 0,
+        "gained_exact": 472,
+        "lost_exact": 0
+      },
+      "control": {
+        "games": 96,
+        "plays": 453,
+        "valid": 247,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 17,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 156,
+            "valid": 101,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 107,
+            "valid": 47,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 55,
+            "valid": 8,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 13,
+        "full": 27,
+        "longest": 9,
+        "stopped": {
+          "无候选": 57,
+          "局面不符": 48,
+          "未定位": 19,
+          "局面与时点吻合": 80,
+          "时点过晚": 2
+        },
+        "paired": {
+          "added": [],
+          "lost": [
+            [
+              2340450,
+              319
+            ]
+          ],
+          "gained_games": 0,
+          "without_best": -1
+        },
+        "statuses": {
+          "合格": 247,
+          "无候选": 57,
+          "局面不符": 48,
+          "未定位": 19,
+          "吻合仍暂停": 80,
+          "时点过晚": 2
+        },
+        "vision": {},
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      },
+      "source": {
+        "games": 96,
+        "plays": 453,
+        "valid": 248,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 17,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 156,
+            "valid": 101,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 107,
+            "valid": 47,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 55,
+            "valid": 8,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 13,
+        "full": 28,
+        "longest": 9,
+        "stopped": {
+          "无候选": 57,
+          "局面不符": 47,
+          "未定位": 19,
+          "局面与时点吻合": 80,
+          "时点过晚": 2
+        },
+        "paired": {
+          "added": [],
+          "lost": [],
+          "gained_games": 0,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 248,
+          "无候选": 57,
+          "局面不符": 47,
+          "未定位": 19,
+          "吻合仍暂停": 80,
+          "时点过晚": 2
+        },
+        "vision": {},
+        "pickups": 15,
+        "turnovers": 0,
+        "unverified": []
+      }
+    },
+    "stress": {
+      "conflict": 9,
+      "seats": {
+        "1": {
+          "total": 18,
+          "formed": 18,
+          "first_2s": 18
+        },
+        "2": {
+          "total": 12,
+          "formed": 12,
+          "first_2s": 12
+        },
+        "3": {
+          "total": 15,
+          "formed": 10,
+          "first_2s": 9
+        }
+      },
+      "positions": {
+        "frames": 69,
+        "removed": 0,
+        "added": 189,
+        "lost_real": 0,
+        "added_extra": 0,
+        "gained_exact": 45,
+        "lost_exact": 0
+      },
+      "control": {
+        "games": 34,
+        "plays": 149,
+        "valid": 76,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 4,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 56,
+            "valid": 38,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 25,
+            "valid": 9,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 13,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 6,
+        "full": 5,
+        "longest": 6,
+        "stopped": {
+          "局面与时点吻合": 20,
+          "局面不符": 18,
+          "无候选": 26,
+          "未定位": 9
+        },
+        "paired": {
+          "added": [
+            [
+              1330494,
+              371
+            ],
+            [
+              1330494,
+              450
+            ],
+            [
+              1330494,
+              526
+            ],
+            [
+              1330494,
+              605
+            ]
+          ],
+          "lost": [],
+          "gained_games": 1,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 76,
+          "吻合仍暂停": 20,
+          "局面不符": 18,
+          "无候选": 26,
+          "未定位": 9
+        },
+        "vision": {},
+        "pickups": 0,
+        "turnovers": 0,
+        "unverified": []
+      },
+      "source": {
+        "games": 34,
+        "plays": 149,
+        "valid": 76,
+        "wrong": 0,
+        "unsafe": 0,
+        "extra": 4,
+        "wrong_extra": 0,
+        "changed_after_report": 0,
+        "after_win": {
+          "0": {
+            "plays": 56,
+            "valid": 38,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "1": {
+            "plays": 25,
+            "valid": 9,
+            "wrong": 0,
+            "unsafe": 0
+          },
+          "2": {
+            "plays": 13,
+            "valid": 3,
+            "wrong": 0,
+            "unsafe": 0
+          }
+        },
+        "zero": 6,
+        "full": 5,
+        "longest": 6,
+        "stopped": {
+          "局面与时点吻合": 20,
+          "局面不符": 18,
+          "无候选": 26,
+          "未定位": 9
+        },
+        "paired": {
+          "added": [
+            [
+              1330494,
+              371
+            ],
+            [
+              1330494,
+              450
+            ],
+            [
+              1330494,
+              526
+            ],
+            [
+              1330494,
+              605
+            ]
+          ],
+          "lost": [],
+          "gained_games": 1,
+          "without_best": 0
+        },
+        "statuses": {
+          "合格": 76,
+          "吻合仍暂停": 20,
+          "局面不符": 18,
+          "无候选": 26,
+          "未定位": 9
+        },
+        "vision": {},
+        "pickups": 3,
+        "turnovers": 0,
+        "unverified": []
+      }
+    },
+    "history": true,
+    "modes": [
+      "meld",
+      "occupancy"
+    ]
+  }
+}

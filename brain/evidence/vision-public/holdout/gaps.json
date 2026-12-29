@@ -1,0 +1,815 @@
+[
+  {
+    "seed": 3520337,
+    "clip": "550d7e72bc0d413f",
+    "batch": "rounds",
+    "first": 257,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "gap-234",
+        "start": 231,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          257,
+          339
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "set-3-254",
+        "start": 254,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          257,
+          339
+        ]
+      }
+    ],
+    "longest": 2,
+    "blocked": [
+      257,
+      339
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3530600,
+    "clip": "e464f1e7544f406f",
+    "batch": "rounds",
+    "first": 351,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "gap-299",
+        "start": 273,
+        "reason": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "affected": [
+          351,
+          436,
+          581
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "question-629",
+        "start": 487,
+        "reason": "弃牌座位待核对",
+        "affected": [
+          581
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "set-1-506",
+        "start": 506,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          581
+        ]
+      }
+    ],
+    "longest": 4,
+    "blocked": [
+      351,
+      436,
+      581,
+      698
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3540452,
+    "clip": "4f7f0c452b5d4954",
+    "batch": "rounds",
+    "first": 219,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "question-267",
+        "start": 199,
+        "reason": "弃牌座位待核对",
+        "affected": [
+          219,
+          316
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "set-2-216",
+        "start": 216,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          219,
+          316
+        ]
+      }
+    ],
+    "longest": 2,
+    "blocked": [
+      219,
+      316
+    ],
+    "zero": true
+  },
+  {
+    "seed": 3551736,
+    "clip": "b01748248b5a480c",
+    "batch": "rounds",
+    "first": 337,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "kong_pending-1-",
+        "start": 376,
+        "reason": "第四张尚未确认",
+        "affected": [
+          411,
+          457,
+          517,
+          624
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-397",
+        "start": 380,
+        "reason": "亮牌的来源或和牌方式待核对",
+        "affected": [
+          411,
+          457,
+          517,
+          624
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-407",
+        "start": 380,
+        "reason": "本人回合与出牌顺序不符",
+        "affected": [
+          411
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-418",
+        "start": 380,
+        "reason": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "affected": [
+          457,
+          517,
+          624
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-453",
+        "start": 446,
+        "reason": "本人回合与出牌顺序不符",
+        "affected": [
+          457
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-464",
+        "start": 446,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          517,
+          624
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-513",
+        "start": 504,
+        "reason": "本人回合与出牌顺序不符",
+        "affected": [
+          517
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-524",
+        "start": 504,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          624
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "set-3-564",
+        "start": 564,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          624
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-619",
+        "start": 611,
+        "reason": "本人回合与出牌顺序不符",
+        "affected": [
+          624
+        ]
+      }
+    ],
+    "longest": 6,
+    "blocked": [
+      337,
+      411,
+      457,
+      517,
+      565,
+      624
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3560701,
+    "clip": "afef8e40bfd64d88",
+    "batch": "rounds",
+    "first": 175,
+    "actions": [],
+    "longest": 1,
+    "blocked": [
+      175
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3570908,
+    "clip": "9151bb4db6154a07",
+    "batch": "rounds",
+    "first": 228,
+    "actions": [
+      {
+        "segment": 2,
+        "key": "gap",
+        "start": 139,
+        "reason": "从中途开始，之前的动作未记录",
+        "affected": [
+          228,
+          312,
+          400,
+          478,
+          553,
+          707,
+          786,
+          848,
+          903
+        ]
+      },
+      {
+        "segment": 2,
+        "key": "set-1-399",
+        "start": 399,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          400,
+          478,
+          553,
+          707,
+          786,
+          848,
+          903
+        ]
+      },
+      {
+        "segment": 2,
+        "key": "gap-499",
+        "start": 485,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          553,
+          707,
+          786,
+          848,
+          903
+        ]
+      },
+      {
+        "segment": 2,
+        "key": "gap-515",
+        "start": 499,
+        "reason": "副露与来源弃牌之间仍有其他动作",
+        "affected": [
+          553,
+          707,
+          786,
+          848,
+          903
+        ]
+      },
+      {
+        "segment": 2,
+        "key": "gap-559",
+        "start": 516,
+        "reason": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "affected": [
+          707,
+          786,
+          848,
+          903
+        ]
+      },
+      {
+        "segment": 2,
+        "key": "set-1-542",
+        "start": 542,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          553,
+          707,
+          786,
+          848,
+          903
+        ]
+      }
+    ],
+    "longest": 12,
+    "blocked": [
+      228,
+      312,
+      400,
+      478,
+      553,
+      628,
+      707,
+      786,
+      848,
+      903,
+      961,
+      1018
+    ],
+    "zero": true
+  },
+  {
+    "seed": 3580771,
+    "clip": "616de57251a543fb",
+    "batch": "rounds",
+    "first": 209,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "gap-195",
+        "start": 146,
+        "reason": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "affected": [
+          209,
+          277,
+          364
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-244",
+        "start": 241,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          277,
+          364
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "set-2-241",
+        "start": 241,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          277,
+          364
+        ]
+      }
+    ],
+    "longest": 3,
+    "blocked": [
+      209,
+      277,
+      364
+    ],
+    "zero": true
+  },
+  {
+    "seed": 3591121,
+    "clip": "bb238f5ae13847a2",
+    "batch": "rounds",
+    "first": 573,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "gap-673",
+        "start": 647,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          698
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-687",
+        "start": 673,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          698
+        ]
+      }
+    ],
+    "longest": 4,
+    "blocked": [
+      573,
+      610,
+      655,
+      698
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3620144,
+    "clip": "519b0155763948b7",
+    "batch": "repeat",
+    "first": 229,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "question-254",
+        "start": 208,
+        "reason": "弃牌座位待核对",
+        "affected": [
+          229
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "set-2-229",
+        "start": 229,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          229
+        ]
+      }
+    ],
+    "longest": 2,
+    "blocked": [
+      229,
+      341
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3631536,
+    "clip": "6bb31cc671df4725",
+    "batch": "repeat",
+    "first": 422,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "gap-388",
+        "start": 373,
+        "reason": "亮牌的来源或和牌方式待核对",
+        "affected": [
+          422
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-409",
+        "start": 373,
+        "reason": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "affected": [
+          422
+        ]
+      }
+    ],
+    "longest": 1,
+    "blocked": [
+      422
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3641039,
+    "clip": "ac8a178115304e41",
+    "batch": "repeat",
+    "first": 290,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "gap-229",
+        "start": 198,
+        "reason": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "affected": [
+          290
+        ]
+      }
+    ],
+    "longest": 1,
+    "blocked": [
+      290
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3650100,
+    "clip": "19727b42d0a748c8",
+    "batch": "repeat",
+    "first": 303,
+    "actions": [],
+    "longest": 1,
+    "blocked": [
+      303,
+      490
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3660753,
+    "clip": "f8e1f8020a3d421f",
+    "batch": "repeat",
+    "first": null,
+    "actions": [],
+    "longest": 0,
+    "blocked": [],
+    "zero": false
+  },
+  {
+    "seed": 3670159,
+    "clip": "c75d90ebff234390",
+    "batch": "repeat",
+    "first": 351,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "set-4-527",
+        "start": 527,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          571,
+          658,
+          854
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-625",
+        "start": 579,
+        "reason": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "affected": [
+          658,
+          854
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "set-4-606",
+        "start": 606,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          658,
+          854
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "transfer_pending-680-665",
+        "start": 671,
+        "reason": "跨区编号存疑，原弃牌暂留",
+        "affected": [
+          854
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-735",
+        "start": 713,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          854
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-756",
+        "start": 735,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          854
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-794",
+        "start": 788,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          854
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "kong_pending-6-",
+        "start": 829,
+        "reason": "第四张尚未确认",
+        "affected": [
+          854
+        ]
+      }
+    ],
+    "longest": 5,
+    "blocked": [
+      351,
+      399,
+      571,
+      658,
+      726,
+      786,
+      854
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3680715,
+    "clip": "bc840f77fdaa41f0",
+    "batch": "repeat",
+    "first": 351,
+    "actions": [],
+    "longest": 1,
+    "blocked": [
+      351
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3690766,
+    "clip": "9bde58a2d21449db",
+    "batch": "repeat",
+    "first": 455,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "gap-416",
+        "start": 397,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          455,
+          514,
+          572,
+          624,
+          708,
+          747
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-435",
+        "start": 416,
+        "reason": "出牌顺序有缺口",
+        "affected": [
+          455,
+          514,
+          572,
+          624,
+          708,
+          747
+        ]
+      }
+    ],
+    "longest": 7,
+    "blocked": [
+      455,
+      514,
+      572,
+      624,
+      669,
+      708,
+      747
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3721269,
+    "clip": "d8910610ff0e409d",
+    "batch": "stress",
+    "first": null,
+    "actions": [],
+    "longest": 0,
+    "blocked": [],
+    "zero": false
+  },
+  {
+    "seed": 3740192,
+    "clip": "b4c91e06433c472d",
+    "batch": "stress",
+    "first": 327,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "gap-301",
+        "start": 275,
+        "reason": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "affected": [
+          327,
+          418
+        ]
+      }
+    ],
+    "longest": 2,
+    "blocked": [
+      327,
+      418
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3771407,
+    "clip": "99bb84363f694066",
+    "batch": "stress",
+    "first": 487,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "move-450",
+        "start": 432,
+        "reason": "等待接收方副露",
+        "affected": [
+          487,
+          571,
+          701
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "set-2-469",
+        "start": 469,
+        "reason": "来源弃牌未确认",
+        "affected": [
+          487,
+          571,
+          701
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "gap-680",
+        "start": 638,
+        "reason": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "affected": [
+          701
+        ]
+      }
+    ],
+    "longest": 4,
+    "blocked": [
+      487,
+      571,
+      651,
+      701
+    ],
+    "zero": false
+  },
+  {
+    "seed": 3730543,
+    "clip": "e96f335dfc7e4e1a",
+    "batch": "stress",
+    "first": 411,
+    "actions": [
+      {
+        "segment": 1,
+        "key": "gap-448",
+        "start": 399,
+        "reason": "弃牌间隔较长，核对是否漏记吃碰杠",
+        "affected": [
+          502,
+          598,
+          670,
+          727
+        ]
+      },
+      {
+        "segment": 1,
+        "key": "kong_pending-1-",
+        "start": 430,
+        "reason": "第四张尚未确认",
+        "affected": [
+          502,
+          598,
+          670,
+          727
+        ]
+      }
+    ],
+    "longest": 5,
+    "blocked": [
+      411,
+      502,
+      598,
+      670,
+      727
+    ],
+    "zero": false
+  }
+]

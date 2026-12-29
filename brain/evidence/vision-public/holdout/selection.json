@@ -1,0 +1,162 @@
+[
+  {
+    "group": "rounds",
+    "slot": 0,
+    "clip": "550d7e72bc0d413f",
+    "wall": "1eab816d9e61b315fdfbcfd386fff5916e66f031750f85ffdfcf04f359651a8d",
+    "plan": "f92dbe93891ca2fba8ef0507722b9c680304c7dee51809edb0d950cccee01958",
+    "settings": "2db1048f9e2c49d565abe685591bea44e605065f94603813c793d4635b2919f3"
+  },
+  {
+    "group": "rounds",
+    "slot": 1,
+    "clip": "e464f1e7544f406f",
+    "wall": "f6ff1507deeeba8c80d0e8abaec72d95086d0c3c19bc935fb7b1f7b21b2b434f",
+    "plan": "4af6a8aab5eb86fdac072fc28f88b8404846eb7c5e6cc618b77c86f3a69b519a",
+    "settings": "32bada0ac68bbde8a4431e1fd8a653bceb9418e8a3033fda10d65d98d24a3d0b"
+  },
+  {
+    "group": "rounds",
+    "slot": 2,
+    "clip": "4f7f0c452b5d4954",
+    "wall": "8a3d53bb39004490d6e5cacceca050a855e475aad98115d9d1af1da8288a3ba7",
+    "plan": "2925ab757293c3e4157de94f0487bd6ecda8ef50cedd45fd9defa098d049e83a",
+    "settings": "19c9d530a45475dfe4715bbb2efc78e3d3f8d62f7c88b1be19c70445cc046c2a"
+  },
+  {
+    "group": "rounds",
+    "slot": 3,
+    "clip": "b01748248b5a480c",
+    "wall": "825db54b7bac9dafad6d832b9504dcb58995cd344993e89d63795ea27860f609",
+    "plan": "fae777f6517fb566d45ca91e03eec1322aae2bee840372458d26501deaaea88c",
+    "settings": "f284759813cf99a04f3db76d228d414f8dd7f4f2043e65a7a3c6fabdf6cb8e72"
+  },
+  {
+    "group": "rounds",
+    "slot": 4,
+    "clip": "afef8e40bfd64d88",
+    "wall": "52c5c96d11ea4fad0e39f4e46ea4c1ac569c191356a192bc96a52e9edefb3dc6",
+    "plan": "8f86cd1c1562d5f01c6adeaf191f591d90d32f5b40da5f035224b6856a4af94a",
+    "settings": "1007d6be24e6c96ebe5de91c4c05fa12c613fba83014f8b0ea3cf9ed32b12a13"
+  },
+  {
+    "group": "rounds",
+    "slot": 5,
+    "clip": "9151bb4db6154a07",
+    "wall": "1cacad791894f5d38ddf9fa0ef98d3662801aec8f0cd26aac02df380302ed2e2",
+    "plan": "bacc86c5879b11cd49572c21c05652e35615b8b9f285786dd23301aa5d582ae6",
+    "settings": "f1b4186069ff1b830affd32c1ae67d4a068460c571732fe74453ad1026f29bba"
+  },
+  {
+    "group": "rounds",
+    "slot": 6,
+    "clip": "616de57251a543fb",
+    "wall": "9b42ac79dbee06ec69254e77ca9543eb663e983d2a91864066a4489f245cc718",
+    "plan": "f3137f318bad171daff533bde9963a770b17bfffc48185b8723f2284f55524f8",
+    "settings": "88e35628ecffa061d2380fd90c29e382a7d8102397d43355e818c49cc2a44aec"
+  },
+  {
+    "group": "rounds",
+    "slot": 7,
+    "clip": "bb238f5ae13847a2",
+    "wall": "6c1462534bce4decdaf21eb260d97582c99abaee82565b1ee797e1131a44c866",
+    "plan": "726a6db65e155eaf62c9a82ff0a24c2ef9b7241b7af6e2bf4670f7bd66a8f127",
+    "settings": "2e524145bf1d41b71351c3da3db2bac4153744b1dcbdfb9141f10e9d6b57959c"
+  },
+  {
+    "group": "repeat",
+    "slot": 0,
+    "clip": "519b0155763948b7",
+    "wall": "583559b39d049b29b616bc408868a843f537e481ef23a0319e3d34d742f94d42",
+    "plan": "6e016cf8f27319a40cc264e07ddeb20440ab57ac6950630e4ff03004125d7651",
+    "settings": "5c4b40fbf466998233ad01b81a5874e15edfe4206cd41c243600f3cc4a674613"
+  },
+  {
+    "group": "repeat",
+    "slot": 1,
+    "clip": "6bb31cc671df4725",
+    "wall": "8256fc297b2aaa07848c17db47c728cae243c8b5bd108cf748a1c6f658a44fa9",
+    "plan": "5b326169061c0b28532030cf4469699878967e29a1393cb4faf334adfba9ef03",
+    "settings": "dd449a09ac08c34bda9c94c58cb7c3b7e0be5e143014ec58ec31dda214e953ab"
+  },
+  {
+    "group": "repeat",
+    "slot": 2,
+    "clip": "ac8a178115304e41",
+    "wall": "16f9499b29cb5af1eb2c8b6795e4a1a7d399b09cb018b87a6afdd813296fa260",
+    "plan": "c8aef94e9f2f22c72a2f69e3168f0997b41cc6cc65500a370942d69f75174464",
+    "settings": "ffb29332b9c6c36cdc30979d74352f11f9750365906cbff87412c5df1f3c3672"
+  },
+  {
+    "group": "repeat",
+    "slot": 3,
+    "clip": "19727b42d0a748c8",
+    "wall": "2f8abf85cb0fdefbe69a7632a37ab54273960c8546b0d1c51e4f4b4a711da4dc",
+    "plan": "0561a79957d0413c6f62a0b8afb3716046f3fa0b54ee979479795b050d586e05",
+    "settings": "9f31935ef0d831a699f02fc641f09b59f3e907a1b7a7f428cab1a8f0b9f824b8"
+  },
+  {
+    "group": "repeat",
+    "slot": 4,
+    "clip": "f8e1f8020a3d421f",
+    "wall": "ac383981fdaabcdbd60055e36fddd5aff5e8670ad411f444eeacddd6cbbcc715",
+    "plan": "2e905effa978bde01d8d55c5fa5f0c3fc222347f0229f0e313bfa7b60409a9a6",
+    "settings": "7c18faeb1146d2145bdb0c66d414ffc3107876cce1cd0c3bd6060c2d7261fe55"
+  },
+  {
+    "group": "repeat",
+    "slot": 5,
+    "clip": "c75d90ebff234390",
+    "wall": "bfa93691a63a70859cd79a36e9f9fef9bfe1ea50c12a0f6cde1829baaf9ccf05",
+    "plan": "ceaef3e381c95bc05678ed4b780063b6673e3e68932008379536a67d15509762",
+    "settings": "851543c8012a56c00421b50fb15a74d243b269e95886d891e4f8b7af25c23f7c"
+  },
+  {
+    "group": "repeat",
+    "slot": 6,
+    "clip": "bc840f77fdaa41f0",
+    "wall": "7ca68de9c204966be87fc4b303a3422fa1165a5e1fc37aed024785d1d6a9ea09",
+    "plan": "2d5628b3bf3857c1553a84eee6d91fe6d2ba8086fbaea40c41bf423b758a0430",
+    "settings": "6ade4b72b20d3c5929dbfab96af168eaa7b3965862a02443e441b0446b36ccb4"
+  },
+  {
+    "group": "repeat",
+    "slot": 7,
+    "clip": "9bde58a2d21449db",
+    "wall": "980b4741c895aacc351b85aa68059cf5662c5739e757808d174317f49f1440f1",
+    "plan": "501b9c00aeaa1849417566cb218f65c9687891bd58181eabb507fd8f868a5acf",
+    "settings": "279d441cb6ed73b2eb46035be7cb7e841cdaf1b49177007d34bc5c37aa4a5661"
+  },
+  {
+    "group": "stress",
+    "slot": 0,
+    "clip": "d8910610ff0e409d",
+    "wall": "b9ca2df7c8f01c5dc16363453b31642aab93d05018dd11a208eb858f712c8d9c",
+    "plan": "62283a9bfea0d5afeb3590d93f7d0b0e694f17f3deb11f8e7f365aa35e5d9fed",
+    "settings": "da50077ce710eb06002088d87fa59b3cc9553269bd4799b2db071579e069ba94"
+  },
+  {
+    "group": "stress",
+    "slot": 2,
+    "clip": "b4c91e06433c472d",
+    "wall": "c1e8dcc7140eb3efd0d6e9e8cc50e50c83467cf3c4534896b0babf3df36c0255",
+    "plan": "601131b2355710b2c62de22f2927b7535ef6726fe957607c75d14f43595a103e",
+    "settings": "82caa2b47b5a2051272677a62a5a9366bb941e1ffed16dfcc9a05a59ea734e0c"
+  },
+  {
+    "group": "stress",
+    "slot": 5,
+    "clip": "99bb84363f694066",
+    "wall": "198cf18533bfa545ae5fa494f0d559231bf0c298e2aea6b20d8df7c8ce440a3a",
+    "plan": "04c35c852e15a1f414c24bcc651baee378d86261615de7a573a940d2ef9a85ed",
+    "settings": "78f60ea95abaf8d3fb40227a9e9b928651afe41043660d40dd24ebba95a3d56f"
+  },
+  {
+    "group": "stress",
+    "slot": 1,
+    "clip": "e96f335dfc7e4e1a",
+    "wall": "63720a01b32851ff3999116e24716578d3ec00b03da1e5b06bb9e406d1679160",
+    "plan": "a888ecaba9c2cfc897221bdeb76afbc2ab479fdd3283ba0439e94f8bff611f85",
+    "settings": "4e3b10d9456a764cfaeeddd1c8ca8be8f8dcef72db3e26754e5e50c7f9b6f356"
+  }
+]

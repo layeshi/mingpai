@@ -1,0 +1,132 @@
+{
+  "post_score": true,
+  "enabled_in_v21": false,
+  "files": {
+    "kong_trial.py": "76fc98273fe4984e0fb9d48b4654d3a817ed06d3724aee80826d75f5da2d83ed",
+    "kong_recheck.py": "8ff97e666873efe01b9a770ba5fc3e44dd464e03466797dc5392266b88f031e7"
+  },
+  "groups": {
+    "recent-regular": {
+      "frames": 9016,
+      "before": 0,
+      "after": 0,
+      "plays": 72,
+      "valid": 33,
+      "same_turns": 72,
+      "unsafe": 0,
+      "wrong": 0,
+      "stale": 0,
+      "games": 16,
+      "unverified": 0,
+      "different_plays": 0,
+      "different_records": 0,
+      "positions": {},
+      "record_delta": {},
+      "changed_games": []
+    },
+    "recent-stress": {
+      "frames": 2342,
+      "before": 0,
+      "after": 0,
+      "plays": 21,
+      "valid": 17,
+      "same_turns": 21,
+      "unsafe": 0,
+      "wrong": 0,
+      "stale": 0,
+      "games": 4,
+      "unverified": 0,
+      "different_plays": 0,
+      "different_records": 0,
+      "positions": {},
+      "record_delta": {},
+      "changed_games": []
+    },
+    "history-regular": {
+      "frames": 55568,
+      "before": 221,
+      "after": 221,
+      "plays": 453,
+      "valid": 248,
+      "same_turns": 453,
+      "unsafe": 0,
+      "wrong": 0,
+      "stale": 0,
+      "games": 96,
+      "unverified": 0,
+      "different_plays": 0,
+      "different_records": 0,
+      "positions": {},
+      "record_delta": {},
+      "changed_games": []
+    },
+    "history-stress": {
+      "frames": 18732,
+      "before": 9,
+      "after": 9,
+      "plays": 149,
+      "valid": 76,
+      "same_turns": 149,
+      "unsafe": 0,
+      "wrong": 0,
+      "stale": 0,
+      "games": 34,
+      "unverified": 0,
+      "different_plays": 0,
+      "different_records": 0,
+      "positions": {},
+      "record_delta": {},
+      "changed_games": []
+    },
+    "opened-regular": {
+      "frames": 9586,
+      "before": 0,
+      "after": 0,
+      "plays": 81,
+      "valid": 26,
+      "same_turns": 81,
+      "unsafe": 0,
+      "wrong": 0,
+      "stale": 0,
+      "games": 16,
+      "unverified": 0,
+      "different_plays": 0,
+      "different_records": 0,
+      "positions": {},
+      "record_delta": {},
+      "changed_games": []
+    },
+    "opened-stress": {
+      "frames": 2448,
+      "before": 57,
+      "after": 0,
+      "plays": 20,
+      "valid": 9,
+      "same_turns": 20,
+      "unsafe": 0,
+      "wrong": 0,
+      "stale": 0,
+      "games": 4,
+      "unverified": 0,
+      "different_plays": 0,
+      "different_records": 1,
+      "positions": {
+        "frames": 57,
+        "removed": 57,
+        "added": 0,
+        "lost_real": 0,
+        "added_extra": 0,
+        "gained_exact": 2,
+        "lost_exact": 0
+      },
+      "record_delta": {
+        "cs_new_reason": 57,
+        "sc_new_reason": 57
+      },
+      "changed_games": [
+        3771407
+      ]
+    }
+  },
+  "details": "ffe300a208563248784767f2b4102b6a14f621edc74f13c081931a9cd69225fb"
+}

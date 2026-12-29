@@ -143,3 +143,22 @@
     width: 40%;
   }
 }
+
+#priorityReview {
+  margin: 14px 0 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--green);
+  border-radius: 9px;
+  background: #fff;
+}
+#priorityReview [role="status"] {
+  color: var(--green);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#priorityReview [role="status"] + div { margin-top: 12px; }
+#priorityReview p { margin: 8px 0 0; }
+#priorityReview select { font-size: 13px; }

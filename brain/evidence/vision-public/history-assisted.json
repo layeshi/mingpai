@@ -1,0 +1,525 @@
+{
+  "regular": {
+    "auto": {
+      "games": 96,
+      "plays": 453,
+      "valid": 248,
+      "wrong": 0,
+      "unsafe": 0,
+      "extra": 17,
+      "wrong_extra": 0,
+      "changed_after_report": 0,
+      "after_win": {
+        "0": {
+          "plays": 156,
+          "valid": 101,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "1": {
+          "plays": 107,
+          "valid": 47,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "2": {
+          "plays": 55,
+          "valid": 8,
+          "wrong": 0,
+          "unsafe": 0
+        }
+      },
+      "zero": 13,
+      "full": 28,
+      "longest": 9,
+      "stopped": {
+        "无候选": 57,
+        "局面不符": 47,
+        "未定位": 19,
+        "局面与时点吻合": 80,
+        "时点过晚": 2
+      },
+      "added": [],
+      "lost": [],
+      "gained_games": 0,
+      "without_best": 0,
+      "attempts": 0,
+      "per_attempt": null,
+      "edits": 0
+    },
+    "time1": {
+      "games": 96,
+      "plays": 453,
+      "valid": 249,
+      "wrong": 0,
+      "unsafe": 0,
+      "extra": 17,
+      "wrong_extra": 0,
+      "changed_after_report": 0,
+      "after_win": {
+        "0": {
+          "plays": 156,
+          "valid": 102,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "1": {
+          "plays": 107,
+          "valid": 47,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "2": {
+          "plays": 55,
+          "valid": 8,
+          "wrong": 0,
+          "unsafe": 0
+        }
+      },
+      "zero": 12,
+      "full": 28,
+      "longest": 9,
+      "stopped": {
+        "无候选": 57,
+        "局面不符": 47,
+        "未定位": 19,
+        "局面与时点吻合": 79,
+        "时点过晚": 2
+      },
+      "added": [
+        [
+          2770338,
+          233
+        ]
+      ],
+      "lost": [],
+      "gained_games": 1,
+      "without_best": 0,
+      "attempts": 50,
+      "per_attempt": 0.02,
+      "edits": 1
+    },
+    "time2": {
+      "games": 96,
+      "plays": 453,
+      "valid": 251,
+      "wrong": 0,
+      "unsafe": 0,
+      "extra": 17,
+      "wrong_extra": 0,
+      "changed_after_report": 0,
+      "after_win": {
+        "0": {
+          "plays": 156,
+          "valid": 104,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "1": {
+          "plays": 107,
+          "valid": 47,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "2": {
+          "plays": 55,
+          "valid": 8,
+          "wrong": 0,
+          "unsafe": 0
+        }
+      },
+      "zero": 12,
+      "full": 29,
+      "longest": 9,
+      "stopped": {
+        "无候选": 57,
+        "局面不符": 47,
+        "未定位": 19,
+        "局面与时点吻合": 77,
+        "时点过晚": 2
+      },
+      "added": [
+        [
+          2770338,
+          233
+        ],
+        [
+          2770338,
+          337
+        ],
+        [
+          2770338,
+          415
+        ]
+      ],
+      "lost": [],
+      "gained_games": 1,
+      "without_best": 0,
+      "attempts": 89,
+      "per_attempt": 0.033707865168539325,
+      "edits": 2
+    },
+    "impact1": {
+      "games": 96,
+      "plays": 453,
+      "valid": 249,
+      "wrong": 0,
+      "unsafe": 0,
+      "extra": 17,
+      "wrong_extra": 0,
+      "changed_after_report": 0,
+      "after_win": {
+        "0": {
+          "plays": 156,
+          "valid": 102,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "1": {
+          "plays": 107,
+          "valid": 47,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "2": {
+          "plays": 55,
+          "valid": 8,
+          "wrong": 0,
+          "unsafe": 0
+        }
+      },
+      "zero": 12,
+      "full": 28,
+      "longest": 9,
+      "stopped": {
+        "无候选": 57,
+        "局面不符": 47,
+        "未定位": 19,
+        "局面与时点吻合": 79,
+        "时点过晚": 2
+      },
+      "added": [
+        [
+          2770338,
+          233
+        ]
+      ],
+      "lost": [],
+      "gained_games": 1,
+      "without_best": 0,
+      "attempts": 50,
+      "per_attempt": 0.02,
+      "edits": 1
+    },
+    "impact2": {
+      "games": 96,
+      "plays": 453,
+      "valid": 251,
+      "wrong": 0,
+      "unsafe": 0,
+      "extra": 17,
+      "wrong_extra": 0,
+      "changed_after_report": 0,
+      "after_win": {
+        "0": {
+          "plays": 156,
+          "valid": 104,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "1": {
+          "plays": 107,
+          "valid": 47,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "2": {
+          "plays": 55,
+          "valid": 8,
+          "wrong": 0,
+          "unsafe": 0
+        }
+      },
+      "zero": 12,
+      "full": 29,
+      "longest": 9,
+      "stopped": {
+        "无候选": 57,
+        "局面不符": 47,
+        "未定位": 19,
+        "局面与时点吻合": 77,
+        "时点过晚": 2
+      },
+      "added": [
+        [
+          2770338,
+          233
+        ],
+        [
+          2770338,
+          337
+        ],
+        [
+          2770338,
+          415
+        ]
+      ],
+      "lost": [],
+      "gained_games": 1,
+      "without_best": 0,
+      "attempts": 89,
+      "per_attempt": 0.033707865168539325,
+      "edits": 2
+    }
+  },
+  "stress": {
+    "auto": {
+      "games": 34,
+      "plays": 149,
+      "valid": 76,
+      "wrong": 0,
+      "unsafe": 0,
+      "extra": 4,
+      "wrong_extra": 0,
+      "changed_after_report": 0,
+      "after_win": {
+        "0": {
+          "plays": 56,
+          "valid": 38,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "1": {
+          "plays": 25,
+          "valid": 9,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "2": {
+          "plays": 13,
+          "valid": 3,
+          "wrong": 0,
+          "unsafe": 0
+        }
+      },
+      "zero": 6,
+      "full": 5,
+      "longest": 6,
+      "stopped": {
+        "局面与时点吻合": 20,
+        "局面不符": 18,
+        "无候选": 26,
+        "未定位": 9
+      },
+      "added": [],
+      "lost": [],
+      "gained_games": 0,
+      "without_best": 0,
+      "attempts": 0,
+      "per_attempt": null,
+      "edits": 0
+    },
+    "time1": {
+      "games": 34,
+      "plays": 149,
+      "valid": 76,
+      "wrong": 0,
+      "unsafe": 0,
+      "extra": 4,
+      "wrong_extra": 0,
+      "changed_after_report": 0,
+      "after_win": {
+        "0": {
+          "plays": 56,
+          "valid": 38,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "1": {
+          "plays": 25,
+          "valid": 9,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "2": {
+          "plays": 13,
+          "valid": 3,
+          "wrong": 0,
+          "unsafe": 0
+        }
+      },
+      "zero": 6,
+      "full": 5,
+      "longest": 6,
+      "stopped": {
+        "局面不符": 20,
+        "局面与时点吻合": 18,
+        "无候选": 26,
+        "未定位": 9
+      },
+      "added": [],
+      "lost": [],
+      "gained_games": 0,
+      "without_best": 0,
+      "attempts": 19,
+      "per_attempt": 0.0,
+      "edits": 1
+    },
+    "time2": {
+      "games": 34,
+      "plays": 149,
+      "valid": 78,
+      "wrong": 0,
+      "unsafe": 0,
+      "extra": 4,
+      "wrong_extra": 0,
+      "changed_after_report": 0,
+      "after_win": {
+        "0": {
+          "plays": 56,
+          "valid": 38,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "1": {
+          "plays": 25,
+          "valid": 9,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "2": {
+          "plays": 13,
+          "valid": 3,
+          "wrong": 0,
+          "unsafe": 0
+        }
+      },
+      "zero": 6,
+      "full": 6,
+      "longest": 6,
+      "stopped": {
+        "局面不符": 18,
+        "局面与时点吻合": 18,
+        "无候选": 26,
+        "未定位": 9
+      },
+      "added": [
+        [
+          2820014,
+          285
+        ],
+        [
+          2820014,
+          374
+        ]
+      ],
+      "lost": [],
+      "gained_games": 1,
+      "without_best": 0,
+      "attempts": 32,
+      "per_attempt": 0.0625,
+      "edits": 2
+    },
+    "impact1": {
+      "games": 34,
+      "plays": 149,
+      "valid": 76,
+      "wrong": 0,
+      "unsafe": 0,
+      "extra": 4,
+      "wrong_extra": 0,
+      "changed_after_report": 0,
+      "after_win": {
+        "0": {
+          "plays": 56,
+          "valid": 38,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "1": {
+          "plays": 25,
+          "valid": 9,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "2": {
+          "plays": 13,
+          "valid": 3,
+          "wrong": 0,
+          "unsafe": 0
+        }
+      },
+      "zero": 6,
+      "full": 5,
+      "longest": 6,
+      "stopped": {
+        "局面不符": 20,
+        "局面与时点吻合": 18,
+        "无候选": 26,
+        "未定位": 9
+      },
+      "added": [],
+      "lost": [],
+      "gained_games": 0,
+      "without_best": 0,
+      "attempts": 19,
+      "per_attempt": 0.0,
+      "edits": 1
+    },
+    "impact2": {
+      "games": 34,
+      "plays": 149,
+      "valid": 78,
+      "wrong": 0,
+      "unsafe": 0,
+      "extra": 4,
+      "wrong_extra": 0,
+      "changed_after_report": 0,
+      "after_win": {
+        "0": {
+          "plays": 56,
+          "valid": 38,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "1": {
+          "plays": 25,
+          "valid": 9,
+          "wrong": 0,
+          "unsafe": 0
+        },
+        "2": {
+          "plays": 13,
+          "valid": 3,
+          "wrong": 0,
+          "unsafe": 0
+        }
+      },
+      "zero": 6,
+      "full": 6,
+      "longest": 6,
+      "stopped": {
+        "局面不符": 18,
+        "局面与时点吻合": 18,
+        "无候选": 26,
+        "未定位": 9
+      },
+      "added": [
+        [
+          2820014,
+          285
+        ],
+        [
+          2820014,
+          374
+        ]
+      ],
+      "lost": [],
+      "gained_games": 1,
+      "without_best": 0,
+      "attempts": 32,
+      "per_attempt": 0.0625,
+      "edits": 2
+    }
+  }
+}

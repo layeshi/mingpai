@@ -1,0 +1,17 @@
+{
+  "2950102": {
+    "gap": {"opening":134}
+  },
+  "2962025": {
+    "question-199": {"seat":2,"code":"T7"},
+    "set-1-159": {"from":"play-199","codes":["T7","T7","T7"]}
+  },
+  "2770338": {
+    "gap": {"opening":129},
+    "interval/296/324": {"interval":true}
+  },
+  "2820014": {
+    "question-103": {"seat":3,"code":"W2"},
+    "set-3-282": {"from":"play-103","codes":["W2","W3","W4"]}
+  }
+}

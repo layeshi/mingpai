@@ -1106,15 +1106,17 @@ const practice =
             ? null
             : new PracticeBook();
 const teaching =
-  typeof ResumeReview !== "undefined"
-    ? new ResumeReview(practice)
-    : typeof ContinuityReview !== "undefined"
-      ? new ContinuityReview(practice)
-      : typeof TurnReview !== "undefined"
-        ? new TurnReview(practice)
-        : typeof Teaching === "undefined"
-          ? null
-          : new Teaching(practice);
+  typeof PriorityReview !== "undefined"
+    ? new PriorityReview(practice)
+    : typeof ResumeReview !== "undefined"
+      ? new ResumeReview(practice)
+      : typeof ContinuityReview !== "undefined"
+        ? new ContinuityReview(practice)
+        : typeof TurnReview !== "undefined"
+          ? new TurnReview(practice)
+          : typeof Teaching === "undefined"
+            ? null
+            : new Teaching(practice);
 let lastBoard = "";
 function closePracticeEditor() {
   $("practiceEditor").hidden = true;
@@ -1414,7 +1416,7 @@ function renderPractice() {
 function recordPractice(row) {
   if (
     !practice ||
-    !["v17", "v18", "v182", "v183", "v184", "v19", "v20"].includes(
+    !["v17", "v18", "v182", "v183", "v184", "v19", "v20", "v21"].includes(
       row.profile,
     ) ||
     row.duplicate

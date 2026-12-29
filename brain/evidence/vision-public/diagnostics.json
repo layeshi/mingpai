@@ -1,0 +1,150 @@
+{
+  "regular": {
+    "control": {
+      "suspected_unremoved": [
+        [
+          2930631,
+          233
+        ],
+        [
+          2962025,
+          189
+        ],
+        [
+          2962025,
+          265
+        ],
+        [
+          2962025,
+          342
+        ],
+        [
+          3020534,
+          288
+        ],
+        [
+          3042015,
+          228
+        ],
+        [
+          3071183,
+          575
+        ],
+        [
+          3071183,
+          636
+        ],
+        [
+          3071183,
+          680
+        ],
+        [
+          3071183,
+          719
+        ],
+        [
+          3071183,
+          758
+        ],
+        [
+          3071183,
+          821
+        ],
+        [
+          3071183,
+          858
+        ],
+        [
+          3080700,
+          308
+        ]
+      ],
+      "affected_games": 6,
+      "no_snapshot": {
+        "DRAW": 7,
+        "PENG": 2,
+        "CHI": 1
+      },
+      "changed_state": 0,
+      "by_viewer": {
+        "0": {
+          "conflicts": 152,
+          "frames": 2083
+        },
+        "1": {
+          "conflicts": 0,
+          "frames": 2302
+        },
+        "2": {
+          "conflicts": 4,
+          "frames": 2495
+        },
+        "3": {
+          "conflicts": 0,
+          "frames": 2136
+        }
+      }
+    },
+    "source": {
+      "suspected_unremoved": [
+        [
+          2930631,
+          233
+        ],
+        [
+          3042015,
+          228
+        ],
+        [
+          3080700,
+          308
+        ]
+      ],
+      "affected_games": 3,
+      "no_snapshot": {
+        "DRAW": 6,
+        "PENG": 2,
+        "CHI": 1
+      },
+      "changed_state": 0,
+      "by_viewer": {
+        "0": {
+          "conflicts": 0,
+          "frames": 2083
+        },
+        "1": {
+          "conflicts": 0,
+          "frames": 2302
+        },
+        "2": {
+          "conflicts": 0,
+          "frames": 2495
+        },
+        "3": {
+          "conflicts": 0,
+          "frames": 2136
+        }
+      }
+    }
+  },
+  "postprocess": {
+    "occupancy": {
+      "frames": 11358,
+      "mean_ms": 0.09846156752949464,
+      "p95_ms": 0.1849643,
+      "max_ms": 14.942625,
+      "total_seconds": 1.118326484
+    },
+    "meld": {
+      "frames": 11358,
+      "mean_ms": 1.395778934143335,
+      "p95_ms": 5.82829199999999,
+      "max_ms": 128.510625,
+      "total_seconds": 15.853257134
+    }
+  },
+  "book_seconds": {
+    "control": 9.412435711594298,
+    "source": 8.51476608379744
+  }
+}

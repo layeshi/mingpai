@@ -39,9 +39,13 @@ from v18 import Observer as ReplayObserver
 from v182 import Observer as OrderObserver
 
 WEB = Path(__file__).resolve().parent / "web"
-EXPERIMENTS = ("v184", "v19", "v20")
+EXPERIMENTS = ("v184", "v19", "v20", "v21")
 REPLAY = ("v18", "v182", "v183", *EXPERIMENTS)
 TYPES = {
+    "desktop_resume.js": "text/javascript",
+    "public_actions.js": "text/javascript",
+    "review_priority.js": "text/javascript",
+    "priority_review.js": "text/javascript",
     "resume.js": "text/javascript",
     "resume_review.js": "text/javascript",
     "continuity_recheck.js": "text/javascript",
@@ -164,10 +168,22 @@ class Handler(BaseHTTPRequestHandler):
                     b'<script defer src="/continuity_review.js"></script>',
                     b'<script defer src="/continuity_review.js"></script>'
                     b'<script defer src="/resume.js"></script>'
+                    b'<script defer src="/desktop_resume.js"></script>'
                     b'<script defer src="/resume_review.js"></script>',
                 ).replace(
                     b"<body>",
                     b'<body data-profile="' + self.server.profile.encode() + b'">',
+                )
+            if self.server.profile == "v21":
+                content = content.replace(
+                    b'<script defer src="/desktop_resume.js"></script>',
+                    b'<script defer src="/public_actions.js"></script>'
+                    b'<script defer src="/desktop_resume.js"></script>',
+                ).replace(
+                    b'<script defer src="/resume_review.js"></script>',
+                    b'<script defer src="/resume_review.js"></script>'
+                    b'<script defer src="/review_priority.js"></script>'
+                    b'<script defer src="/priority_review.js"></script>',
                 )
         elif name == "index.html" and self.server.profile == "v17":
             content = content.replace(
@@ -269,6 +285,10 @@ def serve(port, finder, faces, profile):
                 "v19": ReviewObserver,
                 "v20": JointObserver,
             }
+            if profile == "v21":
+                from public_observer import PublicObserver
+
+                candidates["v21"] = PublicObserver
         server.tracker_type = {
             **candidates,
             "v06": Tracker,
@@ -292,7 +312,7 @@ def serve(port, finder, faces, profile):
         server.grip = Moving()
         server.sessions = {}
         server.lock = threading.Lock()
-        if profile in ("v19", "v20"):
+        if profile in ("v19", "v20", "v21"):
             from v19 import VisionReader
 
             server.reader = VisionReader()

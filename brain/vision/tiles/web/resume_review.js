@@ -1,42 +1,5 @@
 "use strict";
-// Only the desktop reviewer can attest to what happened before tracking resumed.
-// A rule change must not carry a Sichuan opening confirmation into another book.
-class DesktopResumeBook extends ResumeBook {
-  confirmOpening(frame, segment) {
-    const gap = this.entries.find((e) => e.type === "gap");
-    if (
-      this.rule !== "sc-v1" ||
-      !gap ||
-      gap.frame !== frame ||
-      this.last?.segment !== segment ||
-      !this.frames.has(frame)
-    )
-      throw Error("起始画面已改变，请重新回看。");
-    this.edit(gap.key, {
-      checked: true,
-      opening: { frame, segment, rule: this.rule },
-    });
-  }
-  replay(at = this.current, raw = false, rule = this.rule) {
-    const edits = this.edits,
-      proof = edits.get("gap")?.opening;
-    if (
-      raw ||
-      !proof ||
-      (rule === proof.rule &&
-        this.last?.segment === proof.segment &&
-        this.frames.has(proof.frame))
-    )
-      return super.replay(at, raw, rule);
-    this.edits = new Map(edits);
-    this.edits.delete("gap");
-    try {
-      return super.replay(at, raw, rule);
-    } finally {
-      this.edits = edits;
-    }
-  }
-}
+
 class ResumeReview extends ContinuityReview {
   constructor(book) {
     super(book);

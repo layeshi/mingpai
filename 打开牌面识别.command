@@ -3,7 +3,7 @@ set -eu
 cd "${0:A:h}"
 profile=v14
 case "${1:-}" in
-  --v14|--v15|--v15b|--v15c|--v16|--v17|--v18|--v182|--v183|--v184|--v19|--v20) profile=${1#--}; shift ;;
+  --v14|--v15|--v15b|--v15c|--v16|--v17|--v18|--v182|--v183|--v184|--v19|--v20|--v21) profile=${1#--}; shift ;;
 esac
 name="local.mingju.tiles.$profile.$UID"
 if [[ "$profile" == v14 ]]; then name="local.mingju.tiles.$UID"; fi
@@ -27,9 +27,11 @@ if ! check_mingju_tiles; then
   fi
   port="$available"
   viewer=("$PWD/brain/vision/tiles/web.py" --profile "$profile")
-  if [[ "$profile" == v18 || "$profile" == v182 || "$profile" == v183 || "$profile" == v184 || "$profile" == v19 || "$profile" == v20 ]]; then
-    cmake -S brain -B build/v18/core -DCMAKE_BUILD_TYPE=Release >&2
-    cmake --build build/v18/core --target mingju_review --parallel 4 >&2
+  if [[ "$profile" == v18 || "$profile" == v182 || "$profile" == v183 || "$profile" == v184 || "$profile" == v19 || "$profile" == v20 || "$profile" == v21 ]]; then
+    core=build/v18/core
+    if [[ "$profile" == v21 ]]; then core=build/v21/core; fi
+    cmake -S brain -B "$core" -DCMAKE_BUILD_TYPE=Release >&2
+    cmake --build "$core" --target mingju_review --parallel 4 >&2
     viewer=("$PWD/brain/vision/tiles/replay_server.py" --profile "$profile")
   fi
   mkdir -p build/vision
