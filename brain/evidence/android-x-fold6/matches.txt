@@ -1,0 +1,11 @@
+[ORT 2]
+finder_v24 43 max_abs 7.915496826171875e-05 matched 43 of 43
+faces_v24 49 max_abs 4.291534423828125e-06 matched 489 of 489
+action_v23 40 max_abs 7.62939453125e-06 matched 200 of 200
+strip_v23 17 max_abs 5.53131103515625e-05 matched 85 of 85
+
+[XNNPACK 4 fixed]
+finder_v24 43 max_abs 7.200241088867188e-05 matched 43 of 43
+faces_v24 49 max_abs 4.708766937255859e-06 matched 489 of 489
+action_v23 40 max_abs 1.239776611328125e-05 matched 200 of 200
+strip_v23 17 max_abs 2.47955322265625e-05 matched 85 of 85
