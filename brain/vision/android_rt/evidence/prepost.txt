@@ -1,0 +1,4 @@
+=== PREPOST DEFAULT ===
+1280x720->1024x576_16crops: resize=12.77ms decode=0.04ms(n=65) warp(16)=0.89ms total=13.69ms
+1280x720->768x432_16crops : resize=6.71ms decode=0.04ms(n=65) warp(16)=0.82ms total=7.57ms
+=== PREPOST CPU0-3 (0x0f) ===

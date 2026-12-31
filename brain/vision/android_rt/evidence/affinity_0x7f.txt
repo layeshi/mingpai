@@ -1,0 +1,4 @@
+p1_7t_0x7f  : mean=221.1ms max=306.3ms <=200=15/40 | fdr=173.2 fac=34.4 act= 9.5 str=4.0
+p6_7t_0x7f  : mean=180.9ms max=276.2ms <=200=33/40 | fdr=134.3 fac=32.5 act= 9.9 str=4.2
+p3_7t_0x7f  : mean=141.4ms max=226.1ms <=200=37/40 | fdr= 95.1 fac=31.3 act= 9.9 str=5.0
+p6_6t_none  : mean=167.1ms max=226.8ms <=200=38/40 | fdr=126.3 fac=28.2 act= 8.6 str=4.0
