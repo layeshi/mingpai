@@ -108,10 +108,10 @@ def probabilities(logits, temperature):
 class FacesV24Net:
     """classify returns an N x 28 array. last_stats describes just that call."""
 
-    def __init__(self, weights_path, *, chunk=16):
+    def __init__(self, weights_path, *, chunk=16, load_net=None):
         self.meta = verify_weight_receipt(weights_path, "faces_v24")
         self.temperature = self.meta["temperature"]
-        self.net = cv2.dnn.readNetFromONNX(str(weights_path))
+        self.net = (load_net or cv2.dnn.readNetFromONNX)(str(weights_path))
         if chunk < 1:
             raise ValueError("empty face batch")
         self.chunk = chunk
@@ -204,10 +204,10 @@ class FinderV24Net:
     """Use read(image, faces_net) or bind faces_net once at construction."""
 
     def __init__(self, weights_path, faces_net=None, *, fast_single_pass=True,
-                 hand_zoom=False, min_hand=10):
+                 hand_zoom=False, min_hand=10, load_net=None):
         self.meta = verify_weight_receipt(weights_path, "finder_v24")
         self.threshold = self.meta["threshold"]
-        self.net = cv2.dnn.readNetFromONNX(str(weights_path))
+        self.net = (load_net or cv2.dnn.readNetFromONNX)(str(weights_path))
         self.faces_net = faces_net
         self.fast_single_pass = fast_single_pass
         self.hand_zoom = hand_zoom

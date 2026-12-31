@@ -1,0 +1,6 @@
+start repeat 03a6d6e3f26a271ddd2b2813220866ef7cc1cbb17e045000c19618f91e8dd4c6
+{'games': 1, 'frames': 936, 'turns': 10, 'exact': 7, 'first': 7, 'b10_comparable': 10, 'first_correct': 7, 'absent': 0, 'illegal': 0, 'stale': 0, 'extra_plays': 0, 'opportunities': 4, 'hits': 4, 'exact_calls': 4, 'negatives': 24, 'false_calls': 0, 'extra_calls': 0, 'by_action': {'CHI': {'eligible': 1, 'hits': 1}, 'GANG': {'eligible': 0, 'hits': 0}, 'HU': {'eligible': 1, 'hits': 1}, 'PENG': {'eligible': 3, 'hits': 3}}, 'max_consecutive_errors': 2, 'errors_with_followup': 3, 'exact_next_turn': 2}
+diff [('tip', 0, []), ('events', 0, []), ('board', 0, []), ('visible', 0, []), ('locked', 0, [])]
+reread [(785, 10, []), (786, 10, [{'kind': 'repair', 'seat': 0, 'tile': 'W8'}, {'kind': 'heal'}]), (787, 10, []), (788, 10, [])]
+111.28 198.22 44
+[(3, True, None, None), (4, True, 404, 404), (9, True, 783, 786)]

@@ -1,0 +1,231 @@
+{
+  "recordings": [
+    {
+      "clip": "4d702b2d707548fb",
+      "frames": 954,
+      "group": "dev",
+      "name": "natural",
+      "outputs": {
+        "frames.jsonl": "72645f80a715a0763c6c5b6f04b7e99da48abe9a7a5239981b6be37cf3dc34eb",
+        "video.mp4": "6e9260ca7e754aff75d99d84c414ddd676ba29cbe9202d087fcef922753f5c55"
+      },
+      "renderer": "local",
+      "selection": "462ffee28b1def81b26ef5508235089482ba2582f34b9e3d5e51b629f1dbd035",
+      "tiles": 103032,
+      "turns": 10,
+      "wall": "7255556891c20ebc4e6286fc7eba8b7a7b46953bc9a9b1c3887af0b4a182444d"
+    },
+    {
+      "clip": "54e8b936b2af43ae",
+      "frames": 936,
+      "group": "special",
+      "name": "repeat",
+      "outputs": {
+        "frames.jsonl": "d21b3f884bc8fd4faf816de7d033454ea0cf7fbf70c177f8058d1ff131149c7d",
+        "video.mp4": "2837cdfeab5d1b7dbbe98a88c178fc058e45321b252e0a5933909a7568a4002e"
+      },
+      "renderer": "local",
+      "selection": "7e76fd96866346148595a4fe6df8806892079f61676c87d171f919b275e2c301",
+      "tiles": 101088,
+      "turns": 10,
+      "wall": "1a3ed566d74a7b89a931d1e2cfce55091d82c795a377ebaac689557b3559b2b3"
+    },
+    {
+      "clip": "9811fc10c59a4136",
+      "frames": 1327,
+      "group": "special",
+      "name": "claimed",
+      "outputs": {
+        "frames.jsonl": "a4cd3aec10708609aa9e7409c741261e1870be2a59a3fe4828061ea20b4e6ab2",
+        "video.mp4": "a6eb05ac1e3c57f8a6643f8918918120d154c61d9124d811f010772c544df222"
+      },
+      "renderer": "local",
+      "selection": "804c2c439418723a967e34d2117293891aedf6ea1789b57003ae71ecc126aecd",
+      "tiles": 143316,
+      "turns": 14,
+      "wall": "242b4e7e40fc76a490ff8b45d4b99ea437c386a9db168985ac3864530e90adba"
+    },
+    {
+      "clip": "0f59d142b1e94cee",
+      "frames": 753,
+      "group": "special",
+      "name": "concealed",
+      "outputs": {
+        "frames.jsonl": "d96cd50680eae6ceba97d470ea432df0e30d4486c45f9a0efa2cf6cab13b138b",
+        "video.mp4": "f2630919375b75806cd2d7c4b39e3d0c56d2a74cb0261f0ad8403009bf04b3d6"
+      },
+      "renderer": "mini",
+      "selection": "d0d7f09ae48341c04adf287ea604bad5b84708cdd171ebf0c890e63eb8581c2e",
+      "tiles": 81324,
+      "turns": 6,
+      "wall": "c3ce70f02ecbf09a58be5a14c09f1a324b163ef2247d55ce2916791e9ac0899a"
+    },
+    {
+      "clip": "f43ae49373a44ba6",
+      "frames": 925,
+      "group": "special",
+      "name": "upgrade",
+      "outputs": {
+        "frames.jsonl": "9ea473d8678b6c9c2cfaa01690251144f121c78e5a6945a24b558549f36b01ed",
+        "video.mp4": "c9a8853176a2fd95bc10496cf84b56584b983e3d72646350384793c4ca317943"
+      },
+      "renderer": "local",
+      "selection": "15f05df7a82cfa637a626954f6297e6f2e52fcc8867cfb8f4cacf0440b2088c8",
+      "tiles": 99900,
+      "turns": 8,
+      "wall": "a16dfac513a865692086dfc9b15a90585b9638adc61fc5217e17b90390eb594d"
+    },
+    {
+      "clip": "359b7aafc7ba4028",
+      "frames": 1145,
+      "group": "blind",
+      "name": "long-00",
+      "outputs": {
+        "frames.jsonl": "80399394465da6f972af35697bb5c1a9d52afc045170ac46a038142afc9d0b18",
+        "video.mp4": "7a292442427099dd7fb43d9bf26db4bef1c205297369c8f593330079a8985c05"
+      },
+      "renderer": "local",
+      "selection": "18b09efbc7c6bdffc30a9c705bce6d3cd8c0bf3e8d85f13d8d05e833b8acc35a",
+      "tiles": 123660,
+      "turns": 12,
+      "wall": "805cdfd3120f45e4bb8ed64b441871707935a8d9067f0a586f6348b44ef98ca7"
+    },
+    {
+      "clip": "0ea446515252490b",
+      "frames": 951,
+      "group": "blind",
+      "name": "long-01",
+      "outputs": {
+        "frames.jsonl": "12939e3ab75fa931807e142cfde24fa9582e3a88e3160ef91949b37385bfebb0",
+        "video.mp4": "3ee51d1b0c7dd043fffcd09cf3be5a8d0d162d3de65e6de29fb306a79d04e442"
+      },
+      "renderer": "local",
+      "selection": "361504b99defc11a4b346ef4185deeac8923d8afa287fe55ba31549afe12da4a",
+      "tiles": 102708,
+      "turns": 10,
+      "wall": "dffc1837f635ae72f638c9c54623a605e0887d832eaf39e956dd72f9692bf82b"
+    },
+    {
+      "clip": "b829bd7911044767",
+      "frames": 1380,
+      "group": "blind",
+      "name": "long-02",
+      "outputs": {
+        "frames.jsonl": "8defbb9af6baeb3c2d0863cb516016fd12091f81fb2bb8c34d8fd4aca96887c7",
+        "video.mp4": "8b7017c363ba6030ebd4f6149ca609d074a8b64f425e77d28b304173ec05d9c4"
+      },
+      "renderer": "local",
+      "selection": "3160301039f7be3468863b99343ceacac78b4742cc6d71d94bd478c1ce41272b",
+      "tiles": 149040,
+      "turns": 14,
+      "wall": "20888ffd420fca027abe46b735239f71031a291b509909788687b0d34187611c"
+    },
+    {
+      "clip": "ab63f2f24068450d",
+      "frames": 1097,
+      "group": "blind",
+      "name": "long-03",
+      "outputs": {
+        "frames.jsonl": "cf8a67394459cc542ca3ad0f9e7028052eb44c7752a4192692f5e65d53f29ba5",
+        "video.mp4": "7f8d6f8b87caa93f25fbd90898faa153547c759b474b525240beeb8dbb734ba5"
+      },
+      "renderer": "local",
+      "selection": "ad573c09843521e73aa2ed9943b3d07cc2e0bcf6d5ea34063c45b4e368cae597",
+      "tiles": 118476,
+      "turns": 10,
+      "wall": "5d0a2bcb524398750fe7431e003810a838654daf484a8c6ca9237ac1d23ecf44"
+    },
+    {
+      "clip": "f481d654111a427d",
+      "frames": 1195,
+      "group": "blind",
+      "name": "long-04",
+      "outputs": {
+        "frames.jsonl": "440afd1298d113348873fec494e7f9e92dfe852eaaa1ea526539c490e78361eb",
+        "video.mp4": "f435e97267451818ff097dc14c78fb4098ea397c67923338c95e0d783f651c8f"
+      },
+      "renderer": "local",
+      "selection": "c1ec1c47a26df3c40dedfd0d9752c4f2bf9f7944c99c081f5dc08b2d11958c11",
+      "tiles": 129060,
+      "turns": 13,
+      "wall": "af0e50cd4d05f7d63bf90d5506bdba581b6e33812bbf696b0d3372707ca2fd0e"
+    },
+    {
+      "clip": "a42794b4a9854e68",
+      "frames": 1436,
+      "group": "blind",
+      "name": "long-05",
+      "outputs": {
+        "frames.jsonl": "0ed983c75a4d22314d7433c7ab9d3a78673c6cd7f9295c340ae91aef53af29e3",
+        "video.mp4": "eb2da13a47defaef901ac305b9c35d3a66d1fabe8f2f9e0a4d4b270e4ad337df"
+      },
+      "renderer": "mini",
+      "selection": "7826962bc49c27db79e0fcdb6345d35bfeac6244c47822eb5b6dcc20d4989da0",
+      "tiles": 155088,
+      "turns": 14,
+      "wall": "b218fbe7afe01ae71b901fb7fafc527e623aa62ccaee1fc4e844716531054bb0"
+    },
+    {
+      "clip": "fb9190cdf2bc4418",
+      "frames": 1289,
+      "group": "blind",
+      "name": "long-06",
+      "outputs": {
+        "frames.jsonl": "f4738a4bf71a0c43a0b67fc0ae2d595545bc91b47c2a60a03f3fccc9b9c2fa6f",
+        "video.mp4": "4ad94617c366be001ac1dda5a4e4800ead67b81e23a97e65ba1d4c617e0ee882"
+      },
+      "renderer": "mini",
+      "selection": "fda4a5b9c0b32702afb726d79a5fa157b1b5c2520cfb65fdb81bb050fdb16782",
+      "tiles": 139212,
+      "turns": 13,
+      "wall": "ec177071fb6212a547ed50c3382eb0a52fb23253cea2ca0da0e8977e184a5210"
+    },
+    {
+      "clip": "0996b3f1eb37485d",
+      "frames": 1266,
+      "group": "blind",
+      "name": "long-07",
+      "outputs": {
+        "frames.jsonl": "a8607d61365bb7f376e6a8cf110e44c73c1fd6874a3bfd71ce5be0c79cc86de0",
+        "video.mp4": "5279a735e19e24f37361b791a2a804c8e67828c5fefd1b930000f03124f64c76"
+      },
+      "renderer": "mini",
+      "selection": "f13ad2a8b7c7d959f7cc3e9d5cf6a78a9d1751d63f57b66f63cb1e5c50c3b3a4",
+      "tiles": 136728,
+      "turns": 14,
+      "wall": "ae1d4b0bddde416951193a1798af9e106f3ff1b1f75fbc4803542a2fa266c0cb"
+    },
+    {
+      "clip": "c02fbda070894e6e",
+      "frames": 1100,
+      "group": "blind",
+      "name": "long-08",
+      "outputs": {
+        "frames.jsonl": "93ed97a8d940f7e28323c9e08682064218333e52faeea363892fa5c03fe169b8",
+        "video.mp4": "c1c01c17c803ba126cbb61ae3bb03ee8c5ed91e91b8c3409cf5ee9dad2e2a71d"
+      },
+      "renderer": "mini",
+      "selection": "f28708effe25a739fe9e6d5ff845a51d6cb181b02bc5e3a306a0e4e92bd503d2",
+      "tiles": 118800,
+      "turns": 11,
+      "wall": "782b96a1ebc95be168e0abe9af0d28e0448fb07cbd8d976f4cf8a22ba50e9ba0"
+    },
+    {
+      "clip": "8dedd76c61c6432d",
+      "frames": 1178,
+      "group": "blind",
+      "name": "long-09",
+      "outputs": {
+        "frames.jsonl": "3cf2c0c4951c4fe9faa6b2440ccc2dbaf1b605bf04aca7c93b8f08f8f08d297e",
+        "video.mp4": "6112a341faab0c514729a5d5274bb99e23ce745451ca50a3714db96f4d227e0c"
+      },
+      "renderer": "mini",
+      "selection": "fe8d2eea06223d32b12db933dcc2f6cd6e3b9f0dffcced429f93079cfd3e5bb9",
+      "tiles": 127224,
+      "turns": 13,
+      "wall": "a4a11a71c9948b43db67b48424fed740dcdbffddfc9ef778d9110215e3533f21"
+    }
+  ],
+  "registration": "bae4b4f846bd946b453a397d50ce689082cb4acfd30532b63c3ae34b659d7e66",
+  "selection": "97f93351d44140a170f545bd9efc1a2c42fb973044d8404a29e1c5e14e315d17"
+}

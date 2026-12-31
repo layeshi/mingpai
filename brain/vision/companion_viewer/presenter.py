@@ -1,6 +1,6 @@
 """Short-lived lens cues, deliberately separate from the frozen policy's trace."""
 
-TTL = {"play": 5, "call": 2, "look": 5}
+TTL = {"play": 5, "call": 2, "look": 5, "supplement": 3}
 
 
 class Presenter:
@@ -25,7 +25,11 @@ class Presenter:
         own = action.get("seat") == 0
         fresh = last and last[2] == i
         if fresh:
-            events.append({"kind": "river", "seat": last[0], "tile": last[1]})
+            if row.get("recovered"):
+                events.extend({"kind": "repair", "seat": seat, "tile": tile}
+                              for seat, tile in row["recovered"])
+            else:
+                events.append({"kind": "river", "seat": last[0], "tile": last[1]})
             self.waiting = None
             self.asked = False
             self.pending_response = False
@@ -45,6 +49,12 @@ class Presenter:
             events.append({"kind": "ready"})
             self.ready = True
         self.obscured = self.obscured + 1 if row["detected"] == 0 else 0
+        # Losing both hand and river is stronger evidence than a missing
+        # draw. A response on the last visible tile may already have expired.
+        if (row.get("lost_table") == 8 and last and last[0] in (2, 3)
+                and last[3] is None and self.ready and not self.asked
+                and self.waiting is None and not row["call"]):
+            self.waiting = i - 2
         # A draw entirely off camera produces no draw event. After an unclaimed
         # upstream discard, request a look only if the hand stays out of sight.
         if (
@@ -60,7 +70,8 @@ class Presenter:
             self.waiting = i - 2
         # The last deal also looks like a draw. A full standing hand alone
         # does not prove that the opening sequence is over.
-        if own and action["kind"] == "draw" and self.waiting is None and (last or row.get("seen")):
+        after_own = "lost_table" in row and last and last[0] == 0 and last[3] is None
+        if own and action["kind"] == "draw" and not after_own and self.waiting is None and (last or row.get("seen")):
             self.waiting = i
 
         # 'glimpse_request' in the engine also means dealing, idle or locked.
@@ -71,6 +82,7 @@ class Presenter:
             or row["locked"]
             or ended
             or row["healed"]
+            or (prev and prev.get("lost_table", 0) >= 8 and not row.get("lost_table"))
             or action.get("kind") == "claim_river_to_meld"
             or (self.asked and len(row["visible"]) >= row["expected"])
         ):
@@ -85,14 +97,18 @@ class Presenter:
                 expired |= (
                     row["best"] != cue["tile"]
                     or cue["tile"] not in board["hand"]
+                    or cue["tile"] in row.get("covered", ())
                     or not row["active"]
                     or (age >= 3 and len(row["visible"]) < len(board["hand"]))
                 )
             elif cue["kind"] == "call":
                 expired |= bool(row["active"] or (last and last[3] is not None))
+            elif cue["kind"] == "supplement":
+                expired |= (row.get("kong_option") or {}).get("tile") != cue["tile"]
             else:
                 expired |= self.waiting is None
-            if expired or fresh or ended or row["locked"]:
+            blocked = row["locked"] and ("kong_option" not in row or cue["kind"] in ("play", "look"))
+            if expired or fresh or ended or blocked:
                 self.tip = None
 
         new = None
@@ -104,6 +120,9 @@ class Presenter:
                 "seat": call["from_seat"],
                 "calls": call["calls"],
             }
+        elif row.get("kong_option"):
+            if not prev or prev.get("kong_option") != row["kong_option"]:
+                new = dict(kind="supplement", **row["kong_option"])
         elif (
             row["best"]
             and row["active"]

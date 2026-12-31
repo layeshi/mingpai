@@ -454,6 +454,7 @@ class SelfHand:
         self.confidence = 0.0
         self.reason = "awaiting standing hand"
         self.last_discard = -1
+        self.repair_frame = None
         self.heals = []
         self.opening = Counter()
         self.pre_miss = []
@@ -722,6 +723,9 @@ class CompanionEngine:
             self._drawn = False
         self._alert(slot, f)
 
+    def _calls_locked(self):
+        return self.locked
+
     def _alert(self, slot, f):
         if slot.alerted or not slot.seat or self.active_hand:
             return
@@ -735,7 +739,7 @@ class CompanionEngine:
             return
         slot.alerted = True
         calls = legal_calls(
-            self.standing_hand, self.melds[0], seat, slot.code, self.wall_remaining, locked=self.locked
+            self.standing_hand, self.melds[0], seat, slot.code, self.wall_remaining, locked=self._calls_locked()
         )
         if calls:
             self.live_calls.append(
@@ -1084,7 +1088,9 @@ class CompanionEngine:
                 self.hand.rest.remove(own.code)
                 self.hand.heals.append(f)
                 own.landing_code = own.code
-            if f > own.confirmed:
+            # A newly recognized historical discard may already be followed
+            # by a complete standing hand in the current frame.
+            if f > own.confirmed or f == self.hand.repair_frame:
                 self.hand.heal(f, visible, self.expected, own.code)
         if self.table.plays:
             latest = self.table.plays[-1]

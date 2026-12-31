@@ -21,12 +21,54 @@ async function run(browser) {
   const len = (sel) => page.locator(sel).count();
   const frame = () => page.innerText("#frame");
   await page.goto(root);
+  if (process.env.LIVE_TEST === "showcase") {
+    page.setDefaultTimeout(15000);
+    await waitFrame(551);
+    const library = await (await page.request.get(root + "api/library")).json();
+    assert.equal(library.app, "mingju-companion-v1.3");
+    assert.deepEqual(library.clips.map(c => c.key), ["concealed","claimed","upgrade","repeat","natural"]);
+    assert.ok(library.clips.every(c => c.live && c.replay));
+    assert.match(await page.innerText("#hud"), /可补张.*四条/);
+    await snap("supplement");
+    await click("help");
+    assert.match(await page.innerText("#guide"), /补记/);
+    await click("close");
+    for (const [key, initial, cue] of [
+      ["claimed", 1182, /杠.*七万/],
+      ["upgrade", 652, /低头看牌/],
+      ["repeat", 296, /低头看牌/],
+      ["natural", 132, /打.*二万/],
+    ]) {
+      await page.selectOption("#clip", key);
+      await waitFrame(initial);
+      assert.match(await page.innerText("#hud"), cue);
+      await snap(key);
+    }
+    await click("live");
+    await page.waitForFunction(() => document.querySelector("#modeTag").innerText === "实时识别");
+    await page.waitForFunction(() => Number(document.querySelector("#progress").value) >= 3);
+    await click("play");
+    await click("replay");
+    await waitFrame(132);
+    assert.deepEqual(errors, []);
+    console.log("v1.3 replays and live switch passed");
+    return;
+  }
   await waitFrame(214);
   if (process.env.LIVE_TEST === "timings") {
     const clip = process.env.CLIP || "table";
-    await page.selectOption("#clip", clip);
-    await page.waitForSelector("#picture:not([hidden])");
-    const count = Number(await page.getAttribute("#progress", "max")) + 1;
+    const library = await (await page.request.get(root + "api/library")).json();
+    const item = library.clips.find((entry) => entry.key === clip);
+    assert.ok(item?.live, "requested live clip unavailable");
+    if (item.replay) {
+      await page.selectOption("#clip", clip);
+      await page.waitForSelector("#picture:not([hidden])");
+    } else {
+      // New development recordings are never exposed as cached replays.
+      await click("live");
+      await page.waitForSelector("#picture:not([hidden])");
+      await click("play");
+    }
     const frames = [];
     await page.exposeFunction("recordFrame", (f) => frames.push(f));
     await page.evaluate(() => {
@@ -41,7 +83,10 @@ async function run(browser) {
         });
       }).observe(frame, { childList: true });
     });
-    await click("live");
+    if (item.replay) await click("live");
+    else await page.selectOption("#clip", clip);
+    await page.waitForSelector("#picture:not([hidden])");
+    const count = Number(await page.getAttribute("#progress", "max")) + 1;
     await page.waitForFunction(() => document.querySelector("#modeTag").innerText === "识别结束", null,
       { timeout: count * 600 });
     const download = page.waitForEvent("download");
@@ -50,6 +95,8 @@ async function run(browser) {
     const data = JSON.parse(await require("node:fs/promises").readFile(file, "utf8"));
     assert.deepEqual(errors, []);
     assert.equal(data.clip, clip);
+    assert.equal(data.backend, library.backend);
+    assert.equal(data.app, library.app);
     assert.deepEqual(frames.map((f) => f.i), Array.from({ length: count }, (_, i) => i));
     assert.equal(data.cues.length, await len("#log .key"));
     for (const cue of data.cues) {
@@ -57,7 +104,13 @@ async function run(browser) {
       assert.equal(frames[cue.start].lens, !!cue.displayedAt);
       assert.ok(cue.droppedAt || (cue.displayedAt && cue.withdrawnAt));
     }
-    console.log(JSON.stringify({ ...data, frames }));
+    const repairs = await page.locator("#log .correct").filter({ hasText: "补记" }).allInnerTexts();
+    if (repairs.length) {
+      await click("only");
+      assert.equal(await len("#log .correct"), 0);
+      assert.equal(await len("#log .key"), data.cues.length);
+    }
+    console.log(JSON.stringify({ ...data, frames, repairs }));
     return;
   }
   assert.equal(await len("#hand .tile"), 11);

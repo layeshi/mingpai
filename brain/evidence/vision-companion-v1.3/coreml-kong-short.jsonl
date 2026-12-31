@@ -1,0 +1,4 @@
+{"clip": "table", "backend": "coreml-kongs", "frames": 409, "changed_frames": {"tip": [135, 136, 259, 263, 264, 265, 266], "events": [259, 263], "board": [259, 260, 261, 262], "visible": [], "locked": []}, "mean_ms": 78.94, "p95_ms": 132.36, "over_200": 2}
+{"clip": "cover", "backend": "coreml-kongs", "frames": 476, "changed_frames": {"tip": [], "events": [], "board": [], "visible": [], "locked": []}, "mean_ms": 81.04, "p95_ms": 139.5, "over_200": 2}
+{"clip": "response", "backend": "coreml-kongs", "frames": 421, "changed_frames": {"tip": [211, 212, 213, 214], "events": [211, 212], "board": [211], "visible": [], "locked": []}, "mean_ms": 85.04, "p95_ms": 140.3, "over_200": 1}
+{"clip": "motion", "backend": "coreml-kongs", "frames": 435, "changed_frames": {"tip": [135, 136], "events": [], "board": [], "visible": [], "locked": []}, "mean_ms": 85.25, "p95_ms": 139.97, "over_200": 2}

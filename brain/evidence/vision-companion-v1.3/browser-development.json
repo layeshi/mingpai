@@ -1,0 +1,363 @@
+[
+  {
+    "clip": "cover",
+    "app": "mingju-companion-v1.3-dev",
+    "backend": "coreml",
+    "frames": 476,
+    "fps": 4.954,
+    "mean_ms": 111.74,
+    "p95_ms": 195.5,
+    "over_200": 20,
+    "shown": 6,
+    "total": 6,
+    "landings": [
+      183,
+      274,
+      368,
+      415
+    ],
+    "residual": [],
+    "unmatched": [],
+    "cues": [
+      {
+        "kind": "look",
+        "start": 173,
+        "tile": null,
+        "shown": true,
+        "end_frame": null,
+        "request_to_outcome_ms": 76,
+        "visible_ms": 925,
+        "remaining_ms": null,
+        "still_shown_ms": null
+      },
+      {
+        "kind": "play",
+        "start": 262,
+        "tile": "B1",
+        "shown": true,
+        "end_frame": 269,
+        "request_to_outcome_ms": 140,
+        "visible_ms": 860,
+        "remaining_ms": 1383,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "call",
+        "start": 337,
+        "tile": "T8",
+        "shown": true,
+        "end_frame": 341,
+        "request_to_outcome_ms": 121,
+        "visible_ms": 279,
+        "remaining_ms": 824,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "play",
+        "start": 355,
+        "tile": "T2",
+        "shown": true,
+        "end_frame": 363,
+        "request_to_outcome_ms": 132,
+        "visible_ms": 594,
+        "remaining_ms": 1592,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "call",
+        "start": 388,
+        "tile": "B9",
+        "shown": true,
+        "end_frame": 392,
+        "request_to_outcome_ms": 104,
+        "visible_ms": 297,
+        "remaining_ms": 877,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "play",
+        "start": 402,
+        "tile": "W3",
+        "shown": true,
+        "end_frame": 410,
+        "request_to_outcome_ms": 202,
+        "visible_ms": 547,
+        "remaining_ms": 1631,
+        "still_shown_ms": 0
+      }
+    ]
+  },
+  {
+    "clip": "motion",
+    "app": "mingju-companion-v1.3-dev",
+    "backend": "coreml",
+    "frames": 435,
+    "fps": 4.966,
+    "mean_ms": 111.99,
+    "p95_ms": 193.3,
+    "over_200": 18,
+    "shown": 6,
+    "total": 6,
+    "landings": [
+      142,
+      192,
+      262,
+      352
+    ],
+    "residual": [],
+    "unmatched": [],
+    "cues": [
+      {
+        "kind": "play",
+        "start": 133,
+        "tile": "W2",
+        "shown": true,
+        "end_frame": 137,
+        "request_to_outcome_ms": 134,
+        "visible_ms": 770,
+        "remaining_ms": 772,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "play",
+        "start": 182,
+        "tile": "W9",
+        "shown": true,
+        "end_frame": 188,
+        "request_to_outcome_ms": 127,
+        "visible_ms": 781,
+        "remaining_ms": 1179,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "call",
+        "start": 234,
+        "tile": "B9",
+        "shown": true,
+        "end_frame": 236,
+        "request_to_outcome_ms": 120,
+        "visible_ms": 281,
+        "remaining_ms": 412,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "play",
+        "start": 247,
+        "tile": "T8",
+        "shown": true,
+        "end_frame": 258,
+        "request_to_outcome_ms": 135,
+        "visible_ms": 865,
+        "remaining_ms": 2177,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "play",
+        "start": 341,
+        "tile": "W5",
+        "shown": true,
+        "end_frame": 348,
+        "request_to_outcome_ms": 159,
+        "visible_ms": 841,
+        "remaining_ms": 1387,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "call",
+        "start": 394,
+        "tile": "T3",
+        "shown": true,
+        "end_frame": 397,
+        "request_to_outcome_ms": 101,
+        "visible_ms": 300,
+        "remaining_ms": 610,
+        "still_shown_ms": 0
+      }
+    ]
+  },
+  {
+    "clip": "response",
+    "app": "mingju-companion-v1.3-dev",
+    "backend": "coreml",
+    "frames": 421,
+    "fps": 4.973,
+    "mean_ms": 109.29,
+    "p95_ms": 196.0,
+    "over_200": 21,
+    "shown": 6,
+    "total": 6,
+    "landings": [
+      224,
+      322
+    ],
+    "residual": [],
+    "unmatched": [],
+    "cues": [
+      {
+        "kind": "call",
+        "start": 175,
+        "tile": "W2",
+        "shown": true,
+        "end_frame": 179,
+        "request_to_outcome_ms": 116,
+        "visible_ms": 284,
+        "remaining_ms": 758,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "call",
+        "start": 198,
+        "tile": "W9",
+        "shown": true,
+        "end_frame": 201,
+        "request_to_outcome_ms": 111,
+        "visible_ms": 289,
+        "remaining_ms": 591,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "play",
+        "start": 212,
+        "tile": "W8",
+        "shown": true,
+        "end_frame": 220,
+        "request_to_outcome_ms": 154,
+        "visible_ms": 550,
+        "remaining_ms": 1588,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "call",
+        "start": 296,
+        "tile": "W4",
+        "shown": true,
+        "end_frame": 299,
+        "request_to_outcome_ms": 178,
+        "visible_ms": 222,
+        "remaining_ms": 564,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "play",
+        "start": 310,
+        "tile": "B9",
+        "shown": true,
+        "end_frame": 317,
+        "request_to_outcome_ms": 109,
+        "visible_ms": 617,
+        "remaining_ms": 1466,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "call",
+        "start": 384,
+        "tile": "B4",
+        "shown": true,
+        "end_frame": 387,
+        "request_to_outcome_ms": 114,
+        "visible_ms": 287,
+        "remaining_ms": 609,
+        "still_shown_ms": 0
+      }
+    ]
+  },
+  {
+    "clip": "table",
+    "app": "mingju-companion-v1.3-dev",
+    "backend": "coreml",
+    "frames": 409,
+    "fps": 4.961,
+    "mean_ms": 108.93,
+    "p95_ms": 164.6,
+    "over_200": 14,
+    "shown": 7,
+    "total": 7,
+    "landings": [
+      141,
+      225,
+      273,
+      349
+    ],
+    "residual": [],
+    "unmatched": [],
+    "cues": [
+      {
+        "kind": "play",
+        "start": 133,
+        "tile": "W9",
+        "shown": true,
+        "end_frame": 137,
+        "request_to_outcome_ms": 149,
+        "visible_ms": 750,
+        "remaining_ms": 751,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "call",
+        "start": 197,
+        "tile": "W7",
+        "shown": true,
+        "end_frame": 203,
+        "request_to_outcome_ms": 140,
+        "visible_ms": 260,
+        "remaining_ms": 1195,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "play",
+        "start": 213,
+        "tile": "B9",
+        "shown": true,
+        "end_frame": 221,
+        "request_to_outcome_ms": 140,
+        "visible_ms": 581,
+        "remaining_ms": 1561,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "call",
+        "start": 246,
+        "tile": "T1",
+        "shown": true,
+        "end_frame": 249,
+        "request_to_outcome_ms": 92,
+        "visible_ms": 308,
+        "remaining_ms": 654,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "play",
+        "start": 263,
+        "tile": "B3",
+        "shown": true,
+        "end_frame": 269,
+        "request_to_outcome_ms": 124,
+        "visible_ms": 815,
+        "remaining_ms": 1228,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "play",
+        "start": 340,
+        "tile": "W4",
+        "shown": true,
+        "end_frame": 344,
+        "request_to_outcome_ms": 179,
+        "visible_ms": 543,
+        "remaining_ms": 752,
+        "still_shown_ms": 0
+      },
+      {
+        "kind": "call",
+        "start": 370,
+        "tile": "T9",
+        "shown": true,
+        "end_frame": 374,
+        "request_to_outcome_ms": 105,
+        "visible_ms": 294,
+        "remaining_ms": 829,
+        "still_shown_ms": 0
+      }
+    ]
+  }
+]

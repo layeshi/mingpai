@@ -35,8 +35,9 @@ class Conflict(Exception):
 class Live:
     """One local inference slot. Invalidate stale requests on switch or restart."""
 
-    def __init__(self):
+    def __init__(self, **backends):
         self.lock = threading.Lock()
+        self.backends = backends
         self.reader = self.token = None
 
     def close(self):
@@ -48,7 +49,7 @@ class Live:
         with self.lock:
             self.close()
             self.count = source.measure(key)
-            self.reader = source.recognize(key)
+            self.reader = source.recognize(key, **self.backends)
             self.token = secrets.token_hex(16)
             self.presenter = Presenter()
             self.pos = 0
@@ -128,12 +129,12 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if self.command == "GET":
             if path == "/health":
-                return self.send({"app": APP})
+                return self.send({"app": self.server.app})
             if path in ASSETS:
                 file, mime = ASSETS[path]
                 return self.send(file.read_bytes(), mime + "; charset=utf-8")
             if path == "/api/library":
-                return self.send(library())
+                return self.send(dict(library(), app=self.server.app, backend=self.server.backend))
             match = re.fullmatch(r"/api/replay/([a-z]+)(?:/(\d{1,4})\.jpg)?", path)
             if match and match[1] in source.CLIPS:
                 key, frame = match.groups()
@@ -182,9 +183,10 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     request_queue_size = 32
 
-    def __init__(self, port):
+    def __init__(self, port, *, app=APP, backend="opencv", **backends):
         super().__init__(("127.0.0.1", port), Handler)
-        self.live = Live()
+        self.app, self.backend = app, backend
+        self.live = Live(**backends)
 
 
 if __name__ == "__main__":

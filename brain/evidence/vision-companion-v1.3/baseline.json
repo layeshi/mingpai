@@ -1,0 +1,3162 @@
+{
+  "freeze": "b0fad38a978822bbc3548f50a2aa7a1cf48763258bb5706fcde444d961ee2952",
+  "games": [
+    {
+      "calls": [
+        {
+          "alerts": [
+            {
+              "calls": [
+                "PENG"
+              ],
+              "confidence": 0.9926574714761797,
+              "frame": 183,
+              "from_seat": 2,
+              "tile": "B8"
+            }
+          ],
+          "event_index": 23,
+          "exact": true,
+          "fp": false,
+          "from_seat": 2,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "PENG"
+          ],
+          "landing_frame": 182,
+          "latency": 1,
+          "legal_calls": [
+            "PENG"
+          ],
+          "tile": "B8",
+          "window_end_frame": 185
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "PENG"
+              ],
+              "confidence": 0.99999237688797,
+              "frame": 285,
+              "from_seat": 3,
+              "tile": "W8"
+            }
+          ],
+          "event_index": 31,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "PENG"
+          ],
+          "landing_frame": 283,
+          "latency": 2,
+          "legal_calls": [
+            "PENG"
+          ],
+          "tile": "W8",
+          "window_end_frame": 287
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI"
+              ],
+              "confidence": 0.9965255189174438,
+              "frame": 863,
+              "from_seat": 3,
+              "tile": "T8"
+            }
+          ],
+          "event_index": 85,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "CHI T7"
+          ],
+          "landing_frame": 863,
+          "latency": 0,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "T8",
+          "window_end_frame": 866
+        }
+      ],
+      "clip": "4d702b2d707548fb",
+      "extra_calls": [],
+      "extra_plays": [],
+      "groups": [
+        {
+          "action": "PENG",
+          "cards": [
+            "B8",
+            "B8",
+            "B8"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -800,
+          "end": 203,
+          "event": 24,
+          "first": 199,
+          "frames_any_visibility": 4,
+          "frames_clear": 3,
+          "frames_group_clear": 3,
+          "seat": 0,
+          "source": 2,
+          "start": 186,
+          "stop": 207
+        },
+        {
+          "action": "PENG",
+          "cards": [
+            "B9",
+            "B9",
+            "B9"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -200,
+          "end": 233,
+          "event": 26,
+          "first": 232,
+          "frames_any_visibility": 54,
+          "frames_clear": 47,
+          "frames_group_clear": 47,
+          "seat": 1,
+          "source": 0,
+          "start": 216,
+          "stop": 299
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "W6",
+            "W7",
+            "W8"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -400,
+          "end": 430,
+          "event": 44,
+          "first": 428,
+          "frames_any_visibility": 29,
+          "frames_clear": 1,
+          "frames_group_clear": 1,
+          "seat": 2,
+          "source": 1,
+          "start": 409,
+          "stop": 477
+        },
+        {
+          "action": "PENG",
+          "cards": [
+            "T9",
+            "T9",
+            "T9"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": 0,
+          "end": 526,
+          "event": 52,
+          "first": 526,
+          "frames_any_visibility": 15,
+          "frames_clear": 0,
+          "frames_group_clear": 0,
+          "seat": 3,
+          "source": 1,
+          "start": 508,
+          "stop": 553
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "W2",
+            "W3",
+            "W4"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -400,
+          "end": 903,
+          "event": 88,
+          "first": 901,
+          "frames_any_visibility": 51,
+          "frames_clear": 51,
+          "frames_group_clear": 51,
+          "seat": 1,
+          "source": 0,
+          "start": 887,
+          "stop": 954
+        }
+      ],
+      "looks": [],
+      "name": "natural",
+      "peak_mib": 566.12,
+      "prediction": "1e73e5ae1fcc0a502fadd6461bd65fc0688add2a1467948517e17b504fd1d130",
+      "quality": {
+        "absent": 0,
+        "action_recall": 1.0,
+        "b10_all_comparable": 1.0,
+        "b10_all_turns": 1.0,
+        "b10_comparable": 10,
+        "b10_conditional": 1.0,
+        "by_action": {
+          "CHI": {
+            "eligible": 1,
+            "hits": 1
+          },
+          "GANG": {
+            "eligible": 0,
+            "hits": 0
+          },
+          "HU": {
+            "eligible": 0,
+            "hits": 0
+          },
+          "PENG": {
+            "eligible": 2,
+            "hits": 2
+          }
+        },
+        "emitted_comparable": 10,
+        "errors_with_followup": 0,
+        "exact": 10,
+        "exact_calls": 3,
+        "exact_next_turn": 0,
+        "extra_calls": 0,
+        "extra_plays": 0,
+        "false_calls": 0,
+        "false_rate": 0.0,
+        "first": 10,
+        "first_correct": 10,
+        "frames": 954,
+        "games": 1,
+        "hand": 10,
+        "hits": 3,
+        "illegal": 0,
+        "legal_comparable": 10,
+        "legal_coverage": 1.0,
+        "look_total": 0,
+        "look_turns": 0,
+        "max_consecutive_errors": 0,
+        "mean_ukeire_loss": 0.0,
+        "meld": 10,
+        "negatives": 23,
+        "no_shanten_loss": 10,
+        "no_shanten_loss_rate": 1.0,
+        "opportunities": 3,
+        "river": 10,
+        "set_recall": 1.0,
+        "stale": 0,
+        "turns": 10,
+        "wrong_actions_in_windows": 0
+      },
+      "recovery": [],
+      "repairs": [],
+      "timing": {
+        "max_ms": 604.2,
+        "mean_ms": 264.4,
+        "n": 954,
+        "over_200": 691,
+        "p95_ms": 407.24
+      },
+      "turns": [
+        {
+          "best": "W2",
+          "discard": "W2",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 131,
+            "tile": "W2"
+          },
+          "first_correct": true,
+          "frame": 136,
+          "hand": true,
+          "illegal": false,
+          "landing": 142,
+          "look": false,
+          "meld": true,
+          "played": "W2",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B9",
+          "discard": "B9",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 199,
+            "tile": "B9"
+          },
+          "first_correct": true,
+          "frame": 206,
+          "hand": true,
+          "illegal": false,
+          "landing": 212,
+          "look": false,
+          "meld": true,
+          "played": "B9",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "W3",
+          "discard": "W3",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 294,
+            "tile": "W3"
+          },
+          "first_correct": true,
+          "frame": 298,
+          "hand": true,
+          "illegal": false,
+          "landing": 304,
+          "look": false,
+          "meld": true,
+          "played": "W3",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B4",
+          "discard": "B4",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 375,
+            "tile": "B4"
+          },
+          "first_correct": true,
+          "frame": 379,
+          "hand": true,
+          "illegal": false,
+          "landing": 384,
+          "look": false,
+          "meld": true,
+          "played": "B7",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B7",
+          "discard": "B7",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 473,
+            "tile": "B7"
+          },
+          "first_correct": true,
+          "frame": 476,
+          "hand": true,
+          "illegal": false,
+          "landing": 482,
+          "look": false,
+          "meld": true,
+          "played": "B7",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B4",
+          "discard": "B4",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 547,
+            "tile": "B4"
+          },
+          "first_correct": true,
+          "frame": 552,
+          "hand": true,
+          "illegal": false,
+          "landing": 557,
+          "look": false,
+          "meld": true,
+          "played": "W7",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B4",
+          "discard": "B4",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 629,
+            "tile": "B4"
+          },
+          "first_correct": true,
+          "frame": 631,
+          "hand": true,
+          "illegal": false,
+          "landing": 636,
+          "look": false,
+          "meld": true,
+          "played": "B4",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "W1",
+          "discard": "W1",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 708,
+            "tile": "W1"
+          },
+          "first_correct": true,
+          "frame": 712,
+          "hand": true,
+          "illegal": false,
+          "landing": 718,
+          "look": false,
+          "meld": true,
+          "played": "W1",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B3",
+          "discard": "B3",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 790,
+            "tile": "B3"
+          },
+          "first_correct": true,
+          "frame": 794,
+          "hand": true,
+          "illegal": false,
+          "landing": 800,
+          "look": false,
+          "meld": true,
+          "played": "B3",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "W2",
+          "discard": "W2",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 876,
+            "tile": "W2"
+          },
+          "first_correct": true,
+          "frame": 877,
+          "hand": true,
+          "illegal": false,
+          "landing": 883,
+          "look": false,
+          "meld": true,
+          "played": "W2",
+          "river": true,
+          "stale": false
+        }
+      ],
+      "video": "6e9260ca7e754aff75d99d84c414ddd676ba29cbe9202d087fcef922753f5c55"
+    },
+    {
+      "calls": [
+        {
+          "alerts": [
+            {
+              "calls": [
+                "PENG"
+              ],
+              "confidence": 0.9999943777392941,
+              "frame": 198,
+              "from_seat": 2,
+              "tile": "W9"
+            }
+          ],
+          "event_index": 25,
+          "exact": true,
+          "fp": false,
+          "from_seat": 2,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "PENG"
+          ],
+          "landing_frame": 196,
+          "latency": 2,
+          "legal_calls": [
+            "PENG"
+          ],
+          "tile": "W9",
+          "window_end_frame": 199
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI",
+                "PENG"
+              ],
+              "confidence": 0.9955761881852468,
+              "frame": 764,
+              "from_seat": 3,
+              "tile": "T5"
+            }
+          ],
+          "event_index": 81,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "PENG",
+            "CHI T4",
+            "CHI T5"
+          ],
+          "landing_frame": 763,
+          "latency": 1,
+          "legal_calls": [
+            "CHI",
+            "PENG"
+          ],
+          "tile": "T5",
+          "window_end_frame": 766
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "PENG"
+              ],
+              "confidence": 0.9998931810977423,
+              "frame": 825,
+              "from_seat": 2,
+              "tile": "W7"
+            }
+          ],
+          "event_index": 87,
+          "exact": true,
+          "fp": false,
+          "from_seat": 2,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "PENG"
+          ],
+          "landing_frame": 823,
+          "latency": 2,
+          "legal_calls": [
+            "PENG"
+          ],
+          "tile": "W7",
+          "window_end_frame": 826
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "HU"
+              ],
+              "confidence": 0.999962539606523,
+              "frame": 897,
+              "from_seat": 2,
+              "tile": "B5"
+            }
+          ],
+          "event_index": 93,
+          "exact": true,
+          "fp": false,
+          "from_seat": 2,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "HU"
+          ],
+          "landing_frame": 895,
+          "latency": 2,
+          "legal_calls": [
+            "HU"
+          ],
+          "tile": "B5",
+          "window_end_frame": 898
+        }
+      ],
+      "clip": "54e8b936b2af43ae",
+      "extra_calls": [],
+      "extra_plays": [],
+      "groups": [
+        {
+          "action": "PENG",
+          "cards": [
+            "W9",
+            "W9",
+            "W9"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -800,
+          "end": 217,
+          "event": 26,
+          "first": 213,
+          "frames_any_visibility": 4,
+          "frames_clear": 4,
+          "frames_group_clear": 4,
+          "seat": 0,
+          "source": 3,
+          "start": 200,
+          "stop": 221
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "B4",
+            "B5",
+            "B6"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -200,
+          "end": 754,
+          "event": 80,
+          "first": 753,
+          "frames_any_visibility": 24,
+          "frames_clear": 10,
+          "frames_group_clear": 10,
+          "seat": 3,
+          "source": 3,
+          "start": 736,
+          "stop": 778
+        },
+        {
+          "action": "PENG",
+          "cards": [
+            "W7",
+            "W7",
+            "W7"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -1000,
+          "end": 845,
+          "event": 88,
+          "first": 840,
+          "frames_any_visibility": 4,
+          "frames_clear": 4,
+          "frames_group_clear": 4,
+          "seat": 0,
+          "source": 3,
+          "start": 827,
+          "stop": 849
+        }
+      ],
+      "looks": [],
+      "name": "repeat",
+      "peak_mib": 597.44,
+      "prediction": "da0980a9e60f550f01390ffc65e6125aa0061ca1a65aad8bcd0dd75bf173536f",
+      "quality": {
+        "absent": 0,
+        "action_recall": 1.0,
+        "b10_all_comparable": 0.7,
+        "b10_all_turns": 0.7,
+        "b10_comparable": 10,
+        "b10_conditional": 1.0,
+        "by_action": {
+          "CHI": {
+            "eligible": 1,
+            "hits": 1
+          },
+          "GANG": {
+            "eligible": 0,
+            "hits": 0
+          },
+          "HU": {
+            "eligible": 1,
+            "hits": 1
+          },
+          "PENG": {
+            "eligible": 3,
+            "hits": 3
+          }
+        },
+        "emitted_comparable": 7,
+        "errors_with_followup": 9,
+        "exact": 0,
+        "exact_calls": 4,
+        "exact_next_turn": 0,
+        "extra_calls": 0,
+        "extra_plays": 0,
+        "false_calls": 0,
+        "false_rate": 0.0,
+        "first": 7,
+        "first_correct": 7,
+        "frames": 936,
+        "games": 1,
+        "hand": 7,
+        "hits": 4,
+        "illegal": 0,
+        "legal_comparable": 7,
+        "legal_coverage": 0.7,
+        "look_total": 0,
+        "look_turns": 0,
+        "max_consecutive_errors": 10,
+        "mean_ukeire_loss": 0.0,
+        "meld": 10,
+        "negatives": 24,
+        "no_shanten_loss": 7,
+        "no_shanten_loss_rate": 1.0,
+        "opportunities": 4,
+        "river": 0,
+        "set_recall": 1.0,
+        "stale": 0,
+        "turns": 10,
+        "wrong_actions_in_windows": 0
+      },
+      "recovery": [
+        {
+          "deadline": 156,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 152,
+            "tile": "B2"
+          },
+          "frames_to_rest": 1,
+          "full_reread": 163,
+          "glances": [],
+          "hand": true,
+          "landing": 161,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 200,
+          "restored": 162,
+          "target_clear": 3,
+          "target_seen": 7,
+          "turn": 1
+        },
+        {
+          "deadline": 300,
+          "exact": false,
+          "exact_next": false,
+          "first": null,
+          "frames_to_rest": null,
+          "full_reread": null,
+          "glances": [
+            0
+          ],
+          "hand": false,
+          "landing": 305,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 366,
+          "restored": null,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 3
+        },
+        {
+          "deadline": 376,
+          "exact": false,
+          "exact_next": false,
+          "first": null,
+          "frames_to_rest": 24,
+          "full_reread": 404,
+          "glances": [
+            1
+          ],
+          "hand": false,
+          "landing": 381,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 443,
+          "restored": 405,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 4
+        },
+        {
+          "deadline": 454,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 450,
+            "tile": "W8"
+          },
+          "frames_to_rest": 0,
+          "full_reread": 459,
+          "glances": [],
+          "hand": true,
+          "landing": 459,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 522,
+          "restored": 459,
+          "target_clear": 5,
+          "target_seen": 8,
+          "turn": 5
+        },
+        {
+          "deadline": 532,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 528,
+            "tile": "W5"
+          },
+          "frames_to_rest": 2,
+          "full_reread": 537,
+          "glances": [],
+          "hand": true,
+          "landing": 537,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 599,
+          "restored": 539,
+          "target_clear": 5,
+          "target_seen": 7,
+          "turn": 6
+        },
+        {
+          "deadline": 608,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 604,
+            "tile": "B9"
+          },
+          "frames_to_rest": 1,
+          "full_reread": 615,
+          "glances": [],
+          "hand": true,
+          "landing": 613,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 679,
+          "restored": 614,
+          "target_clear": 5,
+          "target_seen": 7,
+          "turn": 7
+        },
+        {
+          "deadline": 689,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 684,
+            "tile": "B9"
+          },
+          "frames_to_rest": 0,
+          "full_reread": 696,
+          "glances": [],
+          "hand": true,
+          "landing": 695,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 767,
+          "restored": 695,
+          "target_clear": 5,
+          "target_seen": 7,
+          "turn": 8
+        },
+        {
+          "deadline": 777,
+          "exact": false,
+          "exact_next": false,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 786,
+          "glances": [
+            2
+          ],
+          "hand": false,
+          "landing": 783,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 827,
+          "restored": 783,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 9
+        }
+      ],
+      "repairs": [],
+      "timing": {
+        "max_ms": 1263.1,
+        "mean_ms": 430.54,
+        "n": 936,
+        "over_200": 920,
+        "p95_ms": 705.93
+      },
+      "turns": [
+        {
+          "best": "B2",
+          "discard": "B2",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 152,
+            "tile": "B2"
+          },
+          "first_correct": true,
+          "frame": 156,
+          "hand": true,
+          "illegal": false,
+          "landing": 161,
+          "look": false,
+          "meld": true,
+          "played": "B2",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "T8",
+          "discard": "T8",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 213,
+            "tile": "T8"
+          },
+          "first_correct": true,
+          "frame": 220,
+          "hand": true,
+          "illegal": false,
+          "landing": 226,
+          "look": false,
+          "meld": true,
+          "played": "T8",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "B7",
+          "discard": null,
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 300,
+          "hand": false,
+          "illegal": false,
+          "landing": 305,
+          "look": false,
+          "meld": true,
+          "played": "B7",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "B3",
+          "discard": null,
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 376,
+          "hand": false,
+          "illegal": false,
+          "landing": 381,
+          "look": false,
+          "meld": true,
+          "played": "B3",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "W8",
+          "discard": "W8",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 450,
+            "tile": "W8"
+          },
+          "first_correct": true,
+          "frame": 454,
+          "hand": true,
+          "illegal": false,
+          "landing": 459,
+          "look": false,
+          "meld": true,
+          "played": "W8",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "W5",
+          "discard": "W5",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 528,
+            "tile": "W5"
+          },
+          "first_correct": true,
+          "frame": 532,
+          "hand": true,
+          "illegal": false,
+          "landing": 537,
+          "look": false,
+          "meld": true,
+          "played": "W5",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "B9",
+          "discard": "B9",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 604,
+            "tile": "B9"
+          },
+          "first_correct": true,
+          "frame": 608,
+          "hand": true,
+          "illegal": false,
+          "landing": 613,
+          "look": false,
+          "meld": true,
+          "played": "B9",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "B9",
+          "discard": "B9",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 684,
+            "tile": "B9"
+          },
+          "first_correct": true,
+          "frame": 689,
+          "hand": true,
+          "illegal": false,
+          "landing": 695,
+          "look": false,
+          "meld": true,
+          "played": "B9",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "W8",
+          "discard": null,
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 777,
+          "hand": false,
+          "illegal": false,
+          "landing": 783,
+          "look": false,
+          "meld": true,
+          "played": "W8",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "W4",
+          "discard": "W4",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 840,
+            "tile": "W4"
+          },
+          "first_correct": true,
+          "frame": 848,
+          "hand": true,
+          "illegal": false,
+          "landing": 853,
+          "look": false,
+          "meld": true,
+          "played": "W4",
+          "river": false,
+          "stale": false
+        }
+      ],
+      "video": "2837cdfeab5d1b7dbbe98a88c178fc058e45321b252e0a5933909a7568a4002e"
+    },
+    {
+      "calls": [
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI"
+              ],
+              "confidence": 0.9939498098927183,
+              "frame": 169,
+              "from_seat": 3,
+              "tile": "T9"
+            }
+          ],
+          "event_index": 21,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "CHI T8"
+          ],
+          "landing_frame": 169,
+          "latency": 0,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "T9",
+          "window_end_frame": 172
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI"
+              ],
+              "confidence": 0.9963463927755414,
+              "frame": 326,
+              "from_seat": 3,
+              "tile": "T8"
+            }
+          ],
+          "event_index": 37,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "CHI T8"
+          ],
+          "landing_frame": 326,
+          "latency": 0,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "T8",
+          "window_end_frame": 329
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI"
+              ],
+              "confidence": 0.9974287992401365,
+              "frame": 545,
+              "from_seat": 3,
+              "tile": "B3"
+            }
+          ],
+          "event_index": 57,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "CHI B2",
+            "CHI B3"
+          ],
+          "landing_frame": 545,
+          "latency": 0,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "B3",
+          "window_end_frame": 547
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI"
+              ],
+              "confidence": 0.9966953494250719,
+              "frame": 630,
+              "from_seat": 3,
+              "tile": "B7"
+            }
+          ],
+          "event_index": 65,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "CHI B7"
+          ],
+          "landing_frame": 630,
+          "latency": 0,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "B7",
+          "window_end_frame": 633
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI"
+              ],
+              "confidence": 0.9929488162133965,
+              "frame": 867,
+              "from_seat": 3,
+              "tile": "W8"
+            }
+          ],
+          "event_index": 89,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "CHI W7"
+          ],
+          "landing_frame": 866,
+          "latency": 1,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "W8",
+          "window_end_frame": 869
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI"
+              ],
+              "confidence": 0.9947205586452452,
+              "frame": 944,
+              "from_seat": 3,
+              "tile": "T7"
+            }
+          ],
+          "event_index": 97,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "CHI T8"
+          ],
+          "landing_frame": 944,
+          "latency": 0,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "T7",
+          "window_end_frame": 946
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI"
+              ],
+              "confidence": 0.9947018721716032,
+              "frame": 1101,
+              "from_seat": 3,
+              "tile": "W8"
+            }
+          ],
+          "event_index": 113,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "CHI W7"
+          ],
+          "landing_frame": 1101,
+          "latency": 0,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "W8",
+          "window_end_frame": 1104
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI",
+                "GANG",
+                "PENG"
+              ],
+              "confidence": 0.997072169608336,
+              "frame": 1181,
+              "from_seat": 3,
+              "tile": "W7"
+            }
+          ],
+          "event_index": 121,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "PENG",
+            "BU W7",
+            "OPEN W7",
+            "CHI W6"
+          ],
+          "landing_frame": 1180,
+          "latency": 1,
+          "legal_calls": [
+            "CHI",
+            "GANG",
+            "PENG"
+          ],
+          "tile": "W7",
+          "window_end_frame": 1183
+        }
+      ],
+      "clip": "9811fc10c59a4136",
+      "extra_calls": [],
+      "extra_plays": [
+        {
+          "duration": 5,
+          "kind": "play",
+          "start": 1206,
+          "tile": "W4"
+        }
+      ],
+      "groups": [
+        {
+          "action": "PENG",
+          "cards": [
+            "T8",
+            "T8",
+            "T8"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -400,
+          "end": 348,
+          "event": 38,
+          "first": 346,
+          "frames_any_visibility": 45,
+          "frames_clear": 16,
+          "frames_group_clear": 16,
+          "seat": 2,
+          "source": 1,
+          "start": 330,
+          "stop": 393
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "B1",
+            "B2",
+            "B3"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -400,
+          "end": 496,
+          "event": 52,
+          "first": 494,
+          "frames_any_visibility": 25,
+          "frames_clear": 15,
+          "frames_group_clear": 15,
+          "seat": 1,
+          "source": 2,
+          "start": 481,
+          "stop": 570
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "B2",
+            "B3",
+            "B4"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -800,
+          "end": 566,
+          "event": 58,
+          "first": 562,
+          "frames_any_visibility": 4,
+          "frames_clear": 4,
+          "frames_group_clear": 4,
+          "seat": 0,
+          "source": 1,
+          "start": 548,
+          "stop": 570
+        },
+        {
+          "action": "BU",
+          "cards": [
+            "W7",
+            "W7",
+            "W7",
+            "W7"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": 200,
+          "end": 1207,
+          "event": 122,
+          "first": 1208,
+          "frames_any_visibility": 15,
+          "frames_clear": 15,
+          "frames_group_clear": 15,
+          "seat": 0,
+          "source": 1,
+          "start": 1184,
+          "stop": 1222
+        }
+      ],
+      "looks": [
+        386,
+        1046
+      ],
+      "name": "claimed",
+      "peak_mib": 538.81,
+      "prediction": "511a8af36a4243997d7c929522c61b30fb147cdf79d45fd2f79d08c07a11cacd",
+      "quality": {
+        "absent": 0,
+        "action_recall": 1.0,
+        "b10_all_comparable": 0.91667,
+        "b10_all_turns": 0.78571,
+        "b10_comparable": 12,
+        "b10_conditional": 1.0,
+        "by_action": {
+          "CHI": {
+            "eligible": 8,
+            "hits": 8
+          },
+          "GANG": {
+            "eligible": 1,
+            "hits": 1
+          },
+          "HU": {
+            "eligible": 0,
+            "hits": 0
+          },
+          "PENG": {
+            "eligible": 1,
+            "hits": 1
+          }
+        },
+        "emitted_comparable": 11,
+        "errors_with_followup": 13,
+        "exact": 0,
+        "exact_calls": 8,
+        "exact_next_turn": 0,
+        "extra_calls": 0,
+        "extra_plays": 1,
+        "false_calls": 0,
+        "false_rate": 0.0,
+        "first": 11,
+        "first_correct": 11,
+        "frames": 1327,
+        "games": 1,
+        "hand": 13,
+        "hits": 8,
+        "illegal": 0,
+        "legal_comparable": 11,
+        "legal_coverage": 0.78571,
+        "look_total": 2,
+        "look_turns": 1,
+        "max_consecutive_errors": 14,
+        "mean_ukeire_loss": 0.0,
+        "meld": 14,
+        "negatives": 35,
+        "no_shanten_loss": 11,
+        "no_shanten_loss_rate": 1.0,
+        "opportunities": 8,
+        "river": 0,
+        "set_recall": 1.0,
+        "stale": 0,
+        "turns": 14,
+        "wrong_actions_in_windows": 0
+      },
+      "recovery": [
+        {
+          "deadline": 183,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 178,
+            "tile": "T1"
+          },
+          "frames_to_rest": 1,
+          "full_reread": 190,
+          "glances": [],
+          "hand": true,
+          "landing": 188,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 252,
+          "restored": 189,
+          "target_clear": 2,
+          "target_seen": 7,
+          "turn": 1
+        },
+        {
+          "deadline": 263,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 257,
+            "tile": "W9"
+          },
+          "frames_to_rest": 1,
+          "full_reread": 270,
+          "glances": [],
+          "hand": true,
+          "landing": 268,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 381,
+          "restored": 269,
+          "target_clear": 2,
+          "target_seen": 9,
+          "turn": 2
+        },
+        {
+          "deadline": 392,
+          "exact": false,
+          "exact_next": false,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 400,
+          "glances": [],
+          "hand": false,
+          "landing": 398,
+          "look": true,
+          "next_exact": null,
+          "rest_before": 463,
+          "restored": 400,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 3
+        },
+        {
+          "deadline": 472,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 468,
+            "tile": "B8"
+          },
+          "frames_to_rest": 1,
+          "full_reread": 479,
+          "glances": [],
+          "hand": true,
+          "landing": 477,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 548,
+          "restored": 478,
+          "target_clear": 4,
+          "target_seen": 7,
+          "turn": 4
+        },
+        {
+          "deadline": 644,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 640,
+            "tile": "B3"
+          },
+          "frames_to_rest": 0,
+          "full_reread": 649,
+          "glances": [],
+          "hand": true,
+          "landing": 649,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 713,
+          "restored": 649,
+          "target_clear": 2,
+          "target_seen": 8,
+          "turn": 6
+        },
+        {
+          "deadline": 722,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 718,
+            "tile": "B6"
+          },
+          "frames_to_rest": 1,
+          "full_reread": 729,
+          "glances": [],
+          "hand": true,
+          "landing": 728,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 790,
+          "restored": 729,
+          "target_clear": 1,
+          "target_seen": 6,
+          "turn": 7
+        },
+        {
+          "deadline": 800,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 797,
+            "tile": "B8"
+          },
+          "frames_to_rest": 1,
+          "full_reread": 807,
+          "glances": [],
+          "hand": true,
+          "landing": 805,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 870,
+          "restored": 806,
+          "target_clear": 3,
+          "target_seen": 7,
+          "turn": 8
+        },
+        {
+          "deadline": 881,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 876,
+            "tile": "T9"
+          },
+          "frames_to_rest": 1,
+          "full_reread": 888,
+          "glances": [],
+          "hand": true,
+          "landing": 886,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 947,
+          "restored": 887,
+          "target_clear": 2,
+          "target_seen": 8,
+          "turn": 9
+        },
+        {
+          "deadline": 958,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 954,
+            "tile": "T3"
+          },
+          "frames_to_rest": 4,
+          "full_reread": null,
+          "glances": [],
+          "hand": true,
+          "landing": 963,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 1023,
+          "restored": 967,
+          "target_clear": 1,
+          "target_seen": 8,
+          "turn": 10
+        },
+        {
+          "deadline": 1033,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 1029,
+            "tile": "B7"
+          },
+          "frames_to_rest": 0,
+          "full_reread": 1040,
+          "glances": [],
+          "hand": true,
+          "landing": 1039,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 1105,
+          "restored": 1039,
+          "target_clear": 1,
+          "target_seen": 7,
+          "turn": 11
+        },
+        {
+          "deadline": 1116,
+          "exact": false,
+          "exact_next": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 1111,
+            "tile": "T7"
+          },
+          "frames_to_rest": 1,
+          "full_reread": 1123,
+          "glances": [],
+          "hand": true,
+          "landing": 1121,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 1184,
+          "restored": 1122,
+          "target_clear": 2,
+          "target_seen": 8,
+          "turn": 12
+        },
+        {
+          "deadline": 1221,
+          "exact": false,
+          "exact_next": false,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 1229,
+          "glances": [],
+          "hand": true,
+          "landing": 1227,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 1291,
+          "restored": 1227,
+          "target_clear": 1,
+          "target_seen": 7,
+          "turn": 13
+        },
+        {
+          "deadline": 1303,
+          "exact": false,
+          "exact_next": null,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 1310,
+          "glances": [],
+          "hand": true,
+          "landing": 1309,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 1327,
+          "restored": 1309,
+          "target_clear": 0,
+          "target_seen": 8,
+          "turn": 14
+        }
+      ],
+      "repairs": [],
+      "timing": {
+        "max_ms": 796.4,
+        "mean_ms": 352.31,
+        "n": 1327,
+        "over_200": 1242,
+        "p95_ms": 533.69
+      },
+      "turns": [
+        {
+          "best": "T1",
+          "discard": "T1",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 178,
+            "tile": "T1"
+          },
+          "first_correct": true,
+          "frame": 183,
+          "hand": true,
+          "illegal": false,
+          "landing": 188,
+          "look": false,
+          "meld": true,
+          "played": "T1",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "W9",
+          "discard": "W9",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 257,
+            "tile": "W9"
+          },
+          "first_correct": true,
+          "frame": 263,
+          "hand": true,
+          "illegal": false,
+          "landing": 268,
+          "look": false,
+          "meld": true,
+          "played": "W9",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "T4",
+          "discard": null,
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 392,
+          "hand": false,
+          "illegal": false,
+          "landing": 398,
+          "look": true,
+          "meld": true,
+          "played": "T4",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "B8",
+          "discard": "B8",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 468,
+            "tile": "B8"
+          },
+          "first_correct": true,
+          "frame": 472,
+          "hand": true,
+          "illegal": false,
+          "landing": 477,
+          "look": false,
+          "meld": true,
+          "played": "B1",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "B1",
+          "discard": "B1",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 562,
+            "tile": "B1"
+          },
+          "first_correct": true,
+          "frame": 569,
+          "hand": true,
+          "illegal": false,
+          "landing": 574,
+          "look": false,
+          "meld": true,
+          "played": "B1",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "B3",
+          "discard": "B3",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 640,
+            "tile": "B3"
+          },
+          "first_correct": true,
+          "frame": 644,
+          "hand": true,
+          "illegal": false,
+          "landing": 649,
+          "look": false,
+          "meld": true,
+          "played": "B3",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "B6",
+          "discard": "B6",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 718,
+            "tile": "B6"
+          },
+          "first_correct": true,
+          "frame": 722,
+          "hand": true,
+          "illegal": false,
+          "landing": 728,
+          "look": false,
+          "meld": true,
+          "played": "B6",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "B8",
+          "discard": "B8",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 797,
+            "tile": "B8"
+          },
+          "first_correct": true,
+          "frame": 800,
+          "hand": true,
+          "illegal": false,
+          "landing": 805,
+          "look": false,
+          "meld": true,
+          "played": "B8",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "T9",
+          "discard": "T9",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 876,
+            "tile": "T9"
+          },
+          "first_correct": true,
+          "frame": 881,
+          "hand": true,
+          "illegal": false,
+          "landing": 886,
+          "look": false,
+          "meld": true,
+          "played": "T9",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "T3",
+          "discard": "T3",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 954,
+            "tile": "T3"
+          },
+          "first_correct": true,
+          "frame": 958,
+          "hand": true,
+          "illegal": false,
+          "landing": 963,
+          "look": false,
+          "meld": true,
+          "played": "T3",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "B7",
+          "discard": "B7",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 1029,
+            "tile": "B7"
+          },
+          "first_correct": true,
+          "frame": 1033,
+          "hand": true,
+          "illegal": false,
+          "landing": 1039,
+          "look": false,
+          "meld": true,
+          "played": "B7",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "T7",
+          "discard": "T7",
+          "exact": false,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 1111,
+            "tile": "T7"
+          },
+          "first_correct": true,
+          "frame": 1116,
+          "hand": true,
+          "illegal": false,
+          "landing": 1121,
+          "look": false,
+          "meld": true,
+          "played": "T7",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": null,
+          "discard": null,
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 1221,
+          "hand": true,
+          "illegal": false,
+          "landing": 1227,
+          "look": false,
+          "meld": true,
+          "played": "B6",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": null,
+          "discard": null,
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 1303,
+          "hand": true,
+          "illegal": false,
+          "landing": 1309,
+          "look": false,
+          "meld": true,
+          "played": "T9",
+          "river": false,
+          "stale": false
+        }
+      ],
+      "video": "a6eb05ac1e3c57f8a6643f8918918120d154c61d9124d811f010772c544df222"
+    },
+    {
+      "calls": [
+        {
+          "alerts": [
+            {
+              "calls": [
+                "PENG"
+              ],
+              "confidence": 0.9949574910974032,
+              "frame": 228,
+              "from_seat": 1,
+              "tile": "W9"
+            }
+          ],
+          "event_index": 27,
+          "exact": true,
+          "fp": false,
+          "from_seat": 1,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "PENG"
+          ],
+          "landing_frame": 227,
+          "latency": 1,
+          "legal_calls": [
+            "PENG"
+          ],
+          "tile": "W9",
+          "window_end_frame": 231
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI"
+              ],
+              "confidence": 0.9951216836285971,
+              "frame": 410,
+              "from_seat": 3,
+              "tile": "T9"
+            }
+          ],
+          "event_index": 43,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "CHI T8"
+          ],
+          "landing_frame": 410,
+          "latency": 0,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "T9",
+          "window_end_frame": 412
+        },
+        {
+          "alerts": [],
+          "event_index": 65,
+          "exact": false,
+          "fp": false,
+          "from_seat": 3,
+          "hit": false,
+          "judge_legal": [
+            "PASS",
+            "CHI B7"
+          ],
+          "landing_frame": 659,
+          "latency": null,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "B8",
+          "window_end_frame": 662
+        }
+      ],
+      "clip": "0f59d142b1e94cee",
+      "extra_calls": [],
+      "extra_plays": [
+        {
+          "duration": 5,
+          "kind": "play",
+          "start": 550,
+          "tile": "T1"
+        }
+      ],
+      "groups": [
+        {
+          "action": "PENG",
+          "cards": [
+            "W9",
+            "W9",
+            "W9"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -600,
+          "end": 249,
+          "event": 28,
+          "first": 246,
+          "frames_any_visibility": 4,
+          "frames_clear": 3,
+          "frames_group_clear": 3,
+          "seat": 0,
+          "source": 0,
+          "start": 232,
+          "stop": 253
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "B1",
+            "B2",
+            "B3"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -400,
+          "end": 299,
+          "event": 32,
+          "first": 297,
+          "frames_any_visibility": 34,
+          "frames_clear": 0,
+          "frames_group_clear": 0,
+          "seat": 2,
+          "source": 0,
+          "start": 282,
+          "stop": 345
+        },
+        {
+          "action": "PENG",
+          "cards": [
+            "T9",
+            "T9",
+            "T9"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -1200,
+          "end": 430,
+          "event": 44,
+          "first": 424,
+          "frames_any_visibility": 26,
+          "frames_clear": 0,
+          "frames_group_clear": 0,
+          "seat": 2,
+          "source": 2,
+          "start": 413,
+          "stop": 476
+        },
+        {
+          "action": "BU",
+          "cards": [
+            "T4",
+            "T4",
+            "T4",
+            "T4"
+          ],
+          "correct_at_stop": false,
+          "delta_ms": null,
+          "end": 578,
+          "event": 57,
+          "first": null,
+          "frames_any_visibility": 14,
+          "frames_clear": 14,
+          "frames_group_clear": 14,
+          "seat": 0,
+          "source": 3,
+          "start": 554,
+          "stop": 592
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "B6",
+            "B7",
+            "B8"
+          ],
+          "correct_at_stop": false,
+          "delta_ms": null,
+          "end": 682,
+          "event": 66,
+          "first": null,
+          "frames_any_visibility": 5,
+          "frames_clear": 0,
+          "frames_group_clear": 0,
+          "seat": 0,
+          "source": 2,
+          "start": 663,
+          "stop": 687
+        }
+      ],
+      "looks": [
+        337
+      ],
+      "name": "concealed",
+      "peak_mib": 530.17,
+      "prediction": "34a84a0e1517bf193d4b1842e775bd4aaf34ca37f1d5ca06734e094a1c034cdb",
+      "quality": {
+        "absent": 0,
+        "action_recall": 0.66667,
+        "b10_all_comparable": 0.75,
+        "b10_all_turns": 0.5,
+        "b10_comparable": 4,
+        "b10_conditional": 1.0,
+        "by_action": {
+          "CHI": {
+            "eligible": 2,
+            "hits": 1
+          },
+          "GANG": {
+            "eligible": 0,
+            "hits": 0
+          },
+          "HU": {
+            "eligible": 0,
+            "hits": 0
+          },
+          "PENG": {
+            "eligible": 1,
+            "hits": 1
+          }
+        },
+        "emitted_comparable": 3,
+        "errors_with_followup": 2,
+        "exact": 3,
+        "exact_calls": 2,
+        "exact_next_turn": 1,
+        "extra_calls": 0,
+        "extra_plays": 1,
+        "false_calls": 0,
+        "false_rate": 0.0,
+        "first": 3,
+        "first_correct": 3,
+        "frames": 753,
+        "games": 1,
+        "hand": 3,
+        "hits": 2,
+        "illegal": 0,
+        "legal_comparable": 3,
+        "legal_coverage": 0.5,
+        "look_total": 1,
+        "look_turns": 1,
+        "max_consecutive_errors": 2,
+        "mean_ukeire_loss": 0.0,
+        "meld": 4,
+        "negatives": 16,
+        "no_shanten_loss": 3,
+        "no_shanten_loss_rate": 1.0,
+        "opportunities": 3,
+        "river": 5,
+        "set_recall": 0.66667,
+        "stale": 0,
+        "turns": 6,
+        "wrong_actions_in_windows": 0
+      },
+      "recovery": [
+        {
+          "deadline": 344,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 34,
+          "full_reread": 384,
+          "glances": [],
+          "hand": false,
+          "landing": 350,
+          "look": true,
+          "next_exact": 475,
+          "rest_before": 464,
+          "restored": 384,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 3
+        },
+        {
+          "deadline": 591,
+          "exact": false,
+          "exact_next": false,
+          "first": null,
+          "frames_to_rest": null,
+          "full_reread": 599,
+          "glances": [],
+          "hand": false,
+          "landing": 598,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 663,
+          "restored": null,
+          "target_clear": 5,
+          "target_seen": 6,
+          "turn": 5
+        }
+      ],
+      "repairs": [],
+      "timing": {
+        "max_ms": 994.5,
+        "mean_ms": 370.18,
+        "n": 753,
+        "over_200": 660,
+        "p95_ms": 654.84
+      },
+      "turns": [
+        {
+          "best": "W1",
+          "discard": "W1",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 197,
+            "tile": "W1"
+          },
+          "first_correct": true,
+          "frame": 200,
+          "hand": true,
+          "illegal": false,
+          "landing": 206,
+          "look": false,
+          "meld": true,
+          "played": "W1",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B1",
+          "discard": "B1",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 246,
+            "tile": "B1"
+          },
+          "first_correct": true,
+          "frame": 252,
+          "hand": true,
+          "illegal": false,
+          "landing": 258,
+          "look": false,
+          "meld": true,
+          "played": "B1",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "W1",
+          "discard": null,
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 344,
+          "hand": false,
+          "illegal": false,
+          "landing": 350,
+          "look": true,
+          "meld": true,
+          "played": "W1",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B4",
+          "discard": "B4",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 470,
+            "tile": "B4"
+          },
+          "first_correct": true,
+          "frame": 475,
+          "hand": true,
+          "illegal": false,
+          "landing": 481,
+          "look": false,
+          "meld": true,
+          "played": "B4",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": null,
+          "discard": "T1",
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 591,
+          "hand": false,
+          "illegal": false,
+          "landing": 598,
+          "look": false,
+          "meld": false,
+          "played": "W2",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": null,
+          "discard": null,
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 686,
+          "hand": false,
+          "illegal": false,
+          "landing": 692,
+          "look": false,
+          "meld": false,
+          "played": "B6",
+          "river": false,
+          "stale": false
+        }
+      ],
+      "video": "f2630919375b75806cd2d7c4b39e3d0c56d2a74cb0261f0ad8403009bf04b3d6"
+    },
+    {
+      "calls": [
+        {
+          "alerts": [
+            {
+              "calls": [
+                "PENG"
+              ],
+              "confidence": 0.9974448672152012,
+              "frame": 161,
+              "from_seat": 1,
+              "tile": "W1"
+            }
+          ],
+          "event_index": 21,
+          "exact": true,
+          "fp": false,
+          "from_seat": 1,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "PENG"
+          ],
+          "landing_frame": 160,
+          "latency": 1,
+          "legal_calls": [
+            "PENG"
+          ],
+          "tile": "W1",
+          "window_end_frame": 163
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "CHI"
+              ],
+              "confidence": 0.9947078025577429,
+              "frame": 258,
+              "from_seat": 3,
+              "tile": "W2"
+            }
+          ],
+          "event_index": 29,
+          "exact": true,
+          "fp": false,
+          "from_seat": 3,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "CHI W3"
+          ],
+          "landing_frame": 257,
+          "latency": 1,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "W2",
+          "window_end_frame": 260
+        },
+        {
+          "alerts": [
+            {
+              "calls": [
+                "PENG"
+              ],
+              "confidence": 0.9902029800565297,
+              "frame": 319,
+              "from_seat": 2,
+              "tile": "B9"
+            }
+          ],
+          "event_index": 35,
+          "exact": true,
+          "fp": false,
+          "from_seat": 2,
+          "hit": true,
+          "judge_legal": [
+            "PASS",
+            "PENG"
+          ],
+          "landing_frame": 319,
+          "latency": 0,
+          "legal_calls": [
+            "PENG"
+          ],
+          "tile": "B9",
+          "window_end_frame": 322
+        },
+        {
+          "alerts": [],
+          "event_index": 74,
+          "exact": false,
+          "fp": false,
+          "from_seat": 3,
+          "hit": false,
+          "judge_legal": [
+            "PASS",
+            "CHI W7"
+          ],
+          "landing_frame": 757,
+          "latency": null,
+          "legal_calls": [
+            "CHI"
+          ],
+          "tile": "W8",
+          "window_end_frame": 759
+        }
+      ],
+      "clip": "f43ae49373a44ba6",
+      "extra_calls": [],
+      "extra_plays": [
+        {
+          "duration": 5,
+          "kind": "play",
+          "start": 346,
+          "tile": "B7"
+        },
+        {
+          "duration": 5,
+          "kind": "play",
+          "start": 660,
+          "tile": "B9"
+        }
+      ],
+      "groups": [
+        {
+          "action": "PENG",
+          "cards": [
+            "W1",
+            "W1",
+            "W1"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -2400,
+          "end": 182,
+          "event": 22,
+          "first": 170,
+          "frames_any_visibility": 4,
+          "frames_clear": 4,
+          "frames_group_clear": 4,
+          "seat": 0,
+          "source": 1,
+          "start": 164,
+          "stop": 186
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "T5",
+            "T6",
+            "T7"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -400,
+          "end": 231,
+          "event": 26,
+          "first": 229,
+          "frames_any_visibility": 23,
+          "frames_clear": 0,
+          "frames_group_clear": 0,
+          "seat": 2,
+          "source": 1,
+          "start": 214,
+          "stop": 273
+        },
+        {
+          "action": "PENG",
+          "cards": [
+            "B9",
+            "B9",
+            "B9"
+          ],
+          "correct_at_stop": false,
+          "delta_ms": null,
+          "end": 340,
+          "event": 36,
+          "first": null,
+          "frames_any_visibility": 5,
+          "frames_clear": 5,
+          "frames_group_clear": 5,
+          "seat": 0,
+          "source": 2,
+          "start": 323,
+          "stop": 345
+        },
+        {
+          "action": "PENG",
+          "cards": [
+            "B7",
+            "B7",
+            "B7"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -1400,
+          "end": 372,
+          "event": 38,
+          "first": 365,
+          "frames_any_visibility": 20,
+          "frames_clear": 17,
+          "frames_group_clear": 17,
+          "seat": 1,
+          "source": 0,
+          "start": 353,
+          "stop": 403
+        },
+        {
+          "action": "PENG",
+          "cards": [
+            "T4",
+            "T4",
+            "T4"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -1400,
+          "end": 420,
+          "event": 42,
+          "first": 413,
+          "frames_any_visibility": 41,
+          "frames_clear": 40,
+          "frames_group_clear": 40,
+          "seat": 1,
+          "source": 2,
+          "start": 403,
+          "stop": 484
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "T1",
+            "T2",
+            "T3"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": 0,
+          "end": 634,
+          "event": 62,
+          "first": 634,
+          "frames_any_visibility": 46,
+          "frames_clear": 1,
+          "frames_group_clear": 1,
+          "seat": 3,
+          "source": 2,
+          "start": 616,
+          "stop": 687
+        },
+        {
+          "action": "UPGRADE",
+          "cards": [
+            "B9",
+            "B9",
+            "B9",
+            "B9"
+          ],
+          "correct_at_stop": false,
+          "delta_ms": null,
+          "end": 672,
+          "event": 66,
+          "first": null,
+          "frames_any_visibility": 12,
+          "frames_clear": 11,
+          "frames_group_clear": 11,
+          "seat": 0,
+          "source": null,
+          "start": 666,
+          "stop": 687
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "W3",
+            "W4",
+            "W5"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": -200,
+          "end": 730,
+          "event": 71,
+          "first": 729,
+          "frames_any_visibility": 34,
+          "frames_clear": 8,
+          "frames_group_clear": 8,
+          "seat": 2,
+          "source": 1,
+          "start": 713,
+          "stop": 782
+        },
+        {
+          "action": "CHI",
+          "cards": [
+            "W6",
+            "W7",
+            "W8"
+          ],
+          "correct_at_stop": false,
+          "delta_ms": null,
+          "end": 778,
+          "event": 75,
+          "first": null,
+          "frames_any_visibility": 4,
+          "frames_clear": 0,
+          "frames_group_clear": 0,
+          "seat": 0,
+          "source": 3,
+          "start": 760,
+          "stop": 782
+        },
+        {
+          "action": "UPGRADE",
+          "cards": [
+            "B7",
+            "B7",
+            "B7",
+            "B7"
+          ],
+          "correct_at_stop": true,
+          "delta_ms": 200,
+          "end": 814,
+          "event": 79,
+          "first": 815,
+          "frames_any_visibility": 92,
+          "frames_clear": 91,
+          "frames_group_clear": 70,
+          "seat": 1,
+          "source": null,
+          "start": 809,
+          "stop": 925
+        }
+      ],
+      "looks": [
+        651
+      ],
+      "name": "upgrade",
+      "peak_mib": 516.28,
+      "prediction": "29f7b0427bce5441d8c15022a6449e4fa6b377cc82a159b1c4655fa999f90ced",
+      "quality": {
+        "absent": 1,
+        "action_recall": 0.75,
+        "b10_all_comparable": 0.83333,
+        "b10_all_turns": 0.625,
+        "b10_comparable": 6,
+        "b10_conditional": 1.0,
+        "by_action": {
+          "CHI": {
+            "eligible": 2,
+            "hits": 1
+          },
+          "GANG": {
+            "eligible": 0,
+            "hits": 0
+          },
+          "HU": {
+            "eligible": 0,
+            "hits": 0
+          },
+          "PENG": {
+            "eligible": 2,
+            "hits": 2
+          }
+        },
+        "emitted_comparable": 5,
+        "errors_with_followup": 2,
+        "exact": 5,
+        "exact_calls": 3,
+        "exact_next_turn": 1,
+        "extra_calls": 0,
+        "extra_plays": 2,
+        "false_calls": 0,
+        "false_rate": 0.0,
+        "first": 5,
+        "first_correct": 5,
+        "frames": 925,
+        "games": 1,
+        "hand": 6,
+        "hits": 3,
+        "illegal": 0,
+        "legal_comparable": 5,
+        "legal_coverage": 0.625,
+        "look_total": 1,
+        "look_turns": 0,
+        "max_consecutive_errors": 2,
+        "mean_ukeire_loss": 0.0,
+        "meld": 5,
+        "negatives": 19,
+        "no_shanten_loss": 5,
+        "no_shanten_loss_rate": 1.0,
+        "opportunities": 4,
+        "river": 6,
+        "set_recall": 0.75,
+        "stale": 0,
+        "turns": 8,
+        "wrong_actions_in_windows": 0
+      },
+      "recovery": [
+        {
+          "deadline": 686,
+          "exact": false,
+          "exact_next": false,
+          "first": null,
+          "frames_to_rest": 4,
+          "full_reread": 695,
+          "glances": [],
+          "hand": true,
+          "landing": 691,
+          "look": false,
+          "next_exact": null,
+          "rest_before": 760,
+          "restored": 695,
+          "target_clear": 2,
+          "target_seen": 7,
+          "turn": 7
+        }
+      ],
+      "repairs": [],
+      "timing": {
+        "max_ms": 892.9,
+        "mean_ms": 377.64,
+        "n": 925,
+        "over_200": 907,
+        "p95_ms": 599.68
+      },
+      "turns": [
+        {
+          "best": "T2",
+          "discard": "T2",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 131,
+            "tile": "T2"
+          },
+          "first_correct": true,
+          "frame": 135,
+          "hand": true,
+          "illegal": false,
+          "landing": 140,
+          "look": false,
+          "meld": true,
+          "played": "T2",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B4",
+          "discard": "B4",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 170,
+            "tile": "B4"
+          },
+          "first_correct": true,
+          "frame": 185,
+          "hand": true,
+          "illegal": false,
+          "landing": 190,
+          "look": false,
+          "meld": true,
+          "played": "B4",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B4",
+          "discard": "B4",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 267,
+            "tile": "B4"
+          },
+          "first_correct": true,
+          "frame": 272,
+          "hand": true,
+          "illegal": false,
+          "landing": 278,
+          "look": false,
+          "meld": true,
+          "played": "B4",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "B7",
+          "discard": null,
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 344,
+          "hand": false,
+          "illegal": false,
+          "landing": 350,
+          "look": false,
+          "meld": false,
+          "played": "B7",
+          "river": false,
+          "stale": false
+        },
+        {
+          "best": "T1",
+          "discard": "T1",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 479,
+            "tile": "T1"
+          },
+          "first_correct": true,
+          "frame": 483,
+          "hand": true,
+          "illegal": false,
+          "landing": 489,
+          "look": false,
+          "meld": true,
+          "played": "T1",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": "T2",
+          "discard": "T2",
+          "exact": true,
+          "first": {
+            "duration": 5,
+            "kind": "play",
+            "start": 562,
+            "tile": "T2"
+          },
+          "first_correct": true,
+          "frame": 566,
+          "hand": true,
+          "illegal": false,
+          "landing": 572,
+          "look": false,
+          "meld": true,
+          "played": "T2",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": null,
+          "discard": "B5",
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 686,
+          "hand": true,
+          "illegal": false,
+          "landing": 691,
+          "look": false,
+          "meld": false,
+          "played": "B5",
+          "river": true,
+          "stale": false
+        },
+        {
+          "best": null,
+          "discard": null,
+          "exact": false,
+          "first": null,
+          "first_correct": false,
+          "frame": 781,
+          "hand": false,
+          "illegal": false,
+          "landing": 787,
+          "look": false,
+          "meld": false,
+          "played": "T6",
+          "river": false,
+          "stale": false
+        }
+      ],
+      "video": "c9a8853176a2fd95bc10496cf84b56584b983e3d72646350384793c4ca317943"
+    }
+  ],
+  "peak_mib": 597.44,
+  "quality": {
+    "absent": 1,
+    "action_recall": 0.90909,
+    "b10_all_comparable": 0.85714,
+    "b10_all_turns": 0.75,
+    "b10_comparable": 42,
+    "b10_conditional": 1.0,
+    "by_action": {
+      "CHI": {
+        "eligible": 14,
+        "hits": 12
+      },
+      "GANG": {
+        "eligible": 1,
+        "hits": 1
+      },
+      "HU": {
+        "eligible": 1,
+        "hits": 1
+      },
+      "PENG": {
+        "eligible": 9,
+        "hits": 9
+      }
+    },
+    "emitted_comparable": 36,
+    "errors_with_followup": 26,
+    "exact": 18,
+    "exact_calls": 20,
+    "exact_next_turn": 2,
+    "extra_calls": 0,
+    "extra_plays": 4,
+    "false_calls": 0,
+    "false_rate": 0.0,
+    "first": 36,
+    "first_correct": 36,
+    "frames": 4895,
+    "games": 5,
+    "hand": 39,
+    "hits": 20,
+    "illegal": 0,
+    "legal_comparable": 36,
+    "legal_coverage": 0.75,
+    "look_total": 4,
+    "look_turns": 2,
+    "max_consecutive_errors": 14,
+    "mean_ukeire_loss": 0.0,
+    "meld": 43,
+    "negatives": 117,
+    "no_shanten_loss": 36,
+    "no_shanten_loss_rate": 1.0,
+    "opportunities": 22,
+    "river": 21,
+    "set_recall": 0.90909,
+    "stale": 0,
+    "turns": 48,
+    "wrong_actions_in_windows": 0
+  },
+  "report": "45f22c8f9431558c8bae53d77b86244c8d84f7ab8276ee1e7912166598b65644",
+  "selection": "97f93351d44140a170f545bd9efc1a2c42fb973044d8404a29e1c5e14e315d17",
+  "stage": "baseline",
+  "timing": {
+    "max_ms": 1263.1,
+    "mean_ms": 357.67,
+    "n": 4895,
+    "over_200": 4420,
+    "p95_ms": 597.89
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "app": "mingju-companion-v1.3-dev",
+  "backend": "coreml-grip",
+  "clip": "repeat",
+  "cues": [
+    {
+      "end_frame": 157,
+      "kind": "play",
+      "remaining_ms": 980,
+      "request_to_outcome_ms": 119,
+      "shown": true,
+      "start": 152,
+      "still_shown_ms": 0,
+      "tile": "B2",
+      "visible_ms": 774
+    },
+    {
+      "end_frame": 200,
+      "kind": "call",
+      "remaining_ms": 439,
+      "request_to_outcome_ms": 134,
+      "shown": true,
+      "start": 198,
+      "still_shown_ms": 0,
+      "tile": "W9",
+      "visible_ms": 270
+    },
+    {
+      "end_frame": 221,
+      "kind": "play",
+      "remaining_ms": 1609,
+      "request_to_outcome_ms": 129,
+      "shown": true,
+      "start": 213,
+      "still_shown_ms": 0,
+      "tile": "T8",
+      "visible_ms": 566
+    },
+    {
+      "end_frame": 455,
+      "kind": "play",
+      "remaining_ms": 964,
+      "request_to_outcome_ms": 152,
+      "shown": true,
+      "start": 450,
+      "still_shown_ms": 0,
+      "tile": "W8",
+      "visible_ms": 562
+    },
+    {
+      "end_frame": 533,
+      "kind": "play",
+      "remaining_ms": 1010,
+      "request_to_outcome_ms": 152,
+      "shown": true,
+      "start": 528,
+      "still_shown_ms": 0,
+      "tile": "W5",
+      "visible_ms": 812
+    },
+    {
+      "end_frame": 609,
+      "kind": "play",
+      "remaining_ms": 971,
+      "request_to_outcome_ms": 137,
+      "shown": true,
+      "start": 604,
+      "still_shown_ms": 0,
+      "tile": "B9",
+      "visible_ms": 585
+    },
+    {
+      "end_frame": 690,
+      "kind": "play",
+      "remaining_ms": 1149,
+      "request_to_outcome_ms": 182,
+      "shown": true,
+      "start": 684,
+      "still_shown_ms": 0,
+      "tile": "B9",
+      "visible_ms": 757
+    },
+    {
+      "end_frame": 767,
+      "kind": "call",
+      "remaining_ms": 551,
+      "request_to_outcome_ms": 181,
+      "shown": true,
+      "start": 764,
+      "still_shown_ms": 0,
+      "tile": "T5",
+      "visible_ms": 220
+    },
+    {
+      "end_frame": 827,
+      "kind": "call",
+      "remaining_ms": 460,
+      "request_to_outcome_ms": 123,
+      "shown": true,
+      "start": 825,
+      "still_shown_ms": 0,
+      "tile": "W7",
+      "visible_ms": 277
+    },
+    {
+      "end_frame": 849,
+      "kind": "play",
+      "remaining_ms": 1904,
+      "request_to_outcome_ms": 145,
+      "shown": true,
+      "start": 840,
+      "still_shown_ms": 0,
+      "tile": "W4",
+      "visible_ms": 570
+    },
+    {
+      "end_frame": 899,
+      "kind": "call",
+      "remaining_ms": 425,
+      "request_to_outcome_ms": 138,
+      "shown": true,
+      "start": 897,
+      "still_shown_ms": 0,
+      "tile": "B5",
+      "visible_ms": 263
+    }
+  ],
+  "fps": 4.992,
+  "frames": 936,
+  "landings": [
+    161,
+    226,
+    305,
+    381,
+    459,
+    537,
+    613,
+    695,
+    783,
+    853
+  ],
+  "mean_ms": 130.28,
+  "over_200": 38,
+  "p95_ms": 196.25,
+  "residual": [],
+  "shown": 11,
+  "total": 11,
+  "unmatched": []
+}

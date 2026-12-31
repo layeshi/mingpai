@@ -1,0 +1,112 @@
+{
+  "app": "mingju-companion-v1.3-dev",
+  "backend": "coreml-kongs",
+  "clip": "concealed",
+  "cues": [
+    {
+      "end_frame": 201,
+      "kind": "play",
+      "remaining_ms": 790,
+      "request_to_outcome_ms": 92,
+      "shown": true,
+      "start": 197,
+      "still_shown_ms": 0,
+      "tile": "W1",
+      "visible_ms": 789
+    },
+    {
+      "end_frame": 232,
+      "kind": "call",
+      "remaining_ms": 838,
+      "request_to_outcome_ms": 54,
+      "shown": true,
+      "start": 228,
+      "still_shown_ms": 0,
+      "tile": "W9",
+      "visible_ms": 347
+    },
+    {
+      "end_frame": 253,
+      "kind": "play",
+      "remaining_ms": 1425,
+      "request_to_outcome_ms": 76,
+      "shown": true,
+      "start": 246,
+      "still_shown_ms": 0,
+      "tile": "B1",
+      "visible_ms": 595
+    },
+    {
+      "end_frame": null,
+      "kind": "look",
+      "remaining_ms": null,
+      "request_to_outcome_ms": 67,
+      "shown": true,
+      "start": 337,
+      "still_shown_ms": null,
+      "tile": null,
+      "visible_ms": 933
+    },
+    {
+      "end_frame": 413,
+      "kind": "call",
+      "remaining_ms": 596,
+      "request_to_outcome_ms": 67,
+      "shown": true,
+      "start": 410,
+      "still_shown_ms": 0,
+      "tile": "T9",
+      "visible_ms": 333
+    },
+    {
+      "end_frame": 476,
+      "kind": "play",
+      "remaining_ms": 1181,
+      "request_to_outcome_ms": 94,
+      "shown": true,
+      "start": 470,
+      "still_shown_ms": 0,
+      "tile": "B4",
+      "visible_ms": 906
+    },
+    {
+      "end_frame": 554,
+      "kind": "supplement",
+      "remaining_ms": 780,
+      "request_to_outcome_ms": 98,
+      "shown": true,
+      "start": 550,
+      "still_shown_ms": 0,
+      "tile": "T4",
+      "visible_ms": 503
+    },
+    {
+      "end_frame": 663,
+      "kind": "call",
+      "remaining_ms": 792,
+      "request_to_outcome_ms": 123,
+      "shown": true,
+      "start": 659,
+      "still_shown_ms": 0,
+      "tile": "B8",
+      "visible_ms": 277
+    }
+  ],
+  "fps": 5.005,
+  "frames": 753,
+  "landings": [
+    206,
+    258,
+    350,
+    481,
+    598,
+    692
+  ],
+  "mean_ms": 79.5,
+  "over_200": 3,
+  "p95_ms": 138.4,
+  "residual": [],
+  "shown": 8,
+  "total": 8,
+  "unmatched": []
+}

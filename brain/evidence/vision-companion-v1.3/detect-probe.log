@@ -1,0 +1,12 @@
+CPUAndNeuralEngine False ['batch', 3, 'height', 'width']
+mean,p95,maxerr 70.97277658532322 77.58180175005691 6.556511e-05
+decode count mismatch 0
+ALL False ['batch', 3, 'height', 'width']
+mean,p95,maxerr 74.7827025010742 82.00396875326987 6.556511e-05
+decode count mismatch 0
+ALL True [1, 3, 576, 1024]
+mean,p95,maxerr 20.02658797330999 27.98895800515311 3.4809113e-05
+decode count mismatch 0
+CPUAndNeuralEngine True [1, 3, 576, 1024]
+mean,p95,maxerr 97.6820625866013 128.2061772653833 7.43866e-05
+decode count mismatch 0

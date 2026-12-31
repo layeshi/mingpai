@@ -30,6 +30,40 @@ def observation(i, **updates):
 
 
 class ViewerTest(unittest.TestCase):
+    def test_self_supplement_is_one_option_not_an_opponent_call(self):
+        p = Presenter()
+        option = dict(tile="T4", form="hand")
+        for i in range(3):
+            row = p.step(observation(i, active=True, kong_option=option))
+            self.assertEqual(row["tip"]["kind"], "supplement")
+            self.assertEqual(row["tip"]["start"], 0)
+        self.assertIsNone(p.step(observation(3, active=True, kong_option=None))["tip"])
+
+    def test_all_returning_discards_are_logged_as_repairs_only(self):
+        p = Presenter()
+        row = p.step(observation(0, last=[0, "B7", 0, None], recovered=[[3, "B3"], [0, "B7"]]))
+        self.assertEqual([(e["kind"],e.get("seat")) for e in row["events"]],
+                         [("repair",3),("repair",0),("ready",None)])
+        self.assertIsNone(row["tip"])
+
+    def test_covered_recommendation_expires_without_corrupting_memory(self):
+        p = Presenter()
+        row = dict(active=True, best="W1")
+        self.assertTrue(p.step(observation(0, **row))["tip"])
+        hidden = p.step(observation(1, covered=["W1"], **row))
+        self.assertIsNone(hidden["tip"])
+        self.assertEqual(hidden["board"]["hand"], ["W1"])
+        self.assertIsNone(p.step(observation(2, **row))["tip"])
+
+    def test_covered_track_requires_positive_occlusion_and_no_other_clear_copy(self):
+        a = dict(zone="hand", seat=0, id=1, state="clear", code="W1")
+        previous, _ = source.obscured({}, [a])
+        hidden = dict(a, state="occluded", code=None)
+        self.assertEqual(source.obscured(previous, [hidden])[1], ["W1"])
+        self.assertEqual(source.obscured(previous, [hidden, dict(a, id=2)])[1], [])
+        self.assertEqual(source.obscured(previous, [dict(hidden, seat=3)])[1], [])
+        self.assertEqual(source.obscured(previous, [])[1], [])
+
     def test_expiry_does_not_repeat_or_retroactively_replace_cue(self):
         p = Presenter()
         first = p.step(observation(0, active=True, best="W1"))
@@ -72,6 +106,26 @@ class ViewerTest(unittest.TestCase):
         recovered = p.step(observation(11, healed=True))
         self.assertIsNone(recovered["tip"])
         self.assertIn({"kind": "heal"}, recovered["events"])
+
+    def test_lost_table_after_expired_call_requests_one_look(self):
+        p = Presenter()
+        last = [3, "W1", 0, None]
+        call = {"calls":["PENG"], "tile":"W1", "from_seat":3}
+        p.step(observation(0, last=last, call=call))
+        for i in range(1, 10):
+            row = p.step(observation(i, last=last, lost_table=i, visible=[], detected=0))
+            self.assertEqual(any(e["kind"] == "look" for e in row["events"]), i == 8)
+        self.assertIsNone(p.step(observation(10, last=last, lost_table=0, visible=[]))["tip"])
+
+    def test_no_look_on_another_players_draw_just_after_our_turn(self):
+        for seat in (0, 1):
+            p = Presenter()
+            p.step(observation(0, last=[seat,"T2",0,None]))
+            for i in range(1, 12):
+                motion = {"kind":"draw", "seat":seat+1}
+                row = p.step(observation(i, last=[seat,"T2",0,None], lost_table=i,
+                                         visible=[], detected=0, action=motion))
+                self.assertIsNone(row["tip"])
 
     def test_last_deal_is_not_a_draw_request(self):
         p = Presenter()

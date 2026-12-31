@@ -64,9 +64,14 @@ def measure(key):
         cap.release()
 
 
-def recognize(key):
+def live_pipeline(path, *, engine_factory=CompanionEngine, **backends):
+    engine = engine_factory()
+    return engine, observations(path, engine, **backends)
+
+
+def recognize(key, **backends):
     """One next() consumes one more frame. Never use smooth_offline or a score file."""
-    stream = observations(video(key), CompanionEngine())
+    _, stream = live_pipeline(video(key), **backends)
     try:
         for result, image in stream:
             ok, jpg = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, 88])
@@ -77,12 +82,29 @@ def recognize(key):
         stream.close()
 
 
-def observations(path, engine):
+def obscured(previous, tiles):
+    """Track disappearance alone is ambiguous. Look for a covered face on the same track."""
+    direct = {}
+    covered = []
+    for tile in tiles:
+        if tile["zone"] != "hand" or tile.get("seat") != 0 or tile.get("id") is None:
+            continue
+        key = tile["id"]
+        if tile["state"] == "clear" and tile.get("code"):
+            direct[key] = tile["code"]
+        elif tile["state"] == "occluded" and key in previous:
+            covered.append(previous[key])
+    return direct, sorted(set(covered) - set(direct.values()))
+
+
+def observations(path, engine, *, finder_backend=None, faces_backend=None, watch_grip=False):
     """Shared pixel-only input for the viewer and out-of-process regression runs."""
     weights = HOME / "weights"
-    faces = v.FacesV24Net(weights / "faces_v24.onnx")
-    finder = v.FinderV24Net(weights / "finder_v24.onnx", faces, fast_single_pass=True, hand_zoom=False)
+    faces = v.FacesV24Net(weights / "faces_v24.onnx", load_net=faces_backend)
+    finder = v.FinderV24Net(weights / "finder_v24.onnx", faces, fast_single_pass=True,
+                            hand_zoom=False, load_net=finder_backend)
     stream = v.raw_video_stream(path, finder, faces, engine=engine)
+    previous = {}
     try:
         while True:
             start = time.perf_counter()
@@ -91,6 +113,8 @@ def observations(path, engine):
             except StopIteration:
                 return
             record = engine.step(i, image, obs)
+            if watch_grip:
+                previous, covered = obscured(previous, obs["tiles"])
             elapsed = round((time.perf_counter() - start) * 1000, 1)
             trace = engine.trace[i]
             actions = engine.vision.actions
@@ -115,6 +139,13 @@ def observations(path, engine):
                 "healed": i in engine.hand.heals,
                 "corrected": [p.seat for p in engine.packs if p.corrected == i],
             }
+            if watch_grip:
+                result["covered"] = covered
+            if hasattr(engine, "away"):
+                result["lost_table"] = engine.away
+                result["recovered"] = [list(x[1:]) for x in engine.recovered if x[0] == i]
+            if hasattr(engine, "kong_hint"):
+                result["kong_option"] = engine.kong_hint
             yield result, image
     finally:
         stream.close()

@@ -34,7 +34,7 @@ installFaces();
 
 const seats = ["本人", "下家", "对家", "上家"];
 const calls = { CHI: "吃", PENG: "碰", HU: "胡", GANG: "杠" };
-const tips = ["look", "play", "call"];
+const tips = ["look", "play", "call", "supplement"];
 const label = (c) => name(code(c));
 const face = (c, cls = "") => tile(code(c), cls);
 const cards = (group) => group.map((c) => face(c)).join("");
@@ -60,8 +60,12 @@ function describe(e) {
       return who + "打出" + label(e.tile) + " · 可" + e.calls.map((c) => calls[c]).join("、");
     case "look":
       return "请低头看牌";
+    case "supplement":
+      return (e.form === "upgrade" ? "碰后可补 " : "可补张 ") + label(e.tile);
     case "river":
       return who + "打出 " + label(e.tile);
+    case "repair":
+      return "补记 · " + who + "打出 " + label(e.tile);
     case "ready":
       return "已识别起手牌";
     case "heal":
@@ -87,7 +91,7 @@ function lens(tip) {
       ? "打 " + label(tip.tile)
       : tip.kind === "call"
         ? "可" + tip.calls.map((c) => calls[c]).join("、") + " " + label(tip.tile)
-        : "请低头看牌";
+        : describe(tip);
   html("hud", (tip.tile ? face(tip.tile) : icon("glasses")) + `<strong>${t}</strong>`);
   $("hud").hidden = false;
 }
@@ -133,7 +137,7 @@ function history(i) {
   const body = visible
     .map((e) => {
       const important = tips.includes(e.kind);
-      const pic = important ? "spark" : ["heal", "fix", "upgrade"].includes(e.kind) ? "fix" : "arrow";
+      const pic = important ? "spark" : ["heal", "repair", "fix", "upgrade"].includes(e.kind) ? "fix" : "arrow";
       const style = important ? "key" : pic === "fix" ? "correct" : "action";
       return `<button data-i="${e.i}" class="${style} ${i === e.i ? "current" : ""}">
       <time>${timestamp(e.i)}</time><span class="event-icon">${icon(pic)}</span><span>${describe(e)}</span>${icon("right")}</button>`;
@@ -199,7 +203,7 @@ function present(row, realtime) {
 }
 $("timings").onclick = () => {
   const cues = [...timings.values()].map(({ deadline, ...entry }) => entry);
-  const file = new Blob([JSON.stringify({ clip: key, cues }, null, 2)], { type: "application/json" });
+  const file = new Blob([JSON.stringify({ clip: key, app: library.app, backend: library.backend, cues }, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(file);
   a.download = "companion-" + key + ".json";
@@ -239,6 +243,18 @@ function collect(row) {
     events.push({ ...e, i: row.i });
     if (tips.includes(e.kind)) indices.push(row.i);
   });
+}
+function firstHighlight() {
+  if (library.app === "mingju-companion-v1.3") {
+    return indices.find((i) => {
+      const tip = rows[i].tip;
+      if (key === "concealed") return tip.kind === "supplement";
+      if (key === "claimed") return tip.calls?.includes("GANG");
+      if (key === "repeat" || key === "upgrade") return tip.kind === "look";
+      return tip.kind === "play";
+    });
+  }
+  if (key === "table") return indices.find((i) => rows[i].tip.kind === "play" && rows[i].board.melds[0].length);
 }
 function markers() {
   html("marks", indices.map((i) => `<i style="left:${(100 * i) / (total - 1)}%"></i>`).join(""));
@@ -403,7 +419,9 @@ async function openClip(run = false) {
   ["frame", "count"].forEach((id) => text(id, ""));
   text(
     "source",
-    (live() ? "逐帧计算" : "已保存的逐帧结果") + "  ·  V24 视觉  /  B10 决策  ·  cs-v1  ·  5 fps",
+    (live() ? "逐帧计算" : "已保存的逐帧结果") +
+      (live() && library.backend?.startsWith("coreml") ? "  ·  Core ML + CPU" : "") +
+      "  ·  V24 视觉  /  B10 决策  ·  cs-v1  ·  5 fps",
   );
   controls();
   try {
@@ -426,13 +444,7 @@ async function openClip(run = false) {
       if (gen !== generation) return;
       result.rows.forEach(collect);
       total = rows.length;
-      if (!run)
-        first =
-          (key === "table"
-            ? indices.find((i) => rows[i].tip.kind === "play" && rows[i].board.melds[0].length)
-            : null) ??
-          indices[0] ??
-          0;
+      if (!run) first = firstHighlight() ?? indices[0] ?? 0;
     }
     markers();
     text("end", timestamp(total));
@@ -511,6 +523,13 @@ controls();
 api("library")
   .then((data) => {
     library = data;
+    if (data.app === "mingju-companion-v1.3") {
+      document.title = "明局 · AI 陪打 v1.3";
+      document.querySelector(".brand span").textContent = "AI 陪打 v1.3";
+      const note = document.createElement("p");
+      note.textContent = "「可补张」是摸牌后的可选动作。杠后会继续记牌，暂停弃牌建议。「补记」表示转头回来后核实的历史弃牌。";
+      $("guide").querySelector(".keys").before(note);
+    }
     switchMode(data.clips.some((c) => c.replay) ? "replay" : "live");
   })
   .catch(error);
