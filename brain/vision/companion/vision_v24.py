@@ -71,9 +71,17 @@ def rectify_48(im, quad):
 
 
 def normalize_bgr(images):
-    x = np.asarray(images, np.float32)
+    x = np.asarray(images)
     if x.ndim != 4 or x.shape[-1] != 3:
         raise ValueError("expected NHWC BGR")
+    if len(x) == 1 and x.dtype == np.uint8:
+        # Finder's full image: deinterleave directly into the destination.
+        # Keep the original float32 division (a reciprocal can round differently).
+        blob = cv2.dnn.blobFromImage(x[0])
+        blob -= 127.5
+        blob /= 127.5
+        return blob
+    x = np.asarray(x, np.float32)
     return np.ascontiguousarray(((x - 127.5) / 127.5).transpose(0, 3, 1, 2))
 
 

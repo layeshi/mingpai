@@ -1,5 +1,7 @@
 """Short-lived lens cues, deliberately separate from the frozen policy's trace."""
 
+TTL = {"play": 5, "call": 2, "look": 5}
+
 
 class Presenter:
     def __init__(self):
@@ -56,7 +58,9 @@ class Presenter:
             and self.waiting is None
         ):
             self.waiting = i - 2
-        if own and action["kind"] == "draw" and self.waiting is None:
+        # The last deal also looks like a draw. A full standing hand alone
+        # does not prove that the opening sequence is over.
+        if own and action["kind"] == "draw" and self.waiting is None and (last or row.get("seen")):
             self.waiting = i
 
         # 'glimpse_request' in the engine also means dealing, idle or locked.
@@ -76,7 +80,7 @@ class Presenter:
         cue = self.tip
         if cue:
             age = i - cue["start"]
-            expired = age >= {"play": 5, "call": 2, "look": 5}[cue["kind"]]
+            expired = age >= TTL[cue["kind"]]
             if cue["kind"] == "play":
                 expired |= (
                     row["best"] != cue["tile"]
@@ -119,11 +123,12 @@ class Presenter:
             new = {"kind": "look"}
             self.asked = True
         if new:
-            self.tip = dict(start=i, **new)
+            self.tip = dict(start=i, duration=TTL[new["kind"]], **new)
             events.append(new)
         self.prev = row
         return {
             "i": i,
+            "generatedAt": row.get("generatedAt"),
             "ms": row["ms"],
             "board": board,
             "tip": self.tip,

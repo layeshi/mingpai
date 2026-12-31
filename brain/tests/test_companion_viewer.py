@@ -73,6 +73,16 @@ class ViewerTest(unittest.TestCase):
         self.assertIsNone(recovered["tip"])
         self.assertIn({"kind": "heal"}, recovered["events"])
 
+    def test_last_deal_is_not_a_draw_request(self):
+        p = Presenter()
+        draw = {"kind": "draw", "seat": 0}
+        p.step(observation(0, seen=False, action=draw))
+        for i in range(1, 6):
+            self.assertIsNone(p.step(observation(i, seen=False, visible=[]))["tip"])
+        p.step(observation(6, seen=True, action=draw))
+        p.step(observation(7, visible=[]))
+        self.assertEqual(p.step(observation(8, visible=[]))["tip"]["kind"], "look")
+
     def test_live_demand_and_session_isolation(self):
         visited = []
 

@@ -4,7 +4,7 @@ cd "${0:A:h}"
 out="$PWD/build/companion/viewer"
 mkdir -p "$out"
 check_companion_viewer() {
-  curl -fsS --noproxy '*' --max-time 1 "http://127.0.0.1:$port/health" 2>/dev/null | grep -q '"mingju-companion-v1"'
+  curl -fsS --noproxy '*' --max-time 1 "http://127.0.0.1:$port/health" 2>/dev/null | grep -q '"mingju-companion-v1.2"'
 }
 available=""
 for port in {8826..8835}; do
@@ -17,9 +17,26 @@ if ! check_companion_viewer; then
   [[ -n "$available" ]] || { echo '本机 8826 至 8835 端口已占用。'; exit 1; }
   port="$available"
   [[ -x "$PWD/.venv/bin/python" ]] || { echo '请先安装项目 Python 环境。'; exit 1; }
-  launchctl submit -l "local.mingju.companion.$UID.$port" \
-    -o "$out/server.log" -e "$out/server-error.log" -- \
-    /usr/bin/env "PYTHONPATH=$PWD" "$PWD/.venv/bin/python" -B -u -m brain.vision.companion_viewer.server --port "$port"
+  # Keep the loopback viewer in the current login session. The default
+  # background job class throttles sustained interactive video inference.
+  plist="$out/companion-$port.plist"
+  "$PWD/.venv/bin/python" -B - "$plist" "$port" <<'PY'
+import os, plistlib, sys
+from pathlib import Path
+
+path, port = Path(sys.argv[1]), sys.argv[2]
+job = dict(
+    Label=f"local.mingju.companion.{os.getuid()}.{port}",
+    ProcessType="Interactive",
+    RunAtLoad=True,
+    ProgramArguments=[sys.executable, "-B", "-u", "-m", "brain.vision.companion_viewer.server", "--port", port],
+    EnvironmentVariables={"PYTHONPATH": os.getcwd(), "VECLIB_MAXIMUM_THREADS": "1"},
+    StandardOutPath=str(path.parent / "server.log"),
+    StandardErrorPath=str(path.parent / "server-error.log"),
+)
+path.write_bytes(plistlib.dumps(job))
+PY
+  launchctl bootstrap "gui/$UID" "$plist"
   for n in {1..60}; do
     if check_companion_viewer; then break; fi
     sleep .25

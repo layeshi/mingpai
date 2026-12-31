@@ -66,11 +66,23 @@ def measure(key):
 
 def recognize(key):
     """One next() consumes one more frame. Never use smooth_offline or a score file."""
-    engine = CompanionEngine()
+    stream = observations(video(key), CompanionEngine())
+    try:
+        for result, image in stream:
+            ok, jpg = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, 88])
+            if not ok:
+                raise RuntimeError("画面转换失败")
+            yield result, jpg.tobytes()
+    finally:
+        stream.close()
+
+
+def observations(path, engine):
+    """Shared pixel-only input for the viewer and out-of-process regression runs."""
     weights = HOME / "weights"
     faces = v.FacesV24Net(weights / "faces_v24.onnx")
     finder = v.FinderV24Net(weights / "finder_v24.onnx", faces, fast_single_pass=True, hand_zoom=False)
-    stream = v.raw_video_stream(video(key), finder, faces, engine=engine)
+    stream = v.raw_video_stream(path, finder, faces, engine=engine)
     try:
         while True:
             start = time.perf_counter()
@@ -85,6 +97,7 @@ def recognize(key):
             last = engine.table.plays[-1] if engine.table.plays else None
             result = {
                 "i": i,
+                "generatedAt": time.time_ns() // 1_000_000,
                 "ms": elapsed,
                 "board": record["view"],
                 "best": record["discard"],
@@ -102,10 +115,7 @@ def recognize(key):
                 "healed": i in engine.hand.heals,
                 "corrected": [p.seat for p in engine.packs if p.corrected == i],
             }
-            ok, jpg = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, 88])
-            if not ok:
-                raise RuntimeError("画面转换失败")
-            yield result, jpg.tobytes()
+            yield result, image
     finally:
         stream.close()
 

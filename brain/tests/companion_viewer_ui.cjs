@@ -22,6 +22,44 @@ async function run(browser) {
   const frame = () => page.innerText("#frame");
   await page.goto(root);
   await waitFrame(214);
+  if (process.env.LIVE_TEST === "timings") {
+    const clip = process.env.CLIP || "table";
+    await page.selectOption("#clip", clip);
+    await page.waitForSelector("#picture:not([hidden])");
+    const count = Number(await page.getAttribute("#progress", "max")) + 1;
+    const frames = [];
+    await page.exposeFunction("recordFrame", (f) => frames.push(f));
+    await page.evaluate(() => {
+      const frame = document.querySelector("#frame");
+      new MutationObserver(() => {
+        if (!frame.innerText) return;
+        window.recordFrame({
+          i: Number(document.querySelector("#progress").value),
+          at: Math.round(performance.timeOrigin + performance.now()),
+          ms: parseInt(document.querySelector("#latency").innerText.match(/\d+/)[0]),
+          lens: !document.querySelector("#hud").hidden,
+        });
+      }).observe(frame, { childList: true });
+    });
+    await click("live");
+    await page.waitForFunction(() => document.querySelector("#modeTag").innerText === "识别结束", null,
+      { timeout: count * 600 });
+    const download = page.waitForEvent("download");
+    await click("timings");
+    const file = await (await download).path();
+    const data = JSON.parse(await require("node:fs/promises").readFile(file, "utf8"));
+    assert.deepEqual(errors, []);
+    assert.equal(data.clip, clip);
+    assert.deepEqual(frames.map((f) => f.i), Array.from({ length: count }, (_, i) => i));
+    assert.equal(data.cues.length, await len("#log .key"));
+    for (const cue of data.cues) {
+      assert.ok(Number.isFinite(cue.generatedAt));
+      assert.equal(frames[cue.start].lens, !!cue.displayedAt);
+      assert.ok(cue.droppedAt || (cue.displayedAt && cue.withdrawnAt));
+    }
+    console.log(JSON.stringify({ ...data, frames }));
+    return;
+  }
   assert.equal(await len("#hand .tile"), 11);
   assert.equal(await page.getAttribute("#hand .chosen", "aria-label"), "九筒");
   assert.equal(await len("#seats .seat"), 4);

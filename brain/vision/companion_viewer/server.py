@@ -25,7 +25,7 @@ ASSETS = {
     "/faces.js": (source.ROOT / "brain/arena/web/faces.js", "text/javascript"),
     "/mark.svg": (WEB / "mark.svg", "image/svg+xml"),
 }
-APP = "mingju-companion-v1"
+APP = "mingju-companion-v1.2"
 
 
 class Conflict(Exception):

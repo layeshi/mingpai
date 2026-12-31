@@ -158,6 +158,54 @@ let playing = false,
   timer,
   busy = false;
 const live = () => mode === "live";
+// Frame history is immutable. Expiry affects only the actively playing view.
+const timings = new Map();
+let onScreen, expiry, shownTip;
+const nowMs = () => Math.round(performance.timeOrigin + performance.now());
+function withdraw(reason) {
+  clearTimeout(expiry);
+  if (onScreen) {
+    onScreen.withdrawnAt = nowMs();
+    onScreen.reason = reason;
+    onScreen = null;
+  }
+}
+function present(row, realtime) {
+  let tip = row.tip;
+  const entry = realtime && tip && timings.get(tip.start);
+  if (onScreen !== entry) withdraw("frame");
+  if (entry) {
+    const remaining = entry.deadline - performance.now();
+    if (remaining <= 0 || entry.withdrawnAt || entry.droppedAt) {
+      withdraw("expired");
+      if (!entry.displayedAt && !entry.droppedAt) entry.droppedAt = nowMs();
+      tip = null;
+    } else {
+      clearTimeout(expiry);
+      onScreen = entry;
+      entry.displayedAt ??= nowMs();
+      entry.lens ??= $("lens").checked;
+      expiry = setTimeout(() => {
+        withdraw("expired");
+        shownTip = null;
+        lens(null);
+        hand({ ...rows[at], tip: null });
+      }, remaining);
+    }
+  }
+  shownTip = tip;
+  lens(tip);
+  hand({ ...row, tip });
+}
+$("timings").onclick = () => {
+  const cues = [...timings.values()].map(({ deadline, ...entry }) => entry);
+  const file = new Blob([JSON.stringify({ clip: key, cues }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(file);
+  a.download = "companion-" + key + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
 function controls() {
   const ready = at >= 0 && !busy,
     done = at === total - 1;
@@ -195,11 +243,10 @@ function collect(row) {
 function markers() {
   html("marks", indices.map((i) => `<i style="left:${(100 * i) / (total - 1)}%"></i>`).join(""));
 }
-function render(i) {
+function render(i, realtime) {
   at = i;
   const row = rows[i];
-  lens(row.tip);
-  hand(row);
+  present(row, realtime);
   history(i);
   text("now", timestamp(i === total - 1 ? total : i));
   text("frame", "第 " + (i + 1) + " 帧");
@@ -217,12 +264,15 @@ async function api(path, post = false) {
 }
 function pause() {
   clearTimeout(timer);
+  clearTimeout(expiry);
   playing = false;
   request++;
   controls();
 }
 function error(e) {
   pause();
+  withdraw("error");
+  shownTip = null;
   busy = false;
   $("notice").hidden = false;
   text("notice", (e.message || "载入失败") + " 可切换牌局或重新载入。");
@@ -237,9 +287,19 @@ async function readFrame(i, gen) {
   // frame, but never advance the screen until the user resumes.
   if (i === rows.length && live()) {
     if (!nextFrame) {
+      const sent = performance.now();
       nextFrame = api("live/" + session + "/" + i, true)
         .then(({ row, jpg }) => {
           if (generation !== gen) return;
+          if (row.tip?.start === i) {
+            timings.set(i, {
+              ...row.tip,
+              requestedAt: Math.round(performance.timeOrigin + sent),
+              generatedAt: row.generatedAt,
+              receivedAt: nowMs(),
+              deadline: sent + ((row.tip.duration ?? (row.tip.kind === "call" ? 2 : 5)) * 1000) / library.fps,
+            });
+          }
           row.url = "data:image/jpeg;base64," + jpg;
           collect(row);
           if (rows.length === total) session = null;
@@ -258,7 +318,7 @@ async function readFrame(i, gen) {
   await img.decode();
   return img;
 }
-async function show(i, auto = false) {
+async function show(i, auto = false, due = performance.now()) {
   const gen = generation,
     ticket = ++request,
     start = performance.now();
@@ -270,19 +330,20 @@ async function show(i, auto = false) {
     $("picture").replaceWith(image);
     $("loading").hidden = true;
     busy = false;
-    render(i);
+    render(i, live() && auto && i === rows.length - 1);
     if (!auto || !playing) return;
     if (
       document.hidden ||
       $("guide").open ||
       i === total - 1 ||
-      ($("hold").checked && rows[i].tip?.start === i)
+      ($("hold").checked && shownTip?.start === i)
     ) {
       pause();
       return;
     }
-    const wait = 200 / Number($("speed").value) - (performance.now() - start);
-    timer = setTimeout(() => show(i + 1, true), Math.max(0, wait));
+    // Recover small overruns without accumulating an unbounded frame queue.
+    const next = live() ? Math.max(due + 1000 / library.fps, start) : start + 200 / Number($("speed").value);
+    timer = setTimeout(() => show(i + 1, true, next), Math.max(0, next - performance.now()));
   } catch (e) {
     if (gen === generation && ticket === request) error(e);
   }
@@ -297,6 +358,7 @@ function toggle() {
   if (playing) return pause();
   if (at === total - 1) return openClip(true);
   playing = true;
+  if (onScreen) present(rows[at], true);
   controls();
   show(at + 1, true);
 }
@@ -316,6 +378,10 @@ let starting = Promise.resolve();
 async function openClip(run = false) {
   const gen = ++generation;
   pause();
+  withdraw("switch");
+  timings.clear();
+  shownTip = null;
+  $("timings").hidden = !live();
   release();
   nextFrame = null;
   key = $("clip").value;
@@ -388,9 +454,9 @@ function switchMode(which) {
   openClip(live());
 }
 $("hold").onchange = () => {
-  if ($("hold").checked && rows[at]?.tip) pause();
+  if ($("hold").checked && shownTip) pause();
 };
-$("lens").onchange = () => lens(rows[at]?.tip);
+$("lens").onchange = () => lens(shownTip);
 $("only").onchange = () => history(at);
 $("clip").onchange = () => openClip(live());
 $("live").onclick = () => {

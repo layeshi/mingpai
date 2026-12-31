@@ -622,6 +622,7 @@ class CompanionEngine:
         self.meld_history = [deque(maxlen=WINDOW) for _ in SEATS]
         self.wall_remaining = 108 - 4 * 13 - 2
         self.locked = False
+        self._check_upgrade_until = -1
         self.live_calls = []
         self.autonomous_turns = []
         self.trace = {}
@@ -849,18 +850,36 @@ class CompanionEngine:
             for line in lines:
                 confirmed |= Counter(line)
         for i, old in enumerate(self.melds[seat]):
-            if len(old) == 3 and len(set(old)) == 1 and confirmed[old[0]] == 4:
-                new = old + [old[0]]
-                self.melds[seat][i] = new
-                pack = next(p for p in self.packs if p.seat == seat and p.group == tuple(old))
-                pack.group, pack.upgrade = tuple(new), f
-                pack.provisional = False
-                if not seat:
-                    self.locked = True
-                    self.hand.active = []
-                    self.hand.rest = []
-                    self._trigger = None
-                return
+            if len(old) != 3 or len(set(old)) != 1 or confirmed[old[0]] != 4:
+                continue
+            # A moving second group can split an existing track for one
+            # frame. An upgrade is irreversible, so require four copies
+            # now and in one of the two preceding frames. A strip and its
+            # component faces in one frame count as a single observation.
+            code = old[0]
+            kong = (code,) * 4
+            current = counts[code] == 4 or kong in strips
+            if not current or not any(
+                sample[code] == 4 or kong in lines
+                for j, sample, lines in history if f - 2 <= j < f
+            ):
+                # Do not let the unverified fourth tile contaminate the
+                # next group when its source discard was out of view.
+                confirmed[code] = 3
+                if not seat and current:
+                    self._check_upgrade_until = f + 2
+                continue
+            new = old + [old[0]]
+            self.melds[seat][i] = new
+            pack = next(p for p in self.packs if p.seat == seat and p.group == tuple(old))
+            pack.group, pack.upgrade = tuple(new), f
+            pack.provisional = False
+            if not seat:
+                self.locked = True
+                self.hand.active = []
+                self.hand.rest = []
+                self._trigger = None
+            return
         extra = confirmed - known
         resting, seen = Counter(self.standing_hand), Counter(d.code for d in hand)
         candidates = []
@@ -996,7 +1015,7 @@ class CompanionEngine:
                 and _legacy_hu(self.active_hand, self.melds[0])
             )
             self._best = _policy(view) if self.active_hand and not self.locked and not won else None
-        best = self._best
+        best = None if f <= self._check_upgrade_until else self._best
         # A newly seen rightmost tile can still be in flight. If it is
         # itself the suggestion, wait for another frame before speaking.
         if (pixels and best and self._trigger is None and best not in self.standing_hand

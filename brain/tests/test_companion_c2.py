@@ -2,6 +2,7 @@
 
 import unittest
 from copy import deepcopy
+from unittest.mock import patch
 
 import numpy as np
 
@@ -46,6 +47,47 @@ def soft(code, score):
 
 
 class CompanionC2(unittest.TestCase):
+    def test_full_wall_with_repeated_out_of_view_draws(self):
+        # Observation-level endurance fixture, no pixel or policy-quality claims.
+        # 108 copies minus 52 initial tiles and 2 birds leaves 54 draws.
+        from random import Random
+
+        e = CompanionEngine()
+        remaining = list(CODES) * 4
+        rest = REST.copy()
+        for c in rest:
+            remaining.remove(c)
+        Random(721).shuffle(remaining)
+        step(e, hand(rest))
+        rivers = [[], [], [], []]
+        public = []
+        missed = {8, 24, 44}
+        for n, draw in enumerate(remaining[:54]):
+            seat = n % 4
+            discard = draw
+            if seat == 0:
+                if n in missed:
+                    # The hidden draw replaces a different standing tile.
+                    discard = next(c for c in rest if c != draw)
+                    rest.remove(discard)
+                    rest.append(draw)
+                    for _ in range(12):
+                        self.assertIsNone(step(e, [])["discard"])
+                else:
+                    result = step(e, hand(rest + [draw]))
+                    self.assertEqual(result["view"]["hand"], sorted(rest + [draw]))
+                    self.assertIn(result["discard"], rest + [draw])
+            public.append(play(seat, discard, 100 + n))
+            rivers[seat].append(discard)
+            self.assertIsNone(step(e, public)["discard"])
+            for _ in range(2):
+                step(e, hand(rest))
+            self.assertEqual(e.rivers, rivers)
+            self.assertEqual(e.standing_hand, sorted(rest))
+        self.assertEqual(e.wall_remaining, 0)
+        self.assertEqual(len(e.hand.heals), len(missed))
+        self.assertEqual(len(e.autonomous_turns), 14 - len(missed))
+
     def test_soft_draw_reject_and_noise(self):
         e = CompanionEngine()
         step(e, hand())
@@ -155,12 +197,45 @@ class CompanionC2(unittest.TestCase):
         for _ in range(4):
             step(e, [])
         step(e, pack(2, ["T1"] * 4))
+        self.assertEqual(e.melds[2], [["T1"] * 3])
+        step(e, pack(2, ["T1"] * 4))
         self.assertEqual(e.melds[2], [["T1"] * 4])
         self.assertFalse(e.rivers[1])
         self.assertEqual(step(e, hand(REST + ["T2"]))["status"], "play")
-        pre, post = smooth_offline(e, [1, 6])
+        pre, post = smooth_offline(e, [6, 7])
         self.assertEqual(len(pre["view"]["melds"][2][0]), 3)
         self.assertEqual(len(post["view"]["melds"][2][0]), 4)
+
+    def test_second_pong_does_not_upgrade_first_on_one_frame(self):
+        e = CompanionEngine()
+        step(e, [play(1, "B9")])
+        step(e, pack(3, ["B9"] * 3))
+        step(e, [play(3, "W1", i=101)])
+        step(e, [play(0, "T8", i=102)])
+        step(e, pack(3, ["B9"] * 4))
+        step(e, pack(3, ["B9"] * 3))
+        for _ in range(3):
+            step(e, pack(3, ["B9"] * 3 + ["T8"] * 3))
+        self.assertEqual(e.melds[3], [["B9"] * 3, ["T8"] * 3])
+        self.assertIsNone(e.packs[0].upgrade)
+        self.assertEqual(e.rivers, [[], [], [], ["W1"]])
+
+    def test_strip_and_faces_count_once_and_stale_evidence_expires(self):
+        e = CompanionEngine()
+        step(e, pack(2, ["W4"] * 3))
+        kong = ("W4",) * 4
+        e.vision.reader = object()
+        strips = {s: [kong] if s == 2 else [] for s in range(4)}
+        with patch.object(e.vision, "_networks", return_value=strips):
+            step(e, pack(2, kong), np.zeros((32, 32, 3), np.uint8))
+        self.assertEqual(len(e.melds[2][0]), 3)
+        step(e, [])
+        step(e, [])
+        step(e, pack(2, kong))
+        self.assertEqual(len(e.melds[2][0]), 3)
+        step(e, [])
+        step(e, pack(2, kong))
+        self.assertEqual(len(e.melds[2][0]), 4)
 
     def test_map_protects_hand_and_groups(self):
         melds = [[], [["T1"] * 3], [], []]
@@ -272,6 +347,23 @@ class CompanionC2(unittest.TestCase):
         self.assertFalse(e.active_hand)
         self.assertTrue(e.locked)
         self.assertEqual(step(e, hand(start[:-3] + ["B9"]))["status"], "glimpse_request")
+
+    def test_viewer_pending_upgrade_pauses_without_permanent_lock(self):
+        e = CompanionEngine()
+        step(e, hand())
+        step(e, [play(1, "B2")])
+        cards = [c for c in REST if c != "B2"]
+        pong = pack(0, ["B2"] * 3)
+        kong = pack(0, ["B2"] * 4)
+        self.assertEqual(step(e, hand(cards) + pong)["status"], "play")
+        self.assertIsNone(step(e, kong)["discard"])
+        for _ in range(2):
+            self.assertIsNone(step(e, pong)["discard"])
+        self.assertFalse(e.locked)
+        self.assertEqual(step(e, pong)["status"], "play")
+        self.assertIsNone(step(e, kong)["discard"])
+        self.assertIsNone(step(e, kong)["discard"])
+        self.assertTrue(e.locked)
 
     def test_distinct_tiles_and_revealed_birds(self):
         e = CompanionEngine()

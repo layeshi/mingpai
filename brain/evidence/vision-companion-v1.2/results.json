@@ -1,0 +1,1922 @@
+{
+  "regression": {
+    "summary": {
+      "games": 10,
+      "total_turns": 27,
+      "playable_turns": 27,
+      "legal_plays": 27,
+      "illegal_plays": 0,
+      "glimpse_requests": 0,
+      "legal_playable_coverage": 1.0,
+      "illegal_play_rate": 0.0,
+      "illegal_play_rate_all": 0.0,
+      "b10_applicable_turns": 27,
+      "playable_b10_turns": 27,
+      "legal_b10_turns": 27,
+      "optimal_matches": 27,
+      "zero_shanten_loss_count": 27,
+      "mean_ukeire_loss": 0.0,
+      "conditional_optimal_rate": 1.0,
+      "unconditional_optimal_rate": 1.0,
+      "conditional_zero_shanten_rate": 1.0,
+      "legal_only_optimal_rate": 1.0,
+      "legal_only_zero_shanten_rate": 1.0,
+      "hand_exact_rate": 1.0,
+      "board_exact_rate": 1.0,
+      "mean_public_f1": 1.0,
+      "board_errors": 0,
+      "errors_with_followup": 0,
+      "mean_persistence_turns": 0.0,
+      "healed_next_turn_rate": 0.0,
+      "root_causes": {},
+      "total_opponent_discards": 68,
+      "positive_opps": 14,
+      "negative_opps": 54,
+      "call_hits": 14,
+      "call_exact_hits": 14,
+      "call_recall": 1.0,
+      "call_exact_set_recall": 1.0,
+      "call_fp_on_negative": 0,
+      "call_fp_rate": 0.0,
+      "spurious_calls": 0,
+      "mean_call_latency_frames": 0.8571428571428571,
+      "call_by_type": {
+        "CHI": {
+          "opportunities": 4,
+          "hits": 4,
+          "recall": 1.0
+        },
+        "GANG": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "HU": {
+          "opportunities": 1,
+          "hits": 1,
+          "recall": 1.0
+        },
+        "PENG": {
+          "opportunities": 9,
+          "hits": 9,
+          "recall": 1.0
+        }
+      },
+      "offline_hand_exact_rate": 1.0,
+      "offline_board_exact_rate": 1.0,
+      "offline_public_f1": 1.0,
+      "offline_b10_optimal_rate": 1.0,
+      "offline_total_turns": 27,
+      "frames": 3802,
+      "first": 27,
+      "first_optimal": 27,
+      "extra_plays": 0,
+      "absent_at_onset": 0,
+      "residual": 0,
+      "looks": 0,
+      "heals": 4,
+      "peak_worker_mb": 597.9375
+    },
+    "games": [
+      {
+        "clip": "21f71516684f42be",
+        "frames": 360,
+        "video_sha256": "596f3b7f4c32d1168354553daad321d0fee321e6c6964ef6a295ba40df04a67b",
+        "upgrades": [],
+        "look": [],
+        "heals": [],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 141,
+            "best": "T4",
+            "first": {
+              "start": 136,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T4"
+            },
+            "board_exact": true,
+            "landing": 146,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 221,
+            "best": "T9",
+            "first": {
+              "start": 211,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T9"
+            },
+            "board_exact": true,
+            "landing": 227,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 313,
+            "best": "T2",
+            "first": {
+              "start": 310,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T2"
+            },
+            "board_exact": true,
+            "landing": 320,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 23,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 0,
+            "alerts": [
+              {
+                "frame": 196,
+                "from_seat": 2,
+                "tile": "W3",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9921991244293574
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "22960fca5394423e",
+        "frames": 360,
+        "video_sha256": "fa68454b93fdc5c63e2bab9ac3ebd4af6ffb3403a779d49ad384f7eca3f728b1",
+        "upgrades": [],
+        "look": [],
+        "heals": [],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 151,
+            "best": "B9",
+            "first": {
+              "start": 148,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B9"
+            },
+            "board_exact": true,
+            "landing": 156,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 226,
+            "best": "T9",
+            "first": {
+              "start": 223,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T9"
+            },
+            "board_exact": true,
+            "landing": 231,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 303,
+            "best": "T9",
+            "first": {
+              "start": 296,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T9"
+            },
+            "board_exact": true,
+            "landing": 308,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 33,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 2,
+            "alerts": [
+              {
+                "frame": 281,
+                "from_seat": 2,
+                "tile": "T5",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9999863003009397
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "2e11499086a14ee4",
+        "frames": 367,
+        "video_sha256": "0613349e61944a8ba32b5ed1a016833ffea87af6393f1e0cb200e5e774693b6f",
+        "upgrades": [],
+        "look": [],
+        "heals": [],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 180,
+            "best": "W9",
+            "first": {
+              "start": 175,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W9"
+            },
+            "board_exact": true,
+            "landing": 186,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 282,
+            "best": "T1",
+            "first": {
+              "start": 266,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T1"
+            },
+            "board_exact": true,
+            "landing": 288,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 27,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 0,
+            "alerts": [
+              {
+                "frame": 226,
+                "from_seat": 2,
+                "tile": "B8",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9949451624133555
+              }
+            ]
+          },
+          {
+            "event_index": 29,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 1,
+            "alerts": [
+              {
+                "frame": 256,
+                "from_seat": 3,
+                "tile": "B9",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9999990002399691
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "ec0af7a6beda40d7",
+        "frames": 359,
+        "video_sha256": "e0d23695fa9f59bf969419de92e600ae24a7c17d7d39e2b67819001d2ed413c6",
+        "upgrades": [],
+        "look": [],
+        "heals": [
+          258
+        ],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 162,
+            "best": "B9",
+            "first": {
+              "start": 155,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B9"
+            },
+            "board_exact": true,
+            "landing": 169,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 249,
+            "best": "W2",
+            "first": {
+              "start": 244,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W2"
+            },
+            "board_exact": true,
+            "landing": 256,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 19,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 0,
+            "alerts": [
+              {
+                "frame": 138,
+                "from_seat": 1,
+                "tile": "B3",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9974218993159094
+              }
+            ]
+          },
+          {
+            "event_index": 35,
+            "legal_calls": [
+              "CHI"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 2,
+            "alerts": [
+              {
+                "frame": 322,
+                "from_seat": 3,
+                "tile": "T9",
+                "calls": [
+                  "CHI"
+                ],
+                "confidence": 0.9999956589080512
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "45aab1155c894d95",
+        "frames": 356,
+        "video_sha256": "253e38d13b98873248886c10efecddb090e31116f619fa7f0666117b46b58cda",
+        "upgrades": [],
+        "look": [],
+        "heals": [],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 140,
+            "best": "W1",
+            "first": {
+              "start": 136,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W1"
+            },
+            "board_exact": true,
+            "landing": 145,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 229,
+            "best": "W7",
+            "first": {
+              "start": 224,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W7"
+            },
+            "board_exact": true,
+            "landing": 235,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 278,
+            "best": "B6",
+            "first": {
+              "start": 272,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B6"
+            },
+            "board_exact": true,
+            "landing": 285,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 29,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 1,
+            "alerts": [
+              {
+                "frame": 255,
+                "from_seat": 1,
+                "tile": "W9",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9962105986400165
+              }
+            ]
+          },
+          {
+            "event_index": 33,
+            "legal_calls": [
+              "HU"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 0,
+            "alerts": [
+              {
+                "frame": 317,
+                "from_seat": 1,
+                "tile": "T2",
+                "calls": [
+                  "HU"
+                ],
+                "confidence": 0.9969273141173443
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "8ee66c825b2142c8",
+        "frames": 397,
+        "video_sha256": "8ee16293bb3d906f7de65c9ad8ae5db30c5639a033c21926d85570c2aa01b896",
+        "upgrades": [],
+        "look": [],
+        "heals": [],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 161,
+            "best": "W1",
+            "first": {
+              "start": 155,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W1"
+            },
+            "board_exact": true,
+            "landing": 167,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 266,
+            "best": "W8",
+            "first": {
+              "start": 260,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W8"
+            },
+            "board_exact": true,
+            "landing": 272,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 351,
+            "best": "W3",
+            "first": {
+              "start": 345,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W3"
+            },
+            "board_exact": true,
+            "landing": 356,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 35,
+            "legal_calls": [
+              "CHI"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 1,
+            "alerts": [
+              {
+                "frame": 329,
+                "from_seat": 3,
+                "tile": "B8",
+                "calls": [
+                  "CHI"
+                ],
+                "confidence": 0.9950435023883595
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "b43134f04ab84890",
+        "frames": 417,
+        "video_sha256": "6c3270e7823de93a1869aba74a2e7059069e4ad7ba26ad6f539b9458d337b2c3",
+        "upgrades": [],
+        "look": [],
+        "heals": [
+          174,
+          389
+        ],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 167,
+            "best": "W2",
+            "first": {
+              "start": 153,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W2"
+            },
+            "board_exact": true,
+            "landing": 173,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 310,
+            "best": "T9",
+            "first": {
+              "start": 305,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T9"
+            },
+            "board_exact": true,
+            "landing": 315,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 19,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 1,
+            "alerts": [
+              {
+                "frame": 144,
+                "from_seat": 2,
+                "tile": "W1",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9906561683060611
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "22f208671cb14c88",
+        "frames": 414,
+        "video_sha256": "2a8cd5ea171f651a6ee93c5efa7f6c070cdc50b71d7fadd88e002b6eaa6e8189",
+        "upgrades": [],
+        "look": [],
+        "heals": [],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 206,
+            "best": "B8",
+            "first": {
+              "start": 203,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B8"
+            },
+            "board_exact": true,
+            "landing": 212,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 300,
+            "best": "W2",
+            "first": {
+              "start": 294,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W2"
+            },
+            "board_exact": true,
+            "landing": 306,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 370,
+            "best": "W9",
+            "first": {
+              "start": 362,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W9"
+            },
+            "board_exact": true,
+            "landing": 375,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 31,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 0,
+            "alerts": [
+              {
+                "frame": 280,
+                "from_seat": 3,
+                "tile": "W7",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9970513745307804
+              }
+            ]
+          },
+          {
+            "event_index": 37,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 2,
+            "alerts": [
+              {
+                "frame": 350,
+                "from_seat": 2,
+                "tile": "T9",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9999890910520896
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "2f4965c9165d4389",
+        "frames": 436,
+        "video_sha256": "7ac66e05f662941186d3628a665ed09b109b797b87e36c225f9477df96ed78e0",
+        "upgrades": [],
+        "look": [],
+        "heals": [
+          208
+        ],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 144,
+            "best": "B9",
+            "first": {
+              "start": 138,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B9"
+            },
+            "board_exact": true,
+            "landing": 150,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 200,
+            "best": "W1",
+            "first": {
+              "start": 192,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W1"
+            },
+            "board_exact": true,
+            "landing": 207,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 271,
+            "best": "W2",
+            "first": {
+              "start": 267,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W2"
+            },
+            "board_exact": true,
+            "landing": 277,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 351,
+            "best": "T7",
+            "first": {
+              "start": 346,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T7"
+            },
+            "board_exact": true,
+            "landing": 357,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 21,
+            "legal_calls": [
+              "CHI"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 1,
+            "alerts": [
+              {
+                "frame": 178,
+                "from_seat": 3,
+                "tile": "W8",
+                "calls": [
+                  "CHI"
+                ],
+                "confidence": 0.999977569251931
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "1c9c33516b474782",
+        "frames": 336,
+        "video_sha256": "653e73321775c00b29e9e336a06a398801331962809091389c0a0ca74108cefd",
+        "upgrades": [],
+        "look": [],
+        "heals": [],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 159,
+            "best": "B9",
+            "first": {
+              "start": 154,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B9"
+            },
+            "board_exact": true,
+            "landing": 165,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 251,
+            "best": "B1",
+            "first": {
+              "start": 245,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B1"
+            },
+            "board_exact": true,
+            "landing": 258,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 27,
+            "legal_calls": [
+              "CHI"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 1,
+            "alerts": [
+              {
+                "frame": 236,
+                "from_seat": 3,
+                "tile": "W3",
+                "calls": [
+                  "CHI"
+                ],
+                "confidence": 0.9999971006537783
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dev": {
+    "summary": {
+      "games": 2,
+      "total_turns": 5,
+      "playable_turns": 4,
+      "legal_plays": 4,
+      "illegal_plays": 0,
+      "glimpse_requests": 1,
+      "legal_playable_coverage": 0.8,
+      "illegal_play_rate": 0.0,
+      "illegal_play_rate_all": 0.0,
+      "b10_applicable_turns": 5,
+      "playable_b10_turns": 4,
+      "legal_b10_turns": 4,
+      "optimal_matches": 4,
+      "zero_shanten_loss_count": 4,
+      "mean_ukeire_loss": 0.0,
+      "conditional_optimal_rate": 1.0,
+      "unconditional_optimal_rate": 0.8,
+      "conditional_zero_shanten_rate": 1.0,
+      "legal_only_optimal_rate": 1.0,
+      "legal_only_zero_shanten_rate": 1.0,
+      "hand_exact_rate": 0.8,
+      "board_exact_rate": 0.8,
+      "mean_public_f1": 1.0,
+      "board_errors": 1,
+      "errors_with_followup": 1,
+      "mean_persistence_turns": 1.0,
+      "healed_next_turn_rate": 1.0,
+      "root_causes": {
+        "hand_missing_tiles": 1
+      },
+      "total_opponent_discards": 17,
+      "positive_opps": 4,
+      "negative_opps": 13,
+      "call_hits": 4,
+      "call_exact_hits": 4,
+      "call_recall": 1.0,
+      "call_exact_set_recall": 1.0,
+      "call_fp_on_negative": 0,
+      "call_fp_rate": 0.0,
+      "spurious_calls": 0,
+      "mean_call_latency_frames": 0.25,
+      "call_by_type": {
+        "CHI": {
+          "opportunities": 1,
+          "hits": 1,
+          "recall": 1.0
+        },
+        "GANG": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "HU": {
+          "opportunities": 1,
+          "hits": 1,
+          "recall": 1.0
+        },
+        "PENG": {
+          "opportunities": 3,
+          "hits": 3,
+          "recall": 1.0
+        }
+      },
+      "offline_hand_exact_rate": 1.0,
+      "offline_board_exact_rate": 1.0,
+      "offline_public_f1": 1.0,
+      "offline_b10_optimal_rate": 1.0,
+      "offline_total_turns": 5,
+      "frames": 854,
+      "first": 4,
+      "first_optimal": 4,
+      "extra_plays": 0,
+      "absent_at_onset": 0,
+      "residual": 0,
+      "looks": 1,
+      "heals": 3,
+      "peak_worker_mb": 597.9375
+    },
+    "games": [
+      {
+        "clip": "a09e353029424269",
+        "frames": 430,
+        "video_sha256": "7bebde304b97f8d4f060e8e34602669c9a12e538e6d2670af00b5c5b4a0dfcf3",
+        "upgrades": [
+          {
+            "frame": 371,
+            "kind": "upgrade",
+            "seat": 3,
+            "cards": [
+              "B2",
+              "B2",
+              "B2",
+              "B2"
+            ]
+          }
+        ],
+        "look": [],
+        "heals": [
+          300
+        ],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 214,
+            "best": "W1",
+            "first": {
+              "start": 208,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W1"
+            },
+            "board_exact": true,
+            "landing": 220,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 293,
+            "best": "B7",
+            "first": {
+              "start": 288,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B7"
+            },
+            "board_exact": true,
+            "landing": 298,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 23,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 0,
+            "alerts": [
+              {
+                "frame": 190,
+                "from_seat": 3,
+                "tile": "B9",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9999875349073696
+              }
+            ]
+          },
+          {
+            "event_index": 40,
+            "legal_calls": [
+              "CHI"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 1,
+            "alerts": [
+              {
+                "frame": 391,
+                "from_seat": 3,
+                "tile": "W9",
+                "calls": [
+                  "CHI"
+                ],
+                "confidence": 0.9999933694532486
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "9f8e92d240b94ba6",
+        "frames": 424,
+        "video_sha256": "a71d108df644007091eebf93d14ae6d7747645094c47c9bacb9ebab57afb53db",
+        "upgrades": [],
+        "look": [
+          168
+        ],
+        "heals": [
+          180,
+          367
+        ],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 173,
+            "best": "T7",
+            "first": null,
+            "board_exact": false,
+            "landing": 178,
+            "residual": false,
+            "first_optimal": false
+          },
+          {
+            "deadline_frame": 280,
+            "best": "W8",
+            "first": {
+              "start": 273,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W8"
+            },
+            "board_exact": true,
+            "landing": 286,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 359,
+            "best": "W3",
+            "first": {
+              "start": 355,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W3"
+            },
+            "board_exact": true,
+            "landing": 365,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 29,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 0,
+            "alerts": [
+              {
+                "frame": 257,
+                "from_seat": 3,
+                "tile": "T1",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9927954666298615
+              }
+            ]
+          },
+          {
+            "event_index": 41,
+            "legal_calls": [
+              "HU",
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 0,
+            "alerts": [
+              {
+                "frame": 383,
+                "from_seat": 1,
+                "tile": "B2",
+                "calls": [
+                  "HU",
+                  "PENG"
+                ],
+                "confidence": 0.9971858185320465
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "train_longest": {
+    "summary": {
+      "games": 2,
+      "total_turns": 10,
+      "playable_turns": 10,
+      "legal_plays": 10,
+      "illegal_plays": 0,
+      "glimpse_requests": 0,
+      "legal_playable_coverage": 1.0,
+      "illegal_play_rate": 0.0,
+      "illegal_play_rate_all": 0.0,
+      "b10_applicable_turns": 10,
+      "playable_b10_turns": 10,
+      "legal_b10_turns": 10,
+      "optimal_matches": 10,
+      "zero_shanten_loss_count": 10,
+      "mean_ukeire_loss": 0.0,
+      "conditional_optimal_rate": 1.0,
+      "unconditional_optimal_rate": 1.0,
+      "conditional_zero_shanten_rate": 1.0,
+      "legal_only_optimal_rate": 1.0,
+      "legal_only_zero_shanten_rate": 1.0,
+      "hand_exact_rate": 1.0,
+      "board_exact_rate": 1.0,
+      "mean_public_f1": 1.0,
+      "board_errors": 0,
+      "errors_with_followup": 0,
+      "mean_persistence_turns": 0.0,
+      "healed_next_turn_rate": 0.0,
+      "root_causes": {},
+      "total_opponent_discards": 21,
+      "positive_opps": 4,
+      "negative_opps": 17,
+      "call_hits": 4,
+      "call_exact_hits": 4,
+      "call_recall": 1.0,
+      "call_exact_set_recall": 1.0,
+      "call_fp_on_negative": 0,
+      "call_fp_rate": 0.0,
+      "spurious_calls": 0,
+      "mean_call_latency_frames": 0.5,
+      "call_by_type": {
+        "CHI": {
+          "opportunities": 3,
+          "hits": 3,
+          "recall": 1.0
+        },
+        "GANG": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "HU": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "PENG": {
+          "opportunities": 1,
+          "hits": 1,
+          "recall": 1.0
+        }
+      },
+      "offline_hand_exact_rate": 1.0,
+      "offline_board_exact_rate": 1.0,
+      "offline_public_f1": 1.0,
+      "offline_b10_optimal_rate": 1.0,
+      "offline_total_turns": 10,
+      "frames": 1023,
+      "first": 10,
+      "first_optimal": 10,
+      "extra_plays": 0,
+      "absent_at_onset": 0,
+      "residual": 0,
+      "looks": 0,
+      "heals": 2,
+      "peak_worker_mb": 597.9375
+    },
+    "games": [
+      {
+        "clip": "f0cddb7edef14109",
+        "frames": 541,
+        "video_sha256": "af0bf6f41bcd13b0058dc66715b4131457c7c67f46cab63c6ea6168cc15e513b",
+        "upgrades": [],
+        "look": [],
+        "heals": [
+          503
+        ],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 136,
+            "best": "W8",
+            "first": {
+              "start": 131,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W8"
+            },
+            "board_exact": true,
+            "landing": 143,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 235,
+            "best": "T2",
+            "first": {
+              "start": 231,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T2"
+            },
+            "board_exact": true,
+            "landing": 241,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 328,
+            "best": "W3",
+            "first": {
+              "start": 321,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W3"
+            },
+            "board_exact": true,
+            "landing": 334,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 424,
+            "best": "W5",
+            "first": {
+              "start": 419,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W5"
+            },
+            "board_exact": true,
+            "landing": 430,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 494,
+            "best": "T5",
+            "first": {
+              "start": 484,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T5"
+            },
+            "board_exact": true,
+            "landing": 500,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 33,
+            "legal_calls": [
+              "CHI"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 0,
+            "alerts": [
+              {
+                "frame": 302,
+                "from_seat": 3,
+                "tile": "B8",
+                "calls": [
+                  "CHI"
+                ],
+                "confidence": 0.994256381155832
+              }
+            ]
+          },
+          {
+            "event_index": 47,
+            "legal_calls": [
+              "PENG"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 0,
+            "alerts": [
+              {
+                "frame": 469,
+                "from_seat": 2,
+                "tile": "T4",
+                "calls": [
+                  "PENG"
+                ],
+                "confidence": 0.9913965959073514
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "clip": "eaa22c66ad01413b",
+        "frames": 482,
+        "video_sha256": "bd89ad783b6e0d6f8174780aba3802d3755cd20a86447670e998e44eb31429e6",
+        "upgrades": [],
+        "look": [],
+        "heals": [
+          239
+        ],
+        "absent_at_onset": [],
+        "extra_plays": [],
+        "turns": [
+          {
+            "deadline_frame": 138,
+            "best": "W1",
+            "first": {
+              "start": 132,
+              "duration": 5,
+              "kind": "play",
+              "tile": "W1"
+            },
+            "board_exact": true,
+            "landing": 144,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 231,
+            "best": "B8",
+            "first": {
+              "start": 223,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B8"
+            },
+            "board_exact": true,
+            "landing": 237,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 311,
+            "best": "T2",
+            "first": {
+              "start": 307,
+              "duration": 5,
+              "kind": "play",
+              "tile": "T2"
+            },
+            "board_exact": true,
+            "landing": 317,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 390,
+            "best": "B6",
+            "first": {
+              "start": 386,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B6"
+            },
+            "board_exact": true,
+            "landing": 396,
+            "residual": false,
+            "first_optimal": true
+          },
+          {
+            "deadline_frame": 438,
+            "best": "B5",
+            "first": {
+              "start": 435,
+              "duration": 5,
+              "kind": "play",
+              "tile": "B5"
+            },
+            "board_exact": true,
+            "landing": 443,
+            "residual": false,
+            "first_optimal": true
+          }
+        ],
+        "calls": [
+          {
+            "event_index": 25,
+            "legal_calls": [
+              "CHI"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 1,
+            "alerts": [
+              {
+                "frame": 207,
+                "from_seat": 3,
+                "tile": "W8",
+                "calls": [
+                  "CHI"
+                ],
+                "confidence": 0.9999948458176792
+              }
+            ]
+          },
+          {
+            "event_index": 41,
+            "legal_calls": [
+              "CHI"
+            ],
+            "hit": true,
+            "exact": true,
+            "fp": false,
+            "latency": 1,
+            "alerts": [
+              {
+                "frame": 375,
+                "from_seat": 3,
+                "tile": "T3",
+                "calls": [
+                  "CHI"
+                ],
+                "confidence": 0.9999995889934172
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "archive_only": {
+    "archived_C4": "7c7ff17d1f1dbb618f6804aec4de35d27682a935922e7a1fabe3582f1c692f5d",
+    "summary": {
+      "games": 36,
+      "total_turns": 107,
+      "playable_turns": 105,
+      "legal_plays": 105,
+      "illegal_plays": 0,
+      "glimpse_requests": 2,
+      "legal_playable_coverage": 0.9813084112149533,
+      "illegal_play_rate": 0.0,
+      "illegal_play_rate_all": 0.0,
+      "b10_applicable_turns": 107,
+      "playable_b10_turns": 105,
+      "legal_b10_turns": 105,
+      "optimal_matches": 105,
+      "zero_shanten_loss_count": 105,
+      "mean_ukeire_loss": 0.0,
+      "conditional_optimal_rate": 1.0,
+      "unconditional_optimal_rate": 0.9813084112149533,
+      "conditional_zero_shanten_rate": 1.0,
+      "legal_only_optimal_rate": 1.0,
+      "legal_only_zero_shanten_rate": 1.0,
+      "hand_exact_rate": 0.9813084112149533,
+      "board_exact_rate": 0.9813084112149533,
+      "mean_public_f1": 1.0,
+      "board_errors": 2,
+      "errors_with_followup": 2,
+      "mean_persistence_turns": 1.0,
+      "healed_next_turn_rate": 1.0,
+      "root_causes": {
+        "hand_missing_tiles": 2
+      },
+      "total_opponent_discards": 282,
+      "positive_opps": 62,
+      "negative_opps": 220,
+      "call_hits": 62,
+      "call_exact_hits": 62,
+      "call_recall": 1.0,
+      "call_exact_set_recall": 1.0,
+      "call_fp_on_negative": 0,
+      "call_fp_rate": 0.0,
+      "spurious_calls": 0,
+      "mean_call_latency_frames": 0.8225806451612904,
+      "call_by_type": {
+        "CHI": {
+          "opportunities": 28,
+          "hits": 28,
+          "recall": 1.0
+        },
+        "GANG": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "HU": {
+          "opportunities": 13,
+          "hits": 13,
+          "recall": 1.0
+        },
+        "PENG": {
+          "opportunities": 26,
+          "hits": 26,
+          "recall": 1.0
+        }
+      },
+      "offline_hand_exact_rate": 1.0,
+      "offline_board_exact_rate": 1.0,
+      "offline_public_f1": 1.0,
+      "offline_b10_optimal_rate": 1.0,
+      "offline_total_turns": 107
+    },
+    "four_tile_packs": [
+      [
+        "a09e353029424269",
+        {
+          "seat": 3,
+          "group": [
+            "B2",
+            "B2",
+            "B2",
+            "B2"
+          ],
+          "start": 250,
+          "confirmed": 263,
+          "corrected": null,
+          "provisional": false
+        }
+      ]
+    ]
+  },
+  "delay_test": {
+    "clip": "table",
+    "cues": [
+      {
+        "start": 0,
+        "duration": 5,
+        "kind": "play",
+        "tile": "W9",
+        "requestedAt": 1798704364866,
+        "generatedAt": 1798704364866,
+        "receivedAt": 1798704364868,
+        "displayedAt": 1798704364870,
+        "lens": true,
+        "withdrawnAt": 1798704365867,
+        "reason": "expired"
+      },
+      {
+        "start": 2,
+        "duration": 2,
+        "kind": "call",
+        "tile": "W7",
+        "seat": 3,
+        "calls": [
+          "CHI"
+        ],
+        "requestedAt": 1798704366275,
+        "generatedAt": 1798704366275,
+        "receivedAt": 1798704366881,
+        "droppedAt": 1798704366881
+      }
+    ]
+  },
+  "input_conversion": {
+    "frames": 409,
+    "ms": {
+      "previous": {
+        "mean": 1.7872028230560812,
+        "median": 1.3194999773986638,
+        "p95": 4.167707794113084
+      },
+      "normalize_bgr": {
+        "mean": 0.6668584967489767,
+        "median": 0.4954999894835055,
+        "p95": 1.4051418111193916
+      }
+    }
+  },
+  "table_live_before": {
+    "clip": "table",
+    "cues": [
+      {
+        "start": 133,
+        "duration": 5,
+        "kind": "play",
+        "tile": "W9",
+        "requestedAt": 1798704020079,
+        "receivedAt": 1798704020600,
+        "displayedAt": 1798704020604,
+        "lens": true,
+        "withdrawnAt": 1798704021079,
+        "reason": "expired"
+      },
+      {
+        "start": 197,
+        "duration": 2,
+        "kind": "call",
+        "tile": "W7",
+        "seat": 3,
+        "calls": [
+          "CHI"
+        ],
+        "requestedAt": 1798704048840,
+        "receivedAt": 1798704049293,
+        "droppedAt": 1798704049297
+      },
+      {
+        "start": 213,
+        "duration": 5,
+        "kind": "play",
+        "tile": "B9",
+        "requestedAt": 1798704057147,
+        "receivedAt": 1798704057687,
+        "displayedAt": 1798704057689,
+        "lens": true,
+        "withdrawnAt": 1798704058148,
+        "reason": "expired"
+      },
+      {
+        "start": 246,
+        "duration": 2,
+        "kind": "call",
+        "tile": "T1",
+        "seat": 1,
+        "calls": [
+          "PENG"
+        ],
+        "requestedAt": 1798704074302,
+        "receivedAt": 1798704074757,
+        "droppedAt": 1798704074760
+      },
+      {
+        "start": 263,
+        "duration": 5,
+        "kind": "play",
+        "tile": "B3",
+        "requestedAt": 1798704083999,
+        "receivedAt": 1798704084622,
+        "displayedAt": 1798704084624,
+        "lens": true,
+        "withdrawnAt": 1798704084999,
+        "reason": "expired"
+      },
+      {
+        "start": 340,
+        "duration": 5,
+        "kind": "play",
+        "tile": "W4",
+        "requestedAt": 1798704123711,
+        "receivedAt": 1798704124336,
+        "displayedAt": 1798704124339,
+        "lens": true,
+        "withdrawnAt": 1798704124712,
+        "reason": "expired"
+      },
+      {
+        "start": 370,
+        "duration": 2,
+        "kind": "call",
+        "tile": "T9",
+        "seat": 1,
+        "calls": [
+          "HU"
+        ],
+        "requestedAt": 1798704140535,
+        "receivedAt": 1798704140996,
+        "droppedAt": 1798704140999
+      }
+    ],
+    "frames": 409,
+    "elapsed_ms": 210855,
+    "fps": 1.9349790140143701,
+    "mean_ms": 504.1124694376528,
+    "p95_ms": 665.0,
+    "over_200": 396,
+    "landings": [
+      {
+        "i": 141,
+        "at": 1798704024530,
+        "ms": 476,
+        "lens": false
+      },
+      {
+        "i": 225,
+        "at": 1798704064145,
+        "ms": 447,
+        "lens": false
+      },
+      {
+        "i": 273,
+        "at": 1798704090338,
+        "ms": 467,
+        "lens": false
+      },
+      {
+        "i": 349,
+        "at": 1798704129369,
+        "ms": 549,
+        "lens": false
+      }
+    ]
+  },
+  "table_live_after": {
+    "clip": "table",
+    "cues": [
+      {
+        "start": 133,
+        "duration": 5,
+        "kind": "play",
+        "tile": "W9",
+        "requestedAt": 1798704295304,
+        "generatedAt": 1798704295445,
+        "receivedAt": 1798704295448,
+        "displayedAt": 1798704295451,
+        "lens": true,
+        "withdrawnAt": 1798704296253,
+        "reason": "frame"
+      },
+      {
+        "start": 197,
+        "duration": 2,
+        "kind": "call",
+        "tile": "W7",
+        "seat": 3,
+        "calls": [
+          "CHI"
+        ],
+        "requestedAt": 1798704308104,
+        "generatedAt": 1798704308238,
+        "receivedAt": 1798704308240,
+        "displayedAt": 1798704308241,
+        "lens": true,
+        "withdrawnAt": 1798704308505,
+        "reason": "expired"
+      },
+      {
+        "start": 213,
+        "duration": 5,
+        "kind": "play",
+        "tile": "B9",
+        "requestedAt": 1798704311304,
+        "generatedAt": 1798704311451,
+        "receivedAt": 1798704311454,
+        "displayedAt": 1798704311457,
+        "lens": true,
+        "withdrawnAt": 1798704312057,
+        "reason": "frame"
+      },
+      {
+        "start": 246,
+        "duration": 2,
+        "kind": "call",
+        "tile": "T1",
+        "seat": 1,
+        "calls": [
+          "PENG"
+        ],
+        "requestedAt": 1798704317904,
+        "generatedAt": 1798704318068,
+        "receivedAt": 1798704318071,
+        "displayedAt": 1798704318072,
+        "lens": true,
+        "withdrawnAt": 1798704318304,
+        "reason": "expired"
+      },
+      {
+        "start": 263,
+        "duration": 5,
+        "kind": "play",
+        "tile": "B3",
+        "requestedAt": 1798704321305,
+        "generatedAt": 1798704321473,
+        "receivedAt": 1798704321476,
+        "displayedAt": 1798704321480,
+        "lens": true,
+        "withdrawnAt": 1798704322264,
+        "reason": "frame"
+      },
+      {
+        "start": 340,
+        "duration": 5,
+        "kind": "play",
+        "tile": "W4",
+        "requestedAt": 1798704336705,
+        "generatedAt": 1798704336894,
+        "receivedAt": 1798704336898,
+        "displayedAt": 1798704336901,
+        "lens": true,
+        "withdrawnAt": 1798704337484,
+        "reason": "frame"
+      },
+      {
+        "start": 370,
+        "duration": 2,
+        "kind": "call",
+        "tile": "T9",
+        "seat": 1,
+        "calls": [
+          "HU"
+        ],
+        "requestedAt": 1798704342704,
+        "generatedAt": 1798704342856,
+        "receivedAt": 1798704342858,
+        "displayedAt": 1798704342860,
+        "lens": true,
+        "withdrawnAt": 1798704343104,
+        "reason": "expired"
+      }
+    ],
+    "frames": 409,
+    "elapsed_ms": 83315,
+    "fps": 4.897077357018544,
+    "mean_ms": 140.8997555012225,
+    "p95_ms": 203.7999999999999,
+    "over_200": 27,
+    "landings": [
+      {
+        "i": 141,
+        "at": 1798704297052,
+        "ms": 135,
+        "lens": false
+      },
+      {
+        "i": 225,
+        "at": 1798704313840,
+        "ms": 130,
+        "lens": false
+      },
+      {
+        "i": 273,
+        "at": 1798704323465,
+        "ms": 152,
+        "lens": false
+      },
+      {
+        "i": 349,
+        "at": 1798704338678,
+        "ms": 168,
+        "lens": false
+      }
+    ]
+  }
+}

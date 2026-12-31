@@ -57,6 +57,16 @@ class Classifier:
         return p
 
 
+class InputLayout(unittest.TestCase):
+    def test_single_image_matches_original_float32_normalization(self):
+        image = np.arange(256 * 9, dtype=np.uint8).reshape(1, 3, 256, 3)
+        for x in (image, image[:, :, ::-1], np.repeat(image, 2, axis=0)):
+            expected = ((x.astype(np.float32) - 127.5) / 127.5).transpose(0, 3, 1, 2)
+            actual = v.normalize_bgr(x)
+            self.assertTrue(actual.flags.c_contiguous)
+            np.testing.assert_array_equal(actual, expected)
+
+
 class SplitAndReceipt(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

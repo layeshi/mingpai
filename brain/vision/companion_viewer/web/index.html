@@ -106,7 +106,11 @@
           </section>
         </aside>
       </div>
-      <footer><span id="source"></span><span class="grow"></span><span id="latency"></span></footer>
+      <footer>
+        <span id="source"></span><span class="grow"></span>
+        <button id="timings" hidden>导出提示耗时</button>
+        <span id="latency"></span>
+      </footer>
     </main>
     <dialog id="guide">
       <div class="heading">
@@ -119,8 +123,9 @@
       </p>
       <h3>试试本机实时识别</h3>
       <p>
-        切换后从发牌开始，系统每秒读取最多 5
-        帧，逐帧识别并决策。首次提示要等理牌结束。可暂停、单步，或回看已处理的画面。其他窗口重新启动识别会结束本次计算。
+        切换后从发牌开始，目标每秒 5 帧。实时播放时，过期提示会自动撤下，迟到的提示只保留在记录里。
+        暂停或回看可查看当时的建议。点击底部「导出提示耗时」可保存本盘记录，切换牌局后清空。
+        其他窗口重新启动识别会结束本次计算。
       </p>
       <h3>眼镜里能看到什么</h3>
       <p>
