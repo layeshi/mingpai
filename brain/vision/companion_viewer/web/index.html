@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>明局 · AI 陪打</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <img src="/mark.svg" width="38" height="38" alt="" /><b>明局</b><span>AI 陪打</span>
+        </div>
+        <div class="modes" role="group" aria-label="体验方式">
+          <button id="replay" aria-pressed="true"><i data-icon="film"></i>识别回放</button>
+          <button id="live" aria-pressed="false"><i data-icon="pulse"></i>实时识别</button>
+        </div>
+        <div class="support">
+          <span class="local"><i></i>本机离线</span
+          ><button id="help"><i data-icon="help"></i>使用说明</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="toolbar">
+        <div class="choice">
+          <h1>长沙麻将</h1>
+          <label class="select"
+            ><i data-icon="stack"></i
+            ><select id="clip" aria-label="选择示例牌局"></select
+            ><i data-icon="down"></i
+          ></label>
+        </div>
+        <div class="switches">
+          <label
+            ><i data-icon="glasses"></i>眼镜提示<input id="lens" type="checkbox" role="switch" checked
+          /></label>
+          <label>遇提示暂停<input id="hold" type="checkbox" role="switch" /></label>
+        </div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div class="workspace">
+        <section class="left">
+          <div id="player" tabindex="0" aria-label="佩戴视角播放器">
+            <div id="stage">
+              <img id="picture" alt="合成牌局的第一人称画面" hidden />
+              <span class="camera"><i data-icon="view"></i>佩戴视角</span>
+              <span id="modeTag"></span>
+              <div id="hud" aria-live="polite" hidden></div>
+              <div id="loading">正在读取本机录像…</div>
+            </div>
+            <div class="controls">
+              <div class="timeline">
+                <div class="rail">
+                  <div id="fill"></div>
+                  <div id="marks"></div>
+                </div>
+                <input id="progress" type="range" min="0" max="1" value="0" aria-label="录像进度" step="1" />
+              </div>
+              <div class="buttons">
+                <button id="restart" title="从头播放" aria-label="从头播放">
+                  <i data-icon="restart"></i>
+                </button>
+                <button id="prev" title="上一条提示" aria-label="上一条提示"><i data-icon="prev"></i></button>
+                <button id="play" title="播放" aria-label="播放"><i data-icon="play"></i></button>
+                <button id="next" title="下一条提示" aria-label="下一条提示"><i data-icon="next"></i></button>
+                <span class="clock"><b id="now">00:00</b><span>/</span><span id="end">00:00</span></span>
+                <span class="grow"></span>
+                <button id="step" title="下一帧" aria-label="下一帧"><i data-icon="step"></i></button>
+                <select id="speed" aria-label="播放速度" title="播放速度">
+                  <option value="0.5">0.5×</option>
+                  <option value="1" selected>1.0×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2.0×</option>
+                </select>
+                <button id="expand" title="全屏" aria-label="全屏"><i data-icon="expand"></i></button>
+              </div>
+            </div>
+          </div>
+          <section class="panel hand-panel">
+            <div class="heading">
+              <h2><i data-icon="hand"></i>我的手牌</h2>
+              <span id="count"></span><span id="hint"></span>
+            </div>
+            <div id="hand"></div>
+          </section>
+        </section>
+        <aside>
+          <section class="panel board">
+            <div class="heading">
+              <h2><i data-icon="board"></i>四家牌面</h2>
+              <span id="frame"></span>
+            </div>
+            <div class="line legends"><span>座位</span><span>牌河</span><span>副露</span></div>
+            <div id="seats"></div>
+          </section>
+          <section class="panel history">
+            <div class="heading">
+              <h2><i data-icon="history"></i>陪打记录</h2>
+              <label><input type="checkbox" id="only" />只看提示</label>
+            </div>
+            <div id="log" aria-label="已发生的动作与识别修正"></div>
+          </section>
+        </aside>
+      </div>
+      <footer><span id="source"></span><span class="grow"></span><span id="latency"></span></footer>
+    </main>
+    <dialog id="guide">
+      <div class="heading">
+        <h2>体验 AI 陪打</h2>
+        <button id="close" aria-label="关闭"><i data-icon="close"></i></button>
+      </div>
+      <h3>先看一手，再看整盘</h3>
+      <p>
+        回放默认停在一次建议处。点击播放继续，或用左右跳转按钮逐条看提示。点击记录可回到对应画面。打开「遇提示暂停」便于逐手查看。
+      </p>
+      <h3>试试本机实时识别</h3>
+      <p>
+        切换后从发牌开始，系统每秒读取最多 5
+        帧，逐帧识别并决策。首次提示要等理牌结束。可暂停、单步，或回看已处理的画面。其他窗口重新启动识别会结束本次计算。
+      </p>
+      <h3>眼镜里能看到什么</h3>
+      <p>
+        画面上的短提示模拟镜片显示。「可吃」等表示可选动作，「打九筒」为弃牌建议。手牌看不全时可能请求补看。回放不接受实际出牌，录像中的人会按原牌谱行动。
+      </p>
+      <p>
+        数据仅来自本机合成录像。长沙经典 cs-v1 · V24 视觉 · B10
+        决策。耗时为解码至建议生成的处理时间，回放显示录制值。未连接眼镜或摄像头。
+      </p>
+      <p class="keys"><kbd>空格</kbd> 播放 / 暂停　<kbd>←</kbd> <kbd>→</kbd> 逐帧查看</p>
+    </dialog>
+  </body>
+</html>
