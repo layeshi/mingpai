@@ -78,7 +78,7 @@ def catalog(local=None, selection=None):
 
 
 def import_record(binary, body):
-    executable = binary.with_name("region_exam")
+    executable = binary if binary.name != "mingju_match" else binary.with_name("region_exam")
     if not executable.is_file():
         raise ValueError("请先构建 region_exam，再导入牌谱")
     if not isinstance(body, dict) or body.get("rule") not in ("cs", "sc"):

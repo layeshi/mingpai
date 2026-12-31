@@ -8,7 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 from statistics import fmean
 
-from external.exam import paired, play, replay, require, validate_sources, wall
+from external.exam import paired, play, require, validate_sources, wall
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "arena"))
@@ -57,7 +57,9 @@ def summarize(rows, count):
 
 
 def review(binary, record):
-    result = replay(binary, record)
+    validate_sources([record])
+    policy = "CS2" if record["version"] == "cs-v2" else "B11"
+    result = play(binary, record["rule"], record["wall"], policy, -1, record=record)
     # Only the explicitly selected seat is taken over. Preserve simultaneous replies
     # up to the fork, then let the three local controls make all future decisions.
     for s, steps in enumerate(result["views"]):
@@ -67,13 +69,13 @@ def review(binary, record):
                 binary,
                 record["rule"],
                 record["wall"],
-                "B11",
+                policy,
                 s,
                 record=record,
                 branch=(v["step"], s, v["brain"]),
             )
             v["branch"] = branch["scores"][s]
-    return {k: record[k] for k in ("rule", "version", "kind", "id", "origin")} | result
+    return {k: record[k] for k in ("rule", "version", "kind", "id", "origin")} | result | {"reviewer": policy}
 
 
 def run(args):

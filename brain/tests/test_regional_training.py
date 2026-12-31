@@ -2,6 +2,7 @@
 
 import gzip
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -75,6 +76,32 @@ class RegionalTraining(unittest.TestCase):
             result = outcome(game, seat)
             self.assertEqual([result[k] for k in ("net", "win", "loss", "cost")],
                              [net, win, loss, cost])
+
+    @unittest.skipUnless(os.getenv("MINGJU_ANDROID_LOG"), "requires Android parity output")
+    def test_cs2_android_trace(self):
+        """Compare actual device choices, four scores and every transfer to the desktop judge."""
+        arena = ARENA or SCORER.with_name("region_exam")
+        device = Path(os.environ["MINGJU_ANDROID_LOG"])
+        lines = device.read_text().splitlines()
+        traces = [line.split(" ", 2) for line in lines if line.startswith("cs-v2 ")]
+        self.assertEqual([int(row[1]) for row in traces], list(range(9300, 9332)))
+        for _, n, trace in traces:
+            with self.subTest(seed=n), judge(arena, "cs-v2", shuffled(int(n)), "CS2", 0) as advance:
+                choices = []
+                frame = advance()
+                while "scores" not in frame:
+                    actions = [player["brain"] for player in frame["players"]]
+                    if frame["players"][0]["legal"] != ["PASS"]:
+                        choices.append(actions[0])
+                    frame = advance(actions)
+                played, end = trace.split(" END|", 1)
+                fields = end.split("|")
+                self.assertEqual(played, ";".join(choices))
+                self.assertEqual(list(map(int, fields[5].split())), frame["scores"])
+                self.assertEqual(fields[6], "".join(
+                    f"{kind} {src}>{dst} +{amount};"
+                    for src, dst, amount, kind in frame["ledger"]
+                ))
 
     def test_changsha_default_profile(self):
         def scores(profile):

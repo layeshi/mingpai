@@ -11,10 +11,11 @@ const versions = {
   B13: "B13 · 稳健攻守",
   B14: "B14 · 进张推演",
   B15: "B15 · 攻防兼备",
+  CS2: "CS2 · 长沙新版",
   ONNX: "四川 ONNX",
   human: "我",
 };
-const rules = { cs: "长沙经典", sc: "四川血战到底" };
+const rules = { "cs-v2": "长沙新版", cs: "长沙经典 · v1", sc: "四川血战到底" };
 const icons = {
   sound: "M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8M19 5q7 7 0 14",
   mute: "M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5",
@@ -53,6 +54,13 @@ const verbs = {
   SWAP: "换三张",
   LACK: "定缺",
   BIRD: "扎鸟",
+  FIRST: "庄家先打",
+  DICE: "开杠掷骰",
+  PAIR: "开杠双张",
+  CANNON: "杠上炮响应",
+  SEA: "海底漫游",
+  TAKE: "要海底",
+  DECLINE: "不要海底",
   DEAL: "已发牌",
   END: "牌墙已尽",
 };
@@ -66,6 +74,7 @@ const payment = {
 };
 function actionText(a) {
   const [op, ...args] = a.split(" ");
+  if (op === "DICE") return "开杠掷骰 " + args[0] + " 点";
   if (op === "LACK") return "缺" + suits["WBT".indexOf(args[0])];
   if (op === "CHI") {
     const t = code(args[0]);
@@ -85,9 +94,11 @@ function reason(r) {
   if (/^cs-eye=|^sc-clear=/.test(r)) return "基础策略牌形评分 " + r.split("=")[1];
   return map[r] || r;
 }
-const defaults = ["B11", "B10", "base", "B11"];
+function defaults(rule = $("rule").value) {
+  return [rule === "cs-v2" ? "CS2" : "B11", "B10", "base", "B11"];
+}
 let localPolicies = ["B11", "B10", "base"];
-let bots = [...defaults],
+let bots = defaults(),
   human = false,
   modelError = "",
   available = false;
@@ -153,9 +164,10 @@ winds.forEach((w, s) => $("view").add(opt(s, w + "家视角")));
 $("more").append($("continuous"));
 function setup() {
   const sc = $("rule").value === "sc";
+  const gold = $("rule").value === "cs-v2";
   $("ruleNote").textContent = sc
     ? "换三张 · 定缺 · 和后离场 · 三番封顶"
-    : "二五八将 · 起手亮牌 · 扎两鸟";
+    : gold ? "五种起手胡 · 双张开杠 · 通炮 · 海底漫游" : "二五八将 · 起手亮牌 · 扎两鸟";
   $("watch").classList.toggle("active", !human);
   $("join").classList.toggle("active", human);
   $("mySeat").hidden = !human;
@@ -170,14 +182,15 @@ function setup() {
       input.add(opt("human", "我 · 本人操作"));
       input.disabled = true;
     } else {
-      if (!sc && bots[s] === "B15") bots[s] = defaults[s];
+      if ((!sc && bots[s] === "B15") || (!gold && bots[s] === "CS2")) bots[s] = defaults()[s];
       for (const k of [...localPolicies, ...(sc ? ["ONNX"] : [])]) {
         if (k === "B15" && !sc) continue;
+        if (k === "CS2" && !gold) continue;
         const o = opt(k, versions[k]);
         o.disabled = k === "ONNX" && !!modelError;
         input.add(o);
       }
-      if (bots[s] === "ONNX" && (!sc || modelError)) bots[s] = defaults[s];
+      if (bots[s] === "ONNX" && (!sc || modelError)) bots[s] = defaults()[s];
       input.value = bots[s];
       input.onchange = () => {
         bots[s] = input.value;
@@ -215,10 +228,15 @@ button("join", () => {
   human = true;
   setup();
 });
-$("rule").onchange = $("seat").onchange = setup;
+$("rule").onchange = () => {
+  bots = defaults();
+  setup();
+};
+$("seat").onchange = setup;
 button("reset", () => {
-  $("config").reset();
-  bots = [...defaults];
+  // The form's #reset button shadows its native reset method.
+  HTMLFormElement.prototype.reset.call($("config"));
+  bots = defaults();
   human = false;
   setup();
 });
@@ -245,7 +263,7 @@ function openSetup() {
   pause();
   if (game) {
     human = game.me >= 0;
-    bots = assigned().map((p, i) => (p === "human" ? defaults[i] : p));
+    bots = assigned().map((p, i) => (p === "human" ? defaults(game.config.rule)[i] : p));
     if (human) $("seat").value = game.me;
     $("rule").value = game.config.rule;
     $("count").value = game.config.count;
@@ -522,6 +540,9 @@ function choices() {
     discard = actions.some((a) => a.startsWith("PLAY "));
   const instructions = swapping
     ? `选择同花色三张交给下家 · 已选 ${selected.length}/3`
+    : f.phase === "SEA" ? "海底漫游 · 是否要最后一张牌？"
+    : f.phase === "BLOOM" ? "杠后双张 · 可自摸"
+    : f.phase === "CANNON" ? "杠后双张 · 可和杠上炮"
     : f.phase === "LACK"
       ? "选择要定缺的花色"
       : discard
@@ -559,7 +580,8 @@ function choices() {
   box.append(hint);
   if (game.hint) {
     const tip = document.createElement("small");
-    tip.textContent = "B11 建议 · " + actionText(game.hint[0]) + "　" + reason(game.hint[1]);
+    tip.textContent = (game.hintPolicy || "B11") + " 建议 · " + actionText(game.hint[0])
+      + (game.hintPolicy === "CS2" ? "" : "　" + reason(game.hint[1]));
     box.append(tip);
   }
 }
@@ -613,7 +635,8 @@ function draw() {
   const focus = me() < 0 ? 0 : me();
   const visible = shownSeat();
   const roster = assigned();
-  const last = privateEvent(f.events.at(-1)),
+  const offer = f.phase === "ROB" && f.events.find((e) => e[1].startsWith("OFFER "));
+  const last = privateEvent(offer || f.events.at(-1)),
     [actor, action] = last;
   const [op, c] = action.split(" ");
   const active = legal().length ? me() : actor;
@@ -632,7 +655,9 @@ function draw() {
       end = Math.min((s + 1) * 14, remaining);
     let wall = "";
     for (let j = s * 14; j < s * 14 + 14; j += 2) {
-      const n = Math.max(0, Math.min(end, j + 2) - Math.max(first, j));
+      const n = f.slots
+        ? Number(f.slots.includes(j)) + Number(f.slots.includes(j + 1))
+        : Math.max(0, Math.min(end, j + 2) - Math.max(first, j));
       wall += tile(-1, n === 0 ? "empty" : n === 1 ? "single" : "").replace(
         "<span ",
         `<span data-stack="${j / 2}" `,
@@ -667,7 +692,13 @@ function draw() {
       : face >= 0
         ? seat(actor) + " " + (op === "DRAW" ? "摸" : verbs[op]) + name(face)
         : title;
-  html += `<div class="center"><small>${f.done ? "本盘结束" : "余 " + f.left + " 张"}</small>${face >= 0 ? tile(face) : `<span class="big">${center.length > 4 ? verbs[op] : center}</span>`}<strong>${esc(face >= 0 ? desc : f.done ? "查看结算" : f.phase === "SWAP" ? "同花色换三张" : f.phase === "LACK" ? (legal().length ? "请选择定缺" : "等待定缺") : f.phase === "START" ? "起手检查" : legal().length ? "等待你选择" : "第 " + (pos + 1) + " 步")}</strong></div>`;
+  const pair = f.pair || (op === "BIRD" && action.split(" ").slice(1).map(code));
+  const display = pair ? `<div>${pair.map((t) => tile(t)).join("")}</div>`
+    : face >= 0 ? tile(face) : `<span class="big">${center.length > 4 ? verbs[op] : center}</span>`;
+  const caption = pair ? (winners.length > 1 ? desc : verbs[op])
+    : offer && f.die ? seat(actor) + " 申报开杠"
+    : face >= 0 ? desc : f.done ? "查看结算" : f.phase === "SWAP" ? "同花色换三张" : f.phase === "LACK" ? (legal().length ? "请选择定缺" : "等待定缺") : f.phase === "START" ? "起手检查" : legal().length ? "等待你选择" : "第 " + (pos + 1) + " 步";
+  html += `<div class="center"><small>${f.done ? "本盘结束" : "余 " + f.left + " 张"}</small>${display}<strong>${esc(caption)}</strong></div>`;
   plane.innerHTML = html;
   for (let s = 0; s < 4; s++) {
     const dir = (s - focus + 4) % 4,
@@ -742,7 +773,7 @@ function animateFrame(prev, from, audible = true) {
     source = slot?.box;
   } else if (op === "DRAW") {
     target = side.querySelector(".drawn");
-    const drawn = f.front > prev.front ? prev.front : f.front + f.left;
+    const drawn = f.drawSlot ?? (f.front > prev.front ? prev.front : f.front + f.left);
     source = from.wall[Math.floor(drawn / 2)];
   } else if (["PENG", "CHI", "GANG", "BU", "OPEN"].includes(op)) {
     const pack = side.querySelector(".pack:last-of-type");
@@ -857,7 +888,7 @@ function details() {
         ? "人机同桌"
         : "现场观战";
   $("meta").textContent = [
-    cfg.rule + "-v1",
+    cfg.version || cfg.rule + "-v1",
     cfg.rotate ? "逐盘轮座" : "固定座次",
     cfg.custom ? "指定牌墙 " + cfg.seed : "seed" in cfg ? "种子 " + cfg.seed : "随机发牌",
     game.assisted ? "辅助练习" : "",
@@ -951,8 +982,13 @@ document.addEventListener("keydown", (e) => {
 async function init() {
   const data = await api("list");
   available = data.available;
-  for (const policy of ["B12", "B13", "B14", "B15"]) {
+  for (const policy of ["B12", "B13", "B14", "B15", "CS2"]) {
     if (data.policies?.includes(policy)) localPolicies.unshift(policy);
+  }
+  // Old local judges can still serve v1 games, never reinterpret their cs alias.
+  if (!localPolicies.includes("CS2")) {
+    $("rule").querySelector('[value="cs-v2"]').remove();
+    bots = defaults();
   }
   modelError = data.modelError;
   const recent = sessionStorage.getItem("table");

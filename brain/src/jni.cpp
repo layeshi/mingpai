@@ -19,6 +19,7 @@ Java_mingju_Brain_analyze(JNIEnv* env, jobject, jstring text) {
 }
 
 #include "practice.hpp"
+#include "../lab/cs_v2/policy.hpp"
 extern "C" JNIEXPORT jstring JNICALL
 Java_mingju_Brain_practice(JNIEnv* env,jobject,jstring request,jstring path,jint millis){
     if(!request||!path||env->GetStringUTFLength(request)>16384)return env->NewStringUTF("ERROR");
@@ -27,7 +28,7 @@ Java_mingju_Brain_practice(JNIEnv* env,jobject,jstring request,jstring path,jint
     const char* file=env->GetStringUTFChars(path,nullptr);
     if(!file){env->ReleaseStringUTFChars(request,text);return nullptr;}
     std::string answer;
-    try{answer=mingju::practice(text,file,millis);}
+    try{answer=mingju::practice(text,file,millis,mingju::regional::gold::play);}
     catch(...){answer="ERROR";}
     env->ReleaseStringUTFChars(request,text);
     env->ReleaseStringUTFChars(path,file);

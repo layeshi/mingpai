@@ -8,7 +8,7 @@ from dataset import ROOT, split, wall_id
 
 sys.path.insert(0, str(ROOT / "brain/virtual"))
 import generate
-from plan import build, wall
+from plan import build_legacy as build, wall
 
 
 def batches(seeds=None):

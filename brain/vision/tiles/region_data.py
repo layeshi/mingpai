@@ -12,7 +12,7 @@ from evaluate import match
 from predict import WEIGHTS, Reader
 
 sys.path.insert(0, str(ROOT / "brain/virtual"))
-from plan import build
+from plan import build_legacy as build
 from trajectory import Performance
 
 

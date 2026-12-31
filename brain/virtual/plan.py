@@ -1,6 +1,6 @@
 """Compile legal table transitions into persistent, time-indexed physical tile tracks."""
 
-import math, os, sys, json, random, secrets
+import math, sys, random, secrets, subprocess
 from pathlib import Path
 from hashlib import sha256
 from collections import Counter
@@ -8,47 +8,72 @@ from math import pi, sin, cos
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "brain/arena"))
-from live_table import CODES, judge, wall, present
+from live_table import CS2_DEFAULTS, CODES, judge, wall, present
 from external.exam import validate_sources
 
 
 def binary(version="cs-v1"):
-    if version not in ("cs-v1", "sc-v1"):
-        raise ValueError("视觉基准仅支持 cs-v1 和 sc-v1")
-    for d in ("virtual/judge", "b13", "brain", "b14", "arena-live"):
+    for d in ("cs2-live", "cs-v2", "virtual/judge", "b13", "brain", "b14", "arena-live"):
         p = ROOT / "build" / d / "region_exam"
-        if p.is_file():
-            return p
-    raise ValueError("先按说明构建 region_exam")
+        if not p.is_file():
+            continue
+        if version == "cs-v2" and "CS2" not in subprocess.check_output(
+            [p, "--policies"], text=True, timeout=5
+        ).split():
+            continue
+        return p
+    raise ValueError("请先构建支持当前规则的 region_exam")
 
 
 def new_seed():
     return secrets.randbelow(2**31)
 
 
-def simulate(rule, seed, source=None):
-    if rule not in ("cs", "sc"):
-        raise ValueError("玩法无效")
+def settings(rule, version=None, policy=None):
+    if rule in ("cs-v1", "cs-v2", "sc-v1"):
+        if version and version != rule:
+            raise ValueError("桌规版本不符")
+        version, rule = rule, rule[:2]
+    if version is None:
+        version = "cs-v2" if rule == "cs" else "sc-v1"
+    if (rule, version) not in (("cs", "cs-v1"), ("cs", "cs-v2"), ("sc", "sc-v1")):
+        raise ValueError("桌规版本不符")
+    gold = version == "cs-v2"
+    if policy is None:
+        policy = "CS2" if gold else "B11"
+    if policy not in (("CS2", "mixed", "B14", "B11") if gold else ("B11",)):
+        raise ValueError("策略与桌规不符")
+    return rule, version, policy
+
+
+def simulate(rule, seed, source=None, *, version=None, policy=None):
     if source is not None:
         validate_sources([source])
+        version = source["version"]
+        policy = None
+    rule, version, policy = settings(rule, version, policy)
+    if source is not None:
         if rule != source["rule"]:
             raise ValueError("请选择牌谱对应玩法")
         if any(
-            any(len(a) > 64 or not a.isascii() or not a.isprintable() for a in row)
+            any(len(a) > 64 or not a.isascii() or not a.isprintable() or a.startswith("@")
+                or any(c in a for c in "\r\n\t") for a in row)
             for row in source["moves"]
         ):
             raise ValueError("牌谱动作无效")
     cards = source["wall"] if source else wall(seed)
-    engine = binary()
+    engine = binary(version)
+    profile = version if version == "cs-v2" else rule
+    players = CS2_DEFAULTS.copy() if policy == "mixed" else [policy] * 4
     moves = []
-    board = present(None, judge(engine, rule, cards, []))
+    board = present(None, judge(engine, profile, cards, []))
     boards = [board]
     while not board["done"]:
         i = len(moves)
         if i >= 350 or source and i >= len(source["moves"]):
             raise ValueError("牌谱未结束或过长")
-        commands = source["moves"][i] if source else ["@B11"] * 4
-        step = judge(engine, rule, cards, moves, commands)
+        commands = source["moves"][i] if source else ["@" + p for p in players]
+        step = judge(engine, profile, cards, moves, commands)
         moves.append([d[0] for d in step["decisions"]])
         board = present(board, step)
         boards.append(board)
@@ -60,7 +85,8 @@ def simulate(rule, seed, source=None):
         raise ValueError("牌谱与裁判的动作或结算不一致")
     record = source or dict(
         rule=rule,
-        version=rule + "-v1",
+        version=version,
+        players=players,
         origin="mingju-local",
         kind="simulation",
         authorized=True,
@@ -83,8 +109,10 @@ def options(user):
         if type(v) != int or not 0 <= v < 2**31:
             raise ValueError("种子须为 0 到 2147483647 的整数")
         out[k] = v
+    out["rule"], out["version"], out["policy"] = settings(
+        user.get("rule", "cs"), user.get("version"), user.get("policy")
+    )
     for k, values in dict(
-        rule=["cs", "sc"],
         seat=[0, 1, 2, 3],
         room=["club", "home"],
         light=["day", "warm", "glare"],
@@ -138,8 +166,11 @@ class Table:
         self.open = set()
         self.offered = None
         self.last = None
-        self.front = 52
-        self.tail = 105 if cfg["rule"] == "cs" else 107
+        self.gold = game["version"] == "cs-v2"
+        self.front = 53 if self.gold else 52
+        self.tail = 105 if game["version"] == "cs-v1" else 107
+        self.remaining = set(range(self.front, self.tail + 1))
+        self.sea = None
         self.cells = [
             (x * 5.28, y * 5.28)
             for x in (-3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5)
@@ -231,17 +262,21 @@ class Table:
                         i,
                         s,
                         "hand",
-                        self.handpos(s, block + j, 13),
+                        self.handpos(s, block + j, 14 if self.gold and s == 0 else 13),
                         a,
                         b,
                         grip=j == len(ids) // 2,
                     )
+        if self.gold:
+            a, b = self.event(0, "DEAL", [52], 0.56)
+            self.hand[0].append(52)
+            self.carry(52, 0, "hand", self.handpos(0, 13, 14), a, b)
         a, b = self.event(-1, "SORT", [], 1.32)
         for s in range(4):
             self.hand[s].sort(key=self.cards.__getitem__)
             for j, i in enumerate(self.hand[s]):
                 self.place(
-                    i, s, "hand", self.handpos(s, j, 13), a, b, 2.2 + (j % 4) * 1.8
+                    i, s, "hand", self.handpos(s, j, len(self.hand[s])), a, b, 2.2 + (j % 4) * 1.8
                 )
 
     def take(self, s, t):
@@ -362,10 +397,16 @@ class Table:
             op, *args = act.split()
             t = CODES.index(args[0]) if args and args[0] in CODES else None
             if op == "DRAW":
-                i = self.tail if tail else self.front
-                if tail:
+                if self.gold:
+                    i = 52 + board["drawSlot"]
+                    self.remaining.remove(i)
+                    if board["left"] == 0:
+                        self.sea = i
+                elif tail:
+                    i = self.tail
                     self.tail -= 1
                 else:
+                    i = self.front
                     self.front += 1
                 assert self.cards[i] == t, (act, i, self.cards[i])
                 h = self.hand[s]
@@ -375,7 +416,11 @@ class Table:
                 self.arrange(s, a, b, skip=[i])
                 self.t += self.r.uniform(0.12, 0.67)
             elif op == "PLAY":
-                i = self.take(s, t)
+                if self.sea is not None:
+                    i = self.sea
+                    self.hand[s].remove(i)
+                else:
+                    i = self.take(s, t)
                 p = self.discard(s, i)
                 self.last = (s, i)
                 self.river[s].append(i)
@@ -383,10 +428,11 @@ class Table:
                 self.carry(i, s, "river", p, a, b)
                 self.arrange(s, b, b + 0.23)
             elif op in ("PENG", "CHI", "GANG", "OPEN", "BU"):
-                self.meld(s, op, t, prev["phase"] == "PLAY")
+                self.meld(s, op, t, board["claimed"] >= 0)
                 tail = op not in ("PENG", "CHI")
             elif op == "OFFER":
-                self.offered = next(i for i in self.hand[s] if self.cards[i] == t)
+                self.offered = (self.last[1] if board.get("offerFrom", -1) >= 0
+                                else next(i for i in self.hand[s] if self.cards[i] == t))
                 self.event(s, op, [self.offered], 0.56, code=CODES[t])
             elif op == "UPGRADE":
                 i = self.offered
@@ -396,14 +442,36 @@ class Table:
                 self.arrange(s, b, b + 0.23)
                 tail = True
             elif op == "BIRD":
-                a, b = self.event(-1, op, [107, 106], 1.45)
-                for j, i in enumerate([107, 106]):
+                ids = [107, 106]
+                if self.gold:
+                    ids = [52 + slot for slot in board.get("birdSlots", [])]
+                    if not ids:  # The sea tile doubles as the bird; it never moves twice.
+                        assert self.sea is not None and args == [code_at(self.cards, self.sea)]
+                        self.event(-1, op, [self.sea], 1.0, sea=True)
+                        continue
+                    for i in ids:
+                        self.remaining.remove(i)
+                assert len(ids) == len(args)
+                a, b = self.event(-1, op, ids, 1.45)
+                for j, i in enumerate(ids):
                     assert code_at(self.cards, i) == args[j]
                     self.carry(
                         i, -1, "bird", self.discard(0, i), a, b, actor=0, grip=j == 0
                     )
+            elif op == "PAIR":
+                ids = [52 + slot for slot in board["pairSlots"]]
+                assert [code_at(self.cards, i) for i in ids] == args
+                a, b = self.event(s, op, ids, 1.48, codes=args)
+                for j, i in enumerate(ids):
+                    self.remaining.remove(i)
+                    self.carry(i, s, "pair", self.discard(s, i), a, b, grip=j == 0)
+            elif op == "DICE":
+                self.event(s, op, [], 0.58, die=int(args[0]))
+            elif op in ("FIRST", "SEA", "DECLINE", "TAKE", "CANNON"):
+                self.event(s, op, [], 0.32)
             elif op in ("HU", "SELF", "SHOW"):
-                if prev["phase"] == "ROB" and self.offered in self.hand[prev["actor"]]:
+                if (prev["phase"] == "ROB" and prev.get("offerFrom", -1) < 0
+                        and self.offered in self.hand[prev["actor"]]):
                     who = prev["actor"]
                     i = self.offered
                     self.hand[who].remove(i)
@@ -431,7 +499,11 @@ class Table:
             for typ, k in b["packs"][s]:
                 members += [k - 1, k, k + 1] if typ == 1 else [k] * (typ + 1)
             assert Counter(self.cards[i] for i in self.packs[s]) == Counter(members)
-        assert self.tail - self.front + 1 == b["left"]
+        if self.gold:
+            assert self.remaining == {52 + slot for slot in b["slots"]}
+            assert len(self.remaining) == b["left"]
+        else:
+            assert self.tail - self.front + 1 == b["left"]
 
     def close(self):
         a, b = self.event(-1, "END", [], 1.25)
@@ -452,26 +524,22 @@ def code_at(cards, i):
 
 
 def build_legacy(user, source=None):
-    """Record the B11 studio policy explicitly for the versioned vision datasets."""
-    plan = build(user, source)
-    # Preserve the serialized field order used by the sealed vision plans.
-    cfg, record = plan["config"], plan["record"]
-    header = {k: cfg[k] for k in ("seed", "motion", "camera", "visual", "rule")}
-    policy = "replay" if source is not None else "B11"
-    plan["config"] = {**header, "version": record["version"], "policy": policy, **cfg}
-    if source is None:
-        plan["record"] = {
-            "rule": record["rule"],
-            "version": record["version"],
-            "players": [policy] * 4,
-            **record,
-        }
-    return plan
+    """Keep the seeded vision datasets on the rule version they were collected with."""
+    cfg = user.copy()
+    if "version" not in cfg and cfg.get("rule", "cs") in ("cs", "sc"):
+        cfg["version"] = cfg.get("rule", "cs") + "-v1"
+    return build(cfg, source)
 
 
 def build(user, source=None):
+    if source is not None:
+        validate_sources([source])
+        user = {**user, "version": source["version"], "policy": None}
     cfg = options(user)
-    game, boards = simulate(cfg["rule"], cfg["seed"], source)
+    game, boards = simulate(cfg["rule"], cfg["seed"], source,
+                            version=cfg["version"], policy=cfg["policy"])
+    if source is not None:
+        cfg["policy"] = "replay"
     desk = Table(cfg, game)
     desk.check(boards[0])
     for prev, b in zip(boards, boards[1:]):

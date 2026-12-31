@@ -12,7 +12,7 @@ import numpy as np
 from dataset import ROOT, render, split, wall_id
 
 sys.path.insert(0, str(ROOT / "brain/virtual"))
-from plan import build
+from plan import build_legacy as build
 
 
 def generate(w):

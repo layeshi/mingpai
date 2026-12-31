@@ -3,7 +3,7 @@
 import json, unittest
 import numpy as np
 from audit import check_back_visibility, score
-from plan import ROOT, build
+from plan import ROOT, build, build_legacy
 from generate import window
 from trajectory import Performance
 
@@ -11,6 +11,38 @@ from trajectory import Performance
 class GeneratorTests(unittest.TestCase):
     def setUp(self):
         self.opts = dict(rule="cs", seed=11, motion=12, visual=13, camera=14)
+
+    def test_default_and_replay(self):
+        p = build(self.opts)
+        self.assertEqual(p["record"]["version"], "cs-v2")
+        self.assertEqual(p["record"]["players"], ["CS2"] * 4)
+        self.assertEqual(sum(len(e["tiles"]) for e in p["events"] if e["action"] == "DEAL"), 53)
+        replay = build(self.opts, p["record"])
+        self.assertEqual(p["tracks"], replay["tracks"])
+        self.assertEqual(replay["config"]["policy"], "replay")
+        old = build_legacy(self.opts)
+        self.assertEqual(old["record"]["version"], "cs-v1")
+        self.assertEqual(old["record"]["players"], ["B11"] * 4)
+        self.assertEqual(old["tracks"], build(self.opts, old["record"])["tracks"])
+        mixed = build(dict(self.opts, policy="mixed"))
+        self.assertEqual(mixed["record"]["players"], ["CS2", "B10", "base", "B11"])
+        self.assertEqual(mixed["record"]["wall"], p["record"]["wall"])
+        for rule in ("sc", "cs-v1"):
+            with self.assertRaises(ValueError):
+                build(dict(self.opts, rule=rule, policy="CS2"))
+
+    def test_cs2_special_events(self):
+        for seed, expected in [(13, "SEA"), (40, "CANNON"), (65, "PAIR"), (99, "HU")]:
+            with self.subTest(seed=seed):
+                p = build(dict(self.opts, seed=seed))
+                events = p["events"]
+                self.assertIn(expected, [e["action"] for e in events])
+                if seed == 99:
+                    self.assertGreaterEqual(sum(e["action"] == "HU" for e in events), 2)
+                ids = [i for e in events if e["action"] in ("DRAW", "DEAL", "PAIR", "BIRD")
+                       and not e.get("sea") for i in e["tiles"]]
+                self.assertEqual(len(ids), len(set(ids)))
+                self.assertEqual(sum(p["record"]["scores"]), 0)
 
     def test_repeat(self):
         a = build(self.opts)

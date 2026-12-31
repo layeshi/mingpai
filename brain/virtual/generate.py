@@ -68,6 +68,8 @@ def create(plan, settings):
             id=job.name,
             state="queued",
             rule=cfg["rule"],
+            rule_version=plan["record"]["version"],
+            policy=cfg.get("policy", "B11"),
             seed=cfg["seed"],
             created=time.time(),
             total=settings["frames"],
@@ -274,7 +276,8 @@ def render(job):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--rule", choices=["cs", "sc"], default="cs")
+    p.add_argument("--rule", choices=["cs", "cs-v2", "cs-v1", "sc"], default="cs")
+    p.add_argument("--policy", choices=["CS2", "mixed", "B11", "B14"])
     for k in ("seed", "motion", "camera", "visual"):
         p.add_argument("--" + k, type=int)
     p.add_argument("--seat", type=int, default=0)

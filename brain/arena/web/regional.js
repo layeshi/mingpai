@@ -14,12 +14,16 @@ const ops = {
   OPEN: "开杠",
   BU: "补张",
   GANG: "杠",
+  TAKE: "要海底",
 };
 const phases = {
   DRAW: "摸牌",
   PLAY: "响应弃牌",
   DISCARD: "吃碰后弃牌",
   START: "起手",
+  SEA: "海底漫游",
+  BLOOM: "杠上开花",
+  CANNON: "杠上炮",
   ROB: "抢杠",
   LACK: "定缺",
   SWAP: "换三张",
@@ -178,6 +182,7 @@ async function load(upload) {
 }
 function chooseGame() {
   game = data.cases[+$("game").value];
+  $("reviewer").textContent = "明局 " + (game.reviewer || "B11");
   $("sample").textContent =
     game.version + " / " + kinds[game.kind] + " · " + game.id;
   $("seat").replaceChildren(...seats.map((s, i) => new Option(s + "座", i)));
@@ -273,7 +278,7 @@ function render(i) {
     $("branch").textContent =
       "原局净得分 " +
       signed(game.scores[v.seat]) +
-      " 分，B11 从首次分歧接管后 " +
+      " 分，" + (game.reviewer || "B11") + " 从首次分歧接管后 " +
       signed(v.branch) +
       " 分。后续三家由固定策略重新决策，分差包含后续打法的影响。";
   };

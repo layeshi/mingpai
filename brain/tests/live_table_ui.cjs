@@ -54,18 +54,32 @@ async function run(browser, rule, seat) {
     p.setDefaultTimeout(5500);
     await p.goto(root);
     await p.waitForSelector("#plane .hand .tile");
+    assert.equal(await p.inputValue("#rule"), "cs-v2");
+    if (rule === "cs-v2" && seat === -1) {
+      await p.selectOption("#rule", "sc");
+      await p.click("#reset");
+      assert.equal(await p.inputValue("#rule"), "cs-v2");
+    }
+    assert.deepEqual(
+      await p.locator("#players select:not(.speaker)").evaluateAll((els) => els.map((el) => el.value)),
+      ["CS2", "B10", "base", "B11"],
+    );
     assert.ok((await checkRivers(p)) >= 38, "1440 × 900 下的预览牌河过小");
     await p.selectOption("#rule", rule);
+    const v2 = rule === "cs-v2";
     if (seat !== -1) {
       await p.click("#join");
       await p.selectOption("#seat", String(seat));
     }
-    assert.equal(await p.inputValue("#players select"), "B11");
-    await p.selectOption("#players select", "B12");
-    await p.selectOption("#players select", "B13");
-    await p.selectOption("#players select", "B14");
+    assert.equal(await p.inputValue("#players select"), v2 ? "CS2" : "B11");
+    if (!v2) {
+      assert.equal(await p.locator('#players option[value="CS2"]').count(), 0);
+      await p.selectOption("#players select", "B12");
+      await p.selectOption("#players select", "B13");
+      await p.selectOption("#players select", "B14");
+    }
     await p.click("#more summary");
-    await p.fill("#seed", rule === "cs" ? "42" : "20261278");
+    await p.fill("#seed", rule === "sc" ? "20261278" : "42");
     await p.selectOption("#speed", "4");
     await p.click("#start");
     await wait();
@@ -115,6 +129,7 @@ async function run(browser, rule, seat) {
       assert.match(await p.textContent("#meta"), /辅助练习/);
       if (actions === 1 || actions === 6) await snap("turn" + actions);
       const advice = await p.textContent("#choices small");
+      assert.ok(advice.startsWith(v2 ? "CS2 建议" : "B11 建议"));
       if (advice.includes("建议 · 换三张")) {
         const cards = advice.split("换三张 ")[1].split("　")[0].split(" ");
         for (const c of cards)
@@ -142,7 +157,8 @@ async function run(browser, rule, seat) {
     await p.waitForTimeout(200);
     await checkRivers(p);
     await snap("done");
-    assert.equal(snapshot.config.players[0], "B14");
+    assert.equal(snapshot.config.players[0], v2 ? "CS2" : "B14");
+    assert.equal(snapshot.config.version, v2 ? "cs-v2" : rule + "-v1");
     assert.equal(snapshot.frames.at(-1).done, true);
     assert.equal(
       snapshot.results[0].scores.reduce((a, b) => a + b, 0),
@@ -175,7 +191,9 @@ async function run(browser, rule, seat) {
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM });
   try {
-    const results = await Promise.allSettled([run(b, "cs", -1), run(b, "cs", 1), run(b, "sc", 2)]);
+    const results = await Promise.allSettled([
+      run(b, "cs-v2", -1), run(b, "cs-v2", 1), run(b, "cs", -1), run(b, "cs", 1), run(b, "sc", 2),
+    ]);
     for (const r of results)
       if (r.status === "rejected") {
         console.error(r.reason);

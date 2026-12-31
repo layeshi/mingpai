@@ -19,6 +19,11 @@ pending = set()
 last_cast = None
 
 
+class StudioServer(ThreadingHTTPServer):
+    # Browsers fetch all 27 tile faces and the plan on a fresh preview.
+    request_queue_size = 64
+
+
 def worker():
     while True:
         job = waiting.get()
@@ -41,6 +46,8 @@ def enqueue(job):
 
 def remember(plan):
     global last_cast
+    plan["config"].setdefault("version", plan["record"]["version"])
+    plan["config"].setdefault("policy", "replay")
     key = secrets.token_hex(8)
     with lock:
         plans[key] = plan
@@ -120,6 +127,8 @@ def action(route, data):
         start = data["start"]
         if n:
             opts = dict(plan["config"])
+            if opts.get("policy") == "replay":
+                opts.pop("policy")
             prev = set(opts.pop("cast"))
             for k in ["seed", "motion", "camera", "visual"]:
                 opts[k] = new_seed()
@@ -259,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     os.chdir(ROOT)
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    server = StudioServer(("127.0.0.1", port), Handler)
     JOBS.mkdir(exist_ok=True, parents=True)
     if not (ROOT / "build/virtual/ocean/T1.png").is_file():
         sp.run([sys.executable, "brain/virtual/patterns.py"], check=True)

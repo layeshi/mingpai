@@ -17,7 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "lab"))
 from external.exam import CODES, own_view, require, wall
 
-POLICIES = ("base", "B10", "B11", "B12", "B13", "B14", "B15", "ONNX", "human")
+POLICIES = ("base", "B10", "B11", "B12", "B13", "B14", "B15", "CS2", "ONNX", "human")
+VERSIONS = {"cs": "cs-v1", "cs-v2": "cs-v2", "sc": "sc-v1"}
+DEFAULTS = ["B11", "B10", "base", "B11"]
+CS2_DEFAULTS = ["CS2", *DEFAULTS[1:]]
 
 
 def judge(binary, rule, tiles, moves, choices=None, hint=False):
@@ -46,17 +49,33 @@ def present(prev, frame):
     """Map adjudicated events, not competing claims, to one physical table."""
     seats = frame["players"]
     phase, actor = frame["phase"], frame["actor"]
+    gold = frame.get("version") == "cs-v2"
     rivers = [r.copy() for r in prev["rivers"]] if prev else [[], [], [], []]
     events = []
-    claimed = -1
+    claimed = offer_from = -1
     acts = frame["decisions"]
+    first = gold and prev and prev["phase"] == "START"
+    die = prev.get("die", 0) if prev and prev["phase"] == "ROB" else 0
     if not prev:
         events.append([-1, "DEAL", "", 0])
     elif prev["phase"] == "SWAP":
         events = [[s, *a] for s, a in enumerate(acts)]
+    elif prev["phase"] == "SEA":
+        who = prev["actor"]
+        events.append([who, "TAKE" if acts[who][0] == "TAKE" else "DECLINE", *acts[who][1:]])
+    elif prev["phase"] == "ROB" and not any(d[0] == "HU" for d in acts):
+        who = prev["actor"]
+        src = prev.get("offerFrom", -1)
+        if src >= 0:
+            claimed = rivers[src].pop()
+            events.append([who, "OPEN " + CODES[claimed], "", 0])
+        else:
+            events.append([who, "UPGRADE " + CODES[prev["tile"]], "", 0])
     for e in frame["events"]:
         who, action = e.split(" ", 1)
-        if who == "BIRD":
+        if who in ("BIRD", "DICE"):
+            if who == "DICE":
+                die = int(action)
             events.append([-1, e, "", 0])
             continue
         s = int(who)
@@ -64,44 +83,73 @@ def present(prev, frame):
             rivers[s].append(CODES.index(action.split()[1]))
         elif action.startswith("SHOW"):
             action = "SHOW"
-        elif (
-            action.startswith(("PENG", "CHI ", "GANG ", "BU ", "OPEN "))
-            and prev["phase"] == "PLAY"
-        ):
+        elif phase == "ROB" and action.startswith(("GANG ", "BU ", "OPEN ")):
+            # The offered tile stays in the river/hand until robbing is resolved.
+            if prev["phase"] == "PLAY":
+                offer_from = prev["actor"]
+            action = "OFFER " + CODES[seats[actor]["tile"]]
+        elif action.startswith(("PENG", "CHI ", "GANG ", "BU ", "OPEN ")) and prev["phase"] == "PLAY":
             claimed = rivers[prev["actor"]].pop()
-            action += " " + CODES[claimed] if action == "PENG" else ""
-        if action.startswith("HU ") and prev["phase"] == "DRAW":
+            if action == "PENG":
+                action += " " + CODES[claimed]
+        if action.startswith("HU ") and prev["phase"] in ("DRAW", "BLOOM"):
             action = action.replace("HU ", "SELF ")
         events.append([s, action, *acts[s][1:]])
-    # Blood battle can continue with a normal draw after another player robs
-    # the kong. The offered tile then leaves the hand without upgrading the pung.
-    if (prev and prev["phase"] == "ROB" and phase == "DRAW"
-            and not any(e[1].startswith("HU ") for e in events)):
-        events.append([prev["actor"], "UPGRADE " + CODES[prev["tile"]], "", 0])
-    if phase == "ROB":
-        events[-1][1] = "OFFER " + CODES[seats[actor]["tile"]]
-    if phase == "DRAW":
+    if first:
+        # The dealer's 14th tile is already in the initial hand.
+        events.append([actor, "FIRST", "", 0])
+    elif phase == "DRAW":
         events.append([actor, "DRAW " + CODES[seats[actor]["tile"]], "", 0])
+    elif phase == "SEA":
+        events.append([actor, "SEA", "", 0])
+    elif phase == "CANNON":
+        events.append([actor, "CANNON", "", 0])
     if not events:
         events.append([-1, "END", "", 0])
-    # Track both ends of the 56 post-deal tiles, including the two
-    # reserved birds in Changsha. Never serialize the hidden wall itself.
-    front = prev["front"] if prev else 0
-    reserve = prev["reserve"] if prev else 56 - frame["left"]
+
+    front = prev["front"] if prev else int(gold)
+    reserve = prev["reserve"] if prev else (0 if gold else 56 - frame["left"])
     if any(e[1].startswith("BIRD ") for e in events):
         reserve = 0
-    if phase == "DRAW" and not any(
-        e[1].startswith(("BU ", "OPEN ", "GANG ", "UPGRADE ")) for e in events
-    ):
+    tail = any(e[1].startswith(("BU ", "OPEN ", "GANG ", "UPGRADE ")) for e in events)
+    left = frame["left"]
+    extra = {}
+    if gold:
+        # Public positions only. A dice-selected pair can leave a gap in the wall.
+        slots = prev["slots"].copy() if prev else list(range(1, 56))
+        extra.update(slots=slots, die=die, offerFrom=offer_from)
+        if phase == "BLOOM":
+            if not 1 <= die <= len(slots) // 2:
+                raise ValueError("开杠骰子与余牌不符")
+            i = len(slots) - 2 * die
+            extra["pairSlots"] = [slots[i+1], slots[i]]
+            pair = next(e[1] for e in events if e[1].startswith("PAIR "))
+            extra["pair"] = [CODES.index(t) for t in pair.split()[1:]]
+            del slots[i:i+2]
+        elif phase == "CANNON":
+            extra["pair"] = prev["pair"]
+        if phase == "DRAW" and not first:
+            extra["drawSlot"] = slots.pop(-1 if tail else 0)
+        if len(slots) != left:
+            raise ValueError("裁判与牌墙余量不符")
+        for _, action, *_ in events:
+            if action.startswith("BIRD ") and slots:
+                n = len(action.split()) - 1
+                extra["birdSlots"] = slots[:n]
+                del slots[:n]
+                left -= n
+        front = slots[0] if slots else 56
+    elif phase == "DRAW" and not tail:
         front += 1
     return {
+        **extra,
         "claimed": claimed,
         "front": front,
         "reserve": reserve,
         "phase": phase,
         "actor": actor,
         "tile": seats[actor]["tile"] if phase in ("DRAW", "PLAY", "ROB") else -1,
-        "left": frame["left"],
+        "left": left,
         "events": events,
         "done": phase == "END",
         "hands": [tiles(p["hand"]) for p in seats],
@@ -118,11 +166,16 @@ def present(prev, frame):
 def separate_draw(board):
     # LACK, a kong, or a blood-battle win may include the next draw in the
     # same C++ transition. Keep the draw private until the next viewer step.
-    if board["phase"] != "DRAW" or len(board["events"]) == 1:
+    if (board["phase"] != "DRAW" or len(board["events"]) == 1
+            or board["events"][-1][1] == "FIRST"):
         return None
     before = deepcopy(board)
     before["events"].pop()
-    if not any(
+    if "drawSlot" in before:
+        before["slots"].append(before.pop("drawSlot"))
+        before["slots"].sort()
+        before["front"] = before["slots"][0]
+    elif not any(
         e[1].startswith(("BU ", "OPEN ", "GANG ", "UPGRADE ")) for e in before["events"]
     ):
         before["front"] -= 1
@@ -158,8 +211,12 @@ def restrict(board, seat):
 
 def validate(cfg):
     require(isinstance(cfg, dict), "请设置对战参数")
-    rule, players = cfg.get("rule"), cfg.get("players")
-    require(rule in ("cs", "sc"), "请选择长沙或四川")
+    rule = cfg.get("rule", "cs-v2")
+    if rule == "cs" and cfg.get("version") == "cs-v2":
+        rule = "cs-v2"
+    require(isinstance(rule, str) and rule in VERSIONS, "请选择长沙或四川")
+    require(cfg.get("version", VERSIONS[rule]) == VERSIONS[rule], "桌规版本不符")
+    players = cfg.get("players", CS2_DEFAULTS if rule == "cs-v2" else DEFAULTS)
     require(
         isinstance(players, list)
         and len(players) == 4
@@ -167,6 +224,7 @@ def validate(cfg):
         and all(p in POLICIES for p in players),
         "需要四个座位，最多一人上桌",
     )
+    require(rule == "cs-v2" or "CS2" not in players, "CS2 仅支持长沙 cs-v2")
     require(rule == "sc" or "B15" not in players, "B15 当前仅支持四川血战到底")
     require(rule == "sc" or "ONNX" not in players, "外部模型仅用于四川血战到底")
     count, seed = cfg.get("count"), cfg.get("seed")
@@ -177,7 +235,8 @@ def validate(cfg):
     require(type(cfg.get("rotate")) is bool, "座次无效")
     return {
         "rule": rule,
-        "players": players,
+        "version": VERSIONS[rule],
+        "players": players.copy(),
         "count": count,
         "rotate": cfg["rotate"],
         "seed": secrets.randbits(31) if seed is None else seed,
@@ -223,7 +282,7 @@ class Tables:
             )
             if probe.returncode == 0:
                 supported = probe.stdout.split()
-                self.local_policies.extend(p for p in ("B12", "B13", "B14", "B15") if p in supported)
+                self.local_policies.extend(p for p in ("B12", "B13", "B14", "B15", "CS2") if p in supported)
         self.path = Path(folder) / "tables.sqlite"
         self.lock = threading.Lock()
         self.agents = {}
@@ -274,9 +333,21 @@ class Tables:
         return action, us
 
     def preview(self, rule):
-        require(rule in ("cs", "sc"), "请选择玩法")
+        require(rule in VERSIONS, "请选择玩法")
         if rule in self.previews:
             return self.previews[rule]
+        if rule == "cs-v2":
+            require("CS2" in self.local_policies, "请更新本机长沙裁判")
+            cards, moves = wall(42), []
+            board = present(None, judge(self.binary, rule, cards, moves))
+            for _ in range(12):
+                if board["done"]:
+                    break
+                step = judge(self.binary, rule, cards, moves, ["@" + p for p in CS2_DEFAULTS])
+                moves.append([d[0] for d in step["decisions"]])
+                board = present(board, step)
+            self.previews[rule] = board
+            return board
         record = json.loads((ROOT / "fixtures/regional" / (rule + ".json")).read_text())
         moves = record["moves"]
         board = present(None, judge(self.binary, rule, record["wall"], []))
@@ -322,7 +393,8 @@ class Tables:
             }
         if op == "new":
             cfg = validate(body.get("config"))
-            for policy in ("B12", "B13", "B14", "B15"):
+            require(cfg["rule"] != "cs-v2" or "CS2" in self.local_policies, "请更新本机长沙裁判")
+            for policy in ("B12", "B13", "B14", "B15", "CS2"):
                 if policy in cfg["players"]:
                     require(
                         policy in self.local_policies,
@@ -390,7 +462,8 @@ class Tables:
             legal = self._legal(g, me)
             if op == "hint":
                 require(legal, "还没有需要选择的动作")
-                choices = ["@B11" if s == me else "PASS" for s in range(4)]
+                hint = "CS2" if cfg["rule"] == "cs-v2" else "B11"
+                choices = ["@" + hint if s == me else "PASS" for s in range(4)]
                 d = judge(self.binary, cfg["rule"], cards, g["moves"], choices, True)
                 g["hint"] = d["decisions"][me][:2]
                 g["assisted"] = True
@@ -448,6 +521,7 @@ class Tables:
         done = frames[-1]["done"]
         mask = me if not done else -1
         safe = cfg.copy()
+        safe.setdefault("version", VERSIONS[cfg["rule"]])
         if me >= 0 and not cfg["custom"] and len(m["results"]) < cfg["count"]:
             safe.pop("seed")
         full = op not in ("step", "hint") or done
@@ -465,6 +539,7 @@ class Tables:
             "legal": self._legal(g, me),
             "assisted": g["assisted"],
             "hint": g["hint"],
+            "hintPolicy": "CS2" if cfg["rule"] == "cs-v2" else "B11",
         }
 
     @staticmethod

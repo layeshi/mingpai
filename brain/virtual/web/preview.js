@@ -18,8 +18,20 @@ function image(style, k) {
   return images[id];
 }
 export async function prepare(p) {
+  const style = p.config.style;
   await Promise.all(
-    Array.from({ length: 27 }, (_, i) => image(p.config.style, i).decode()),
+    Array.from({ length: 27 }, async (_, i) => {
+      // Drop failed requests so one interrupted load cannot poison later previews.
+      for (let attempt = 0; attempt < 2; ++attempt) {
+        const tile = image(style, i);
+        try {
+          return await tile.decode();
+        } catch {
+          delete images[style + i];
+        }
+      }
+      throw Error("牌面图片 " + "WBT"[Math.floor(i / 9)] + ((i % 9) + 1) + " 加载失败，请重试。");
+    }),
   );
 }
 function ease(a, b, t) {

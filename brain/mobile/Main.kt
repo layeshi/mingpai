@@ -66,14 +66,21 @@ class Main : Activity() {
             "B" to "筒",
             "T" to "条",
             "BIRD" to "鸟",
+            "TAKE" to "要海底",
+            "DICE" to "骰子",
+            "PAIR" to "杠后双张",
+            "SEA" to "海底漫游",
+            "BLOOM" to "杠上开花",
+            "CANNON" to "杠上炮",
             "CHECK" to "查叫",
             "ROB" to "抢杠",
             "SELF" to "自摸",
             "HUANG" to "荒牌",
         )
     private var profile = 0
+    private var changshaV2 = false
     private val rule
-        get() = rules[profile]
+        get() = if (profile == 1 && changshaV2) "cs-v2" else rules[profile]
 
     private var screen = "home"
     private var policy = 2
@@ -194,6 +201,7 @@ class Main : Activity() {
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         if (state != null) {
             profile = state.getInt("profile")
+            changshaV2 = state.getBoolean("changshaV2", false)
             screen = state.getString("screen") ?: "home"
             entries.addAll(state.getIntegerArrayList("entries") ?: emptyList())
             recommendations.addAll(state.getStringArrayList("choices") ?: emptyList())
@@ -209,6 +217,7 @@ class Main : Activity() {
     override fun onSaveInstanceState(state: Bundle) {
         super.onSaveInstanceState(state)
         state.putInt("profile", profile)
+        state.putBoolean("changshaV2", changshaV2)
         state.putString("screen", screen)
         state.putIntegerArrayList("entries", ArrayList(entries))
         state.putStringArrayList("moves", ArrayList(moves))
@@ -265,7 +274,7 @@ class Main : Activity() {
         else {
             val nav = row()
             button("‹  练习首页", nav) { go("home") }
-            button(names[profile] + " · v1", nav) { rulesInfo() }
+            button(names[profile] + " · " + rule.substringAfter("-"), nav) { rulesInfo() }
             if (runtime.tier != Tier.FULL) label("热负载 · " + runtime.tier.label)
             if (screen == "hand") hand() else game()
         }
@@ -275,6 +284,7 @@ class Main : Activity() {
         message(
             "练习桌规",
             if (profile == 0) "无花，东圈东家，8 番起和。各席独立牌墙，和牌优先，取最近一家。吃碰时须同时指定弃牌。"
+            else if (rule == "cs-v2") assets.open("cs-v2.txt").bufferedReader().use { it.readText() }
             else
                 assets
                     .open("rules.txt")
@@ -294,6 +304,7 @@ class Main : Activity() {
             button(s, line, i == profile) {
                 if (i != profile) {
                     profile = i
+                    changshaV2 = false
                     entries.clear()
                     resetMoves()
                     policy = if (i == 0) 2 else 1
@@ -302,7 +313,31 @@ class Main : Activity() {
                 }
             }
         }
-        label(listOf("8 番起和 · 每席独立牌墙", "二五八将 · 起手胡 · 扎两鸟", "换三张 · 定缺 · 和后离场")[profile])
+        if (profile == 1) {
+            val modes = row()
+            for ((useV2, title) in listOf(false to "长沙 v1", true to "长沙 v2 · CS2")) {
+                button(title, modes, changshaV2 == useV2) {
+                    if (changshaV2 != useV2) {
+                        fun switchRule() {
+                            changshaV2 = useV2
+                            policy = if (useV2) 902 else 1
+                            entries.clear()
+                            resetMoves()
+                            publicMode = false
+                            render()
+                        }
+                        if (moves.isEmpty() && entries.isEmpty()) switchRule()
+                        else dialog = AlertDialog.Builder(this)
+                            .setMessage("切换桌规将清除本盘记录和已录手牌。")
+                            .setNegativeButton("保留本盘", null)
+                            .setPositiveButton("切换桌规") { _, _ -> switchRule() }
+                            .show()
+                    }
+                }
+            }
+        }
+        label(if (rule == "cs-v2") "五种起手胡 · 双张开杠 · 通炮 · 海底漫游"
+              else listOf("8 番起和 · 每席独立牌墙", "二五八将 · 起手胡 · 扎两鸟", "换三张 · 定缺 · 和后离场")[profile])
         button("单手练习    ›", active = true) { go("hand") }
         button("新开一盘  ·  对战三名 AI") { newGame() }
         if (moves.isNotEmpty()) {
@@ -558,11 +593,12 @@ class Main : Activity() {
         val offset = if (replay) index else moves.size
         val actual = runtime.tier.policy(rule, policy)
         val versionName =
-            if (actual == 11) "攻守试验版"
+            if (actual == 902) "CS2"
+            else if (actual == 11) "攻守试验版"
             else if (actual == 10) "增强试验版"
             else if (profile == 0) "B$actual"
-            else (if (profile == 1) "CS" else "SC") + (if (actual == 1) " 独立 v1" else " 共享 B2")
-        label(
+            else (if (profile == 1) "CS" else "SC") + (if (actual == 1) " 基础" else " 共享 B2")
+        val heading = label(
             if (replay) "复盘   ${index+1} / ${moves.size}" else "东家   ·   第 ${offset+1} 次选择",
             21,
             true,
@@ -581,8 +617,8 @@ class Main : Activity() {
                         11 to "攻守试验版 · 结合牌河与副露",
                         10 to "增强试验版 · 番型与听口",
                     ) + (if (model.path.isNotEmpty()) listOf(5 to "B5 单模型 · 研究") else emptyList())
-                else listOf(
-                    1 to "本地独立 v1",
+                else (if (rule == "cs-v2") listOf(902 to "CS2") else emptyList()) + listOf(
+                    1 to (if (rule == "cs-v2") "本地基础" else "本地独立 v1"),
                     2 to "共享牌形 B2",
                     11 to "攻守试验版 · 结合牌河与副露",
                     10 to if (profile == 1) "增强试验版 · 保将与吃碰" else "增强试验版 · 换牌与杠分",
@@ -625,6 +661,7 @@ class Main : Activity() {
                 val a = result.split("|")
                 val history = a[5].split(";").filter { it.isNotBlank() }.map { human(it) }
                 if (a[0] == "END") {
+                    heading.text = "东家   ·   已结算 · 共 ${moves.size} 步"
                     status.text = "本盘结算   ·   东 南 西 北"
                     label(a[6], 23, true)
                     if (profile == 0) {
@@ -646,6 +683,9 @@ class Main : Activity() {
                             "SWAP" -> "选同一花色三张，交给下家"
                             "LACK" -> "选择定缺，四家同时公开"
                             "START" -> "可亮起手胡，亮牌后继续"
+                            "SEA" -> "海底漫游 · 是否要最后一张牌？"
+                            "BLOOM" -> "开杠双张 · 可自摸"
+                            "CANNON" -> "开杠双张 · 可和杠上炮"
                             "DRAW",
                             "DISCARD" -> "请选择动作"
                             else -> "回应 " + history.lastOrNull()

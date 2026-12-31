@@ -6,9 +6,9 @@
 
 ## 长沙训练桌规
 
-新训练对局默认使用 [cs-v2 长沙麻将训练规则](../docs/mahjong-brain/12-changsha-training-rules.md)，参考[黄金岛官方说明](https://www.80166.com/guide/rule/csmj.html)。`regional_score` 的 `cs` 与 `cs-v2` 等价。复核 B12 至 B15 的历史成绩时显式指定 `cs-v1`。旧牌谱、桌面竞技场和手机练习的原有 v1 入口仍按原规则运行。策略编号不代表已在新版重新训练或验收。
+新训练对局默认使用 [cs-v2 长沙麻将训练规则](../docs/mahjong-brain/12-changsha-training-rules.md)，参考[黄金岛官方说明](https://www.80166.com/guide/rule/csmj.html)。`regional_score` 的 `cs` 与 `cs-v2` 等价。复核 B12 至 B15 的历史成绩时显式指定 `cs-v1`。桌面竞技场新开桌默认选 `cs-v2`，首席、提示及新版牌谱复盘用 CS2。旧牌谱、原有长沙 v1 和四川的桌规与策略保持原样。安卓练习可在「长沙经典」下切换至「长沙 v2 · CS2」，初次选择长沙仍进入 v1。策略编号不代表已在新版重新训练或验收。
 
-[CS2](evidence/cs-v2/README.md) 是在新版牌墙上训练的长沙桌面策略，保留 762 的普通弃牌，学习吃碰、普通接和、杠与海底选择。[训练、复测和归档核查命令](evidence/cs-v2/reproduce.md)可在项目根目录运行。以下命令使用已导出的权重。
+[CS2](evidence/cs-v2/README.md) 是在新版牌墙上训练的长沙策略，保留 762 的普通弃牌，学习吃碰、普通接和、杠与海底选择。[训练、复测和归档核查命令](evidence/cs-v2/reproduce.md)可在项目根目录运行。以下命令使用已导出的权重。
 
 ```sh
 cmake -S brain -B build/cs-v2 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
@@ -111,7 +111,9 @@ python3 brain/arena/server.py --binary "$out/mingju_match"
 
 [人声报牌](arena/web/voices/README.md)使用普通话、长沙话和四川话各一套男声、一套女声。用单独的 `--store` 启动服务后，可运行 `node brain/tests/table_audio_ui.cjs http://127.0.0.1:8765` 检查真实浏览器解码、播报时机与失败恢复。测试会新开一场对战。
 
-[竞技场首页](http://127.0.0.1:8765)提供长沙和四川的同桌对战，需在 `mingju_match` 同目录构建 `region_exam`。每次推进由裁判根据已提交动作恢复牌桌并裁决当前请求。结算前，人机局的网页只收到本人手牌和公开信息。牌桌暂停、关闭页面或等待真人选择时均不请求下一步。历史存于 `--store` 下的 `tables.sqlite`。指定种子沿用地方评测的洗牌办法，第 n 盘使用起始种子加 n − 1，座次可逐盘顺移。自己打牌时，只有整场完成后才显示自动生成的种子。
+[竞技场首页](http://127.0.0.1:8765)提供长沙和四川的同桌对战。默认在 `mingju_match` 同目录查找 `region_exam`，也可用 `--regional-binary build/cs2-live/region_exam` 单独升级地方裁判，保留配对实验程序和原 `--store`。每次推进由裁判根据已提交动作恢复牌桌并裁决当前请求。结算前，人机局的网页只收到本人手牌和公开信息。牌桌暂停、关闭页面或等待真人选择时均不请求下一步。历史存于 `--store` 下的 `tables.sqlite`。指定种子沿用地方评测的洗牌办法，第 n 盘使用起始种子加 n − 1，座次可逐盘顺移。自己打牌时，只有整场完成后才显示自动生成的种子。
+
+现场裁判 `region_exam --table` 的 `cs` 保持旧版含义，新版用 `cs-v2`。牌谱以 `rule=cs` 配合 `version=cs-v1` 或 `version=cs-v2` 区分两版。虚拟摄影台和计分器的新局参数 `cs` 指向新版，复现旧局请显式选择 `cs-v1`。详见[切换记录](evidence/cs-v2/defaults/README.md)。
 
 在[配对评测](http://127.0.0.1:8765/research.html)选择两个版本，固定三名对手，用 1–100 副牌墙试验。四座轮换每墙 8 盘，全排列每墙 48 盘。只监听本机。运行时逐盘保存，暂停在当前盘结束后生效。恢复前检查程序摘要和配对清单。中断的单盘记失败，重新发起会保留旧记录并关联原实验。
 
@@ -119,4 +121,4 @@ python3 brain/arena/server.py --binary "$out/mingju_match"
 - 实验的 `plan.json` 固定规则、种子、基准版本、预算、停止条件和每盘座次。洗牌与四个策略随机源分开。每座两版本共享牌墙和席位种子。按墙平均候选减对照的分差，整墙重采样 2,000 次，固定种子 17。少于两副完整牌墙不显示区间。
 - `build/experiments/<编号>/` 中每盘用 `<盘号>.attempt` 预登记，`.json` 记录摘要或错误，`.z` 是 zlib 压缩的完整 JSON。盘号从 0 起，`frames[].step` 是该盘局面版本和请求序号，界面从 1 显示。所有事件来源为本地模拟裁判、均已确认。原始牌墙、真实摸牌和终局账本仅用于裁判复核。每个 `players[s]` 只记录该席请求、手牌、副露、合法动作、响应、依据和微秒耗时，公开历史按该席的请求流重建。策略只收到 [View](include/mcr.hpp) 的当时信息。假设分支重新发起独立计算，不写入实验。
 - `transitions.jsonl` 记录暂停和恢复。`audit.json` 给出完整性检查与影响范围。默认研发实验无训练集和留出对手。程序接口 `freeze` 可登记 `training_walls`（牌墙摘要）、`tuned_opponents` 和 `held_out`（版本编号）。检查依赖如实登记。单步超预算使实验无效，单盘进程上限 10 秒。手机端主动限时返回另见任务 29。
-- 在已装 Playwright 与 Chromium 的环境，用单独的 `--store` 启动测试服务。运行 `node brain/tests/live_table_ui.cjs http://127.0.0.1:8765`，验证 AI 观战、暂停恢复和两种人机对战。运行 `node brain/tests/arena_ui.cjs http://127.0.0.1:8765` 验证配对评测。前者会新建三场同桌对战，后者会新建两次研发实验。可用环境变量 `CHROMIUM` 指定可执行文件。完整外部回放命令见[验收记录](evidence/README.md)。
+- 在已装 Playwright 与 Chromium 的环境，用单独的 `--store` 启动测试服务。运行 `node brain/tests/live_table_ui.cjs http://127.0.0.1:8765`，验证恢复默认、AI 观战、暂停恢复和三种桌规的人机对战。运行 `node brain/tests/arena_ui.cjs http://127.0.0.1:8765` 验证配对评测。前者会新建五场同桌对战，后者会新建两次研发实验。可用环境变量 `CHROMIUM` 指定可执行文件。完整外部回放命令见[验收记录](evidence/README.md)。

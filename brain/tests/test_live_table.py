@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "arena"), str(ROOT / "lab")]
-from live_table import Tables, judge, present
+from live_table import Tables, judge, present, validate
 
 binary = Path(sys.argv[1]).resolve()
 
@@ -54,7 +54,7 @@ for rule in ["cs", "sc"]:
 
 def exercise(folder, rule, human, rotate=True, model=False):
     svc = Tables(folder, binary)
-    assert {"B12", "B13", "B14", "B15"}.issubset(svc.request({"op": "list"})["policies"])
+    assert {"B12", "B13", "B14", "B15", "CS2"}.issubset(svc.request({"op": "list"})["policies"])
     config = {
         "rule": rule,
         "players": ["B14", "B13", "base", "ONNX" if model else "B12"],
@@ -72,10 +72,19 @@ def exercise(folder, rule, human, rotate=True, model=False):
             assert "B15" in str(exc)
         else:
             raise AssertionError("B15 accepted for Changsha")
+    if rule == "cs-v2":
+        del config["players"]
+        assert validate(config)["players"] == ["CS2", "B10", "base", "B11"]
+        if human >= 0:
+            config["players"] = validate(config)["players"]
     if human >= 0:
         config["players"][human] = "human"
         config["seed"] = None
     r = svc.request({"op": "new", "config": config})
+    assert r["config"]["version"] == ("cs-v2" if rule == "cs-v2" else rule + "-v1")
+    if rule == "cs-v2":
+        assert list(map(len, r["frames"][0]["hands"])) == [14, 13, 13, 13]
+        assert r["frames"][0]["left"] == 55 and r["frames"][0]["reserve"] == 0
     key = r["id"]
 
     def call(op, **rest):
@@ -122,6 +131,7 @@ def exercise(folder, rule, human, rotate=True, model=False):
                 refused(lambda: call("step"))
                 refused(lambda: call("step", action="@B11"))
                 r = call("hint")
+                assert r["hintPolicy"] == ("CS2" if rule == "cs-v2" else "B11")
                 assisted = True
                 action = r["hint"][0]
                 assert action in r["legal"]
@@ -134,10 +144,15 @@ def exercise(folder, rule, human, rotate=True, model=False):
         assert call("load")["frames"] == r["frames"]
         for prior, board in zip(r["frames"], r["frames"][1:]):
             assert sum(board["scores"]) == 0
+            if rule == "cs-v2":
+                assert board["left"] == len(set(board["slots"]))
+                if prior["phase"] == "START":
+                    assert board["left"] == 55 and board["events"][-1][1] == "FIRST"
+                    continue
             if board["phase"] == "DRAW":
                 assert board["left"] == prior["left"] - 1 and len(board["events"]) == 1
             if board["claimed"] >= 0:
-                assert prior["phase"] == "PLAY" and prior["tile"] == board["claimed"]
+                assert prior["phase"] in ("PLAY", "ROB") and prior["tile"] == board["claimed"]
     assert "seed" in r["config"]
     refused(lambda: call("next"))
     call("delete")
@@ -146,7 +161,10 @@ def exercise(folder, rule, human, rotate=True, model=False):
 
 
 with tempfile.TemporaryDirectory() as folder:
-    for rule in ("cs", "sc"):
+    cfg = {"rotate": False, "count": 1, "seed": 42}
+    assert validate(cfg)["rule"] == "cs-v2"
+    assert validate(dict(cfg, rule="cs"))["version"] == "cs-v1"
+    for rule in ("cs", "sc", "cs-v2"):
         exercise(folder, rule, -1)
         exercise(folder, rule, 2)
     if "--model" in sys.argv:

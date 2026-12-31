@@ -15,7 +15,7 @@ from check_data import audit
 from dataset import ROOT, SPLITS, annotate, rows, wall_id
 
 sys.path.insert(0, str(ROOT / "brain/virtual"))
-from plan import build
+from plan import build_legacy as build
 
 
 def project(scene):

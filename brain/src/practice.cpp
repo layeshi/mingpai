@@ -53,7 +53,8 @@ void cards(std::ostream &out, const Counts &h) {
             out << code(t) << " ";
 }
 template <class T>
-string play(T table, std::istream &input, int policy, const string &model, Clock::time_point end) {
+string play(T table, std::istream &input, int policy, const string &model, Clock::time_point end,
+            ChangshaPlayer cs2 = nullptr) {
     constexpr bool standard = std::is_same_v<T, mcr::Table>;
     std::ostringstream events;
     for (int i = 0; !table.done(); i++) {
@@ -75,6 +76,8 @@ string play(T table, std::istream &input, int policy, const string &model, Clock
                 Decision d;
                 if constexpr (standard)
                     d = advise(v, policy, model, end);
+                else if (policy == 902)
+                    d = cs2(v);
                 else if (policy == 10 || policy == 11)
                     d = attack(v, false, table.lack(0), policy == 11);
                 else
@@ -126,7 +129,7 @@ string play(T table, std::istream &input, int policy, const string &model, Clock
     return out.str();
 }
 } // namespace
-string practice(const string &request, const string &model, int millis) {
+string practice(const string &request, const string &model, int millis, ChangshaPlayer cs2) {
     auto until = Clock::now() + std::chrono::milliseconds(std::clamp(millis, 1, 3000));
     std::istringstream in(request);
     string rule, line, extra;
@@ -141,6 +144,9 @@ string practice(const string &request, const string &model, int millis) {
     }
     if (rule == "mcr-v1" && ((policy >= 1 && policy <= 5) || policy == 7 || policy == 10 || policy == 11))
         return play(mcr::Table(shuffleWall(136, seed), 0), in, policy, model, until);
+    if (rule == "cs-v2" && policy == 902 && cs2)
+        return play(regional::Table(false, shuffleWall(108, seed), regional::Changsha::Gold),
+                    in, policy, model, until, cs2);
     if ((rule == "cs-v1" || rule == "cs-v2" || rule == "sc-v1") && (policy == 1 || policy == 2 || policy == 10 || policy == 11))
         return play(regional::Table(rule == "sc-v1", shuffleWall(108, seed), rule == "cs-v2" ? regional::Changsha::Gold : regional::Changsha::Legacy), in, policy, model, until);
     throw std::invalid_argument("profile");

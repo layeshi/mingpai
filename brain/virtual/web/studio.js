@@ -4,6 +4,13 @@ const names = ["东", "南", "西", "北"],
   rules = { cs: "长沙经典", sc: "四川血战到底" };
 const actions = {
   RISE: "升牌",
+  FIRST: "庄家先打",
+  DICE: "开杠掷骰",
+  PAIR: "开杠双张",
+  CANNON: "杠上炮响应",
+  SEA: "海底漫游",
+  DECLINE: "不要海底",
+  TAKE: "要海底",
   SORT: "理牌",
   DEAL: "抓牌",
   DRAW: "摸牌",
@@ -64,6 +71,9 @@ function time(x) {
 }
 function describe(e) {
   const s = e.seat < 0 ? "" : names[e.seat] + "家 · ";
+  if (e.action === "DICE") return "掷骰 " + e.die + " 点";
+  if (e.action === "PAIR")
+    return s + "开杠双张 " + e.codes.map((c) => c[1] + ({ W: "万", B: "筒", T: "条" })[c[0]]).join("、");
   const card =
     e.code && !(e.action === "DRAW" && e.seat !== p.config.seat)
       ? " " +
@@ -94,12 +104,22 @@ for (let i = 0; i < 4; i++)
         .join("") +
       "</select></label>",
   );
+function showConfig(cfg) {
+  for (const k of keys.concat(seeds)) $(k).value = cfg[k];
+  if (cfg.version === "cs-v1") $("rule").value = "cs-v1";
+  $("policy").value = cfg.policy || "replay";
+}
+function newPolicy() {
+  if ($("policy").value === "replay") return $("rule").value === "cs" ? "CS2" : "B11";
+  return $("policy").value;
+}
 function config() {
   const obj = Object.fromEntries(
     keys.map((k) => [k, k === "seat" ? +$("seat").value : $(k).value]),
   );
   for (const k of seeds) obj[k] = $(k).value === "" ? null : Number($(k).value);
   obj.cast = names.map((_, i) => +$("person" + i).value);
+  obj.policy = newPolicy();
   if (p && obj.visual !== p.config.visual) delete obj.cast;
   return obj;
 }
@@ -173,7 +193,7 @@ async function plan(cfg, keep = false, record = source, id = null) {
     source = id
       ? await (await fetch("/runs/" + id + "/record.json")).json()
       : record;
-    for (const k of keys.concat(seeds)) $(k).value = p.config[k];
+    showConfig(p.config);
     $("cast").replaceChildren();
     p.config.cast.forEach((v, i) => {
       $("person" + i).value = v;
@@ -183,7 +203,8 @@ async function plan(cfg, keep = false, record = source, id = null) {
     });
     $("seedtag").textContent = "#" + p.config.seed;
     $("caption").textContent =
-      rules[p.config.rule] + " · " + names[p.config.seat] + "家 / 走位预览";
+      p.config.version + " · " + $("policy").selectedOptions[0].textContent +
+      " · " + names[p.config.seat] + "家 / 走位预览";
     $("scrub").max = p.duration;
     $("total").textContent = time(p.duration);
     $("marks").replaceChildren();
@@ -230,7 +251,7 @@ async function plan(cfg, keep = false, record = source, id = null) {
   } catch (e) {
     showError(e.message);
     if (p) {
-      for (const k of keys.concat(seeds)) $(k).value = p.config[k];
+      showConfig(p.config);
       p.config.cast.forEach((v, i) => ($("person" + i).value = v));
     }
   } finally {
@@ -239,6 +260,7 @@ async function plan(cfg, keep = false, record = source, id = null) {
     document
       .querySelectorAll("aside select,aside button,aside input,.title button")
       .forEach((e) => (e.disabled = false));
+    $("policy").disabled = $("rule").value !== "cs" || $("policy").value === "replay";
     $("render").disabled = !p;
   }
 }
@@ -291,6 +313,7 @@ $("random").onclick = () =>
   plan(
     {
       rule: $("rule").value,
+      policy: newPolicy(),
       seat: +$("seat").value,
       room: "random",
       style: "random",
@@ -309,8 +332,11 @@ $("apply").onclick = () => {
   plan(cfg, false, cfg.seed === p.config.seed ? source : null);
 };
 for (const k of keys)
-  $(k).onchange = () =>
+  $(k).onchange = () => {
+    if (k === "rule") $("policy").value = $("rule").value === "cs" ? "CS2" : "B11";
     plan(config(), k !== "rule", k === "rule" ? null : source);
+  };
+$("policy").onchange = () => plan(config(), false, null);
 $("import").onclick = () => $("file").click();
 $("file").onchange = async (e) => {
   try {
@@ -392,7 +418,8 @@ async function jobs() {
       const box = document.createElement("div");
       box.className = "job";
       items.append(box);
-      const name = rules[row.rule] + " · " + row.length.toFixed(1) + " 秒";
+      const name = rules[row.rule] + " · " + (row.rule_version || row.rule + "-v1") +
+        " · " + row.length.toFixed(1) + " 秒";
       const dir = "/runs/" + row.id + "/";
       const text = document.createElement("div");
       text.className = "space";

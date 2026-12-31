@@ -6,7 +6,7 @@
 
 ## 第一次生成
 
-1. 选择长沙经典或四川血战到底，点击「随机新一盘」。四名 B11 玩家在本机完成模拟对局。画面先定位到佩戴者吃碰杠或打牌附近。
+1. 默认用长沙新版和四名 CS2 玩家模拟。可在同一副牌墙上改用竞技场阵容（CS2、B10、基础、B11）、四家 B11 或四家 B14。长沙经典 v1 和四川血战到底沿用四家 B11。点击「随机新一盘」重新洗牌。画面先定位到佩戴者吃碰杠或打牌附近。
 2. 拖动时间轴或选择关键动作。「从当前开始」截取片段，也可以「选整盘」。预览只显示简化几何与牌面，导出视频才渲染人物和环境。
 3. 初次可先选 720p、15 帧/秒，导出 10 秒。1080p 默认每秒 30 帧。试片档为 768×432、每秒 8 帧。生成进度按实际渲染帧数更新，编码和标注校验完成后可播放和下载。
 4. 记录保存在 [本机任务目录](../../outputs/virtual-table/runs)。界面显示最近 100 项。每次导出单独建目录，同一台机器串行渲染。分段校验通过才清理对应 JPEG。空间不足时暂停，预留 15 GiB。
@@ -22,16 +22,18 @@
 
 ## 命令行
 
-在仓库根目录使用本地 Python 虚拟环境。需要 Blender Metal、FFmpeg、FFprobe、NumPy、Pillow、OpenCV。首次准备资产与构建裁判见[样片复现说明](README.md)。本机已准备好，运行时不必访问外网。
+在仓库根目录使用本地 Python 虚拟环境。需要 Blender Metal、FFmpeg、FFprobe、NumPy、Pillow、OpenCV。首次准备资产与构建裁判见[样片复现说明](README.md)。运行 `build/virtual/judge/region_exam --policies` 应包含 `CS2`。也可使用竞技场在 `build/cs2-live` 下构建的新版裁判。本机已准备好，运行时不必访问外网。
 
 ```sh
-.venv/bin/python brain/virtual/generate.py --rule cs --quality small --length 10
+.venv/bin/python brain/virtual/generate.py --rule cs-v2 --quality small --length 10
+.venv/bin/python brain/virtual/generate.py --rule cs-v2 --policy mixed --seed 40 --plan-only
+.venv/bin/python brain/virtual/generate.py --rule cs-v1 --seed 40 --plan-only
 .venv/bin/python brain/virtual/generate.py --rule sc --count 2 --length 0 --quality full
 .venv/bin/python brain/virtual/generate.py --rule cs --seed 74 --motion 121 --camera 56 --visual 70 --room club --light day --style jade --start 143 --length 10 --quality small
 .venv/bin/python brain/virtual/generate.py --record brain/fixtures/regional/sc.json --plan-only
 ```
 
-未填的种子独立随机。依次用 seed、motion、camera、visual 固定洗牌、表演、机位和人物。座位参数 seat 为 0–3，依次对应东南西北。命令行 length 为 0 时从开局到结束，指定 start 后则从该秒到结束。用 `--resume 任务编号` 继续同一个目录的渲染。
+新局省略玩法或传入 `--rule cs` 时使用 `cs-v2`。导入牌谱沿用原版本、牌墙和每一步选择，核对结算后再拍摄。视觉基准的旧生成脚本通过 `build_legacy` 保持原桌规。未填的种子独立随机。依次用 seed、motion、camera、visual 固定洗牌、表演、机位和人物。座位参数 seat 为 0–3，依次对应东南西北。命令行 length 为 0 时从开局到结束，指定 start 后则从该秒到结束。用 `--resume 任务编号` 继续同一个目录的渲染。
 
 ## 评测文件
 

@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lab"))
 from external.changsha import compare_prefix
 from external.exam import judge, own_view, paired, play, replay, validate_sources, wall
 from external.sichuan import action_id
-from regional_exam import summarize
+from regional_exam import review, summarize
 from regional_reports import ARCHIVE, catalog, checked
 
 BINARY = Path(sys.argv.pop(1))
@@ -25,6 +25,10 @@ class RegionalExam(unittest.TestCase):
                 play(BINARY, rule, wall(5), "CS2", 0)
         game = play(BINARY, "cs-v2", wall(5), "CS2", 0)
         self.assertEqual(replay(BINARY, game)["scores"], game["scores"])
+        result = review(BINARY, game)
+        self.assertEqual(result["reviewer"], "CS2")
+        self.assertTrue(result["views"][0])
+        self.assertTrue(all(v["actual"] == v["brain"] for v in result["views"][0]))
 
     def test_replay(self):
         for rule in ("cs", "cs-v2", "sc"):

@@ -63,7 +63,7 @@ void live_table() {
     regional::Table table(rule == "sc", wall, rule == "cs-v2" ? regional::Changsha::Gold : regional::Changsha::Legacy);
     for (int i = 0; i < n; ++i) table.advance(row());
     size_t past = table.events().size();
-    cout << R"({"decisions":[)";
+    cout << R"({"version":)" << quoted(rule == "cs-v2" ? rule : rule + "-v1") << R"(,"decisions":[)";
     if (mode == "step" || mode == "hint") {
         auto r = row();
         for (int s = 0; s < 4; ++s) {

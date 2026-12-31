@@ -95,7 +95,7 @@ int main(int argc, char **argv) {
     cin.tie(nullptr);
     try {
         if (argc == 2 && string(argv[1]) == "--policies") {
-            cout << "base B10 B11 B12 B13 B14 B15\n";
+            cout << "base B10 B11 B12 B13 B14 B15 CS2\n";
             return 0;
         }
         if (argc == 2 && string(argv[1]) == "--table")

@@ -44,4 +44,24 @@ fun main(args: Array<String>) {
         session.close()
     }
     println("${rows.size} parity cases, cancel, new game and close passed")
+    for (rule in listOf("cs-v1", "sc-v1", "mcr-v1"))
+        check(Brain.practice("$rule 42 902\n", "", 500) == "ERROR")
+    var steps = 0
+    for (seed in 9300 until 9332) {
+        val moves = mutableListOf<String>()
+        while (true) {
+            val result = Brain.practice("cs-v2 $seed 902\n" + moves.joinToString("\n"), "", 500)
+            val fields = result.split("|")
+            check(fields.size >= 7 && moves.size < 350)
+            if (fields[0] == "END") {
+                check(fields[6].trim().split(" ").sumOf { it.toInt() } == 0)
+                println("cs-v2 $seed ${moves.joinToString(";")} $result")
+                break
+            }
+            check(fields[3] in fields[2].split(";"))
+            moves.add(fields[3])
+            steps++
+        }
+    }
+    println("CS2 32 games, $steps legal decisions, version guards passed")
 }

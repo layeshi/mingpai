@@ -21,15 +21,21 @@ from store import Run, read
 WEB = Path(__file__).with_name("web")
 
 
+class ArenaServer(ThreadingHTTPServer):
+    # A game loads the table, icons, voices and scripts over separate loopback
+    # connections. Leave room for simultaneous spectators opening the page.
+    request_queue_size = 64
+
+
 class Workspace:
-    def __init__(self, path, binary):
+    def __init__(self, path, binary, regional_binary=None):
         self.path = path
         self.binary = binary
         path.mkdir(parents=True, exist_ok=True)
         self.lock = threading.Lock()
         self.live = None
         self.thread = None
-        self.tables = Tables(path, binary.with_name("region_exam"))
+        self.tables = Tables(path, regional_binary or binary.with_name("region_exam"))
         for p in path.glob("*/state.json"):
             if read(p)["state"] in ("running", "checking"):
                 Run(p.parent, binary).update("paused")
@@ -73,7 +79,7 @@ class Workspace:
         if command == "table":
             return self.tables.request(body)
         if command == "regional-review":
-            return regional_reports.import_record(self.binary, body)
+            return regional_reports.import_record(self.tables.binary, body)
         if command == "analyze":
             return research.analyze(self.binary,body["rows"])
         with self.lock:
@@ -204,15 +210,18 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--binary", type=Path, default=ROOT.parent / "build/brain/mingju_match")
+    p.add_argument("--regional-binary", type=Path, help="独立指定地方裁判，保留原有配对实验程序")
     p.add_argument("--store", type=Path, default=ROOT.parent / "build/experiments")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--regional-dir", type=Path, help="本机地方评测报告的父目录")
     args = p.parse_args()
     if not args.binary.is_file() or not args.binary.with_name("mingju_audit").is_file():
         p.error("请先构建 mingju_match 和 mingju_audit")
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    if args.regional_binary and not args.regional_binary.is_file():
+        p.error("未找到指定的地方裁判")
+    server = ArenaServer(("127.0.0.1", args.port), Handler)
     server.regional_dir = args.regional_dir
-    server.workspace = Workspace(args.store, args.binary)
+    server.workspace = Workspace(args.store, args.binary, args.regional_binary)
     print(f"明局算法竞技场 http://127.0.0.1:{server.server_port}", flush=True)
     try:
         server.serve_forever()
