@@ -1,0 +1,171 @@
+{
+  "sha256": {
+    "brain/vision/companion/__init__.py": "39a5b204f208049e3507af6d3bdfabf5dd54af87f4580c65263985f171d1a007",
+    "brain/vision/companion/baseline.py": "20fbc722f115073e2cacf01633707afc9fa3c515514028262a9f5c873510738d",
+    "brain/vision/companion/blind_eval.py": "67a6d9737c5811a6173a53394d775a2d153b7413d4edac263b6bc67c81745916",
+    "brain/vision/companion/engine.py": "c8270b05e1d1a318d2085162807d2ea29df0d5fa3d34927d412d8c106adaf16c",
+    "brain/vision/companion/eval_runner.py": "0023d8054abcf3d594f79b298d348f5281342734fcad5eb55b77a455caf7a4ae",
+    "brain/vision/companion/manifest.py": "168c8b272532b7788690ea2e0d27af617b9eaf3c83206709c194a2b03a537de5",
+    "brain/vision/companion/metrics.py": "9be214ab6982d060756037fb92a1302f5b9a37abd433e88c452d135e7007aadc",
+    "brain/vision/companion/train_faces_v24.py": "11d46b96839029e9aa01bc4d7e7ce2460d09d71acadd67e36178ae79c42a7c5e",
+    "brain/vision/companion/train_finder_v24.py": "98aca37005f066bfd4be95b41a2a5fe6b92d7b02ab451c1c43dad1837b90d86c",
+    "brain/vision/companion/vision_v24.py": "118712417e860cbc9faf30ceda1d638cc9fa13f0cdc74b0b81b9de7ccb4297c3",
+    "brain/vision/tiles/weights/regions.npz": "25641094b6c3643c124fded9be00c21f8b1a573caca514ada40aca56e774f8a5",
+    "build/companion/weights/faces_v24.meta.json": "2ecf6dd2d25428803607192cb1da47ce164df6bbf859dddbd230cb0f73632eff",
+    "build/companion/weights/faces_v24.onnx": "9d34bbd0fa1a2773b6993e3a7fbe111a24c37dc00a7b70d69f6dde9df7898d4c",
+    "build/companion/weights/finder_v24.meta.json": "ed5795149844029718e238794f7a9a12b080fbe499700804b0f7f8e64793131e",
+    "build/companion/weights/finder_v24.onnx": "6df87e2e8ba08d9a5ab7d9af9b9834145dd87149e81d949f98e7dbf2f7174771",
+    "build/v18/core/mingju_review": "e6ba0d02a92de4c79b15fa69e10e3947127a9d40a6b3ff320c4a7f379441505e",
+    "build/v23/weights/action_v23.meta.json": "a3ca1b37b23785965a748aa12d720f115e814fff89bc57ed815990fe72e99edc",
+    "build/v23/weights/action_v23.onnx": "b3eecd6568f913b5f830ca38d0ed631499fc86454f29608451f8493a8048307a",
+    "build/v23/weights/strip_v23.meta.json": "1dce3b728412744b867d8f9f26a44688926c6766a82382c7b7a96bd4175fd949",
+    "build/v23/weights/strip_v23.onnx": "28e6e0d03a7669dfe9c0011f835ebf8f49e96f1427b37202e2ff49540198b3d3"
+  },
+  "BLIND_CS": [
+    {
+      "clip": "21f71516684f42be",
+      "group": "rounds",
+      "rule": "cs-v1",
+      "wall": "ee0f0e438a55127c4232c12f2e34b9ab0e3162cf8ef7e65737a1db977410fb7a",
+      "video_path": "/Users/mac/images/projects/AI-glass/build/v23/blind/rounds/21f71516684f42be/video.mp4",
+      "locked": true
+    },
+    {
+      "clip": "22960fca5394423e",
+      "group": "rounds",
+      "rule": "cs-v1",
+      "wall": "29be647157b192da9d7326f22d5213a942957e4fb4f545e06244b50d96273584",
+      "video_path": "/Users/mac/images/projects/AI-glass/build/v23/blind/rounds/22960fca5394423e/video.mp4",
+      "locked": true
+    },
+    {
+      "clip": "2e11499086a14ee4",
+      "group": "rounds",
+      "rule": "cs-v1",
+      "wall": "437f73876c52f90ec164714fc2e8cbe9cd86daf4e375f4d37b0b34e337bf2ac2",
+      "video_path": "/Users/mac/images/projects/AI-glass/build/v23/blind/rounds/2e11499086a14ee4/video.mp4",
+      "locked": true
+    },
+    {
+      "clip": "ec0af7a6beda40d7",
+      "group": "rounds",
+      "rule": "cs-v1",
+      "wall": "df75225f430000864ed39fed702e38a3f8bbf19d9b195a1b9ee6dc096f9716c2",
+      "video_path": "/Users/mac/images/projects/AI-glass/build/v23/blind/rounds/ec0af7a6beda40d7/video.mp4",
+      "locked": true
+    },
+    {
+      "clip": "45aab1155c894d95",
+      "group": "repeat",
+      "rule": "cs-v1",
+      "wall": "6d5fde0d25abedf4f3c0b96327a6c7478db030c728b37d6992bd0011781308a1",
+      "video_path": "/Users/mac/images/projects/AI-glass/build/v23/blind/repeat/45aab1155c894d95/video.mp4",
+      "locked": true
+    },
+    {
+      "clip": "8ee66c825b2142c8",
+      "group": "repeat",
+      "rule": "cs-v1",
+      "wall": "55a7164109c8b7833ddf4aee90e83d69a54edda593af8c79ece6ff9611676e72",
+      "video_path": "/Users/mac/images/projects/AI-glass/build/v23/blind/repeat/8ee66c825b2142c8/video.mp4",
+      "locked": true
+    },
+    {
+      "clip": "b43134f04ab84890",
+      "group": "repeat",
+      "rule": "cs-v1",
+      "wall": "53ca866904e122e3858f9fdd16b40db648c2b9a7f1c62ea08d6c8d83748c1e1c",
+      "video_path": "/Users/mac/images/projects/AI-glass/build/v23/blind/repeat/b43134f04ab84890/video.mp4",
+      "locked": true
+    },
+    {
+      "clip": "22f208671cb14c88",
+      "group": "repeat",
+      "rule": "cs-v1",
+      "wall": "a583c79f14043f31af1740657539452739c227fcc31a26a701a007c4b4bbb070",
+      "video_path": "/Users/mac/images/projects/AI-glass/build/v23/blind/repeat/22f208671cb14c88/video.mp4",
+      "locked": true
+    },
+    {
+      "clip": "2f4965c9165d4389",
+      "group": "stress",
+      "rule": "cs-v1",
+      "wall": "6721dc2bbdab12513445ed95d2e137ee841da77d1cb1c4060b0c6aa413465b4a",
+      "video_path": "/Users/mac/images/projects/AI-glass/build/v23/blind/stress/2f4965c9165d4389/video.mp4",
+      "locked": true
+    },
+    {
+      "clip": "1c9c33516b474782",
+      "group": "stress",
+      "rule": "cs-v1",
+      "wall": "3da38d6386999a87f46c0e84738130711a5fb5631b43d720fa0d551e58912a15",
+      "video_path": "/Users/mac/images/projects/AI-glass/build/v23/blind/stress/1c9c33516b474782/video.mp4",
+      "locked": true
+    }
+  ],
+  "disjoint": {
+    "pool_walls": {
+      "count": 170,
+      "overlap": [],
+      "sha256": "90396f08d1743b44a73a069268a208facc943440b360b72929d336b2e976593a"
+    },
+    "v07_train": {
+      "count": 20,
+      "overlap": [],
+      "sha256": "93d710942eb7f5c9bf50ce09d75ef30964943a80c30fd553fe3caca43324f801"
+    },
+    "finder_v24.train_walls": {
+      "count": 92,
+      "overlap": [],
+      "sha256": "7eb28b386552a9e343517b97dc6b4aa4ee34a731a59cd9d10e49f6cab8260de6"
+    },
+    "finder_v24.calibration_walls": {
+      "count": 14,
+      "overlap": [],
+      "sha256": "45f95cc7a4efbbddcf103f67e908f62d0795f0c2ed96b481fa773659b054bea2"
+    },
+    "faces_v24.train_walls": {
+      "count": 92,
+      "overlap": [],
+      "sha256": "7eb28b386552a9e343517b97dc6b4aa4ee34a731a59cd9d10e49f6cab8260de6"
+    },
+    "faces_v24.calibration_walls": {
+      "count": 14,
+      "overlap": [],
+      "sha256": "45f95cc7a4efbbddcf103f67e908f62d0795f0c2ed96b481fa773659b054bea2"
+    },
+    "strip_v23.train_walls": {
+      "count": 92,
+      "overlap": [],
+      "sha256": "7eb28b386552a9e343517b97dc6b4aa4ee34a731a59cd9d10e49f6cab8260de6"
+    },
+    "strip_v23.calibration_walls": {
+      "count": 14,
+      "overlap": [],
+      "sha256": "45f95cc7a4efbbddcf103f67e908f62d0795f0c2ed96b481fa773659b054bea2"
+    },
+    "action_v23.train_walls": {
+      "count": 92,
+      "overlap": [],
+      "sha256": "7eb28b386552a9e343517b97dc6b4aa4ee34a731a59cd9d10e49f6cab8260de6"
+    },
+    "action_v23.calibration_walls": {
+      "count": 14,
+      "overlap": [],
+      "sha256": "45f95cc7a4efbbddcf103f67e908f62d0795f0c2ed96b481fa773659b054bea2"
+    }
+  },
+  "dev_sha256": "d61e581ac0d3447facc13b13d19e56f0b570cf07d5d25e9f7e69d689c9070ac3",
+  "video_sha256": {
+    "21f71516684f42be": "596f3b7f4c32d1168354553daad321d0fee321e6c6964ef6a295ba40df04a67b",
+    "22960fca5394423e": "fa68454b93fdc5c63e2bab9ac3ebd4af6ffb3403a779d49ad384f7eca3f728b1",
+    "2e11499086a14ee4": "0613349e61944a8ba32b5ed1a016833ffea87af6393f1e0cb200e5e774693b6f",
+    "ec0af7a6beda40d7": "e0d23695fa9f59bf969419de92e600ae24a7c17d7d39e2b67819001d2ed413c6",
+    "45aab1155c894d95": "253e38d13b98873248886c10efecddb090e31116f619fa7f0666117b46b58cda",
+    "8ee66c825b2142c8": "8ee16293bb3d906f7de65c9ad8ae5db30c5639a033c21926d85570c2aa01b896",
+    "b43134f04ab84890": "6c3270e7823de93a1869aba74a2e7059069e4ad7ba26ad6f539b9458d337b2c3",
+    "22f208671cb14c88": "2a8cd5ea171f651a6ee93c5efa7f6c070cdc50b71d7fadd88e002b6eaa6e8189",
+    "2f4965c9165d4389": "7ac66e05f662941186d3628a665ed09b109b797b87e36c225f9477df96ed78e0",
+    "1c9c33516b474782": "653e73321775c00b29e9e336a06a398801331962809091389c0a0ca74108cefd"
+  }
+}

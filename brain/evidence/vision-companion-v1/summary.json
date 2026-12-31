@@ -1,0 +1,1526 @@
+{
+  "BLIND_CS": {
+    "all": {
+      "games": 10,
+      "total_turns": 27,
+      "playable_turns": 27,
+      "legal_plays": 27,
+      "illegal_plays": 0,
+      "glimpse_requests": 0,
+      "legal_playable_coverage": 1.0,
+      "illegal_play_rate": 0.0,
+      "illegal_play_rate_all": 0.0,
+      "b10_applicable_turns": 27,
+      "playable_b10_turns": 27,
+      "legal_b10_turns": 27,
+      "optimal_matches": 27,
+      "zero_shanten_loss_count": 27,
+      "mean_ukeire_loss": 0.0,
+      "conditional_optimal_rate": 1.0,
+      "unconditional_optimal_rate": 1.0,
+      "conditional_zero_shanten_rate": 1.0,
+      "legal_only_optimal_rate": 1.0,
+      "legal_only_zero_shanten_rate": 1.0,
+      "hand_exact_rate": 1.0,
+      "board_exact_rate": 0.9259259259259259,
+      "mean_public_f1": 0.9971949509116409,
+      "board_errors": 2,
+      "errors_with_followup": 1,
+      "mean_persistence_turns": 1.5,
+      "healed_next_turn_rate": 0.0,
+      "root_causes": {},
+      "total_opponent_discards": 68,
+      "positive_opps": 14,
+      "negative_opps": 54,
+      "call_hits": 14,
+      "call_exact_hits": 14,
+      "call_recall": 1.0,
+      "call_exact_set_recall": 1.0,
+      "call_fp_on_negative": 0,
+      "call_fp_rate": 0.0,
+      "spurious_calls": 0,
+      "mean_call_latency_frames": 0.8571428571428571,
+      "call_by_type": {
+        "CHI": {
+          "opportunities": 4,
+          "hits": 4,
+          "recall": 1.0
+        },
+        "GANG": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "HU": {
+          "opportunities": 1,
+          "hits": 1,
+          "recall": 1.0
+        },
+        "PENG": {
+          "opportunities": 9,
+          "hits": 9,
+          "recall": 1.0
+        }
+      },
+      "offline_hand_exact_rate": 1.0,
+      "offline_board_exact_rate": 0.9259259259259259,
+      "offline_public_f1": 0.9971949509116409,
+      "offline_b10_optimal_rate": 1.0,
+      "offline_total_turns": 27
+    },
+    "regular": {
+      "games": 8,
+      "total_turns": 21,
+      "playable_turns": 21,
+      "legal_plays": 21,
+      "illegal_plays": 0,
+      "glimpse_requests": 0,
+      "legal_playable_coverage": 1.0,
+      "illegal_play_rate": 0.0,
+      "illegal_play_rate_all": 0.0,
+      "b10_applicable_turns": 21,
+      "playable_b10_turns": 21,
+      "legal_b10_turns": 21,
+      "optimal_matches": 21,
+      "zero_shanten_loss_count": 21,
+      "mean_ukeire_loss": 0.0,
+      "conditional_optimal_rate": 1.0,
+      "unconditional_optimal_rate": 1.0,
+      "conditional_zero_shanten_rate": 1.0,
+      "legal_only_optimal_rate": 1.0,
+      "legal_only_zero_shanten_rate": 1.0,
+      "hand_exact_rate": 1.0,
+      "board_exact_rate": 1.0,
+      "mean_public_f1": 1.0,
+      "board_errors": 0,
+      "errors_with_followup": 0,
+      "mean_persistence_turns": 0.0,
+      "healed_next_turn_rate": 0.0,
+      "root_causes": {},
+      "total_opponent_discards": 54,
+      "positive_opps": 12,
+      "negative_opps": 42,
+      "call_hits": 12,
+      "call_exact_hits": 12,
+      "call_recall": 1.0,
+      "call_exact_set_recall": 1.0,
+      "call_fp_on_negative": 0,
+      "call_fp_rate": 0.0,
+      "spurious_calls": 0,
+      "mean_call_latency_frames": 0.8333333333333334,
+      "call_by_type": {
+        "CHI": {
+          "opportunities": 2,
+          "hits": 2,
+          "recall": 1.0
+        },
+        "GANG": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "HU": {
+          "opportunities": 1,
+          "hits": 1,
+          "recall": 1.0
+        },
+        "PENG": {
+          "opportunities": 9,
+          "hits": 9,
+          "recall": 1.0
+        }
+      },
+      "offline_hand_exact_rate": 1.0,
+      "offline_board_exact_rate": 1.0,
+      "offline_public_f1": 1.0,
+      "offline_b10_optimal_rate": 1.0,
+      "offline_total_turns": 21
+    },
+    "stress": {
+      "games": 2,
+      "total_turns": 6,
+      "playable_turns": 6,
+      "legal_plays": 6,
+      "illegal_plays": 0,
+      "glimpse_requests": 0,
+      "legal_playable_coverage": 1.0,
+      "illegal_play_rate": 0.0,
+      "illegal_play_rate_all": 0.0,
+      "b10_applicable_turns": 6,
+      "playable_b10_turns": 6,
+      "legal_b10_turns": 6,
+      "optimal_matches": 6,
+      "zero_shanten_loss_count": 6,
+      "mean_ukeire_loss": 0.0,
+      "conditional_optimal_rate": 1.0,
+      "unconditional_optimal_rate": 1.0,
+      "conditional_zero_shanten_rate": 1.0,
+      "legal_only_optimal_rate": 1.0,
+      "legal_only_zero_shanten_rate": 1.0,
+      "hand_exact_rate": 1.0,
+      "board_exact_rate": 0.6666666666666666,
+      "mean_public_f1": 0.9873772791023843,
+      "board_errors": 2,
+      "errors_with_followup": 1,
+      "mean_persistence_turns": 1.5,
+      "healed_next_turn_rate": 0.0,
+      "root_causes": {},
+      "total_opponent_discards": 14,
+      "positive_opps": 2,
+      "negative_opps": 12,
+      "call_hits": 2,
+      "call_exact_hits": 2,
+      "call_recall": 1.0,
+      "call_exact_set_recall": 1.0,
+      "call_fp_on_negative": 0,
+      "call_fp_rate": 0.0,
+      "spurious_calls": 0,
+      "mean_call_latency_frames": 1.0,
+      "call_by_type": {
+        "CHI": {
+          "opportunities": 2,
+          "hits": 2,
+          "recall": 1.0
+        },
+        "GANG": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "HU": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "PENG": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        }
+      },
+      "offline_hand_exact_rate": 1.0,
+      "offline_board_exact_rate": 0.6666666666666666,
+      "offline_public_f1": 0.9873772791023843,
+      "offline_b10_optimal_rate": 1.0,
+      "offline_total_turns": 6
+    },
+    "rounds": {
+      "games": 4,
+      "total_turns": 10,
+      "playable_turns": 10,
+      "legal_plays": 10,
+      "illegal_plays": 0,
+      "glimpse_requests": 0,
+      "legal_playable_coverage": 1.0,
+      "illegal_play_rate": 0.0,
+      "illegal_play_rate_all": 0.0,
+      "b10_applicable_turns": 10,
+      "playable_b10_turns": 10,
+      "legal_b10_turns": 10,
+      "optimal_matches": 10,
+      "zero_shanten_loss_count": 10,
+      "mean_ukeire_loss": 0.0,
+      "conditional_optimal_rate": 1.0,
+      "unconditional_optimal_rate": 1.0,
+      "conditional_zero_shanten_rate": 1.0,
+      "legal_only_optimal_rate": 1.0,
+      "legal_only_zero_shanten_rate": 1.0,
+      "hand_exact_rate": 1.0,
+      "board_exact_rate": 1.0,
+      "mean_public_f1": 1.0,
+      "board_errors": 0,
+      "errors_with_followup": 0,
+      "mean_persistence_turns": 0.0,
+      "healed_next_turn_rate": 0.0,
+      "root_causes": {},
+      "total_opponent_discards": 25,
+      "positive_opps": 6,
+      "negative_opps": 19,
+      "call_hits": 6,
+      "call_exact_hits": 6,
+      "call_recall": 1.0,
+      "call_exact_set_recall": 1.0,
+      "call_fp_on_negative": 0,
+      "call_fp_rate": 0.0,
+      "spurious_calls": 0,
+      "mean_call_latency_frames": 0.8333333333333334,
+      "call_by_type": {
+        "CHI": {
+          "opportunities": 1,
+          "hits": 1,
+          "recall": 1.0
+        },
+        "GANG": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "HU": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "PENG": {
+          "opportunities": 5,
+          "hits": 5,
+          "recall": 1.0
+        }
+      },
+      "offline_hand_exact_rate": 1.0,
+      "offline_board_exact_rate": 1.0,
+      "offline_public_f1": 1.0,
+      "offline_b10_optimal_rate": 1.0,
+      "offline_total_turns": 10
+    },
+    "repeat": {
+      "games": 4,
+      "total_turns": 11,
+      "playable_turns": 11,
+      "legal_plays": 11,
+      "illegal_plays": 0,
+      "glimpse_requests": 0,
+      "legal_playable_coverage": 1.0,
+      "illegal_play_rate": 0.0,
+      "illegal_play_rate_all": 0.0,
+      "b10_applicable_turns": 11,
+      "playable_b10_turns": 11,
+      "legal_b10_turns": 11,
+      "optimal_matches": 11,
+      "zero_shanten_loss_count": 11,
+      "mean_ukeire_loss": 0.0,
+      "conditional_optimal_rate": 1.0,
+      "unconditional_optimal_rate": 1.0,
+      "conditional_zero_shanten_rate": 1.0,
+      "legal_only_optimal_rate": 1.0,
+      "legal_only_zero_shanten_rate": 1.0,
+      "hand_exact_rate": 1.0,
+      "board_exact_rate": 1.0,
+      "mean_public_f1": 1.0,
+      "board_errors": 0,
+      "errors_with_followup": 0,
+      "mean_persistence_turns": 0.0,
+      "healed_next_turn_rate": 0.0,
+      "root_causes": {},
+      "total_opponent_discards": 29,
+      "positive_opps": 6,
+      "negative_opps": 23,
+      "call_hits": 6,
+      "call_exact_hits": 6,
+      "call_recall": 1.0,
+      "call_exact_set_recall": 1.0,
+      "call_fp_on_negative": 0,
+      "call_fp_rate": 0.0,
+      "spurious_calls": 0,
+      "mean_call_latency_frames": 0.8333333333333334,
+      "call_by_type": {
+        "CHI": {
+          "opportunities": 1,
+          "hits": 1,
+          "recall": 1.0
+        },
+        "GANG": {
+          "opportunities": 0,
+          "hits": 0,
+          "recall": 0.0
+        },
+        "HU": {
+          "opportunities": 1,
+          "hits": 1,
+          "recall": 1.0
+        },
+        "PENG": {
+          "opportunities": 4,
+          "hits": 4,
+          "recall": 1.0
+        }
+      },
+      "offline_hand_exact_rate": 1.0,
+      "offline_board_exact_rate": 1.0,
+      "offline_public_f1": 1.0,
+      "offline_b10_optimal_rate": 1.0,
+      "offline_total_turns": 11
+    }
+  },
+  "gates": {
+    "legal_playable_coverage": {
+      "value": 1.0,
+      "comparison": ">=",
+      "threshold": 0.85,
+      "passed": true
+    },
+    "illegal_play_rate": {
+      "value": 0.0,
+      "comparison": "==",
+      "threshold": 0,
+      "passed": true
+    },
+    "conditional_optimal_rate": {
+      "value": 1.0,
+      "comparison": ">=",
+      "threshold": 0.88,
+      "passed": true
+    },
+    "unconditional_optimal_rate": {
+      "value": 1.0,
+      "comparison": ">=",
+      "threshold": 0.78,
+      "passed": true
+    },
+    "conditional_zero_shanten_rate": {
+      "value": 1.0,
+      "comparison": ">=",
+      "threshold": 0.95,
+      "passed": true
+    },
+    "call_recall": {
+      "value": 1.0,
+      "comparison": ">=",
+      "threshold": 0.8,
+      "passed": true
+    },
+    "call_fp_rate": {
+      "value": 0.0,
+      "comparison": "<=",
+      "threshold": 0.03,
+      "passed": true
+    },
+    "peak_rss_mb": {
+      "value": 577.3125,
+      "comparison": "<=",
+      "threshold": 4096,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "strict_history": {
+    "all": {
+      "v21": {
+        "auto_ok": 17,
+        "turns": 27
+      },
+      "v22": {
+        "auto_ok": 17,
+        "turns": 27
+      },
+      "v23": {
+        "auto_ok": 17,
+        "turns": 27
+      }
+    },
+    "regular": {
+      "v21": {
+        "auto_ok": 15,
+        "turns": 21
+      },
+      "v22": {
+        "auto_ok": 15,
+        "turns": 21
+      },
+      "v23": {
+        "auto_ok": 15,
+        "turns": 21
+      }
+    },
+    "stress": {
+      "v21": {
+        "auto_ok": 2,
+        "turns": 6
+      },
+      "v22": {
+        "auto_ok": 2,
+        "turns": 6
+      },
+      "v23": {
+        "auto_ok": 2,
+        "turns": 6
+      }
+    },
+    "rounds": {
+      "v21": {
+        "auto_ok": 7,
+        "turns": 10
+      },
+      "v22": {
+        "auto_ok": 7,
+        "turns": 10
+      },
+      "v23": {
+        "auto_ok": 7,
+        "turns": 10
+      }
+    },
+    "repeat": {
+      "v21": {
+        "auto_ok": 8,
+        "turns": 11
+      },
+      "v22": {
+        "auto_ok": 8,
+        "turns": 11
+      },
+      "v23": {
+        "auto_ok": 8,
+        "turns": 11
+      }
+    }
+  },
+  "runtime": {
+    "workers": 6,
+    "frames": 3802,
+    "elapsed_s": 433.9755995000014,
+    "by_clip": {
+      "1c9c33516b474782": {
+        "child_peak_rss_mb": 5.59375,
+        "elapsed_s": 157.52834166699904,
+        "frames": 336,
+        "live_s": 156.96956875000615,
+        "ms_per_frame": 468.8343501994019,
+        "offline_s": 0.5587729169928934,
+        "onnx_loads": [
+          "faces_v24.onnx",
+          "finder_v24.onnx",
+          "action_v23.onnx",
+          "strip_v23.onnx"
+        ],
+        "peak_rss_mb": 547.8125,
+        "pid": 80433
+      },
+      "21f71516684f42be": {
+        "child_peak_rss_mb": 5.609375,
+        "elapsed_s": 239.17814108298626,
+        "frames": 360,
+        "live_s": 238.10308283299673,
+        "ms_per_frame": 664.3837252305174,
+        "offline_s": 1.0750582499895245,
+        "onnx_loads": [
+          "faces_v24.onnx",
+          "finder_v24.onnx",
+          "action_v23.onnx",
+          "strip_v23.onnx"
+        ],
+        "peak_rss_mb": 549.25,
+        "pid": 80046
+      },
+      "22960fca5394423e": {
+        "child_peak_rss_mb": 5.59375,
+        "elapsed_s": 165.82642116601346,
+        "frames": 360,
+        "live_s": 165.2676707500068,
+        "ms_per_frame": 460.6289476833707,
+        "offline_s": 0.5587504160066601,
+        "onnx_loads": [
+          "faces_v24.onnx",
+          "finder_v24.onnx",
+          "action_v23.onnx",
+          "strip_v23.onnx"
+        ],
+        "peak_rss_mb": 531.109375,
+        "pid": 80369
+      },
+      "22f208671cb14c88": {
+        "child_peak_rss_mb": 5.609375,
+        "elapsed_s": 289.5566735409957,
+        "frames": 414,
+        "live_s": 288.5339345000102,
+        "ms_per_frame": 699.4122549299412,
+        "offline_s": 1.0227390409854706,
+        "onnx_loads": [
+          "faces_v24.onnx",
+          "finder_v24.onnx",
+          "action_v23.onnx",
+          "strip_v23.onnx"
+        ],
+        "peak_rss_mb": 536.78125,
+        "pid": 80044
+      },
+      "2e11499086a14ee4": {
+        "child_peak_rss_mb": 5.609375,
+        "elapsed_s": 238.21183658301015,
+        "frames": 367,
+        "live_s": 237.4526418330206,
+        "ms_per_frame": 649.078573795668,
+        "offline_s": 0.7591947499895468,
+        "onnx_loads": [
+          "faces_v24.onnx",
+          "finder_v24.onnx",
+          "action_v23.onnx",
+          "strip_v23.onnx"
+        ],
+        "peak_rss_mb": 570.3125,
+        "pid": 80048
+      },
+      "2f4965c9165d4389": {
+        "child_peak_rss_mb": 5.609375,
+        "elapsed_s": 313.1137199169898,
+        "frames": 436,
+        "live_s": 311.8995654169994,
+        "ms_per_frame": 718.1507337545637,
+        "offline_s": 1.2141544999904,
+        "onnx_loads": [
+          "faces_v24.onnx",
+          "finder_v24.onnx",
+          "action_v23.onnx",
+          "strip_v23.onnx"
+        ],
+        "peak_rss_mb": 577.3125,
+        "pid": 80043
+      },
+      "45aab1155c894d95": {
+        "child_peak_rss_mb": 5.59375,
+        "elapsed_s": 186.97497620800277,
+        "frames": 356,
+        "live_s": 185.81817116599996,
+        "ms_per_frame": 525.2106073258504,
+        "offline_s": 1.1568050420028158,
+        "onnx_loads": [
+          "faces_v24.onnx",
+          "finder_v24.onnx",
+          "action_v23.onnx",
+          "strip_v23.onnx"
+        ],
+        "peak_rss_mb": 484.890625,
+        "pid": 80286
+      },
+      "8ee66c825b2142c8": {
+        "child_peak_rss_mb": 5.609375,
+        "elapsed_s": 266.48400362502434,
+        "frames": 397,
+        "live_s": 265.24231412500376,
+        "ms_per_frame": 671.2443416247464,
+        "offline_s": 1.241689500020584,
+        "onnx_loads": [
+          "faces_v24.onnx",
+          "finder_v24.onnx",
+          "action_v23.onnx",
+          "strip_v23.onnx"
+        ],
+        "peak_rss_mb": 518.03125,
+        "pid": 80045
+      },
+      "b43134f04ab84890": {
+        "child_peak_rss_mb": 5.609375,
+        "elapsed_s": 273.41768204202526,
+        "frames": 417,
+        "live_s": 272.5588675420149,
+        "ms_per_frame": 655.6778945851925,
+        "offline_s": 0.8588145000103395,
+        "onnx_loads": [
+          "faces_v24.onnx",
+          "finder_v24.onnx",
+          "action_v23.onnx",
+          "strip_v23.onnx"
+        ],
+        "peak_rss_mb": 508.03125,
+        "pid": 80047
+      },
+      "ec0af7a6beda40d7": {
+        "child_peak_rss_mb": 5.59375,
+        "elapsed_s": 182.18956837500446,
+        "frames": 359,
+        "live_s": 181.5010154590127,
+        "ms_per_frame": 507.4918339136614,
+        "offline_s": 0.6885529159917496,
+        "onnx_loads": [
+          "faces_v24.onnx",
+          "finder_v24.onnx",
+          "action_v23.onnx",
+          "strip_v23.onnx"
+        ],
+        "peak_rss_mb": 529.015625,
+        "pid": 80230
+      }
+    },
+    "live_ms_per_frame": 605.8250479681933,
+    "ms_per_frame": 608.227607629419,
+    "peak_rss_mb": 577.3125,
+    "child_peak_rss_mb": 5.609375
+  },
+  "config": {
+    "fast_single_pass": true,
+    "hand_zoom": false,
+    "opencv_threads": 2,
+    "strip": true,
+    "action": true,
+    "soft": true,
+    "window": 10
+  },
+  "opencv": "5.1.0",
+  "prefix_checks": [
+    {
+      "clip": "2f4965c9165d4389",
+      "frame": 200,
+      "action": "CHI",
+      "healed": false,
+      "identical": true,
+      "sha256": "96eb5d40a0927a909397afb8ded570c3f15ab6182dc0a01ed183928a7b1e0715",
+      "expected_sha256": "96eb5d40a0927a909397afb8ded570c3f15ab6182dc0a01ed183928a7b1e0715",
+      "frames": 201,
+      "pid": 80937,
+      "elapsed_s": 103.50613804199384,
+      "live_s": 103.50608183300938,
+      "offline_s": 5.620898446068168e-05,
+      "ms_per_frame": 514.9559106566858,
+      "peak_rss_mb": 553.90625,
+      "onnx_loads": [
+        "faces_v24.onnx",
+        "finder_v24.onnx",
+        "action_v23.onnx",
+        "strip_v23.onnx"
+      ],
+      "child_peak_rss_mb": 5.578125
+    },
+    {
+      "clip": "ec0af7a6beda40d7",
+      "frame": 162,
+      "action": "PENG",
+      "healed": false,
+      "identical": true,
+      "sha256": "afb09ea9b48b63f36ae6cf707ddf6e05cf87a73bee320877d268fc2b4c0fa323",
+      "expected_sha256": "afb09ea9b48b63f36ae6cf707ddf6e05cf87a73bee320877d268fc2b4c0fa323",
+      "frames": 163,
+      "pid": 80936,
+      "elapsed_s": 93.37290141597623,
+      "live_s": 93.37285166597576,
+      "offline_s": 4.975000047124922e-05,
+      "ms_per_frame": 572.8398859875842,
+      "peak_rss_mb": 499.53125,
+      "onnx_loads": [
+        "faces_v24.onnx",
+        "finder_v24.onnx",
+        "action_v23.onnx",
+        "strip_v23.onnx"
+      ],
+      "child_peak_rss_mb": 5.578125
+    },
+    {
+      "clip": "b43134f04ab84890",
+      "frame": 310,
+      "action": "DRAW",
+      "healed": true,
+      "identical": true,
+      "sha256": "3b52b366e296e2c9e3f9b02cd5874b5586b783e7fc2211f18f061a9c95c8b90a",
+      "expected_sha256": "3b52b366e296e2c9e3f9b02cd5874b5586b783e7fc2211f18f061a9c95c8b90a",
+      "frames": 311,
+      "pid": 80938,
+      "elapsed_s": 117.7570456250105,
+      "live_s": 117.7570022919972,
+      "offline_s": 4.3333013309165835e-05,
+      "ms_per_frame": 378.6400180868505,
+      "peak_rss_mb": 543.40625,
+      "onnx_loads": [
+        "faces_v24.onnx",
+        "finder_v24.onnx",
+        "action_v23.onnx",
+        "strip_v23.onnx"
+      ],
+      "child_peak_rss_mb": 5.578125
+    },
+    {
+      "clip": "45aab1155c894d95",
+      "frame": 140,
+      "action": "DRAW",
+      "healed": false,
+      "identical": true,
+      "sha256": "31424a028cfe4843208fea899c3efb5a26bdfda4cba9b97e046a416350ed3f0e",
+      "expected_sha256": "31424a028cfe4843208fea899c3efb5a26bdfda4cba9b97e046a416350ed3f0e",
+      "frames": 141,
+      "pid": 80935,
+      "elapsed_s": 87.56026337499497,
+      "live_s": 87.5601927919779,
+      "offline_s": 7.058301707729697e-05,
+      "ms_per_frame": 620.9947757091842,
+      "peak_rss_mb": 511.09375,
+      "onnx_loads": [
+        "faces_v24.onnx",
+        "finder_v24.onnx",
+        "action_v23.onnx",
+        "strip_v23.onnx"
+      ],
+      "child_peak_rss_mb": 5.578125
+    },
+    {
+      "clip": "21f71516684f42be",
+      "frame": 141,
+      "action": "DRAW",
+      "healed": false,
+      "identical": true,
+      "sha256": "c5e5f732606e9aa1ff1d186664a391ffda68b83924aceaa34f2134fbd6d677d1",
+      "expected_sha256": "c5e5f732606e9aa1ff1d186664a391ffda68b83924aceaa34f2134fbd6d677d1",
+      "frames": 142,
+      "pid": 80934,
+      "elapsed_s": 84.47582437499659,
+      "live_s": 84.47576637502061,
+      "offline_s": 5.7999975979328156e-05,
+      "ms_per_frame": 594.9001716549055,
+      "peak_rss_mb": 507.9375,
+      "onnx_loads": [
+        "faces_v24.onnx",
+        "finder_v24.onnx",
+        "action_v23.onnx",
+        "strip_v23.onnx"
+      ],
+      "child_peak_rss_mb": 5.578125
+    },
+    {
+      "clip": "22960fca5394423e",
+      "frame": 151,
+      "action": "DRAW",
+      "healed": false,
+      "identical": true,
+      "sha256": "fe093ba0222ab4a40123fb6bc8bf2ff16b320dc839f280f3057522de12104a4d",
+      "expected_sha256": "fe093ba0222ab4a40123fb6bc8bf2ff16b320dc839f280f3057522de12104a4d",
+      "frames": 152,
+      "pid": 80939,
+      "elapsed_s": 90.87156037500245,
+      "live_s": 90.8714942500228,
+      "offline_s": 6.612497963942587e-05,
+      "ms_per_frame": 597.8392129934372,
+      "peak_rss_mb": 524.09375,
+      "onnx_loads": [
+        "faces_v24.onnx",
+        "finder_v24.onnx",
+        "action_v23.onnx",
+        "strip_v23.onnx"
+      ],
+      "child_peak_rss_mb": 5.578125
+    }
+  ],
+  "autonomous_turns": {
+    "triggers": 27,
+    "checked_at_onset": 27,
+    "absent_at_onset": 0,
+    "matched": 27,
+    "turns": 27,
+    "legal": 27,
+    "precision": 1.0,
+    "recall": 1.0,
+    "mean_lead_frames": 6.185185185185185,
+    "lead_frames": [
+      5,
+      10,
+      3,
+      3,
+      3,
+      7,
+      5,
+      16,
+      7,
+      5,
+      4,
+      5,
+      6,
+      6,
+      6,
+      6,
+      14,
+      5,
+      3,
+      6,
+      8,
+      6,
+      8,
+      4,
+      5,
+      5,
+      6
+    ]
+  },
+  "triggers": {
+    "21f71516684f42be": [
+      {
+        "confidence": 0.9999930166771726,
+        "discard": "T4",
+        "last_frame": 146,
+        "start_frame": 136,
+        "deadline": 141,
+        "legal": true,
+        "lead": 5,
+        "physical_hand": [
+          "B1",
+          "B2",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "T4",
+          "T7",
+          "T7",
+          "T9",
+          "W3",
+          "W3",
+          "W8",
+          "W9"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999999999403502,
+        "discard": "T9",
+        "last_frame": 227,
+        "start_frame": 211,
+        "deadline": 221,
+        "legal": true,
+        "lead": 10,
+        "physical_hand": [
+          "B1",
+          "B2",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "T7",
+          "T7",
+          "T9",
+          "W8",
+          "W9"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9821531131500991,
+        "discard": "T2",
+        "last_frame": 320,
+        "start_frame": 310,
+        "deadline": 313,
+        "legal": true,
+        "lead": 3,
+        "physical_hand": [
+          "B1",
+          "B2",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "T2",
+          "T7",
+          "T7",
+          "W8",
+          "W9"
+        ],
+        "in_hand_at_onset": true
+      }
+    ],
+    "22960fca5394423e": [
+      {
+        "confidence": 0.9999972757930063,
+        "discard": "B9",
+        "last_frame": 156,
+        "start_frame": 148,
+        "deadline": 151,
+        "legal": true,
+        "lead": 3,
+        "physical_hand": [
+          "B3",
+          "B4",
+          "B9",
+          "T2",
+          "T3",
+          "T5",
+          "T5",
+          "T9",
+          "W1",
+          "W2",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9958437924427715,
+        "discard": "T9",
+        "last_frame": 231,
+        "start_frame": 223,
+        "deadline": 226,
+        "legal": true,
+        "lead": 3,
+        "physical_hand": [
+          "B3",
+          "B4",
+          "T2",
+          "T3",
+          "T5",
+          "T5",
+          "T9",
+          "T9",
+          "W1",
+          "W2",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999999998631126,
+        "discard": "T9",
+        "last_frame": 308,
+        "start_frame": 296,
+        "deadline": 303,
+        "legal": true,
+        "lead": 7,
+        "physical_hand": [
+          "B3",
+          "B4",
+          "T2",
+          "T3",
+          "T9",
+          "W1",
+          "W2",
+          "W2",
+          "W3",
+          "W4",
+          "W5"
+        ],
+        "in_hand_at_onset": true
+      }
+    ],
+    "2e11499086a14ee4": [
+      {
+        "confidence": 0.999998298281895,
+        "discard": "W9",
+        "last_frame": 189,
+        "start_frame": 175,
+        "deadline": 180,
+        "legal": true,
+        "lead": 5,
+        "physical_hand": [
+          "B3",
+          "B5",
+          "B8",
+          "B8",
+          "B9",
+          "B9",
+          "T1",
+          "T4",
+          "T8",
+          "T9",
+          "W4",
+          "W4",
+          "W5",
+          "W9"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999999999565943,
+        "discard": "T1",
+        "last_frame": 292,
+        "start_frame": 266,
+        "deadline": 282,
+        "legal": true,
+        "lead": 16,
+        "physical_hand": [
+          "B3",
+          "B5",
+          "B8",
+          "B8",
+          "B9",
+          "T1",
+          "T4",
+          "T8",
+          "T9",
+          "W4",
+          "W4",
+          "W5"
+        ],
+        "in_hand_at_onset": true
+      }
+    ],
+    "ec0af7a6beda40d7": [
+      {
+        "confidence": 0.9999999995587716,
+        "discard": "B9",
+        "last_frame": 168,
+        "start_frame": 155,
+        "deadline": 162,
+        "legal": true,
+        "lead": 7,
+        "physical_hand": [
+          "B5",
+          "B5",
+          "B6",
+          "B9",
+          "T7",
+          "T8",
+          "T8",
+          "T8",
+          "W2",
+          "W5",
+          "W7"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999929482953529,
+        "discard": "W2",
+        "last_frame": 253,
+        "start_frame": 244,
+        "deadline": 249,
+        "legal": true,
+        "lead": 5,
+        "physical_hand": [
+          "B5",
+          "B5",
+          "B6",
+          "B6",
+          "T7",
+          "T8",
+          "T8",
+          "T8",
+          "W2",
+          "W5",
+          "W7"
+        ],
+        "in_hand_at_onset": true
+      }
+    ],
+    "45aab1155c894d95": [
+      {
+        "confidence": 0.9999996203563639,
+        "discard": "W1",
+        "last_frame": 145,
+        "start_frame": 136,
+        "deadline": 140,
+        "legal": true,
+        "lead": 4,
+        "physical_hand": [
+          "B5",
+          "B5",
+          "B6",
+          "B6",
+          "B7",
+          "B8",
+          "T3",
+          "T4",
+          "T7",
+          "T8",
+          "T9",
+          "W1",
+          "W7",
+          "W9"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999954884388437,
+        "discard": "W7",
+        "last_frame": 234,
+        "start_frame": 224,
+        "deadline": 229,
+        "legal": true,
+        "lead": 5,
+        "physical_hand": [
+          "B5",
+          "B5",
+          "B6",
+          "B6",
+          "B7",
+          "B8",
+          "T3",
+          "T4",
+          "T7",
+          "T8",
+          "T9",
+          "W7",
+          "W9",
+          "W9"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999999999175229,
+        "discard": "B6",
+        "last_frame": 285,
+        "start_frame": 272,
+        "deadline": 278,
+        "legal": true,
+        "lead": 6,
+        "physical_hand": [
+          "B5",
+          "B5",
+          "B6",
+          "B6",
+          "B7",
+          "B8",
+          "T3",
+          "T4",
+          "T7",
+          "T8",
+          "T9"
+        ],
+        "in_hand_at_onset": true
+      }
+    ],
+    "8ee66c825b2142c8": [
+      {
+        "confidence": 0.9933102667585699,
+        "discard": "W1",
+        "last_frame": 167,
+        "start_frame": 155,
+        "deadline": 161,
+        "legal": true,
+        "lead": 6,
+        "physical_hand": [
+          "B2",
+          "B2",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B9",
+          "T2",
+          "T3",
+          "T5",
+          "T7",
+          "T9",
+          "W1",
+          "W8"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9759202491819718,
+        "discard": "W8",
+        "last_frame": 272,
+        "start_frame": 260,
+        "deadline": 266,
+        "legal": true,
+        "lead": 6,
+        "physical_hand": [
+          "B2",
+          "B2",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B9",
+          "T2",
+          "T3",
+          "T5",
+          "T7",
+          "T9",
+          "W3",
+          "W8"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999999994199449,
+        "discard": "W3",
+        "last_frame": 356,
+        "start_frame": 345,
+        "deadline": 351,
+        "legal": true,
+        "lead": 6,
+        "physical_hand": [
+          "B2",
+          "B2",
+          "B4",
+          "B5",
+          "B6",
+          "T2",
+          "T3",
+          "T5",
+          "T7",
+          "T9",
+          "W3"
+        ],
+        "in_hand_at_onset": true
+      }
+    ],
+    "b43134f04ab84890": [
+      {
+        "confidence": 0.9999999998852209,
+        "discard": "W2",
+        "last_frame": 171,
+        "start_frame": 153,
+        "deadline": 167,
+        "legal": true,
+        "lead": 14,
+        "physical_hand": [
+          "B2",
+          "B4",
+          "B6",
+          "B8",
+          "B9",
+          "T3",
+          "T5",
+          "T9",
+          "W1",
+          "W2",
+          "W5",
+          "W7"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.95,
+        "discard": "T9",
+        "last_frame": 315,
+        "start_frame": 305,
+        "deadline": 310,
+        "legal": true,
+        "lead": 5,
+        "physical_hand": [
+          "B2",
+          "B4",
+          "B6",
+          "B8",
+          "B9",
+          "T3",
+          "T5",
+          "T9",
+          "W3",
+          "W5",
+          "W7"
+        ],
+        "in_hand_at_onset": true
+      }
+    ],
+    "22f208671cb14c88": [
+      {
+        "confidence": 0.9984426438198631,
+        "discard": "B8",
+        "last_frame": 212,
+        "start_frame": 203,
+        "deadline": 206,
+        "legal": true,
+        "lead": 3,
+        "physical_hand": [
+          "B1",
+          "B3",
+          "B4",
+          "B8",
+          "T4",
+          "T6",
+          "T7",
+          "T9",
+          "T9",
+          "W2",
+          "W6",
+          "W7",
+          "W7",
+          "W9"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999999999651641,
+        "discard": "W2",
+        "last_frame": 306,
+        "start_frame": 294,
+        "deadline": 300,
+        "legal": true,
+        "lead": 6,
+        "physical_hand": [
+          "B1",
+          "B3",
+          "B4",
+          "T4",
+          "T6",
+          "T7",
+          "T9",
+          "T9",
+          "W2",
+          "W6",
+          "W9"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999999999585265,
+        "discard": "W9",
+        "last_frame": 376,
+        "start_frame": 362,
+        "deadline": 370,
+        "legal": true,
+        "lead": 8,
+        "physical_hand": [
+          "B1",
+          "B3",
+          "B4",
+          "T4",
+          "T6",
+          "T7",
+          "W6",
+          "W9"
+        ],
+        "in_hand_at_onset": true
+      }
+    ],
+    "2f4965c9165d4389": [
+      {
+        "confidence": 0.996386477792199,
+        "discard": "B9",
+        "last_frame": 150,
+        "start_frame": 138,
+        "deadline": 144,
+        "legal": true,
+        "lead": 6,
+        "physical_hand": [
+          "B1",
+          "B3",
+          "B9",
+          "T3",
+          "T3",
+          "T4",
+          "T4",
+          "T6",
+          "W1",
+          "W2",
+          "W4",
+          "W6",
+          "W7",
+          "W9"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999999999420652,
+        "discard": "W1",
+        "last_frame": 205,
+        "start_frame": 192,
+        "deadline": 200,
+        "legal": true,
+        "lead": 8,
+        "physical_hand": [
+          "B1",
+          "B3",
+          "T3",
+          "T3",
+          "T4",
+          "T4",
+          "T6",
+          "W1",
+          "W2",
+          "W4",
+          "W6"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.999999503263643,
+        "discard": "W2",
+        "last_frame": 278,
+        "start_frame": 267,
+        "deadline": 271,
+        "legal": true,
+        "lead": 4,
+        "physical_hand": [
+          "B1",
+          "B3",
+          "B5",
+          "T3",
+          "T3",
+          "T4",
+          "T4",
+          "T6",
+          "W2",
+          "W4",
+          "W6"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.9999989189562255,
+        "discard": "T7",
+        "last_frame": 357,
+        "start_frame": 346,
+        "deadline": 351,
+        "legal": true,
+        "lead": 5,
+        "physical_hand": [
+          "B3",
+          "B5",
+          "T3",
+          "T3",
+          "T4",
+          "T4",
+          "T6",
+          "T7",
+          "W2",
+          "W4",
+          "W6"
+        ],
+        "in_hand_at_onset": true
+      }
+    ],
+    "1c9c33516b474782": [
+      {
+        "confidence": 0.999744939590024,
+        "discard": "B9",
+        "last_frame": 165,
+        "start_frame": 154,
+        "deadline": 159,
+        "legal": true,
+        "lead": 5,
+        "physical_hand": [
+          "B1",
+          "B3",
+          "B9",
+          "T1",
+          "T2",
+          "T2",
+          "T4",
+          "T9",
+          "W1",
+          "W2",
+          "W3",
+          "W6",
+          "W7",
+          "W8"
+        ],
+        "in_hand_at_onset": true
+      },
+      {
+        "confidence": 0.999996144935349,
+        "discard": "B1",
+        "last_frame": 258,
+        "start_frame": 245,
+        "deadline": 251,
+        "legal": true,
+        "lead": 6,
+        "physical_hand": [
+          "B1",
+          "B3",
+          "B4",
+          "T1",
+          "T2",
+          "T2",
+          "T4",
+          "T9",
+          "W1",
+          "W2",
+          "W3",
+          "W6",
+          "W7",
+          "W8"
+        ],
+        "in_hand_at_onset": true
+      }
+    ]
+  },
+  "spurious": {
+    "21f71516684f42be": [],
+    "22960fca5394423e": [],
+    "2e11499086a14ee4": [],
+    "ec0af7a6beda40d7": [],
+    "45aab1155c894d95": [],
+    "8ee66c825b2142c8": [],
+    "b43134f04ab84890": [],
+    "22f208671cb14c88": [],
+    "2f4965c9165d4389": [],
+    "1c9c33516b474782": []
+  },
+  "receipts": {
+    "calls.csv": "d648b69a66fdef9dbaa76f60ff654d55869a0b625730335fae4e377442838a9d",
+    "dev-summary.json": "d61e581ac0d3447facc13b13d19e56f0b570cf07d5d25e9f7e69d689c9070ac3",
+    "freeze.json": "a79d06440de5505cd24c500d0e22dacbacbb621571ad40a2fc639517d6ecb420",
+    "turns.csv": "0df969e156de88efdc0544d1713910ac341d55f23b23bbeb59fea90f2d94fce9",
+    "predictions.json.gz": "7d9126ed0a4149a4a1f736be19b0babad5aaac00bd4ca43e296c1b07e9013b83",
+    "scored-summary.json": "e87edadc77b67f64b2b656244bf34d76953e399f220efe2dbccb5dbdbc36a532"
+  }
+}
