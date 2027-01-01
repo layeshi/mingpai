@@ -701,3 +701,338 @@ class RegressionProtocol(unittest.TestCase):
         self.assertEqual((s["error_runs"], s["mean_error_run"], s["max_consecutive_errors"]),
                          (2, 1.5, 2))
         self.assertEqual((s["mean_ms"], s["max_ms"], s["over_200"]), (100, 210, 1))
+
+
+# Gate 2 fixtures stay in memory. No queue, renderer or inference process is started.
+from brain.vision.companion_v14 import blind
+
+
+class BlindSelection(unittest.TestCase):
+    def test_historical_walls_include_all_fifteen_v13_games(self):
+        old_home = blind.v13_studio.HOME
+        previous = blind.read(blind.ROOT / "build/companion/v13/selection.json")
+        walls = {row["wall"] for row in previous}
+        self.assertEqual(len(walls), 15)
+        excluded = blind.exclusions()
+        self.assertEqual(excluded, sorted(set(excluded)))
+        self.assertGreaterEqual(len(excluded), 366)
+        self.assertTrue(walls.issubset(excluded))
+        self.assertEqual(blind.v13_studio.HOME, old_home)
+
+    def test_exclusions_skip_only_this_queue_even_on_resume(self):
+        cards = list(range(27)) * 4
+        external = blind.ROOT / "outputs/virtual-table/example/record.json"
+        internal = blind.HOME / "long/example/record.json"
+
+        def history(path):
+            if path.name == "excluded-walls.json":
+                return {"count": 326, "walls": [f"prior-{i}" for i in range(326)]}
+            if path.name == "selection.json":
+                return [dict(wall=f"v23-{i}") for i in range(20)]
+            if path.name.endswith(".meta.json"):
+                return dict(train_walls=[f"train-{i}" for i in range(5)], calibration_walls=[])
+            self.assertEqual(path, external)
+            return {"wall": cards}
+
+        with patch.object(Path, "rglob", return_value=[external, internal]), \
+                patch.object(Path, "exists", return_value=True), \
+                patch.object(blind.v13_studio, "read", side_effect=history):
+            self.assertIn(blind.wall_id(cards), blind.exclusions())
+            cards[0] = 1
+            with self.assertRaisesRegex(ValueError, "invalid wall"):
+                blind.exclusions()
+
+    def test_slots_seats_and_seed_ranges(self):
+        slots = list(blind.slots())
+        self.assertEqual(len(slots), 13)
+        self.assertEqual(slots[:10], [("long", f"v14-long-{i:02}", 7500000 + 10000*i, i % 4)
+                                      for i in range(10)])
+        self.assertEqual(slots[10:], [("kong", "v14-claimed", 7200000, 1),
+                                      ("kong", "v14-concealed", 7210000, 2),
+                                      ("kong", "v14-upgrade", 7220000, 3)])
+        self.assertEqual({s[-1] for s in slots}, set(range(4)))
+        for _, _, start, _ in slots:
+            for _, _, old, _ in blind.v13_studio.slots():
+                self.assertTrue(start + 50000 <= old or old + 10000 <= start)
+        self.assertEqual(blind.FORMAT, [1024, 576, 5])
+
+    @staticmethod
+    def game(n, *events):
+        plays = [dict(seat=1, action="PLAY", time=2*i, end=2*i+1) for i in range(n)]
+        return dict(events=plays + list(events))
+
+    def test_match_minimum_own_plays(self):
+        for name in ("long", "v14-long-09"):
+            self.assertFalse(blind.match(self.game(9, dict(seat=2, action="PLAY")), name, 1))
+            self.assertTrue(blind.match(self.game(10), name, 1))
+        for name, action, source_seat in (("claimed", "BU", 0), ("concealed", "OPEN", 1),
+                                          ("upgrade", "UPGRADE", 1)):
+            event = dict(seat=1, action=action, end=3, source=source_seat)
+            self.assertFalse(blind.match(self.game(5, event), "v14-" + name, 1))
+            self.assertTrue(blind.match(self.game(6, event), "v14-" + name, 1))
+
+    def test_match_source_owner_and_strict_deadline(self):
+        for action in ("BU", "OPEN", "UPGRADE", "PENG"):
+            for src in (1, 3):
+                for seat, end in ((1, 9.99), (1, 10), (1, 10.01), (2, 9)):
+                    event = dict(seat=seat, action=action, end=end)
+                    if action != "UPGRADE":
+                        event["source"] = src
+                    matched = {name for name in ("claimed", "concealed", "upgrade")
+                               if blind.match(self.game(6, event), "v14-" + name, 1)}
+                    expected = set()
+                    if seat == 1 and end < 10 and action != "PENG":
+                        expected.add("upgrade" if action == "UPGRADE" else
+                                     "concealed" if src == 1 else "claimed")
+                    self.assertEqual(matched, expected, event)
+
+    def test_select_first_fresh_bucket_nine_match(self):
+        keys = ["00000008", "00000009", "00000013", "0000001d", "00000027"]
+        start = 7500000
+        game = self.game(10)
+        game["record"] = dict(wall=keys[3], version="cs-v1")
+        with patch.object(blind.plan, "wall", side_effect=lambda seed: keys[seed-start]), \
+                patch.object(blind, "wall_id", side_effect=lambda key: key), \
+                patch.object(blind.plan, "build_legacy", side_effect=[self.game(9), game]) as build:
+            self.assertEqual(blind.select("long", "v14-long-00", start, 1, {keys[1]}), (keys[3], game))
+            self.assertEqual([c.args[0]["seed"] for c in build.call_args_list], [start+2, start+3])
+            self.assertEqual(build.call_args.args[0],
+                             dict(rule="cs", seat=1, seed=start+3, motion=start+4, camera=start+5,
+                                  visual=start+6, layout="natural", room="random", style="random", light="random"))
+
+    def test_roster_rejects_reuse_and_short_long_group(self):
+        rows = [dict(clip=name, wall=str(i), group=group, turns=10 if group == "long" else 6)
+                for i, (group, name, *_) in enumerate(blind.slots())]
+        blind._check_roster(rows, {"excluded": []})
+        with self.assertRaises(ValueError):
+            blind._check_roster(rows, {"excluded": ["12"]})
+        for field, bad in (("clip", rows[1]["clip"]), ("wall", "1"), ("turns", 9)):
+            with self.assertRaises(ValueError):
+                blind._check_roster([{**rows[0], field: bad}, *rows[1:]], {"excluded": []})
+
+    def test_protected_paths_and_escape_are_rejected_before_creation(self):
+        for relative in ("build/companion/v13", "brain/evidence", "brain/vision/companion_v13",
+                         "brain/vision/companion_viewer", "brain/vision/companion", "build/companion/v14"):
+            with self.subTest(relative=relative), patch.object(Path, "mkdir") as mkdir:
+                with self.assertRaisesRegex(ValueError, "protected"):
+                    blind.seal(blind.ROOT / relative / "forbidden.json", {})
+                mkdir.assert_not_called()
+        with self.assertRaisesRegex(ValueError, "protected"):
+            blind._output(blind.HOME / "../../v13/test")
+        with patch.object(Path, "resolve", return_value=blind.ROOT / "brain/evidence/test"):
+            with self.assertRaisesRegex(ValueError, "protected"):
+                blind._output(blind.HOME / "link")
+
+
+class BlindBatch(unittest.TestCase):
+    folder = blind.HOME / "runs/blind"
+    rows = [dict(clip=f"{i:016x}", group=g, name=n) for i, (g, n, *_) in enumerate(blind.slots())]
+
+    def test_evaluate_stops_on_each_possible_prediction_failure(self):
+        # Exercise evaluate's entire batch barrier with all external work replaced.
+        for failed in range(26):
+            with self.subTest(failed=failed), patch.object(Path, "exists", return_value=False), \
+                    patch.object(blind, "_verify_snapshot"), patch.object(blind, "seal") as seal, \
+                    patch.object(blind, "predict", side_effect=[{}]*failed + [ValueError("worker")]) as predict, \
+                    patch.object(blind, "verify_batch") as verify, patch.object(blind, "grade") as grade, \
+                    patch.object(blind.scoring, "audit") as audit, patch("builtins.print"):
+                with self.assertRaisesRegex(ValueError, "worker"):
+                    blind._run_batch(self.folder, self.rows, "freeze")
+                self.assertEqual(predict.call_count, failed+1)
+                seal.assert_not_called()
+                verify.assert_not_called()
+                grade.assert_not_called()
+                audit.assert_not_called()
+
+    def test_evaluate_cannot_grade_if_batch_verification_fails(self):
+        for resumed in (False, True):
+            with self.subTest(resumed=resumed), patch.object(Path, "exists", return_value=resumed), \
+                    patch.object(blind, "_verify_snapshot"), patch.object(blind, "seal") as seal, \
+                    patch.object(blind, "predict", return_value={}) as predict, \
+                    patch.object(blind, "_markers", return_value=[{}]*26), \
+                    patch.object(blind, "verify_batch", side_effect=ValueError("bad batch")), \
+                    patch.object(blind, "grade") as grade, patch.object(blind.scoring, "audit") as audit, \
+                    patch("builtins.print"):
+                with self.assertRaisesRegex(ValueError, "bad batch"):
+                    blind._run_batch(self.folder, self.rows, "freeze")
+                self.assertEqual(predict.call_count, 0 if resumed else 26)
+                if not resumed:
+                    seal.assert_called_once_with(self.folder / "sealed.json", [{}]*26)
+                    self.assertEqual([c.args[2] for c in predict.call_args_list], ["v1.4", "v1.3"]*13)
+                grade.assert_not_called()
+                audit.assert_not_called()
+
+    def test_grading_entry_requires_sealed_file_and_reverifies(self):
+        for exists in (False, True):
+            with patch.object(Path, "is_file", return_value=exists), \
+                    patch.object(blind, "verify_batch", side_effect=ValueError("bad batch")) as verify, \
+                    patch.object(blind.scoring, "audit") as audit:
+                with self.assertRaisesRegex(ValueError, "bad batch" if exists else "not sealed"):
+                    blind.grade(self.folder, self.rows, "freeze", "sealed")
+                self.assertEqual(verify.call_count, int(exists))
+                audit.assert_not_called()
+
+    def test_verify_batch_rejects_missing_changed_or_swapped_members(self):
+        import hashlib
+        import io
+
+        files = {"freeze.json": b"freeze"}
+        digest = lambda name: hashlib.sha256(files[name]).hexdigest()
+        freeze = digest("freeze.json")
+        markers = []
+        for i in range(26):
+            name = f"prediction-{i:02}.json.gz"
+            files[name] = str(i).encode()
+            marker = dict(clip=self.rows[i//2]["clip"], version=("v1.4", "v1.3")[i%2],
+                          freeze=freeze, prediction=digest(name))
+            files[f"seal-{i:02}.json"] = blind._encode(marker)
+            markers.append(marker)
+        files["sealed.json"] = blind._encode(markers)
+
+        def sealed(path):
+            if path.name not in files:
+                raise ValueError("missing member")
+            return path
+
+        with patch.object(blind, "_readonly", side_effect=sealed), \
+                patch.object(Path, "open", autospec=True, side_effect=lambda p, *a, **k: io.BytesIO(files[p.name])), \
+                patch.object(blind.scoring, "audit") as audit:
+            self.assertEqual(blind.verify_batch(self.folder, self.rows, freeze), digest("sealed.json"))
+            for name in ("seal-25.json", "prediction-00.json.gz", "prediction-13.json.gz", "sealed.json"):
+                saved = files.pop(name)
+                with self.assertRaises(ValueError):
+                    blind.verify_batch(self.folder, self.rows, freeze)
+                files[name] = saved + b"x"
+                with self.assertRaises(ValueError):
+                    blind.verify_batch(self.folder, self.rows, freeze)
+                files[name] = saved
+            files["sealed.json"] = blind._encode(markers[::-1])
+            with self.assertRaises(ValueError):
+                blind.verify_batch(self.folder, self.rows, freeze)
+            with self.assertRaises(ValueError):
+                blind.verify_batch(self.folder, self.rows[:-1], freeze)
+            audit.assert_not_called()
+
+    def test_sealed_prediction_resume_never_invokes_worker(self):
+        with patch.object(Path, "exists", return_value=True), patch.object(blind, "_output", side_effect=lambda p: p), \
+                patch.object(blind, "_marker", return_value={"prediction": "saved"}) as marker, \
+                patch.object(blind, "_verify") as verify, patch.object(blind, "infer") as infer:
+            self.assertEqual(blind.predict(self.folder, self.rows[0], "v1.4", "freeze", 0), marker.return_value)
+            verify.assert_called_once_with(self.folder / "seal-00.json", marker.return_value)
+            infer.assert_not_called()
+
+    def test_worker_only_receives_anonymous_video_code_and_version(self):
+        work = self.folder / "anon"
+        video = blind.HOME / "long" / self.rows[0]["clip"] / "video.mp4"
+        code, dest = self.folder / "code", self.folder / "prediction-00.json.gz"
+        with patch.object(blind.tempfile, "TemporaryDirectory") as tmp, \
+                patch.object(blind.os, "link") as link, patch.object(blind, "_readonly"), \
+                patch.object(blind.subprocess, "run") as run:
+            tmp.return_value.__enter__.return_value = str(work)
+            blind.infer(code, video, "v1.4", dest)
+            self.assertEqual([c.args for c in link.call_args_list],
+                             [(video, work / "input.mp4"), (work / "out.json.gz", dest)])
+            run.assert_called_once_with(
+                [blind.sys.executable, "-B", "-I", "-c", blind.WORKER, str(code), "v1.4"],
+                check=True, cwd=work, env=dict(PATH=blind.os.environ["PATH"], VECLIB_MAXIMUM_THREADS="1"))
+
+    def test_status_can_read_linked_video_but_writer_cannot_modify_it(self):
+        row = dict(self.rows[0], frames=15)
+        video = blind._job(row) / "video.mp4"
+        with patch.object(Path, "exists", autospec=True, side_effect=lambda p: p == video), \
+                patch.object(Path, "is_file", autospec=True,
+                             side_effect=lambda p: p.name in ("video.mp4", "selection.json", "render-receipt.json")), \
+                patch.object(Path, "is_dir", autospec=True, side_effect=lambda p: p == blind.HOME), \
+                patch.object(Path, "stat") as stat, patch.object(blind, "_readonly", side_effect=lambda p: p), \
+                patch.object(blind, "_verify"), patch.object(blind, "read", return_value=[row]), \
+                patch.object(blind, "sha", return_value="digest"), patch.object(blind.shutil, "disk_usage"), \
+                patch.object(Path, "mkdir") as mkdir:
+            stat.return_value.st_nlink = 2
+            progress = blind.status()
+            self.assertEqual((progress["rendered"], progress["frames"]), ("1/13", 15))
+            with self.assertRaisesRegex(ValueError, "linked file"):
+                blind._output(video)
+            mkdir.assert_not_called()
+
+    def test_missing_freeze_cannot_be_rebuilt_over_predictions(self):
+        with patch.object(Path, "exists", return_value=False), \
+                patch.object(Path, "glob", return_value=[self.folder / "prediction-00.json.gz"]), \
+                patch.object(blind, "_manifest", return_value={}), patch.object(blind, "_copy") as copy, \
+                patch.object(blind, "seal") as seal:
+            with self.assertRaisesRegex(ValueError, "missing freeze"):
+                blind.snapshot(self.folder, self.rows)
+            copy.assert_not_called()
+            seal.assert_not_called()
+
+
+class BlindSummary(unittest.TestCase):
+    @staticmethod
+    def entry(group, name, version, flags):
+        board = dict(hand=["W1"], rivers=[[], [], [], []], melds=[[], [], [], []])
+        turns = [dict(frame=i, exact=ok, hand=ok, river=True, meld=True, illegal=False, stale=False,
+                      first=None, first_correct=False, best="W1", look=False, expected=board,
+                      observed=board if ok else dict(board, hand=[])) for i, ok in enumerate(flags)]
+        score = dict(turns=turns, frames=len(flags), calls=[], extra_calls=[], extra_plays=[],
+                     absent=[], looks=[], supplements=dict(draws=len(flags), windows=[], outside=[]))
+        return dict(group=group, name=name, version=version, score=score, times=[10]*len(flags),
+                    diagnostics=dict(recovery=[], peak_mb=100))
+
+    def test_paired_group_denominators_and_cross_game_streaks(self):
+        games = []
+        for i, (group, name, *_) in enumerate(blind.slots()):
+            for version in blind.VERSIONS:
+                flags = [True] * (10 if group == "long" else 6)
+                if version == "v1.4":
+                    if i == 0:
+                        flags[-2:] = [False, False]
+                    if i == 1:
+                        flags[0] = False
+                    if i == 10:
+                        flags[:3] = [False] * 3
+                games.append(self.entry(group, name, version, flags))
+        games[0]["diagnostics"]["recovery"] = [dict(turn=1, target_seen=0), dict(turn=2, target_seen=1)]
+        games[0]["score"]["extra_calls"] = [dict(frame=5)]
+        games[0]["score"]["extra_plays"] = [dict(start=8)]
+        summary, errors = blind.summarize(games)
+        self.assertEqual(set(summary), {"long", "kong", "all"})
+        for group, count, n, lengths, persistence in (
+                ("long", 10, 100, [2, 1], 4/3), ("kong", 3, 18, [3], 2),
+                ("all", 13, 118, [2, 1, 3], 10/6)):
+            new, old = summary[group]["v1.4"], summary[group]["v1.3"]
+            self.assertEqual((new["games"], new["turns"], new["b10_comparable"]), (count, n, n))
+            self.assertEqual(new["exact"], n - sum(lengths))
+            self.assertEqual(new["streak_lengths"], lengths)
+            self.assertEqual(new["max_consecutive_errors"], max(lengths))
+            self.assertEqual(new["mean_streak"], sum(lengths) / len(lengths))
+            self.assertAlmostEqual(new["mean_persistence_turns"], persistence)
+            self.assertEqual(new["total_hidden_draws_before_play"], int(group != "kong"))
+            self.assertEqual(new["extra_calls"], int(group != "kong"))
+            self.assertEqual((old["games"], old["turns"], old["exact"]), (count, n, n))
+            self.assertEqual(old["streak_lengths"], [])
+            self.assertIsNone(old["mean_streak"])
+            self.assertIsNone(old["mean_persistence_turns"])
+        detail = errors["all"]["v1.4"]
+        self.assertEqual(detail["games"][0]["errors"], [[9, 10]])
+        self.assertEqual(detail["games"][1]["errors"], [[1, 1]])
+        self.assertIsNone(detail["errors"][1]["next_exact"])
+        self.assertEqual(detail["errors"][0]["changes"], {"hand": {"missing": {"W1": 1}, "extra": {}}})
+        self.assertEqual(len(detail["extra_calls"]), 1)
+        self.assertEqual(len(detail["extra_plays"]), 1)
+        self.assertEqual(len(blind._comparison(summary).splitlines()), 7)
+
+    def test_each_redline_is_independent(self):
+        for field in ("illegal", "absent", "stale"):
+            games = [self.entry(group, group, version, [True])
+                     for group in ("long", "kong") for version in blind.VERSIONS]
+            score = games[0]["score"]
+            if field == "absent":
+                score["absent"].append({"start": 0})
+            else:
+                score["turns"][0][field] = True
+                if field == "illegal":
+                    score["turns"][0]["first"] = {"tile": "T1"}
+            summary, _ = blind.summarize(games)
+            self.assertEqual(summary["all"]["v1.4"][field], 1)
+            self.assertFalse(summary["all"]["v1.4"]["redlines_ok"])
+            self.assertTrue(summary["kong"]["v1.4"]["redlines_ok"])
+            self.assertTrue(summary["all"]["v1.3"]["redlines_ok"])
