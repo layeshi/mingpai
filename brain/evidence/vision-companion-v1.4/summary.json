@@ -1,0 +1,528 @@
+{
+  "all": {
+    "v1.3": {
+      "absent": 0,
+      "action_recall": 0.95455,
+      "b10_all_comparable": 0.94872,
+      "b10_all_turns": 0.7351,
+      "b10_comparable": 117,
+      "b10_conditional": 1.0,
+      "by_action": {
+        "CHI": {
+          "eligible": 26,
+          "hits": 26
+        },
+        "GANG": {
+          "eligible": 2,
+          "hits": 2
+        },
+        "HU": {
+          "eligible": 1,
+          "hits": 1
+        },
+        "PENG": {
+          "eligible": 18,
+          "hits": 16
+        }
+      },
+      "emitted_comparable": 111,
+      "error_runs": 13,
+      "errors_with_followup": 26,
+      "exact": 119,
+      "exact_calls": 42,
+      "exact_next_turn": 7,
+      "extra_calls": 0,
+      "extra_plays": 6,
+      "false_calls": 0,
+      "false_rate": 0.0,
+      "first": 111,
+      "first_correct": 111,
+      "frames": 14996,
+      "games": 13,
+      "hand": 142,
+      "hits": 42,
+      "illegal": 0,
+      "legal_comparable": 111,
+      "legal_coverage": 0.7351,
+      "look_total": 8,
+      "look_turns": 6,
+      "max_consecutive_errors": 9,
+      "max_ms": 290.5,
+      "mean_ms": 57.75,
+      "mean_persistence_turns": 3.3125,
+      "mean_streak": 2.4615384615384617,
+      "mean_ukeire_loss": 0.0,
+      "meld": 151,
+      "n": 14996,
+      "negatives": 404,
+      "no_shanten_loss": 111,
+      "no_shanten_loss_rate": 1.0,
+      "opportunities": 44,
+      "over_200": 14,
+      "own_supplements": {
+        "draws": 145,
+        "eligible": 4,
+        "hits": 4,
+        "invalid": 0,
+        "outside": 0
+      },
+      "p95_ms": 94.0,
+      "peak_mib": 436.16,
+      "redlines_ok": true,
+      "river": 128,
+      "set_recall": 0.95455,
+      "stale": 0,
+      "streak_lengths": [
+        1,
+        1,
+        5,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        9
+      ],
+      "total_hidden_draws_before_play": 9,
+      "turns": 151,
+      "wrong_actions_in_windows": 0
+    },
+    "v1.4": {
+      "absent": 0,
+      "action_recall": 0.95455,
+      "b10_all_comparable": 0.94872,
+      "b10_all_turns": 0.7351,
+      "b10_comparable": 117,
+      "b10_conditional": 1.0,
+      "by_action": {
+        "CHI": {
+          "eligible": 26,
+          "hits": 26
+        },
+        "GANG": {
+          "eligible": 2,
+          "hits": 2
+        },
+        "HU": {
+          "eligible": 1,
+          "hits": 1
+        },
+        "PENG": {
+          "eligible": 18,
+          "hits": 16
+        }
+      },
+      "emitted_comparable": 111,
+      "error_runs": 13,
+      "errors_with_followup": 21,
+      "exact": 124,
+      "exact_calls": 42,
+      "exact_next_turn": 7,
+      "extra_calls": 0,
+      "extra_plays": 6,
+      "false_calls": 0,
+      "false_rate": 0.0,
+      "first": 111,
+      "first_correct": 111,
+      "frames": 14996,
+      "games": 13,
+      "hand": 142,
+      "hits": 42,
+      "illegal": 0,
+      "legal_comparable": 111,
+      "legal_coverage": 0.7351,
+      "look_total": 8,
+      "look_turns": 6,
+      "max_consecutive_errors": 8,
+      "max_ms": 1001.9,
+      "mean_ms": 57.9,
+      "mean_persistence_turns": 2.6296296296296298,
+      "mean_streak": 2.076923076923077,
+      "mean_ukeire_loss": 0.0,
+      "meld": 151,
+      "n": 14996,
+      "negatives": 404,
+      "no_shanten_loss": 111,
+      "no_shanten_loss_rate": 1.0,
+      "opportunities": 44,
+      "over_200": 16,
+      "own_supplements": {
+        "draws": 145,
+        "eligible": 4,
+        "hits": 4,
+        "invalid": 0,
+        "outside": 0
+      },
+      "p95_ms": 94.4,
+      "peak_mib": 434.38,
+      "redlines_ok": true,
+      "river": 133,
+      "set_recall": 0.95455,
+      "stale": 0,
+      "streak_lengths": [
+        1,
+        1,
+        5,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "total_hidden_draws_before_play": 9,
+      "turns": 151,
+      "wrong_actions_in_windows": 0
+    }
+  },
+  "kong": {
+    "v1.3": {
+      "absent": 0,
+      "action_recall": 1.0,
+      "b10_all_comparable": 1.0,
+      "b10_all_turns": 0.29032,
+      "b10_comparable": 9,
+      "b10_conditional": 1.0,
+      "by_action": {
+        "CHI": {
+          "eligible": 8,
+          "hits": 8
+        },
+        "GANG": {
+          "eligible": 1,
+          "hits": 1
+        },
+        "HU": {
+          "eligible": 0,
+          "hits": 0
+        },
+        "PENG": {
+          "eligible": 3,
+          "hits": 3
+        }
+      },
+      "emitted_comparable": 9,
+      "error_runs": 4,
+      "errors_with_followup": 10,
+      "exact": 19,
+      "exact_calls": 11,
+      "exact_next_turn": 2,
+      "extra_calls": 0,
+      "extra_plays": 3,
+      "false_calls": 0,
+      "false_rate": 0.0,
+      "first": 9,
+      "first_correct": 9,
+      "frames": 3215,
+      "games": 3,
+      "hand": 28,
+      "hits": 11,
+      "illegal": 0,
+      "legal_comparable": 9,
+      "legal_coverage": 0.29032,
+      "look_total": 1,
+      "look_turns": 0,
+      "max_consecutive_errors": 9,
+      "max_ms": 289.5,
+      "mean_ms": 57.39,
+      "mean_persistence_turns": 4.0,
+      "mean_streak": 3,
+      "mean_ukeire_loss": 0.0,
+      "meld": 31,
+      "n": 3215,
+      "negatives": 82,
+      "no_shanten_loss": 9,
+      "no_shanten_loss_rate": 1.0,
+      "opportunities": 11,
+      "over_200": 3,
+      "own_supplements": {
+        "draws": 31,
+        "eligible": 2,
+        "hits": 2,
+        "invalid": 0,
+        "outside": 0
+      },
+      "p95_ms": 94.4,
+      "peak_mib": 430.16,
+      "redlines_ok": true,
+      "river": 22,
+      "set_recall": 1.0,
+      "stale": 0,
+      "streak_lengths": [
+        1,
+        1,
+        1,
+        9
+      ],
+      "total_hidden_draws_before_play": 3,
+      "turns": 31,
+      "wrong_actions_in_windows": 0
+    },
+    "v1.4": {
+      "absent": 0,
+      "action_recall": 1.0,
+      "b10_all_comparable": 1.0,
+      "b10_all_turns": 0.29032,
+      "b10_comparable": 9,
+      "b10_conditional": 1.0,
+      "by_action": {
+        "CHI": {
+          "eligible": 8,
+          "hits": 8
+        },
+        "GANG": {
+          "eligible": 1,
+          "hits": 1
+        },
+        "HU": {
+          "eligible": 0,
+          "hits": 0
+        },
+        "PENG": {
+          "eligible": 3,
+          "hits": 3
+        }
+      },
+      "emitted_comparable": 9,
+      "error_runs": 4,
+      "errors_with_followup": 5,
+      "exact": 24,
+      "exact_calls": 11,
+      "exact_next_turn": 2,
+      "extra_calls": 0,
+      "extra_plays": 3,
+      "false_calls": 0,
+      "false_rate": 0.0,
+      "first": 9,
+      "first_correct": 9,
+      "frames": 3215,
+      "games": 3,
+      "hand": 28,
+      "hits": 11,
+      "illegal": 0,
+      "legal_comparable": 9,
+      "legal_coverage": 0.29032,
+      "look_total": 1,
+      "look_turns": 0,
+      "max_consecutive_errors": 4,
+      "max_ms": 285.7,
+      "mean_ms": 57.4,
+      "mean_persistence_turns": 1.8571428571428572,
+      "mean_streak": 1.75,
+      "mean_ukeire_loss": 0.0,
+      "meld": 31,
+      "n": 3215,
+      "negatives": 82,
+      "no_shanten_loss": 9,
+      "no_shanten_loss_rate": 1.0,
+      "opportunities": 11,
+      "over_200": 3,
+      "own_supplements": {
+        "draws": 31,
+        "eligible": 2,
+        "hits": 2,
+        "invalid": 0,
+        "outside": 0
+      },
+      "p95_ms": 94.43,
+      "peak_mib": 426.8,
+      "redlines_ok": true,
+      "river": 27,
+      "set_recall": 1.0,
+      "stale": 0,
+      "streak_lengths": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "total_hidden_draws_before_play": 3,
+      "turns": 31,
+      "wrong_actions_in_windows": 0
+    }
+  },
+  "long": {
+    "v1.3": {
+      "absent": 0,
+      "action_recall": 0.93939,
+      "b10_all_comparable": 0.94444,
+      "b10_all_turns": 0.85,
+      "b10_comparable": 108,
+      "b10_conditional": 1.0,
+      "by_action": {
+        "CHI": {
+          "eligible": 18,
+          "hits": 18
+        },
+        "GANG": {
+          "eligible": 1,
+          "hits": 1
+        },
+        "HU": {
+          "eligible": 1,
+          "hits": 1
+        },
+        "PENG": {
+          "eligible": 15,
+          "hits": 13
+        }
+      },
+      "emitted_comparable": 102,
+      "error_runs": 9,
+      "errors_with_followup": 16,
+      "exact": 100,
+      "exact_calls": 31,
+      "exact_next_turn": 5,
+      "extra_calls": 0,
+      "extra_plays": 3,
+      "false_calls": 0,
+      "false_rate": 0.0,
+      "first": 102,
+      "first_correct": 102,
+      "frames": 11781,
+      "games": 10,
+      "hand": 114,
+      "hits": 31,
+      "illegal": 0,
+      "legal_comparable": 102,
+      "legal_coverage": 0.85,
+      "look_total": 7,
+      "look_turns": 6,
+      "max_consecutive_errors": 8,
+      "max_ms": 290.5,
+      "mean_ms": 57.85,
+      "mean_persistence_turns": 2.9,
+      "mean_streak": 2.2222222222222223,
+      "mean_ukeire_loss": 0.0,
+      "meld": 120,
+      "n": 11781,
+      "negatives": 322,
+      "no_shanten_loss": 102,
+      "no_shanten_loss_rate": 1.0,
+      "opportunities": 33,
+      "over_200": 11,
+      "own_supplements": {
+        "draws": 114,
+        "eligible": 2,
+        "hits": 2,
+        "invalid": 0,
+        "outside": 0
+      },
+      "p95_ms": 93.9,
+      "peak_mib": 436.16,
+      "redlines_ok": true,
+      "river": 106,
+      "set_recall": 0.93939,
+      "stale": 0,
+      "streak_lengths": [
+        1,
+        1,
+        5,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1
+      ],
+      "total_hidden_draws_before_play": 6,
+      "turns": 120,
+      "wrong_actions_in_windows": 0
+    },
+    "v1.4": {
+      "absent": 0,
+      "action_recall": 0.93939,
+      "b10_all_comparable": 0.94444,
+      "b10_all_turns": 0.85,
+      "b10_comparable": 108,
+      "b10_conditional": 1.0,
+      "by_action": {
+        "CHI": {
+          "eligible": 18,
+          "hits": 18
+        },
+        "GANG": {
+          "eligible": 1,
+          "hits": 1
+        },
+        "HU": {
+          "eligible": 1,
+          "hits": 1
+        },
+        "PENG": {
+          "eligible": 15,
+          "hits": 13
+        }
+      },
+      "emitted_comparable": 102,
+      "error_runs": 9,
+      "errors_with_followup": 16,
+      "exact": 100,
+      "exact_calls": 31,
+      "exact_next_turn": 5,
+      "extra_calls": 0,
+      "extra_plays": 3,
+      "false_calls": 0,
+      "false_rate": 0.0,
+      "first": 102,
+      "first_correct": 102,
+      "frames": 11781,
+      "games": 10,
+      "hand": 114,
+      "hits": 31,
+      "illegal": 0,
+      "legal_comparable": 102,
+      "legal_coverage": 0.85,
+      "look_total": 7,
+      "look_turns": 6,
+      "max_consecutive_errors": 8,
+      "max_ms": 1001.9,
+      "mean_ms": 58.03,
+      "mean_persistence_turns": 2.9,
+      "mean_streak": 2.2222222222222223,
+      "mean_ukeire_loss": 0.0,
+      "meld": 120,
+      "n": 11781,
+      "negatives": 322,
+      "no_shanten_loss": 102,
+      "no_shanten_loss_rate": 1.0,
+      "opportunities": 33,
+      "over_200": 13,
+      "own_supplements": {
+        "draws": 114,
+        "eligible": 2,
+        "hits": 2,
+        "invalid": 0,
+        "outside": 0
+      },
+      "p95_ms": 94.3,
+      "peak_mib": 434.38,
+      "redlines_ok": true,
+      "river": 106,
+      "set_recall": 0.93939,
+      "stale": 0,
+      "streak_lengths": [
+        1,
+        1,
+        5,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1
+      ],
+      "total_hidden_draws_before_play": 6,
+      "turns": 120,
+      "wrong_actions_in_windows": 0
+    }
+  }
+}

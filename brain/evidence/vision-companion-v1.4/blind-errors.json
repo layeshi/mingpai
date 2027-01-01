@@ -1,0 +1,4686 @@
+{
+  "all": {
+    "v1.3": {
+      "disagreements": [],
+      "errors": [
+        {
+          "best": "B1",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W2": 1
+              }
+            }
+          },
+          "deadline": 315,
+          "game": "v14-long-00",
+          "hint": null,
+          "next_exact": true,
+          "turn": 3
+        },
+        {
+          "best": "B2",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B2": 1
+              }
+            }
+          },
+          "deadline": 642,
+          "game": "v14-long-00",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": "W6",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 584,
+          "game": "v14-long-01",
+          "hint": "W6",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "W2",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 667,
+          "game": "v14-long-01",
+          "hint": "W2",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 811,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 898,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": false,
+          "turn": 9
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 980,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": null,
+          "turn": 10
+        },
+        {
+          "best": "W6",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W6": 1
+              }
+            }
+          },
+          "deadline": 521,
+          "game": "v14-long-02",
+          "hint": null,
+          "next_exact": true,
+          "turn": 5
+        },
+        {
+          "best": "T9",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 534,
+          "game": "v14-long-04",
+          "hint": "T9",
+          "next_exact": false,
+          "turn": 5
+        },
+        {
+          "best": "B4",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 624,
+          "game": "v14-long-04",
+          "hint": "B4",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "T1",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 706,
+          "game": "v14-long-04",
+          "hint": "T1",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": "W7",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 786,
+          "game": "v14-long-04",
+          "hint": "W7",
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": "W8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 866,
+          "game": "v14-long-04",
+          "hint": "W8",
+          "next_exact": false,
+          "turn": 9
+        },
+        {
+          "best": "T5",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 944,
+          "game": "v14-long-04",
+          "hint": "T5",
+          "next_exact": false,
+          "turn": 10
+        },
+        {
+          "best": "B8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 1024,
+          "game": "v14-long-04",
+          "hint": "B8",
+          "next_exact": false,
+          "turn": 11
+        },
+        {
+          "best": "B6",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 1105,
+          "game": "v14-long-04",
+          "hint": "B6",
+          "next_exact": null,
+          "turn": 12
+        },
+        {
+          "best": "B2",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B6": 1
+              }
+            }
+          },
+          "deadline": 160,
+          "game": "v14-long-05",
+          "hint": null,
+          "next_exact": true,
+          "turn": 1
+        },
+        {
+          "best": "B8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B1": 1
+              },
+              "missing": {
+                "1/B1": 1,
+                "3/T6": 1
+              }
+            }
+          },
+          "deadline": 1098,
+          "game": "v14-long-06",
+          "hint": "B8",
+          "next_exact": null,
+          "turn": 12
+        },
+        {
+          "best": "B7",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B7": 1
+              }
+            }
+          },
+          "deadline": 661,
+          "game": "v14-long-09",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": "W7",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "T3": 1
+              }
+            }
+          },
+          "deadline": 1150,
+          "game": "v14-long-09",
+          "hint": null,
+          "next_exact": null,
+          "turn": 13
+        },
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "T5": 1
+              }
+            }
+          },
+          "deadline": 624,
+          "game": "v14-claimed",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B4": 1
+              }
+            }
+          },
+          "deadline": 862,
+          "game": "v14-claimed",
+          "hint": null,
+          "next_exact": true,
+          "turn": 9
+        },
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W9": 1
+              }
+            }
+          },
+          "deadline": 786,
+          "game": "v14-concealed",
+          "hint": null,
+          "next_exact": null,
+          "turn": 7
+        },
+        {
+          "best": "T2",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {}
+            }
+          },
+          "deadline": 213,
+          "game": "v14-upgrade",
+          "hint": "T2",
+          "next_exact": false,
+          "turn": 1
+        },
+        {
+          "best": "T2",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {}
+            }
+          },
+          "deadline": 292,
+          "game": "v14-upgrade",
+          "hint": "T2",
+          "next_exact": false,
+          "turn": 2
+        },
+        {
+          "best": "B9",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {}
+            }
+          },
+          "deadline": 371,
+          "game": "v14-upgrade",
+          "hint": "B9",
+          "next_exact": false,
+          "turn": 3
+        },
+        {
+          "best": "W2",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {}
+            }
+          },
+          "deadline": 448,
+          "game": "v14-upgrade",
+          "hint": "W2",
+          "next_exact": false,
+          "turn": 4
+        },
+        {
+          "best": "B6",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {}
+            }
+          },
+          "deadline": 514,
+          "game": "v14-upgrade",
+          "hint": "B6",
+          "next_exact": false,
+          "turn": 5
+        },
+        {
+          "best": "W1",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 2
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 593,
+          "game": "v14-upgrade",
+          "hint": "W1",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "B4",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 2
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 674,
+          "game": "v14-upgrade",
+          "hint": "B4",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 2
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 792,
+          "game": "v14-upgrade",
+          "hint": null,
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 879,
+          "game": "v14-upgrade",
+          "hint": null,
+          "next_exact": null,
+          "turn": 9
+        }
+      ],
+      "extra_calls": [],
+      "extra_plays": [
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 781,
+            "tile": "B7"
+          },
+          "game": "v14-long-01"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 558,
+            "tile": "W1"
+          },
+          "game": "v14-long-03"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 1027,
+            "tile": "T7"
+          },
+          "game": "v14-long-07"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 314,
+            "tile": "T2"
+          },
+          "game": "v14-claimed"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 227,
+            "tile": "B1"
+          },
+          "game": "v14-concealed"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 763,
+            "tile": "T9"
+          },
+          "game": "v14-upgrade"
+        }
+      ],
+      "games": [
+        {
+          "errors": [
+            [
+              3,
+              3
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 315,
+              "look": true,
+              "turn": 3
+            },
+            {
+              "frame": 642,
+              "look": true,
+              "turn": 7
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-00"
+        },
+        {
+          "errors": [
+            [
+              6,
+              10
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 811,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 898,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 980,
+              "look": false,
+              "turn": 10
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-01"
+        },
+        {
+          "errors": [
+            [
+              5,
+              5
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 521,
+              "look": false,
+              "turn": 5
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-02"
+        },
+        {
+          "errors": [],
+          "missed": [
+            {
+              "frame": 587,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 671,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 718,
+              "look": false,
+              "turn": 7
+            },
+            {
+              "frame": 797,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 878,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 963,
+              "look": false,
+              "turn": 10
+            }
+          ],
+          "missed_calls": [
+            {
+              "alerts": [],
+              "event_index": 82,
+              "exact": false,
+              "fp": false,
+              "from_seat": 1,
+              "hit": false,
+              "judge_legal": [
+                "PASS",
+                "PENG"
+              ],
+              "landing_frame": 823,
+              "latency": null,
+              "legal_calls": [
+                "PENG"
+              ],
+              "tile": "W8",
+              "window_end_frame": 826
+            },
+            {
+              "alerts": [],
+              "event_index": 92,
+              "exact": false,
+              "fp": false,
+              "from_seat": 2,
+              "hit": false,
+              "judge_legal": [
+                "PASS",
+                "PENG"
+              ],
+              "landing_frame": 926,
+              "latency": null,
+              "legal_calls": [
+                "PENG"
+              ],
+              "tile": "W8",
+              "window_end_frame": 930
+            }
+          ],
+          "name": "v14-long-03"
+        },
+        {
+          "errors": [
+            [
+              5,
+              12
+            ]
+          ],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-04"
+        },
+        {
+          "errors": [
+            [
+              1,
+              1
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 160,
+              "look": false,
+              "turn": 1
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-05"
+        },
+        {
+          "errors": [
+            [
+              12,
+              12
+            ]
+          ],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-06"
+        },
+        {
+          "errors": [],
+          "missed": [
+            {
+              "frame": 1048,
+              "look": false,
+              "turn": 11
+            },
+            {
+              "frame": 1132,
+              "look": false,
+              "turn": 12
+            },
+            {
+              "frame": 1303,
+              "look": false,
+              "turn": 13
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-07"
+        },
+        {
+          "errors": [],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-08"
+        },
+        {
+          "errors": [
+            [
+              7,
+              7
+            ],
+            [
+              13,
+              13
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 661,
+              "look": true,
+              "turn": 7
+            },
+            {
+              "frame": 1150,
+              "look": true,
+              "turn": 13
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-09"
+        },
+        {
+          "errors": [
+            [
+              7,
+              7
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 333,
+              "look": false,
+              "turn": 3
+            },
+            {
+              "frame": 382,
+              "look": false,
+              "turn": 4
+            },
+            {
+              "frame": 464,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 542,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 624,
+              "look": false,
+              "turn": 7
+            },
+            {
+              "frame": 782,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 862,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 947,
+              "look": false,
+              "turn": 10
+            },
+            {
+              "frame": 1025,
+              "look": false,
+              "turn": 11
+            },
+            {
+              "frame": 1116,
+              "look": false,
+              "turn": 12
+            },
+            {
+              "frame": 1198,
+              "look": false,
+              "turn": 13
+            },
+            {
+              "frame": 1279,
+              "look": false,
+              "turn": 14
+            },
+            {
+              "frame": 1358,
+              "look": false,
+              "turn": 15
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-claimed"
+        },
+        {
+          "errors": [
+            [
+              7,
+              7
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 273,
+              "look": false,
+              "turn": 1
+            },
+            {
+              "frame": 365,
+              "look": false,
+              "turn": 2
+            },
+            {
+              "frame": 458,
+              "look": false,
+              "turn": 3
+            },
+            {
+              "frame": 541,
+              "look": false,
+              "turn": 4
+            },
+            {
+              "frame": 623,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 704,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 786,
+              "look": false,
+              "turn": 7
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-concealed"
+        },
+        {
+          "errors": [
+            [
+              1,
+              9
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 792,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 879,
+              "look": false,
+              "turn": 9
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-upgrade"
+        }
+      ],
+      "hidden_draws": [
+        {
+          "deadline": 315,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 5,
+          "full_reread": 357,
+          "glances": [],
+          "hand": false,
+          "landing": 320,
+          "look": true,
+          "name": "v14-long-00",
+          "next_exact": 395,
+          "rest_before": 387,
+          "restored": 325,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 3
+        },
+        {
+          "deadline": 642,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 647,
+          "glances": [],
+          "hand": false,
+          "landing": 647,
+          "look": true,
+          "name": "v14-long-00",
+          "next_exact": 720,
+          "rest_before": 711,
+          "restored": 649,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 521,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 581,
+          "glances": [],
+          "hand": false,
+          "landing": 526,
+          "look": false,
+          "name": "v14-long-02",
+          "next_exact": 603,
+          "rest_before": 591,
+          "restored": 526,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 5
+        },
+        {
+          "deadline": 160,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 167,
+          "glances": [],
+          "hand": false,
+          "landing": 165,
+          "look": false,
+          "name": "v14-long-05",
+          "next_exact": 233,
+          "rest_before": 215,
+          "restored": 167,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 1
+        },
+        {
+          "deadline": 661,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 669,
+          "glances": [],
+          "hand": false,
+          "landing": 667,
+          "look": true,
+          "name": "v14-long-09",
+          "next_exact": 742,
+          "rest_before": 731,
+          "restored": 669,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 1150,
+          "exact": false,
+          "exact_next": null,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 1158,
+          "glances": [],
+          "hand": false,
+          "landing": 1156,
+          "look": true,
+          "name": "v14-long-09",
+          "next_exact": null,
+          "rest_before": 1216,
+          "restored": 1156,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 13
+        },
+        {
+          "deadline": 624,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 630,
+          "glances": [],
+          "hand": false,
+          "landing": 630,
+          "look": false,
+          "name": "v14-claimed",
+          "next_exact": 782,
+          "rest_before": 771,
+          "restored": 632,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 862,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 870,
+          "glances": [],
+          "hand": false,
+          "landing": 868,
+          "look": false,
+          "name": "v14-claimed",
+          "next_exact": 947,
+          "rest_before": 936,
+          "restored": 870,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 9
+        },
+        {
+          "deadline": 786,
+          "exact": false,
+          "exact_next": null,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 795,
+          "glances": [],
+          "hand": false,
+          "landing": 793,
+          "look": false,
+          "name": "v14-concealed",
+          "next_exact": null,
+          "rest_before": 895,
+          "restored": 793,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        }
+      ],
+      "mean_persistence_turns": 3.3125,
+      "mean_streak": 2.4615384615384617,
+      "streak_lengths": [
+        1,
+        1,
+        5,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        9
+      ],
+      "total_hidden_draws_before_play": 9
+    },
+    "v1.4": {
+      "disagreements": [],
+      "errors": [
+        {
+          "best": "B1",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W2": 1
+              }
+            }
+          },
+          "deadline": 315,
+          "game": "v14-long-00",
+          "hint": null,
+          "next_exact": true,
+          "turn": 3
+        },
+        {
+          "best": "B2",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B2": 1
+              }
+            }
+          },
+          "deadline": 642,
+          "game": "v14-long-00",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": "W6",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 584,
+          "game": "v14-long-01",
+          "hint": "W6",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "W2",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 667,
+          "game": "v14-long-01",
+          "hint": "W2",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 811,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 898,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": false,
+          "turn": 9
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 980,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": null,
+          "turn": 10
+        },
+        {
+          "best": "W6",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W6": 1
+              }
+            }
+          },
+          "deadline": 521,
+          "game": "v14-long-02",
+          "hint": null,
+          "next_exact": true,
+          "turn": 5
+        },
+        {
+          "best": "T9",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 534,
+          "game": "v14-long-04",
+          "hint": "T9",
+          "next_exact": false,
+          "turn": 5
+        },
+        {
+          "best": "B4",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 624,
+          "game": "v14-long-04",
+          "hint": "B4",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "T1",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 706,
+          "game": "v14-long-04",
+          "hint": "T1",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": "W7",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 786,
+          "game": "v14-long-04",
+          "hint": "W7",
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": "W8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 866,
+          "game": "v14-long-04",
+          "hint": "W8",
+          "next_exact": false,
+          "turn": 9
+        },
+        {
+          "best": "T5",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 944,
+          "game": "v14-long-04",
+          "hint": "T5",
+          "next_exact": false,
+          "turn": 10
+        },
+        {
+          "best": "B8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 1024,
+          "game": "v14-long-04",
+          "hint": "B8",
+          "next_exact": false,
+          "turn": 11
+        },
+        {
+          "best": "B6",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 1105,
+          "game": "v14-long-04",
+          "hint": "B6",
+          "next_exact": null,
+          "turn": 12
+        },
+        {
+          "best": "B2",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B6": 1
+              }
+            }
+          },
+          "deadline": 160,
+          "game": "v14-long-05",
+          "hint": null,
+          "next_exact": true,
+          "turn": 1
+        },
+        {
+          "best": "B8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B1": 1
+              },
+              "missing": {
+                "1/B1": 1,
+                "3/T6": 1
+              }
+            }
+          },
+          "deadline": 1098,
+          "game": "v14-long-06",
+          "hint": "B8",
+          "next_exact": null,
+          "turn": 12
+        },
+        {
+          "best": "B7",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B7": 1
+              }
+            }
+          },
+          "deadline": 661,
+          "game": "v14-long-09",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": "W7",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "T3": 1
+              }
+            }
+          },
+          "deadline": 1150,
+          "game": "v14-long-09",
+          "hint": null,
+          "next_exact": null,
+          "turn": 13
+        },
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "T5": 1
+              }
+            }
+          },
+          "deadline": 624,
+          "game": "v14-claimed",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B4": 1
+              }
+            }
+          },
+          "deadline": 862,
+          "game": "v14-claimed",
+          "hint": null,
+          "next_exact": true,
+          "turn": 9
+        },
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W9": 1
+              }
+            }
+          },
+          "deadline": 786,
+          "game": "v14-concealed",
+          "hint": null,
+          "next_exact": null,
+          "turn": 7
+        },
+        {
+          "best": "W1",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 593,
+          "game": "v14-upgrade",
+          "hint": "W1",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "B4",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 674,
+          "game": "v14-upgrade",
+          "hint": "B4",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 2
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 792,
+          "game": "v14-upgrade",
+          "hint": null,
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 879,
+          "game": "v14-upgrade",
+          "hint": null,
+          "next_exact": null,
+          "turn": 9
+        }
+      ],
+      "extra_calls": [],
+      "extra_plays": [
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 781,
+            "tile": "B7"
+          },
+          "game": "v14-long-01"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 558,
+            "tile": "W1"
+          },
+          "game": "v14-long-03"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 1027,
+            "tile": "T7"
+          },
+          "game": "v14-long-07"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 314,
+            "tile": "T2"
+          },
+          "game": "v14-claimed"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 227,
+            "tile": "B1"
+          },
+          "game": "v14-concealed"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 763,
+            "tile": "T9"
+          },
+          "game": "v14-upgrade"
+        }
+      ],
+      "games": [
+        {
+          "errors": [
+            [
+              3,
+              3
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 315,
+              "look": true,
+              "turn": 3
+            },
+            {
+              "frame": 642,
+              "look": true,
+              "turn": 7
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-00"
+        },
+        {
+          "errors": [
+            [
+              6,
+              10
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 811,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 898,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 980,
+              "look": false,
+              "turn": 10
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-01"
+        },
+        {
+          "errors": [
+            [
+              5,
+              5
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 521,
+              "look": false,
+              "turn": 5
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-02"
+        },
+        {
+          "errors": [],
+          "missed": [
+            {
+              "frame": 587,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 671,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 718,
+              "look": false,
+              "turn": 7
+            },
+            {
+              "frame": 797,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 878,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 963,
+              "look": false,
+              "turn": 10
+            }
+          ],
+          "missed_calls": [
+            {
+              "alerts": [],
+              "event_index": 82,
+              "exact": false,
+              "fp": false,
+              "from_seat": 1,
+              "hit": false,
+              "judge_legal": [
+                "PASS",
+                "PENG"
+              ],
+              "landing_frame": 823,
+              "latency": null,
+              "legal_calls": [
+                "PENG"
+              ],
+              "tile": "W8",
+              "window_end_frame": 826
+            },
+            {
+              "alerts": [],
+              "event_index": 92,
+              "exact": false,
+              "fp": false,
+              "from_seat": 2,
+              "hit": false,
+              "judge_legal": [
+                "PASS",
+                "PENG"
+              ],
+              "landing_frame": 926,
+              "latency": null,
+              "legal_calls": [
+                "PENG"
+              ],
+              "tile": "W8",
+              "window_end_frame": 930
+            }
+          ],
+          "name": "v14-long-03"
+        },
+        {
+          "errors": [
+            [
+              5,
+              12
+            ]
+          ],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-04"
+        },
+        {
+          "errors": [
+            [
+              1,
+              1
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 160,
+              "look": false,
+              "turn": 1
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-05"
+        },
+        {
+          "errors": [
+            [
+              12,
+              12
+            ]
+          ],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-06"
+        },
+        {
+          "errors": [],
+          "missed": [
+            {
+              "frame": 1048,
+              "look": false,
+              "turn": 11
+            },
+            {
+              "frame": 1132,
+              "look": false,
+              "turn": 12
+            },
+            {
+              "frame": 1303,
+              "look": false,
+              "turn": 13
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-07"
+        },
+        {
+          "errors": [],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-08"
+        },
+        {
+          "errors": [
+            [
+              7,
+              7
+            ],
+            [
+              13,
+              13
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 661,
+              "look": true,
+              "turn": 7
+            },
+            {
+              "frame": 1150,
+              "look": true,
+              "turn": 13
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-09"
+        },
+        {
+          "errors": [
+            [
+              7,
+              7
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 333,
+              "look": false,
+              "turn": 3
+            },
+            {
+              "frame": 382,
+              "look": false,
+              "turn": 4
+            },
+            {
+              "frame": 464,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 542,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 624,
+              "look": false,
+              "turn": 7
+            },
+            {
+              "frame": 782,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 862,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 947,
+              "look": false,
+              "turn": 10
+            },
+            {
+              "frame": 1025,
+              "look": false,
+              "turn": 11
+            },
+            {
+              "frame": 1116,
+              "look": false,
+              "turn": 12
+            },
+            {
+              "frame": 1198,
+              "look": false,
+              "turn": 13
+            },
+            {
+              "frame": 1279,
+              "look": false,
+              "turn": 14
+            },
+            {
+              "frame": 1358,
+              "look": false,
+              "turn": 15
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-claimed"
+        },
+        {
+          "errors": [
+            [
+              7,
+              7
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 273,
+              "look": false,
+              "turn": 1
+            },
+            {
+              "frame": 365,
+              "look": false,
+              "turn": 2
+            },
+            {
+              "frame": 458,
+              "look": false,
+              "turn": 3
+            },
+            {
+              "frame": 541,
+              "look": false,
+              "turn": 4
+            },
+            {
+              "frame": 623,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 704,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 786,
+              "look": false,
+              "turn": 7
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-concealed"
+        },
+        {
+          "errors": [
+            [
+              6,
+              9
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 792,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 879,
+              "look": false,
+              "turn": 9
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-upgrade"
+        }
+      ],
+      "hidden_draws": [
+        {
+          "deadline": 315,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 5,
+          "full_reread": 357,
+          "glances": [],
+          "hand": false,
+          "landing": 320,
+          "look": true,
+          "name": "v14-long-00",
+          "next_exact": 395,
+          "rest_before": 387,
+          "restored": 325,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 3
+        },
+        {
+          "deadline": 642,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 647,
+          "glances": [],
+          "hand": false,
+          "landing": 647,
+          "look": true,
+          "name": "v14-long-00",
+          "next_exact": 720,
+          "rest_before": 711,
+          "restored": 649,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 521,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 581,
+          "glances": [],
+          "hand": false,
+          "landing": 526,
+          "look": false,
+          "name": "v14-long-02",
+          "next_exact": 603,
+          "rest_before": 591,
+          "restored": 526,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 5
+        },
+        {
+          "deadline": 160,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 167,
+          "glances": [],
+          "hand": false,
+          "landing": 165,
+          "look": false,
+          "name": "v14-long-05",
+          "next_exact": 233,
+          "rest_before": 215,
+          "restored": 167,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 1
+        },
+        {
+          "deadline": 661,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 669,
+          "glances": [],
+          "hand": false,
+          "landing": 667,
+          "look": true,
+          "name": "v14-long-09",
+          "next_exact": 742,
+          "rest_before": 731,
+          "restored": 669,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 1150,
+          "exact": false,
+          "exact_next": null,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 1158,
+          "glances": [],
+          "hand": false,
+          "landing": 1156,
+          "look": true,
+          "name": "v14-long-09",
+          "next_exact": null,
+          "rest_before": 1216,
+          "restored": 1156,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 13
+        },
+        {
+          "deadline": 624,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 630,
+          "glances": [],
+          "hand": false,
+          "landing": 630,
+          "look": false,
+          "name": "v14-claimed",
+          "next_exact": 782,
+          "rest_before": 771,
+          "restored": 632,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 862,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 870,
+          "glances": [],
+          "hand": false,
+          "landing": 868,
+          "look": false,
+          "name": "v14-claimed",
+          "next_exact": 947,
+          "rest_before": 936,
+          "restored": 870,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 9
+        },
+        {
+          "deadline": 786,
+          "exact": false,
+          "exact_next": null,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 795,
+          "glances": [],
+          "hand": false,
+          "landing": 793,
+          "look": false,
+          "name": "v14-concealed",
+          "next_exact": null,
+          "rest_before": 895,
+          "restored": 793,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        }
+      ],
+      "mean_persistence_turns": 2.6296296296296298,
+      "mean_streak": 2.076923076923077,
+      "streak_lengths": [
+        1,
+        1,
+        5,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "total_hidden_draws_before_play": 9
+    }
+  },
+  "kong": {
+    "v1.3": {
+      "disagreements": [],
+      "errors": [
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "T5": 1
+              }
+            }
+          },
+          "deadline": 624,
+          "game": "v14-claimed",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B4": 1
+              }
+            }
+          },
+          "deadline": 862,
+          "game": "v14-claimed",
+          "hint": null,
+          "next_exact": true,
+          "turn": 9
+        },
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W9": 1
+              }
+            }
+          },
+          "deadline": 786,
+          "game": "v14-concealed",
+          "hint": null,
+          "next_exact": null,
+          "turn": 7
+        },
+        {
+          "best": "T2",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {}
+            }
+          },
+          "deadline": 213,
+          "game": "v14-upgrade",
+          "hint": "T2",
+          "next_exact": false,
+          "turn": 1
+        },
+        {
+          "best": "T2",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {}
+            }
+          },
+          "deadline": 292,
+          "game": "v14-upgrade",
+          "hint": "T2",
+          "next_exact": false,
+          "turn": 2
+        },
+        {
+          "best": "B9",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {}
+            }
+          },
+          "deadline": 371,
+          "game": "v14-upgrade",
+          "hint": "B9",
+          "next_exact": false,
+          "turn": 3
+        },
+        {
+          "best": "W2",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {}
+            }
+          },
+          "deadline": 448,
+          "game": "v14-upgrade",
+          "hint": "W2",
+          "next_exact": false,
+          "turn": 4
+        },
+        {
+          "best": "B6",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {}
+            }
+          },
+          "deadline": 514,
+          "game": "v14-upgrade",
+          "hint": "B6",
+          "next_exact": false,
+          "turn": 5
+        },
+        {
+          "best": "W1",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 2
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 593,
+          "game": "v14-upgrade",
+          "hint": "W1",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "B4",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 2
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 674,
+          "game": "v14-upgrade",
+          "hint": "B4",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 2
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 792,
+          "game": "v14-upgrade",
+          "hint": null,
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 879,
+          "game": "v14-upgrade",
+          "hint": null,
+          "next_exact": null,
+          "turn": 9
+        }
+      ],
+      "extra_calls": [],
+      "extra_plays": [
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 314,
+            "tile": "T2"
+          },
+          "game": "v14-claimed"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 227,
+            "tile": "B1"
+          },
+          "game": "v14-concealed"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 763,
+            "tile": "T9"
+          },
+          "game": "v14-upgrade"
+        }
+      ],
+      "games": [
+        {
+          "errors": [
+            [
+              7,
+              7
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 333,
+              "look": false,
+              "turn": 3
+            },
+            {
+              "frame": 382,
+              "look": false,
+              "turn": 4
+            },
+            {
+              "frame": 464,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 542,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 624,
+              "look": false,
+              "turn": 7
+            },
+            {
+              "frame": 782,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 862,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 947,
+              "look": false,
+              "turn": 10
+            },
+            {
+              "frame": 1025,
+              "look": false,
+              "turn": 11
+            },
+            {
+              "frame": 1116,
+              "look": false,
+              "turn": 12
+            },
+            {
+              "frame": 1198,
+              "look": false,
+              "turn": 13
+            },
+            {
+              "frame": 1279,
+              "look": false,
+              "turn": 14
+            },
+            {
+              "frame": 1358,
+              "look": false,
+              "turn": 15
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-claimed"
+        },
+        {
+          "errors": [
+            [
+              7,
+              7
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 273,
+              "look": false,
+              "turn": 1
+            },
+            {
+              "frame": 365,
+              "look": false,
+              "turn": 2
+            },
+            {
+              "frame": 458,
+              "look": false,
+              "turn": 3
+            },
+            {
+              "frame": 541,
+              "look": false,
+              "turn": 4
+            },
+            {
+              "frame": 623,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 704,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 786,
+              "look": false,
+              "turn": 7
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-concealed"
+        },
+        {
+          "errors": [
+            [
+              1,
+              9
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 792,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 879,
+              "look": false,
+              "turn": 9
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-upgrade"
+        }
+      ],
+      "hidden_draws": [
+        {
+          "deadline": 624,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 630,
+          "glances": [],
+          "hand": false,
+          "landing": 630,
+          "look": false,
+          "name": "v14-claimed",
+          "next_exact": 782,
+          "rest_before": 771,
+          "restored": 632,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 862,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 870,
+          "glances": [],
+          "hand": false,
+          "landing": 868,
+          "look": false,
+          "name": "v14-claimed",
+          "next_exact": 947,
+          "rest_before": 936,
+          "restored": 870,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 9
+        },
+        {
+          "deadline": 786,
+          "exact": false,
+          "exact_next": null,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 795,
+          "glances": [],
+          "hand": false,
+          "landing": 793,
+          "look": false,
+          "name": "v14-concealed",
+          "next_exact": null,
+          "rest_before": 895,
+          "restored": 793,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        }
+      ],
+      "mean_persistence_turns": 4.0,
+      "mean_streak": 3,
+      "streak_lengths": [
+        1,
+        1,
+        1,
+        9
+      ],
+      "total_hidden_draws_before_play": 3
+    },
+    "v1.4": {
+      "disagreements": [],
+      "errors": [
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "T5": 1
+              }
+            }
+          },
+          "deadline": 624,
+          "game": "v14-claimed",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B4": 1
+              }
+            }
+          },
+          "deadline": 862,
+          "game": "v14-claimed",
+          "hint": null,
+          "next_exact": true,
+          "turn": 9
+        },
+        {
+          "best": null,
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W9": 1
+              }
+            }
+          },
+          "deadline": 786,
+          "game": "v14-concealed",
+          "hint": null,
+          "next_exact": null,
+          "turn": 7
+        },
+        {
+          "best": "W1",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 593,
+          "game": "v14-upgrade",
+          "hint": "W1",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "B4",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 674,
+          "game": "v14-upgrade",
+          "hint": "B4",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 2
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 792,
+          "game": "v14-upgrade",
+          "hint": null,
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "0/W1": 1
+              },
+              "missing": {
+                "3/B2": 1
+              }
+            }
+          },
+          "deadline": 879,
+          "game": "v14-upgrade",
+          "hint": null,
+          "next_exact": null,
+          "turn": 9
+        }
+      ],
+      "extra_calls": [],
+      "extra_plays": [
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 314,
+            "tile": "T2"
+          },
+          "game": "v14-claimed"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 227,
+            "tile": "B1"
+          },
+          "game": "v14-concealed"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 763,
+            "tile": "T9"
+          },
+          "game": "v14-upgrade"
+        }
+      ],
+      "games": [
+        {
+          "errors": [
+            [
+              7,
+              7
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 333,
+              "look": false,
+              "turn": 3
+            },
+            {
+              "frame": 382,
+              "look": false,
+              "turn": 4
+            },
+            {
+              "frame": 464,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 542,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 624,
+              "look": false,
+              "turn": 7
+            },
+            {
+              "frame": 782,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 862,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 947,
+              "look": false,
+              "turn": 10
+            },
+            {
+              "frame": 1025,
+              "look": false,
+              "turn": 11
+            },
+            {
+              "frame": 1116,
+              "look": false,
+              "turn": 12
+            },
+            {
+              "frame": 1198,
+              "look": false,
+              "turn": 13
+            },
+            {
+              "frame": 1279,
+              "look": false,
+              "turn": 14
+            },
+            {
+              "frame": 1358,
+              "look": false,
+              "turn": 15
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-claimed"
+        },
+        {
+          "errors": [
+            [
+              7,
+              7
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 273,
+              "look": false,
+              "turn": 1
+            },
+            {
+              "frame": 365,
+              "look": false,
+              "turn": 2
+            },
+            {
+              "frame": 458,
+              "look": false,
+              "turn": 3
+            },
+            {
+              "frame": 541,
+              "look": false,
+              "turn": 4
+            },
+            {
+              "frame": 623,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 704,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 786,
+              "look": false,
+              "turn": 7
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-concealed"
+        },
+        {
+          "errors": [
+            [
+              6,
+              9
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 792,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 879,
+              "look": false,
+              "turn": 9
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-upgrade"
+        }
+      ],
+      "hidden_draws": [
+        {
+          "deadline": 624,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 630,
+          "glances": [],
+          "hand": false,
+          "landing": 630,
+          "look": false,
+          "name": "v14-claimed",
+          "next_exact": 782,
+          "rest_before": 771,
+          "restored": 632,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 862,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 870,
+          "glances": [],
+          "hand": false,
+          "landing": 868,
+          "look": false,
+          "name": "v14-claimed",
+          "next_exact": 947,
+          "rest_before": 936,
+          "restored": 870,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 9
+        },
+        {
+          "deadline": 786,
+          "exact": false,
+          "exact_next": null,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 795,
+          "glances": [],
+          "hand": false,
+          "landing": 793,
+          "look": false,
+          "name": "v14-concealed",
+          "next_exact": null,
+          "rest_before": 895,
+          "restored": 793,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        }
+      ],
+      "mean_persistence_turns": 1.8571428571428572,
+      "mean_streak": 1.75,
+      "streak_lengths": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "total_hidden_draws_before_play": 3
+    }
+  },
+  "long": {
+    "v1.3": {
+      "disagreements": [],
+      "errors": [
+        {
+          "best": "B1",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W2": 1
+              }
+            }
+          },
+          "deadline": 315,
+          "game": "v14-long-00",
+          "hint": null,
+          "next_exact": true,
+          "turn": 3
+        },
+        {
+          "best": "B2",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B2": 1
+              }
+            }
+          },
+          "deadline": 642,
+          "game": "v14-long-00",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": "W6",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 584,
+          "game": "v14-long-01",
+          "hint": "W6",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "W2",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 667,
+          "game": "v14-long-01",
+          "hint": "W2",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 811,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 898,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": false,
+          "turn": 9
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 980,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": null,
+          "turn": 10
+        },
+        {
+          "best": "W6",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W6": 1
+              }
+            }
+          },
+          "deadline": 521,
+          "game": "v14-long-02",
+          "hint": null,
+          "next_exact": true,
+          "turn": 5
+        },
+        {
+          "best": "T9",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 534,
+          "game": "v14-long-04",
+          "hint": "T9",
+          "next_exact": false,
+          "turn": 5
+        },
+        {
+          "best": "B4",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 624,
+          "game": "v14-long-04",
+          "hint": "B4",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "T1",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 706,
+          "game": "v14-long-04",
+          "hint": "T1",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": "W7",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 786,
+          "game": "v14-long-04",
+          "hint": "W7",
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": "W8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 866,
+          "game": "v14-long-04",
+          "hint": "W8",
+          "next_exact": false,
+          "turn": 9
+        },
+        {
+          "best": "T5",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 944,
+          "game": "v14-long-04",
+          "hint": "T5",
+          "next_exact": false,
+          "turn": 10
+        },
+        {
+          "best": "B8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 1024,
+          "game": "v14-long-04",
+          "hint": "B8",
+          "next_exact": false,
+          "turn": 11
+        },
+        {
+          "best": "B6",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 1105,
+          "game": "v14-long-04",
+          "hint": "B6",
+          "next_exact": null,
+          "turn": 12
+        },
+        {
+          "best": "B2",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B6": 1
+              }
+            }
+          },
+          "deadline": 160,
+          "game": "v14-long-05",
+          "hint": null,
+          "next_exact": true,
+          "turn": 1
+        },
+        {
+          "best": "B8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B1": 1
+              },
+              "missing": {
+                "1/B1": 1,
+                "3/T6": 1
+              }
+            }
+          },
+          "deadline": 1098,
+          "game": "v14-long-06",
+          "hint": "B8",
+          "next_exact": null,
+          "turn": 12
+        },
+        {
+          "best": "B7",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B7": 1
+              }
+            }
+          },
+          "deadline": 661,
+          "game": "v14-long-09",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": "W7",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "T3": 1
+              }
+            }
+          },
+          "deadline": 1150,
+          "game": "v14-long-09",
+          "hint": null,
+          "next_exact": null,
+          "turn": 13
+        }
+      ],
+      "extra_calls": [],
+      "extra_plays": [
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 781,
+            "tile": "B7"
+          },
+          "game": "v14-long-01"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 558,
+            "tile": "W1"
+          },
+          "game": "v14-long-03"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 1027,
+            "tile": "T7"
+          },
+          "game": "v14-long-07"
+        }
+      ],
+      "games": [
+        {
+          "errors": [
+            [
+              3,
+              3
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 315,
+              "look": true,
+              "turn": 3
+            },
+            {
+              "frame": 642,
+              "look": true,
+              "turn": 7
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-00"
+        },
+        {
+          "errors": [
+            [
+              6,
+              10
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 811,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 898,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 980,
+              "look": false,
+              "turn": 10
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-01"
+        },
+        {
+          "errors": [
+            [
+              5,
+              5
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 521,
+              "look": false,
+              "turn": 5
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-02"
+        },
+        {
+          "errors": [],
+          "missed": [
+            {
+              "frame": 587,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 671,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 718,
+              "look": false,
+              "turn": 7
+            },
+            {
+              "frame": 797,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 878,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 963,
+              "look": false,
+              "turn": 10
+            }
+          ],
+          "missed_calls": [
+            {
+              "alerts": [],
+              "event_index": 82,
+              "exact": false,
+              "fp": false,
+              "from_seat": 1,
+              "hit": false,
+              "judge_legal": [
+                "PASS",
+                "PENG"
+              ],
+              "landing_frame": 823,
+              "latency": null,
+              "legal_calls": [
+                "PENG"
+              ],
+              "tile": "W8",
+              "window_end_frame": 826
+            },
+            {
+              "alerts": [],
+              "event_index": 92,
+              "exact": false,
+              "fp": false,
+              "from_seat": 2,
+              "hit": false,
+              "judge_legal": [
+                "PASS",
+                "PENG"
+              ],
+              "landing_frame": 926,
+              "latency": null,
+              "legal_calls": [
+                "PENG"
+              ],
+              "tile": "W8",
+              "window_end_frame": 930
+            }
+          ],
+          "name": "v14-long-03"
+        },
+        {
+          "errors": [
+            [
+              5,
+              12
+            ]
+          ],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-04"
+        },
+        {
+          "errors": [
+            [
+              1,
+              1
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 160,
+              "look": false,
+              "turn": 1
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-05"
+        },
+        {
+          "errors": [
+            [
+              12,
+              12
+            ]
+          ],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-06"
+        },
+        {
+          "errors": [],
+          "missed": [
+            {
+              "frame": 1048,
+              "look": false,
+              "turn": 11
+            },
+            {
+              "frame": 1132,
+              "look": false,
+              "turn": 12
+            },
+            {
+              "frame": 1303,
+              "look": false,
+              "turn": 13
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-07"
+        },
+        {
+          "errors": [],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-08"
+        },
+        {
+          "errors": [
+            [
+              7,
+              7
+            ],
+            [
+              13,
+              13
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 661,
+              "look": true,
+              "turn": 7
+            },
+            {
+              "frame": 1150,
+              "look": true,
+              "turn": 13
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-09"
+        }
+      ],
+      "hidden_draws": [
+        {
+          "deadline": 315,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 5,
+          "full_reread": 357,
+          "glances": [],
+          "hand": false,
+          "landing": 320,
+          "look": true,
+          "name": "v14-long-00",
+          "next_exact": 395,
+          "rest_before": 387,
+          "restored": 325,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 3
+        },
+        {
+          "deadline": 642,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 647,
+          "glances": [],
+          "hand": false,
+          "landing": 647,
+          "look": true,
+          "name": "v14-long-00",
+          "next_exact": 720,
+          "rest_before": 711,
+          "restored": 649,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 521,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 581,
+          "glances": [],
+          "hand": false,
+          "landing": 526,
+          "look": false,
+          "name": "v14-long-02",
+          "next_exact": 603,
+          "rest_before": 591,
+          "restored": 526,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 5
+        },
+        {
+          "deadline": 160,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 167,
+          "glances": [],
+          "hand": false,
+          "landing": 165,
+          "look": false,
+          "name": "v14-long-05",
+          "next_exact": 233,
+          "rest_before": 215,
+          "restored": 167,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 1
+        },
+        {
+          "deadline": 661,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 669,
+          "glances": [],
+          "hand": false,
+          "landing": 667,
+          "look": true,
+          "name": "v14-long-09",
+          "next_exact": 742,
+          "rest_before": 731,
+          "restored": 669,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 1150,
+          "exact": false,
+          "exact_next": null,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 1158,
+          "glances": [],
+          "hand": false,
+          "landing": 1156,
+          "look": true,
+          "name": "v14-long-09",
+          "next_exact": null,
+          "rest_before": 1216,
+          "restored": 1156,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 13
+        }
+      ],
+      "mean_persistence_turns": 2.9,
+      "mean_streak": 2.2222222222222223,
+      "streak_lengths": [
+        1,
+        1,
+        5,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1
+      ],
+      "total_hidden_draws_before_play": 6
+    },
+    "v1.4": {
+      "disagreements": [],
+      "errors": [
+        {
+          "best": "B1",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W2": 1
+              }
+            }
+          },
+          "deadline": 315,
+          "game": "v14-long-00",
+          "hint": null,
+          "next_exact": true,
+          "turn": 3
+        },
+        {
+          "best": "B2",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B2": 1
+              }
+            }
+          },
+          "deadline": 642,
+          "game": "v14-long-00",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": "W6",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 584,
+          "game": "v14-long-01",
+          "hint": "W6",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "W2",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 667,
+          "game": "v14-long-01",
+          "hint": "W2",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 811,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 898,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": false,
+          "turn": 9
+        },
+        {
+          "best": null,
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B5": 1
+              },
+              "missing": {
+                "2/W6": 1
+              }
+            }
+          },
+          "deadline": 980,
+          "game": "v14-long-01",
+          "hint": null,
+          "next_exact": null,
+          "turn": 10
+        },
+        {
+          "best": "W6",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "W6": 1
+              }
+            }
+          },
+          "deadline": 521,
+          "game": "v14-long-02",
+          "hint": null,
+          "next_exact": true,
+          "turn": 5
+        },
+        {
+          "best": "T9",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 534,
+          "game": "v14-long-04",
+          "hint": "T9",
+          "next_exact": false,
+          "turn": 5
+        },
+        {
+          "best": "B4",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 624,
+          "game": "v14-long-04",
+          "hint": "B4",
+          "next_exact": false,
+          "turn": 6
+        },
+        {
+          "best": "T1",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 706,
+          "game": "v14-long-04",
+          "hint": "T1",
+          "next_exact": false,
+          "turn": 7
+        },
+        {
+          "best": "W7",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 786,
+          "game": "v14-long-04",
+          "hint": "W7",
+          "next_exact": false,
+          "turn": 8
+        },
+        {
+          "best": "W8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 866,
+          "game": "v14-long-04",
+          "hint": "W8",
+          "next_exact": false,
+          "turn": 9
+        },
+        {
+          "best": "T5",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 944,
+          "game": "v14-long-04",
+          "hint": "T5",
+          "next_exact": false,
+          "turn": 10
+        },
+        {
+          "best": "B8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1,
+                "2/W2": 1
+              },
+              "missing": {
+                "1/W2": 1,
+                "2/B7": 1
+              }
+            }
+          },
+          "deadline": 1024,
+          "game": "v14-long-04",
+          "hint": "B8",
+          "next_exact": false,
+          "turn": 11
+        },
+        {
+          "best": "B6",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "1/B7": 1
+              },
+              "missing": {
+                "1/W2": 1
+              }
+            }
+          },
+          "deadline": 1105,
+          "game": "v14-long-04",
+          "hint": "B6",
+          "next_exact": null,
+          "turn": 12
+        },
+        {
+          "best": "B2",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B6": 1
+              }
+            }
+          },
+          "deadline": 160,
+          "game": "v14-long-05",
+          "hint": null,
+          "next_exact": true,
+          "turn": 1
+        },
+        {
+          "best": "B8",
+          "changes": {
+            "rivers": {
+              "extra": {
+                "2/B1": 1
+              },
+              "missing": {
+                "1/B1": 1,
+                "3/T6": 1
+              }
+            }
+          },
+          "deadline": 1098,
+          "game": "v14-long-06",
+          "hint": "B8",
+          "next_exact": null,
+          "turn": 12
+        },
+        {
+          "best": "B7",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "B7": 1
+              }
+            }
+          },
+          "deadline": 661,
+          "game": "v14-long-09",
+          "hint": null,
+          "next_exact": true,
+          "turn": 7
+        },
+        {
+          "best": "W7",
+          "changes": {
+            "hand": {
+              "extra": {},
+              "missing": {
+                "T3": 1
+              }
+            }
+          },
+          "deadline": 1150,
+          "game": "v14-long-09",
+          "hint": null,
+          "next_exact": null,
+          "turn": 13
+        }
+      ],
+      "extra_calls": [],
+      "extra_plays": [
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 781,
+            "tile": "B7"
+          },
+          "game": "v14-long-01"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 558,
+            "tile": "W1"
+          },
+          "game": "v14-long-03"
+        },
+        {
+          "cue": {
+            "duration": 5,
+            "kind": "play",
+            "start": 1027,
+            "tile": "T7"
+          },
+          "game": "v14-long-07"
+        }
+      ],
+      "games": [
+        {
+          "errors": [
+            [
+              3,
+              3
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 315,
+              "look": true,
+              "turn": 3
+            },
+            {
+              "frame": 642,
+              "look": true,
+              "turn": 7
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-00"
+        },
+        {
+          "errors": [
+            [
+              6,
+              10
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 811,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 898,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 980,
+              "look": false,
+              "turn": 10
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-01"
+        },
+        {
+          "errors": [
+            [
+              5,
+              5
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 521,
+              "look": false,
+              "turn": 5
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-02"
+        },
+        {
+          "errors": [],
+          "missed": [
+            {
+              "frame": 587,
+              "look": false,
+              "turn": 5
+            },
+            {
+              "frame": 671,
+              "look": false,
+              "turn": 6
+            },
+            {
+              "frame": 718,
+              "look": false,
+              "turn": 7
+            },
+            {
+              "frame": 797,
+              "look": false,
+              "turn": 8
+            },
+            {
+              "frame": 878,
+              "look": false,
+              "turn": 9
+            },
+            {
+              "frame": 963,
+              "look": false,
+              "turn": 10
+            }
+          ],
+          "missed_calls": [
+            {
+              "alerts": [],
+              "event_index": 82,
+              "exact": false,
+              "fp": false,
+              "from_seat": 1,
+              "hit": false,
+              "judge_legal": [
+                "PASS",
+                "PENG"
+              ],
+              "landing_frame": 823,
+              "latency": null,
+              "legal_calls": [
+                "PENG"
+              ],
+              "tile": "W8",
+              "window_end_frame": 826
+            },
+            {
+              "alerts": [],
+              "event_index": 92,
+              "exact": false,
+              "fp": false,
+              "from_seat": 2,
+              "hit": false,
+              "judge_legal": [
+                "PASS",
+                "PENG"
+              ],
+              "landing_frame": 926,
+              "latency": null,
+              "legal_calls": [
+                "PENG"
+              ],
+              "tile": "W8",
+              "window_end_frame": 930
+            }
+          ],
+          "name": "v14-long-03"
+        },
+        {
+          "errors": [
+            [
+              5,
+              12
+            ]
+          ],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-04"
+        },
+        {
+          "errors": [
+            [
+              1,
+              1
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 160,
+              "look": false,
+              "turn": 1
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-05"
+        },
+        {
+          "errors": [
+            [
+              12,
+              12
+            ]
+          ],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-06"
+        },
+        {
+          "errors": [],
+          "missed": [
+            {
+              "frame": 1048,
+              "look": false,
+              "turn": 11
+            },
+            {
+              "frame": 1132,
+              "look": false,
+              "turn": 12
+            },
+            {
+              "frame": 1303,
+              "look": false,
+              "turn": 13
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-07"
+        },
+        {
+          "errors": [],
+          "missed": [],
+          "missed_calls": [],
+          "name": "v14-long-08"
+        },
+        {
+          "errors": [
+            [
+              7,
+              7
+            ],
+            [
+              13,
+              13
+            ]
+          ],
+          "missed": [
+            {
+              "frame": 661,
+              "look": true,
+              "turn": 7
+            },
+            {
+              "frame": 1150,
+              "look": true,
+              "turn": 13
+            }
+          ],
+          "missed_calls": [],
+          "name": "v14-long-09"
+        }
+      ],
+      "hidden_draws": [
+        {
+          "deadline": 315,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 5,
+          "full_reread": 357,
+          "glances": [],
+          "hand": false,
+          "landing": 320,
+          "look": true,
+          "name": "v14-long-00",
+          "next_exact": 395,
+          "rest_before": 387,
+          "restored": 325,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 3
+        },
+        {
+          "deadline": 642,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 647,
+          "glances": [],
+          "hand": false,
+          "landing": 647,
+          "look": true,
+          "name": "v14-long-00",
+          "next_exact": 720,
+          "rest_before": 711,
+          "restored": 649,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 521,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 581,
+          "glances": [],
+          "hand": false,
+          "landing": 526,
+          "look": false,
+          "name": "v14-long-02",
+          "next_exact": 603,
+          "rest_before": 591,
+          "restored": 526,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 5
+        },
+        {
+          "deadline": 160,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 167,
+          "glances": [],
+          "hand": false,
+          "landing": 165,
+          "look": false,
+          "name": "v14-long-05",
+          "next_exact": 233,
+          "rest_before": 215,
+          "restored": 167,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 1
+        },
+        {
+          "deadline": 661,
+          "exact": false,
+          "exact_next": true,
+          "first": null,
+          "frames_to_rest": 2,
+          "full_reread": 669,
+          "glances": [],
+          "hand": false,
+          "landing": 667,
+          "look": true,
+          "name": "v14-long-09",
+          "next_exact": 742,
+          "rest_before": 731,
+          "restored": 669,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 7
+        },
+        {
+          "deadline": 1150,
+          "exact": false,
+          "exact_next": null,
+          "first": null,
+          "frames_to_rest": 0,
+          "full_reread": 1158,
+          "glances": [],
+          "hand": false,
+          "landing": 1156,
+          "look": true,
+          "name": "v14-long-09",
+          "next_exact": null,
+          "rest_before": 1216,
+          "restored": 1156,
+          "target_clear": 0,
+          "target_seen": 0,
+          "turn": 13
+        }
+      ],
+      "mean_persistence_turns": 2.9,
+      "mean_streak": 2.2222222222222223,
+      "streak_lengths": [
+        1,
+        1,
+        5,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1
+      ],
+      "total_hidden_draws_before_play": 6
+    }
+  }
+}

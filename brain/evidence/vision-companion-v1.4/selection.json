@@ -1,0 +1,223 @@
+[
+  {
+    "clip": "338fe8bf22c5472f",
+    "frames": 937,
+    "group": "long",
+    "meta": {
+      "events.json": "0ab7ac025962ae0afef0a30a836543425756d98a3ab91fc00075718c15eed19e",
+      "plan.json": "b4da44645f90a3a288100e2c00c546b026b58aaf4c7cce5e7b962526e95b8e8c",
+      "record.json": "a2267942f5431371123c2404c1a4455e6aaa159a146bcdec2ca6cbb343e1cfe8",
+      "settings.json": "e8927f4a1271c29a928ec32d09fcaafb0fcb78435013e0c8f0eac2d3651c66a7"
+    },
+    "name": "v14-long-00",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 0,
+    "seed": 7500017,
+    "turns": 10,
+    "wall": "ae367aa9bd4bba1bbd9b81d5999f425f7d68d30a2b4acc09bd6566b967fac10c"
+  },
+  {
+    "clip": "cc39f793619f4cd4",
+    "frames": 1081,
+    "group": "long",
+    "meta": {
+      "events.json": "3d57e474e69ab488e9988afefb888c713fad454a0ad6c3ccd26515c0bd85000d",
+      "plan.json": "5bbd5de1b6ba86e90b307699def803d89871cc0ef91fea3088fbb2e2b6e27926",
+      "record.json": "306c1de5d97b149f89a59d30a8548dda9fb26e2d766959b4d2b15ef2ecfbe826",
+      "settings.json": "61569400c8cdeb4c625a5da77e4993fec2cd9597dac75361d6db9a74c9b341c0"
+    },
+    "name": "v14-long-01",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 1,
+    "seed": 7510019,
+    "turns": 10,
+    "wall": "6ee5cef93679c5dfb4c2b56aa8b7e9f4aa5e94a0adf7074c6f8ecaf1162e6b1f"
+  },
+  {
+    "clip": "fff1227e54684cc0",
+    "frames": 1013,
+    "group": "long",
+    "meta": {
+      "events.json": "44c7abffc3f70d3ddd99d2c509d9671dd8b26d894b98facb98f33a07f1d14939",
+      "plan.json": "29eef010fe51a92574a7251516c2393dc4de6a28f87f1666214272b5e86eac76",
+      "record.json": "92d579f7816e50b2a69fd6b16cf1d308dc78c2ad976890d3fcbd5590b9e9200f",
+      "settings.json": "a9f83c02f2fb97c0609e11692c65ac70eb2926ce3fa4ef1684494b649d8c1f25"
+    },
+    "name": "v14-long-02",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 2,
+    "seed": 7520049,
+    "turns": 10,
+    "wall": "6e3d04e5a023709985bf72ebba5a1a9481012cf883e025cb95f1b89df9b2d1ee"
+  },
+  {
+    "clip": "d536764995fa4837",
+    "frames": 1048,
+    "group": "long",
+    "meta": {
+      "events.json": "da31b6b428fb917121d5c2c053a04c6c136ae033661e1ca2700e073a5c11e0e8",
+      "plan.json": "6f9abe6f905ccfd515db19a7a839e9c68cdd9dc750145135690f72b01bc80818",
+      "record.json": "c9930ffab8bfbdc35c8909f2e8ca8264a07f62282ce18b583b34ab9050af1d67",
+      "settings.json": "7417bed1e2778a5e2ef4ea4aeb51afcd2a1a914c70bde797b42c86985e2b86d6"
+    },
+    "name": "v14-long-03",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 3,
+    "seed": 7530050,
+    "turns": 10,
+    "wall": "8a0d456d342a1df8c78d60125e47e9737ca6be2732b25a2a99f9e1e9eae3c9d8"
+  },
+  {
+    "clip": "a81bfe8d14f9484c",
+    "frames": 1178,
+    "group": "long",
+    "meta": {
+      "events.json": "5f72a70af8a53feb61ff294476898d3e392823bafd85c4d18f0f8b32afb6f7ad",
+      "plan.json": "dba825f436890af3532f1a844081845924ce5898f83a02f2318a5a1ec7b0aa41",
+      "record.json": "ed785e233717e36ed2776f8055b2355e26820fb9a0de71c4fb0cad444340ed9c",
+      "settings.json": "a7e8dfc8fdd103374cd3c115cc27d83594c80f53fdce16029b91b52bd773cfaa"
+    },
+    "name": "v14-long-04",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 0,
+    "seed": 7540073,
+    "turns": 12,
+    "wall": "b10eb31d47ecfed9cbd4be7836d01f1a779c4e51ac853c4307305f1908ce16fd"
+  },
+  {
+    "clip": "a38a5c06fd2d4099",
+    "frames": 1333,
+    "group": "long",
+    "meta": {
+      "events.json": "9d21db9e7415fa2d116b4c6690359c0f7bb2ac51d5a7d36a1c77609b9404bf13",
+      "plan.json": "263f2676063f2eae584252a9af7bb857c0e1e18c58753d65bf16fddda8c66d6b",
+      "record.json": "ca4c31e9ff1c3ca0f4d75c39c5fef242e6c08c4c8fffcd3cdf51060acb876fdc",
+      "settings.json": "a6b808283f58b89a6fbc82083e2f44b0f669b940a51f28797c7d3c6dc4d5d126"
+    },
+    "name": "v14-long-05",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 1,
+    "seed": 7550053,
+    "turns": 15,
+    "wall": "31fcb647c827c58f701b6e0bb5de598f34b6061176568c9727704d99fd3130e8"
+  },
+  {
+    "clip": "3a79121c74014cb2",
+    "frames": 1217,
+    "group": "long",
+    "meta": {
+      "events.json": "57a38b02b2e5cd98012834d9819e659b5d76d8c50401ec4f7094b1ad506f3e92",
+      "plan.json": "89a83dafe04d59468ec560348097a8f5a289b620556a97fb39e4ca3cb51b041f",
+      "record.json": "c01579e1508b580c886da624f3bc2022a1d453b98ca09c10d55ea2ae33cc2392",
+      "settings.json": "358830f309fab21b00a5dbc3e65ea27bb5045a9e759eea76de51f3b9bd175f23"
+    },
+    "name": "v14-long-06",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 2,
+    "seed": 7560012,
+    "turns": 12,
+    "wall": "5a19ab99028bb29b9ac698fcd2d9dd384b219fea2cf854ae1bb5ed33d6d3fce3"
+  },
+  {
+    "clip": "018bca38d56f4761",
+    "frames": 1403,
+    "group": "long",
+    "meta": {
+      "events.json": "d353213db33cfc8f1442f81f40b9369cdaa9c0e336cfecb4a0864889eace35ef",
+      "plan.json": "2167d065cdfd9989fcc33ea03886b99610180d0e75e31223eec9f950a7160dfb",
+      "record.json": "9a2450b38b5224f57df2ccc13bf5ea8be6f36bf0779cbe3c4f9f36fb82b8d777",
+      "settings.json": "a46e3fe88705420973ee095c5bf5ecf6cf1ee714af7baf3a06fa36548fad7697"
+    },
+    "name": "v14-long-07",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 3,
+    "seed": 7570029,
+    "turns": 13,
+    "wall": "a190dd0d801e77689fa7584780a3010a7e6f2bd0e948cbdc704acc6bb85fbfff"
+  },
+  {
+    "clip": "bbf6fe06075a411a",
+    "frames": 1355,
+    "group": "long",
+    "meta": {
+      "events.json": "00252efd0fec3c56ff6b8bdeb22ceabdea0f3fa4a9467e6db40b94e1034835ba",
+      "plan.json": "306cf3920f66f784562b66437add99054390bbf69d72d5ff75f504a2062e2f19",
+      "record.json": "a24cb6d9909f6d1c1584f156ec0a381b0d3e3dd1d7e395694eba67a07005967c",
+      "settings.json": "f2daeece62669b136c6f4c3370bdde4a13487a75c861b8850c49fd0db3286e33"
+    },
+    "name": "v14-long-08",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 0,
+    "seed": 7580048,
+    "turns": 15,
+    "wall": "6a9d2bd56028e73e9e0ecce35013e224b828fe6aa2066aacfbcdb9e6bc817b0a"
+  },
+  {
+    "clip": "dd85a11c3a8a45c9",
+    "frames": 1216,
+    "group": "long",
+    "meta": {
+      "events.json": "7a1ea6c983693b30aeb498ff2b1ec6d372bec32c334dff00c0d3a3577f020b9e",
+      "plan.json": "b0a650472aa948536bf80b7f790d34081763c8a3ee7761625a1df04f5afd6dd8",
+      "record.json": "ef07e233b5df481f0276757c1a65b94e7a6e561f70cb56036d8b7fbb344a7cd4",
+      "settings.json": "d2f8b1acfc3a9dfc183c95e5c7c7fc133121936db5e7508ece0d75e81f3f25a2"
+    },
+    "name": "v14-long-09",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 1,
+    "seed": 7590017,
+    "turns": 13,
+    "wall": "81931af79f369e167e17b8236ef942ba4be79cc2cab914d9fa3f390553bf09fc"
+  },
+  {
+    "clip": "35c80579e9a24ba9",
+    "frames": 1383,
+    "group": "kong",
+    "meta": {
+      "events.json": "d57b20d3ed9da88cba4db79c7798116d674f173d229e29b3783e6e08b289e30d",
+      "plan.json": "9387dfb511340a8b3935101eba7d315e54dcad450fe7be1c92525a30ab89a745",
+      "record.json": "915225a1fb9d1c7c370b97010f53a7ef5eb76d847b0060d83e711584e878284f",
+      "settings.json": "f58ef7a75e167395f80ce7cf1e5b86bad8ab35c1ebe671cdaf465579cc5ca007"
+    },
+    "name": "v14-claimed",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 1,
+    "seed": 7200148,
+    "turns": 15,
+    "wall": "ec526df7414fb022104c371ee2cb027a7678e2830db0e6ae860d8032c08b4054"
+  },
+  {
+    "clip": "9dc9aa71363b44e2",
+    "frames": 895,
+    "group": "kong",
+    "meta": {
+      "events.json": "69a70b876791d0bec7d417499bc8efe82d1baae2863c7e45531768343a8cd42c",
+      "plan.json": "e67c79203c46e6db9e33ea60b8ff7eefc0ec50999b812679ba9aa057d7be4600",
+      "record.json": "451b45b572fdd1eac80333dc78572ea5a7f17288417346533d1a0685b5017b2e",
+      "settings.json": "9d107a9032b4e6cd6a734cb892ca7f60e5ba725c97cbf3d7244afe2aa522ebdc"
+    },
+    "name": "v14-concealed",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 2,
+    "seed": 7210272,
+    "turns": 7,
+    "wall": "f2226377612ab1be4a34881dafef925e2b149c05b01d75318745eb85fd967b93"
+  },
+  {
+    "clip": "fa4f50f3333f4939",
+    "frames": 937,
+    "group": "kong",
+    "meta": {
+      "events.json": "5004c44a08eb248ac517b384b2a3b1c40fd7660710245f1a5d4d24f6188b8ecb",
+      "plan.json": "5b13b57b5d31000fc593001962ccfc96fc54142c12eae330add5ce3e2b64aae1",
+      "record.json": "7169cb0cd831da9601c720302db522da6603999ae3520a56240ad2587f1f2272",
+      "settings.json": "e8927f4a1271c29a928ec32d09fcaafb0fcb78435013e0c8f0eac2d3651c66a7"
+    },
+    "name": "v14-upgrade",
+    "registration": "91d796c8a230cfe12eeda6fc56907023795915c997e4d1004340a10d5793293c",
+    "seat": 3,
+    "seed": 7220147,
+    "turns": 9,
+    "wall": "784c92cfa13c6afd54c42cf97f67e58f775d0fe20711656cf5950a1ca3f48b65"
+  }
+]

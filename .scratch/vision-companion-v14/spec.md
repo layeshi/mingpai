@@ -22,3 +22,8 @@ Status: ready-for-agent
   - 29 盘全量回归对照（4 旧开发 + 10 C5 + 5 v1.3 开发专项 + 10 v1.3 已开分长局）：旧盘零退化；`illegal=0`、`absent=0`、`stale=0`；10 盘 v1.3 已开分长局合法首报覆盖率 `≥ 113/124`（`≥ 91.1%`），平均错误持续段长显著低于 `3.38` 手，逐帧 P95 `≤ 200 ms`。
 - **Gate 2（独立盲测验收）**：
   - Gate 1 通过后另抽全新独立牌墙（排除全部历史已开分牌墙 ≥ 366 副，包含本人明杠/暗杠/加杠/补张正例）一次性盲测并归档 `brain/evidence/vision-companion-v1.4/`。
+
+## Comments
+
+- 2027-01-01 已完成 Gate 1（29 盘零退化回归，159/159 单测通过，提交 `a4d106b`）与 Gate 2（13 盘全新独立牌墙 26 路配对盲测，177/177 单测通过，归档 [brain/evidence/vision-companion-v1.4/README.md](../../brain/evidence/vision-companion-v1.4/README.md)）。Gate 2 全量安全红线 `0/0/0`、`meld 151/151`、`b10_cond 111/111`、`own_supplements 4/4`、`P95 94.4 ms`；`v14-upgrade` 由 `0/9` 提升至 `5/9`。13 盘已开分，不再作为新的独立盲测集。
+

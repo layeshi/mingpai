@@ -1,0 +1,158 @@
+[
+  {
+    "clip": "338fe8bf22c5472f",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "86eed6d063bb186077428b5b1cd3baf17b863bbaab93ba9c21ef73b6029512fb",
+    "version": "v1.4"
+  },
+  {
+    "clip": "338fe8bf22c5472f",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "95ebfc2955f11853a1239dea700a540512b06758ef0834025aa63631f8e99993",
+    "version": "v1.3"
+  },
+  {
+    "clip": "cc39f793619f4cd4",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "d5d33634f3cd014c9c7aaba488bffd784a2d178f9beecfbee9ec83f5a07d1d0d",
+    "version": "v1.4"
+  },
+  {
+    "clip": "cc39f793619f4cd4",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "a464367fdcb7b500115b640ba63cddbd58c6d8bfeb50ee13d281cf999dea7363",
+    "version": "v1.3"
+  },
+  {
+    "clip": "fff1227e54684cc0",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "c4977185685afded03221ad513f6e817790324a52d7b36ab1d044665bc4d5f3c",
+    "version": "v1.4"
+  },
+  {
+    "clip": "fff1227e54684cc0",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "27ed99251d83d0e0e643ea3aadcfa0ade19c1f278a6fb87820c06fc1af2e368a",
+    "version": "v1.3"
+  },
+  {
+    "clip": "d536764995fa4837",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "19815b03653adde727c8406efd0182cf475ab1a45ab78f8623073b62a03f8220",
+    "version": "v1.4"
+  },
+  {
+    "clip": "d536764995fa4837",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "71022d9db97a646562ed62e7c0e4413fbb88729f90ba346b704e7c7877659300",
+    "version": "v1.3"
+  },
+  {
+    "clip": "a81bfe8d14f9484c",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "850106898f51a6f9d08119a570c97f94d0071f3468e9e36beb0fc77f62a74ca4",
+    "version": "v1.4"
+  },
+  {
+    "clip": "a81bfe8d14f9484c",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "9b5617a3fde1ccf45bfda0c97a6124f137208ac9f83e24b5d42722df132fd5a3",
+    "version": "v1.3"
+  },
+  {
+    "clip": "a38a5c06fd2d4099",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "caa9b061c9478a344e50dd28943cfbc11665de631aabfadb4d54adc1d99d0b35",
+    "version": "v1.4"
+  },
+  {
+    "clip": "a38a5c06fd2d4099",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "5e6854d825dfbb69d539d792c431bbd57642474c9f0c3bdfb17f9ed6637c2b7a",
+    "version": "v1.3"
+  },
+  {
+    "clip": "3a79121c74014cb2",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "0c261a08e269d64be7fd18fe385f86c55752c5741c71160745fe6f5b595fabe7",
+    "version": "v1.4"
+  },
+  {
+    "clip": "3a79121c74014cb2",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "32998b2410d8376ada27cacbcd22244c5463ea7df262aac8e49fccda261d1b71",
+    "version": "v1.3"
+  },
+  {
+    "clip": "018bca38d56f4761",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "eb2d878f2b8020e7ae3ff329a82d5976312c1c265a6a2b0a7add0b0a6ffee3ff",
+    "version": "v1.4"
+  },
+  {
+    "clip": "018bca38d56f4761",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "1b7c4e5f916ed20dca6245d56ad46080520de06e805f06336194dce9f02dedb9",
+    "version": "v1.3"
+  },
+  {
+    "clip": "bbf6fe06075a411a",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "1006b304cc2c226b516d5b1002b575c325525259e5b5e402e3c1bb395fb42950",
+    "version": "v1.4"
+  },
+  {
+    "clip": "bbf6fe06075a411a",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "b2bf58d52034f95ab045c422ef0d0cada3fc4b1956316948e364127b495c91e7",
+    "version": "v1.3"
+  },
+  {
+    "clip": "dd85a11c3a8a45c9",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "c41eb7b0064afc19b672914341a5fe9a86bc4fbabb36e4c6f6064fc56f133992",
+    "version": "v1.4"
+  },
+  {
+    "clip": "dd85a11c3a8a45c9",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "af0d64c2bd151641bd54922b978ec3ea0f3bb37a101a81ac967affd71fc78f70",
+    "version": "v1.3"
+  },
+  {
+    "clip": "35c80579e9a24ba9",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "f3655bbbcceaa3d6c6aece4c561be03a6752b0a2c059e8d45ea8b6f11e02ad61",
+    "version": "v1.4"
+  },
+  {
+    "clip": "35c80579e9a24ba9",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "2acd42d6a5c2539d8e9c28e7652fb9fa7e7700be8a345d7bf874fd5e7e477443",
+    "version": "v1.3"
+  },
+  {
+    "clip": "9dc9aa71363b44e2",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "f0065d9d50a38c027a623c6718765cd99d9d4f90f35d31dfd3743df5626a6ac9",
+    "version": "v1.4"
+  },
+  {
+    "clip": "9dc9aa71363b44e2",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "2b10d8fa844f89b4e9932c316ff5bf247bde3ff173b9244ac500332186c261c8",
+    "version": "v1.3"
+  },
+  {
+    "clip": "fa4f50f3333f4939",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "834dfe845f2d07458497b37a442673f39395b1f8ba8a9d972d2ae18db38c768a",
+    "version": "v1.4"
+  },
+  {
+    "clip": "fa4f50f3333f4939",
+    "freeze": "0f4184420ad1a5468ef52e35a65676bc9842add5e4ebc59c3fbbcf9fe70dea14",
+    "prediction": "dcceb83928decd893b90d889864bf43d5be495054b3054cc2f02dd20ee1a22dc",
+    "version": "v1.3"
+  }
+]
